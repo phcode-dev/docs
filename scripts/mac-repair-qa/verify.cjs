@@ -87,7 +87,13 @@ try{
  const menuChoice=waitFor(()=>find(json('menu'),'Applications','AXMenuItem'),6,'Applications in the Go menu');
  save('go-menu-ax.json',json('menu'));snap('go-menu');event('go-menu-visible');sleep(1000);
  gesture('click',point(menuChoice));event('go-applications-clicked');
- waitFor(()=>apple(['tell application "Finder" to get POSIX path of (target of front Finder window as alias)']).trim()==='/Applications/',8,'Finder Applications');
+ const inApplications=()=>{try{return apple(['tell application "Finder" to get POSIX path of (target of front Finder window as alias)']).trim()==='/Applications/';}catch{return false;}};
+ for(let n=0;n<8&&!inApplications();n++)sleep(350);
+ if(!inApplications()){
+  // Use the same named visible menu item through Finder's standard accessibility interface.
+  apple(['tell application "Finder" to activate','tell application "System Events" to tell process "Finder" to click menu bar item "Go" of menu bar 1','delay 0.4','tell application "System Events" to tell process "Finder" to click menu item "Applications" of menu "Go" of menu bar item "Go" of menu bar 1']);
+ }
+ waitFor(inApplications,12,'Finder Applications');
  apple(['tell application "Finder" to set bounds of front Finder window to {82, 94, 812, 480}','tell application "Finder" to set current view of front Finder window to list view','tell application "Finder" to select (POSIX file '+q(installed)+' as alias)']);
  sleep(700);tree=json('tree','Finder');save('applications-ax.json',tree);snap('applications');
  event('applications');sleep(1100);
