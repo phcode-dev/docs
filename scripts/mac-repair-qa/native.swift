@@ -58,6 +58,18 @@ func point(_ i:Int)->CGPoint{CGPoint(x:Double(args[i])!,y:Double(args[i+1])!)}
 switch args[1] {
 case "windows":emit(windows())
 case "tree":emit(dump(args[2]))
+case "menu":
+ var menuRows=[[String:Any]]()
+ if let app=matchApps("Finder").first, let v=attr(AXUIElementCreateApplication(app.processIdentifier),kAXMenuBarAttribute) {
+  let bar=v as! AXUIElement
+  func walk(_ e:AXUIElement,_ depth:Int){
+   let title=attr(e,kAXTitleAttribute) as? String ?? ""
+   if let q=rect(e),q.width>0,q.height>0 {menuRows.append(["title":title,"value":"","desc":"","role":attr(e,kAXRoleAttribute) as? String ?? "","x":q.minX,"y":q.minY,"w":q.width,"h":q.height])}
+   if depth<3 {for child in attr(e,kAXChildrenAttribute) as? [AXUIElement] ?? [] {if depth != 0 || (attr(child,kAXTitleAttribute) as? String)=="Go"{walk(child,depth+1)}}}
+  }
+  walk(bar,0)
+ }
+ emit(menuRows)
 case "info":
  let b=CGDisplayBounds(CGMainDisplayID())
  emit(["w":b.width,"h":b.height,"accessibility":AXIsProcessTrusted(),"screen":CGPreflightScreenCaptureAccess(),"inputs":CGPreflightPostEventAccess()])

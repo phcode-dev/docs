@@ -81,8 +81,12 @@ try{
  waitFor(()=>!json('tree','Finder').some(r=>r.role==='AXProgressIndicator'),45,'Finder copy completion');
  sleep(1200);assert.equal(createHash('sha256').update(fs.readFileSync(exe)).digest('hex'),expected);intact();record('Finder replaced the missing app executable; the saved document and tab-size setting survived.');
  event('copy-finished');
- // Close the mounted image. Open Applications using the Finder Go menu shortcut.
- apple(['tell application "Finder" to activate','tell application "Finder" to close front Finder window','tell application "System Events" to keystroke "a" using {command down, shift down}']);
+ // Use the same visible Finder Go menu that appears in the written steps.
+ apple(['tell application "Finder" to activate','tell application "Finder" to close front Finder window']);sleep(700);
+ const go=find(json('menu'),'Go','AXMenuBarItem');assert(go);event('go-menu-opening');gesture('click',point(go));
+ const menuChoice=waitFor(()=>find(json('menu'),'Applications','AXMenuItem'),6,'Applications in the Go menu');
+ save('go-menu-ax.json',json('menu'));snap('go-menu');event('go-menu-visible');sleep(1000);
+ gesture('click',point(menuChoice));event('go-applications-clicked');
  waitFor(()=>apple(['tell application "Finder" to get POSIX path of (target of front Finder window as alias)']).trim()==='/Applications/',8,'Finder Applications');
  apple(['tell application "Finder" to set bounds of front Finder window to {82, 94, 812, 480}','tell application "Finder" to set current view of front Finder window to list view','tell application "Finder" to select (POSIX file '+q(installed)+' as alias)']);
  sleep(700);tree=json('tree','Finder');save('applications-ax.json',tree);snap('applications');
