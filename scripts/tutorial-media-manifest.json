@@ -316,6 +316,31 @@
         "Reinstalled the missing editor executable, opened a desktop editor window, and verified the saved project and user tab-size preference."
       ],
       "verification_url": "https://github.com/phcode-dev/docs/actions/runs/46163951794"
+    },
+    {
+      "file": "static/tutorials/media/mac-startup-repair.mp4",
+      "product": "macOS Finder and Phoenix Code Desktop",
+      "product_url": "https://github.com/phcode-dev/phoenix-desktop/releases/tag/prod-app-v5.5.11",
+      "edition": "Phoenix Pro and Community (free)",
+      "platform": "macOS 15, Apple silicon, Phoenix Code Desktop 5.5.11",
+      "project": "Garden Notes",
+      "captured_at": "2026-11-28T19:34:38.102Z",
+      "workflow": "Drag the app from the mounted disk image to Applications, confirm Replace, then reopen Phoenix Code through Finder’s Go menu.",
+      "on_screen_instructions": true,
+      "highlighted_controls": true,
+      "duration_seconds": 19.583,
+      "duration_limit_seconds": 30,
+      "frame_size": [
+        960,
+        608
+      ],
+      "caption_placement": "Instruction strip above the native Mac screen recording.",
+      "presentation": "A ring follows the recorded pointer through the Finder repair. The drag from press to release is continuous. Cuts shorten the copy and launch waits. The final editor view comes from the other verified Apple silicon recording on the same release.",
+      "verification": [
+        "Completed the Finder repair using the official Apple silicon and Intel disk images. Verified the installed executable was restored, Phoenix Code opened from /Applications, and a saved HTML project and tab-size preference survived."
+      ],
+      "verification_url": "https://github.com/phcode-dev/docs/actions/runs/46180950611",
+      "capture_url": "https://github.com/phcode-dev/docs/actions/runs/46181846052"
     }
   ],
   "sample_photo": {
