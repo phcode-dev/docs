@@ -44,15 +44,31 @@ These steps replace the app’s program files and keep your personal settings. P
 
 <RecordedVideo video={videos.windows} showWatchLink />
 
-### Replace the app on a Mac (macOS) {#mac}
+### Repair Phoenix Code on a Mac (macOS) {#mac}
 
-1. If you’re unsure which download to get, open the **Apple menu → About This Mac**. A **Chip** such as Apple M1 means you need the **Apple Silicon** download. An **Intel** processor means you need the **Intel** download.
-2. Download Phoenix Code for your Mac from [phcode.dev](https://phcode.dev/). In **Finder → Downloads**, double-click the **.dmg** file. A window opens with **Phoenix Code** and **Applications** side by side.
-3. Drag **Phoenix Code** onto **Applications** in that window. If Finder asks about the existing copy, click **Replace**. Wait for the copy to finish.
+On a Mac, you repair Phoenix Code by copying a fresh app into **Applications**. Your editor settings and projects saved in **Documents** stay in place. If Phoenix Code is still open, save any work you can. Hold **Control** while clicking its icon in the Dock, then choose **Quit**.
 
-   [![The Phoenix Code disk image in Finder. Drag the orange Phoenix Code app on the right onto the blue Applications folder on the left.](/img/startup-recovery/mac-drag-to-applications.png)](pathname:///img/startup-recovery/mac-drag-to-applications.png)
+1. **Download the right Mac version.** Open the **Apple menu** at the top left of your screen and choose **About This Mac**. On [phcode.dev](https://phcode.dev/), click the arrow beside **Download**. Choose the entry that matches your Mac.
 
-4. In Finder’s menu bar choose **Go → Applications**, then double-click **Phoenix Code**.
+   - **Chip** with an Apple name such as **Apple M1** → **Mac - Apple Silicon DMG**
+   - **Processor** with an **Intel** name → **Mac - Intel DMG**
+
+   Now click the large **Download** button. It shows the Mac version you selected.
+
+2. **Open the download.** Click **Finder** (the smiling face in the Dock), then **Downloads** in the sidebar. Double-click the Phoenix Code file ending in **.dmg**. If the license window appears, review it and click **Agree** if you accept. A Finder window opens with an orange **Phoenix Code** app and a blue **Applications** folder.
+3. **Drag the app into the folder.** Press and hold the orange **Phoenix Code** icon. Move it onto the blue **Applications** folder in the same window, then let go. The folder is a shortcut to the place where your Mac keeps installed apps.
+
+   [![The installer window in Finder. An arrow points from the orange Phoenix Code app on the right to the blue Applications folder on the left.](/img/startup-recovery/mac-drag-app-to-folder.png)](pathname:///img/startup-recovery/mac-drag-app-to-folder.png)
+
+4. **Replace the existing copy.** If Finder says **Phoenix Code** already exists, click **Replace** on the right. Enter your Mac login password if Finder asks. If copying starts immediately, just let it finish.
+
+   [![Finder asks whether to replace Phoenix Code. The three buttons are Keep Both, Stop, and Replace. Choose Replace on the right.](/img/startup-recovery/mac-confirm-replace.png)](pathname:///img/startup-recovery/mac-confirm-replace.png)
+
+5. **Open the repaired app.** Once copying has finished, close the installer window with its red button. Click **Finder**, then choose **Go → Applications** from the menu bar at the top of the screen. Double-click **Phoenix Code** in that folder. When the editor opens, [check your project and any recovered files](#recover-files).
+
+   [![Finder’s Applications folder with the installed Phoenix Code app selected in the list.](/img/installation/mac-select-phoenix-code.png)](pathname:///img/installation/mac-select-phoenix-code.png)
+
+<RecordedVideo video={videos.mac} showWatchLink />
 
 ### Reinstall the AppImage on Linux {#linux}
 
