@@ -34,7 +34,11 @@ const asset='Phoenix.Code_5.5.11_'+arch+'.dmg',dmg=path.join(os.homedir(),'Downl
 const baseline=path.join(work,'initial-mount'),installed='/Applications/Phoenix Code.app',appName='Phoenix Code';
 const verifyFile=path.join(os.homedir(),'Documents','Garden Notes','index.html'),project='<h1>Garden Notes</h1>\n';
 const prefs=path.join(os.homedir(),'Library','Application Support','io.phcode','phcode.json');
-function intact(){assert.equal(fs.readFileSync(verifyFile,'utf8'),project);assert.equal(JSON.parse(fs.readFileSync(prefs)).tabSize,2);}
+function intact(){
+ assert.equal(fs.readFileSync(verifyFile,'utf8'),project);
+ const saved=waitFor(()=>{try{return JSON.parse(fs.readFileSync(prefs,'utf8'));}catch(e){if(e instanceof SyntaxError||e.code==='ENOENT')return false;throw e;}},12,'completed settings write');
+ assert.equal(saved.tabSize,2);
+}
 try{
  run('swiftc',[path.join(here,'native.swift'),'-o',native],{timeout:120000});
  const info=json('info');save('display.json',info); record('Native desktop '+process.arch+' '+os.release()+' '+JSON.stringify(info));
