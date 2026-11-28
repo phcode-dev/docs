@@ -1,0 +1,27 @@
+name: Verify the Mac Finder repair
+on:
+  push:
+    branches: [qa/mac-finder-repair-visuals]
+permissions:
+  contents: read
+jobs:
+  finder:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Exercise Finder drag, replacement, and launch
+        run: node scripts/mac-repair-qa/verify.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finder-repair-${{ matrix.os }}
+          path: mac-repair-artifacts
+          retention-days: 4
