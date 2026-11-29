@@ -130,6 +130,9 @@ function verify(build, release = false) {
   const imagePage = page(target('/docs/tutorials/add-images'));
   assert.equal(imagePage('article details').length, 5, 'Expected five image FAQs');
   const anchorGuide = page(target('/docs/tutorials/link-to-section'));
+  const desktopAIPlayer = anchorGuide(`article video source[src="${anchorVideos.desktopAI.source}"]`);
+  assert(desktopAIPlayer.length === 1 && !desktopAIPlayer.closest('[role="tabpanel"]').length,
+    'The desktop Ask AI recording must be available from either edition');
   const starter = page(target('/tutorials/cafe-hours/index.html'));
   const anchorExample = load(anchorGuide('article pre code').map((_, el) => anchorGuide(el).text()).get().join('\n'));
   const destination = anchorExample('h2').attr('id');

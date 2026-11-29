@@ -38,6 +38,8 @@ Up to 10 images can go with one question, including images pasted from the clipb
 
 The **Ask AI** button *(sparkle icon)* in the Live Preview toolbar opens the same dialog without attaching anything. To hide the Ask AI buttons in the preview, turn off **Show Ask AI** in the Live Preview mode dropdown or in the element's **more** menu *(three dots)*. This also hides the button in the Markdown preview.
 
+Try it on a practice café menu. [Ask AI to make the Opening hours link jump down the page](../10-Tutorials/12-link-to-section.md#desktop-ask-ai).
+
 ## Asking About Markdown
 
 In the Markdown Live Preview, select some text. The toolbar that appears above it ends with **Ask AI**:
