@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
 const {execFileSync}=require('node:child_process');
 const fs=require('node:fs/promises'), path=require('node:path'), os=require('node:os');
 const {pathToFileURL}=require('node:url');
@@ -21,6 +22,9 @@ async function main(){
     for(const s of ['<a href="#">Opening hours</a>','<h2>Opening hours</h2>'])assert.equal(text.split(s).length,2);
     const edited=text.replace('<a href="#">Opening hours</a>',snippets[0]).replace('<h2>Opening hours</h2>',snippets[1]);
     await fs.writeFile(entry,edited);assert.equal(await fs.readFile(entry,'utf8'),edited);
+    const savedByDesktopAI='6e76499b36d5c957094fd1b5a42597d05db9bd086ef15be0cb10f6f5f059cbdf';
+    assert.equal(createHash('sha256').update(await fs.readFile(entry)).digest('hex'),savedByDesktopAI,
+      'The tested menu must match the HTML saved by the desktop Visual AI walkthrough');
     for(const width of [320,390,1280]){
       await pg.setViewportSize({width,height:680});await pg.goto(pathToFileURL(entry).href);await pg.reload();
       await pg.locator('img').evaluate(img=>img.decode());
