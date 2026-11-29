@@ -9,13 +9,15 @@ toc_max_heading_level: 2
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import videos from '@site/src/data/anchor-tutorial-videos.json';
+import styles from '@site/src/css/anchor-tutorial.module.css';
 
 Give visitors a way to jump from **Opening hours** at the top of a café menu to the hours at the bottom. [Try a jump on this page](#test-your-link).
 
-In the desktop app, you can [ask AI to make the link work](#desktop-ask-ai). You can also [connect it yourself](#2-connect-the-link-to-the-heading) in Phoenix Pro or Community (free).
+If you already have the practice menu open, [compare the three ways to make the link](#compare-methods).
 
 ## 1. Open the practice café menu
 
@@ -25,47 +27,33 @@ In the desktop app, you can [ask AI to make the link work](#desktop-ask-ai). You
 
 Look for **Opening hours** at the top right of the menu. That’s the link you’ll change.
 
-## 2. Use Ask AI in the desktop app {#desktop-ask-ai}
+## 2. Choose how to make the link {#compare-methods}
 
-You can use Ask AI in **Phoenix Pro** or **Community (free)** when you’re signed in and have a chat available. [Set up Visual AI](https://docs.phcode.dev/docs/Pro%20Features/ai-setup) if this is your first chat.
+Pick one method. Each one makes the same **Opening hours** link jump to the same green hours box.
 
-1. Click the <TutorialIcon name="askAI" label="Ask AI sparkle button" /> at the top of **Live Preview**. Choose **Select element**, then click **Opening hours** at the top of the menu. A little picture of the link appears in the dialog.
-2. In the **Ask AI** box, type this.
+<nav className={styles.methods} aria-label="Three ways to make the Opening hours link">
+  <a href="/docs/tutorials/link-to-section?edition=pro#pro-set-link">
+    <img src="/tutorials/media/anchor-method-pro.webp" alt="The Edit Hyperlink field in Live Preview." width="440" height="200" />
+    <span><strong>Phoenix Pro</strong><span className={styles.description}>Use the chain button in the preview and name the hours section.</span></span>
+  </a>
+  <a href="/docs/tutorials/link-to-section?edition=community#community-set-link">
+    <img src="/tutorials/media/anchor-method-community.webp" alt="The Opening hours link in the HTML editor." width="440" height="200" />
+    <span><strong>Community (free)</strong><span className={styles.description}>Change two lines of HTML, one for the link and one for the heading.</span></span>
+  </a>
+  <a href="#desktop-ask-ai">
+    <img src="/tutorials/media/anchor-method-ai.webp" alt="The café link attached to a one-sentence request in Visual AI." width="440" height="200" />
+    <span><strong>Ask AI (desktop)</strong><span className={styles.description}>In either edition, point to the link and tell AI where it should go.</span></span>
+  </a>
+</nav>
 
-   ```text
-   Make this link go to the hours at the bottom of the menu.
-   ```
+### Use the preview or edit the HTML {#2-connect-the-link-to-the-heading}
 
-3. Click the paper-plane button, **Send to Visual AI**. Ask AI saves the change when it finishes.
-
-[![The Ask AI box shows the selected Opening hours link and the request to go to the hours at the bottom of the menu.](/tutorials/media/anchor-desktop-ai-prompt.png)](pathname:///tutorials/media/anchor-desktop-ai-prompt.png)
-
-## 3. Try the link {#test-your-link}
-
-Click **Opening hours** at the top of the preview. The menu should scroll to the green box showing **Monday to Friday, 8 am – 4 pm**, and **Saturday and Sunday, 9 am – 2 pm**.
-
-[![The green Opening hours box shows the weekday and weekend hours below the lunch menu.](/tutorials/media/anchor-desktop-ai-result.png)](pathname:///tutorials/media/anchor-desktop-ai-result.png)
-
-<RecordedVideo video={videos.desktopAI} showWatchLink />
-
-<details>
-<summary>What if it doesn’t work?</summary>
-
-- **Ask AI says “Not sent.”** Open the sidebar’s **AI** tab and choose **Visual AI with Claude Code**. Click **Send to Visual AI** again. Your draft stays in the box.
-- **Ask AI shows a plan.** If it says it will connect the link to the café hours, choose **Approve** and let it finish.
-- **Clicking selects the link.** Click the orange pen in the preview toolbar to turn editing off, then try **Opening hours** again.
-- **The whole menu fits on screen.** Make the preview shorter so there’s room to scroll, then try the link again.
-
-</details>
-
-## Connect the link yourself {#2-connect-the-link-to-the-heading}
-
-Start with the practice menu open. Choose your edition below. In Chrome, if the first save asks **Save changes to cafe-hours?**, choose **Save changes**.
+Choose your edition. In Chrome, if the first save asks **Save changes to cafe-hours?**, choose **Save changes**.
 
 <Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
 <TabItem value="pro" label="Phoenix Pro">
 
-### Set the link destination {#pro-set-link}
+#### Set the link destination {#pro-set-link}
 
 1. In the preview toolbar, click the <TutorialIcon name="expand" label="maximize icon" /> to enter **Design Mode**. Click the <TutorialIcon name="pen" label="pen" /> if it’s gray. An orange pen means **Edit Mode** is on.
 2. Click **Opening hours** at the top right of the café menu. A blue toolbar appears beside the selected link. Click its <TutorialIcon name="link" label="chain icon" /> to open **Edit Hyperlink**.
@@ -73,7 +61,7 @@ Start with the practice menu open. Choose your edition below. In Chrome, if the 
 
 [![The Opening hours link is selected in Design Mode and the URL field contains #opening-hours.](/tutorials/media/anchor-pro-link.png)](pathname:///tutorials/media/anchor-pro-link.png)
 
-### Name the destination heading {#pro-set-id}
+#### Name the destination heading {#pro-set-id}
 
 1. Scroll down **inside the preview**. Click the words **Opening hours** in the green panel. Look for **h2** in the blue toolbar. If you see **section**, click the heading text itself.
 2. Click **h2** on the left of the toolbar to open **Element Properties**. In the **ID** field, type `opening-hours` and press **Enter**. The field has its own **#** label. Type only the name.
@@ -86,7 +74,7 @@ Start with the practice menu open. Choose your edition below. In Chrome, if the 
 </TabItem>
 <TabItem value="community" label="Community (free)">
 
-### Change the link in index.html {#community-set-link}
+#### Change the link in index.html {#community-set-link}
 
 1. Keep the code editor and Live Preview side by side. If the preview fills the app, click the <TutorialIcon name="restore" label="restore icon" /> in its toolbar. Click the <TutorialIcon name="modes" label="small arrow beside the pen" /> and choose **Highlight Mode**. This lets you click a heading in the preview to find its HTML.
 2. Near the top of **index.html**, find the link between `<header>` and `</header>`. It reads `<a href="#">Opening hours</a>`. Select just `href="#"` and replace it with `href="#opening-hours"`. Compare your line with the example below.
@@ -97,7 +85,7 @@ Start with the practice menu open. Choose your edition below. In Chrome, if the 
 
 [![The editor shows href="#opening-hours" beside the link at the top of the café preview.](/tutorials/media/anchor-community-link.png)](pathname:///tutorials/media/anchor-community-link.png)
 
-### Give the heading its matching ID {#community-set-id}
+#### Give the heading its matching ID {#community-set-id}
 
 1. Scroll down **inside the preview** and click **Opening hours** in the green panel. The editor moves to `<h2>Opening hours</h2>`.
 2. Select just the opening `<h2>` and replace it with `<h2 id="opening-hours">`. Keep the heading text and closing `</h2>` as shown below.
@@ -115,7 +103,40 @@ Start with the practice menu open. Choose your edition below. In Chrome, if the 
 </TabItem>
 </Tabs>
 
-[Test your saved link](#test-your-link). You can also open the saved **index.html** in a browser. Press **Tab** to focus **Opening hours**, then press **Enter** to follow it.
+After saving, [try the link](#test-your-link).
+
+### Use Ask AI in the desktop app {#desktop-ask-ai}
+
+You can use Ask AI in **Phoenix Pro** or **Community (free)** when you’re signed in and have a chat available. [Set up Visual AI](https://docs.phcode.dev/docs/Pro%20Features/ai-setup) if this is your first chat.
+
+1. Click the <TutorialIcon name="askAI" label="Ask AI sparkle button" /> at the top of **Live Preview**. Choose **Select element**, then click **Opening hours** at the top of the menu. A little picture of the link appears in the dialog.
+2. In the **Ask AI** box, type this.
+
+   <CodeBlock language="text" className={styles.prompt}>{'Make this link go to the hours at the bottom of the menu.'}</CodeBlock>
+
+3. Click the paper-plane button, **Send to Visual AI**. Ask AI saves the change when it finishes.
+
+[![The Ask AI box shows the selected Opening hours link and the request to go to the hours at the bottom of the menu.](/tutorials/media/anchor-desktop-ai-prompt.png)](pathname:///tutorials/media/anchor-desktop-ai-prompt.png)
+
+<RecordedVideo video={videos.desktopAI} showWatchLink />
+
+## 3. Try the link {#test-your-link}
+
+Click **Opening hours** at the top of the preview. The menu should scroll to the green box showing **Monday to Friday, 8 am – 4 pm**, and **Saturday and Sunday, 9 am – 2 pm**.
+
+[![The green Opening hours box shows the weekday and weekend hours below the lunch menu.](/tutorials/media/anchor-desktop-ai-result.png)](pathname:///tutorials/media/anchor-desktop-ai-result.png)
+
+<details>
+<summary>What if it doesn’t work?</summary>
+
+- **Ask AI says “Not sent.”** Open the sidebar’s **AI** tab and choose **Visual AI with Claude Code**. Click **Send to Visual AI** again. Your draft stays in the box.
+- **Ask AI shows a plan.** If it says it will connect the link to the café hours, choose **Approve** and let it finish.
+- **Clicking selects the link.** Click the orange pen in the preview toolbar to turn editing off, then try **Opening hours** again.
+- **The whole menu fits on screen.** Make the preview shorter so there’s room to scroll, then try the link again.
+
+</details>
+
+To try it with a keyboard, open the saved **index.html** in a browser. Press **Tab** to focus **Opening hours**, then press **Enter** to follow it.
 
 If you edited the HTML and the link takes you back to the top, check the two values in **index.html**. The link needs `href="#opening-hours"` and the heading needs `id="opening-hours"`. Match the spelling and give that ID to just one element. Save the file and try again.
 
