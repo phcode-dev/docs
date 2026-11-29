@@ -12,7 +12,7 @@ async function main(){
   const project=path.join(dir,'cafe-hours'),entry=path.join(project,'index.html');
   const files=(await fs.readdir(project)).sort();assert.deepEqual(files,['breakfast.jpg','index.html','styles.css']);
   const text=await fs.readFile(entry,'utf8'),article=(await fs.readFile(path.join(root,'docs/10-Tutorials/12-link-to-section.md'),'utf8')).replace(/\r\n/g,'\n');
-  const snippets=[...article.matchAll(/^`{3}html\n([^\n]+)\n`{3}$/gm)].map(m=>m[1]);assert.equal(snippets.length,2);
+  const snippets=[...article.matchAll(/^ *`{3}html\n([^\n]+)\n *`{3}$/gm)].map(m=>m[1].trim());assert.equal(snippets.length,2);
   const originals=await Promise.all(['breakfast.jpg','styles.css'].map(f=>fs.readFile(path.join(project,f))));
   const browser=await chromium.launch({channel:'chrome'});
   try{
