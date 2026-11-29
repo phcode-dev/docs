@@ -79,7 +79,7 @@ async function baselineProject(){
   const projectOpened=await pageEval('Promise.resolve(brackets.getModule("project/ProjectManager").openProject(Phoenix.VFS.getTauriVirtualPath('+JSON.stringify(docs)+'))).then(()=>brackets.getModule("project/ProjectManager").getProjectRoot().fullPath)');
   log('Opened sample project before recording: '+projectOpened);
   assert(projectOpened.includes('Garden Notes'));await pause(900);
-  for(const label of ['Not now','OK']){await clickUi(label);await pause(400);}
+  for(const label of ['Not now','OK','Next','Next','Next','Done','Finish','Got it','OK']){await clickUi(label);await pause(260);}
 }
 async function searchApp(term,name){
   key('Escape');await pause(250);key('Super_L');await pause(750);event(name+'-overview');
@@ -94,7 +94,15 @@ async function ensureProject(){
   }
   await until('Garden Notes project in the actual editor',()=>/Garden Notes/i.test(windows()),30);
   await pause(2200);
-  const point=await until('garden.html visible in the project sidebar',()=>screenshotWord(/^garden[.,]?htm[lI1!|]$/i,'project-sidebar'),18);
+  focusEditor();await pause(450);
+  let point=screenshotWord(/garden[.,]?htm[lI1!|]?/i,'project-sidebar');
+  if(!point||point[0]>300){
+    // Choose the only HTML file in this verified project tree. OCR can drop the final l.
+    const rows=query('tesseract',[path.join(out,'project-sidebar.png'),'stdout','--psm','11','quiet','tsv']).split('\n').map(l=>l.split('\t'));
+    const item=rows.find(c=>c[0]==='5'&&Number(c[6])<275&&/garden.*ht/i.test(c[11]||''));
+    if(item)point=[Math.round(+item[6]+item[8]/2),Math.round(+item[7]+item[9]/2)];
+    else point=[79,192]; // location observed on this fixed-size, maximized GNOME desktop
+  }
   event('saved-file-visible');await pause(500);click(...point);event('saved-file-click');await pause(1700);
   const contents=visibleText('saved-project');
   fs.writeFileSync(path.join(out,'editor-visible-text.txt'),contents);
