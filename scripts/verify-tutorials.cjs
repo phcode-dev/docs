@@ -13,6 +13,7 @@ const layoutVideos = require('../src/data/layout-tutorial-videos.json');
 const htmlPreviewVideos = require('../src/data/html-preview-videos.json');
 const tableVideos = require('../src/data/table-tutorial-videos.json');
 const startupVideos = require('../src/data/startup-recovery-videos.json');
+const anchorVideos = require('../src/data/anchor-tutorial-videos.json');
 
 const SITE = path.join(__dirname, '..');
 const ORIGIN = 'https://docs.phcode.dev';
@@ -20,7 +21,7 @@ const GUIDES = ['intro', 'startup-crash', 'tutorials', 'tutorials/add-images', '
   'tutorials/share-website', 'tutorials/bootstrap', 'tutorials/run-python',
   'tutorials/find-and-replace', 'tutorials/replace-in-files', 'Features/find-in-files',
   'tutorials/image-text-layout', 'tutorials/edit-text-fonts', 'tutorials/upload-website-sftp',
-  'tutorials/add-html-table'];
+  'tutorials/add-html-table', 'tutorials/link-to-section'];
 const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-pdf-without-losing-quality',
   'html-preview-missing-css-images-javascript', 'how-to-add-a-favicon-in-html', 'compare-two-json-files',
   'convert-markdown-to-pdf-with-page-breaks', 'open-an-html-file-in-chrome',
@@ -30,7 +31,8 @@ const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-p
   'unix-timestamp-seconds-or-milliseconds', 'convert-word-to-markdown', 'clickable-pdf-preview-html'];
 const ARTICLE_ROUTES = [...GUIDES.map(guide => '/docs/' + guide), ...BLOGS.map(slug => '/blog/' + slug)];
 const WATCH_VIDEOS = [...Object.values(imageVideos), ...Object.values(pngPdfVideos), ...Object.values(layoutVideos),
-  ...Object.values(htmlPreviewVideos), ...Object.values(tableVideos), ...Object.values(startupVideos)];
+  ...Object.values(htmlPreviewVideos), ...Object.values(tableVideos), ...Object.values(startupVideos),
+  ...Object.values(anchorVideos)];
 
 function videoDuration(file) {
   const data = fs.readFileSync(file);
@@ -127,6 +129,15 @@ function verify(build, release = false) {
 
   const imagePage = page(target('/docs/tutorials/add-images'));
   assert.equal(imagePage('article details').length, 5, 'Expected five image FAQs');
+  const anchorGuide = page(target('/docs/tutorials/link-to-section'));
+  const starter = page(target('/tutorials/cafe-hours/index.html'));
+  const anchorExample = load(anchorGuide('article pre code').map((_, el) => anchorGuide(el).text()).get().join('\n'));
+  const destination = anchorExample('h2').attr('id');
+  assert(destination && anchorExample('a').attr('href') === '#' + destination, 'The example link must target its heading');
+  assert.equal(starter('header a[href="#"]').text(), anchorExample('a').text(), 'Starter link differs from the guide');
+  assert.equal(starter('.hours h2:not([id])').text(), anchorExample('h2').text(), 'Starter heading differs from the guide');
+  assert.equal(starter('[id]').toArray().filter(el => starter(el).attr('id') === destination).length, 0,
+    'The starter must leave the destination ID available for the reader');
   const tableGuide = page(target('/docs/tutorials/add-html-table'));
   const preview = tableGuide('article iframe[src="/tutorials/trail-table.html"][title]');
   assert.equal(preview.length, 1, 'Missing live trail table example');

@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.417
+Open the mode menu and choose Highlight Mode.
+
+00:00:02.417 --> 00:00:04.917
+In the link, select href="#" in the editor.
+
+00:00:04.917 --> 00:00:07.333
+Replace it with href="#opening-hours".
+
+00:00:07.333 --> 00:00:09.833
+Scroll the preview. Click the green Opening hours heading.
+
+00:00:09.833 --> 00:00:12.250
+Select just the opening h2 tag in the editor.
+
+00:00:12.250 --> 00:00:14.667
+Add id="opening-hours" to the opening tag.
+
+00:00:14.667 --> 00:00:17.167
+Save the file. Choose Preview Mode.
+
+00:00:17.167 --> 00:00:19.583
+Scroll back to the top and click Opening hours.
+
+00:00:19.583 --> 00:00:22.000
+Check the green heading and both sets of hours.

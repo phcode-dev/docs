@@ -17,6 +17,11 @@
       "images/woodland.jpg": "95ef6002ec0119b339ccf05f4eb5801563845a94092fe294454bb931f8dec556",
       "index.html": "5ecd0f57d1829a47df753540f99ee3a626c92b9017fa9202483c593a9eb6aa6f",
       "styles.css": "e10ac2b85a95c49d4f219f9213e447f30efb25fac73ee513c034c3323d3864b0"
+    },
+    "cafe-hours": {
+      "breakfast.jpg": "6a5c09b8632d8d098b2ed36757659618507b136aaf90c64336aed8f343dd2532",
+      "index.html": "894eb7fa0ccb5639c7a06fbad3bb2df5679e29067db0bf4458f1f878817eae63",
+      "styles.css": "869fe3c40d1fc0cc6ffca41dc2faa5817f07269a5304d2821a6055a7f2795517"
     }
   },
   "recordings": [
@@ -365,6 +370,50 @@
         "Moved only the installed AppImage aside on the test desktop. The documented command restored the official release bytes. Verified the saved HTML contents and tab-size preference on disk and read the saved file in the reopened editor."
       ],
       "verification_url": "https://github.com/phcode-dev/docs/actions/runs/46230770888"
+    },
+    {
+      "file": "static/tutorials/media/anchor-pro.mp4",
+      "project": "cafe-hours",
+      "workflow": "Set the café link destination in Edit Hyperlink, name the Opening hours heading in Element Properties, then save the file and follow the link.",
+      "on_screen_instructions": true,
+      "highlighted_controls": true,
+      "system_file_picker_recorded": false,
+      "duration_seconds": 22.25,
+      "duration_limit_seconds": 30,
+      "frame_size": [
+        1120,
+        760
+      ],
+      "captured_at": "2026-11-29T06:49:44.965Z",
+      "product_version": "5.5.12-23833",
+      "caption_placement": "Instruction strip above the real editor, clear of product and playback controls.",
+      "presentation": "Phoenix Pro in the signed-in Chrome profile. The extracted ZIP files were copied into an isolated browser project before recording. An orange ring follows the real pointer. The breakfast photograph in the sample is an original ImageGen image.",
+      "verification": [
+        "Read index.html back from Phoenix Code after saving. Its bytes match the starter with only the link href and the heading ID changed.",
+        "Clicked the saved link in the preview and verified the #opening-hours fragment, scrolling and both sets of café hours."
+      ]
+    },
+    {
+      "file": "static/tutorials/media/anchor-community.mp4",
+      "project": "cafe-hours",
+      "workflow": "Edit the link and heading in index.html, save the café menu, then click Opening hours in Preview Mode to check the jump.",
+      "on_screen_instructions": true,
+      "highlighted_controls": true,
+      "system_file_picker_recorded": false,
+      "duration_seconds": 22,
+      "duration_limit_seconds": 30,
+      "frame_size": [
+        1120,
+        760
+      ],
+      "captured_at": "2026-11-29T06:47:30.512Z",
+      "product_version": "5.5.12-23833",
+      "caption_placement": "Instruction strip above the real editor, clear of product and playback controls.",
+      "presentation": "Community code editing in a fresh signed-out Chrome profile. The extracted ZIP files were copied into an isolated browser project before recording. An orange ring follows the real pointer. The breakfast photograph in the sample is an original ImageGen image.",
+      "verification": [
+        "Read index.html back from Phoenix Code after saving. Its bytes match the starter with only the link href and the heading ID changed.",
+        "Clicked the saved link in the preview and verified the #opening-hours fragment, scrolling and both sets of café hours."
+      ]
     }
   ],
   "sample_photo": {
