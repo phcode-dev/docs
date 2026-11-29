@@ -18,6 +18,8 @@ function verifySearchBuild(buildDirectory = path.resolve(__dirname, '../build'))
     ['docs/tutorials/image-text-layout.html', 'set-the-layout', 'pro'],
     ['docs/tutorials/add-html-table.html', 'pro-insert-table', 'pro'],
     ['docs/tutorials/add-html-table.html', 'community-add-row', 'community'],
+    ['docs/tutorials/link-to-section.html', 'pro-set-link', 'pro'],
+    ['docs/tutorials/link-to-section.html', 'community-set-id', 'community'],
   ];
   for (const [file, anchor, edition] of sections) {
     const $ = readPage(file);

@@ -11,6 +11,8 @@ import TutorialIcon from '@site/src/components/TutorialIcon';
 
 Make a **Contact me** link on your home page that opens a separate Contact page. You'll also check that visitors can get back to Home.
 
+To make a link scroll to a heading on the page you already have open, follow [Link to a section on the same page](/docs/tutorials/link-to-section).
+
 This guide works in Community (free) and Phoenix Pro.
 
 ## 1. Open the practice website
