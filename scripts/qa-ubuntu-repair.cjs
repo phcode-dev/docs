@@ -57,8 +57,8 @@ async function pageEval(expression){
   const target=targets.find(t=>t.type==='page'&&t.webSocketDebuggerUrl&&/Phoenix|project|index[.]html/i.test(t.title+' '+t.url))||targets.find(t=>t.type==='page');
   assert(target);const socket=new WebSocket(target.webSocketDebuggerUrl);
   return new Promise((resolve,reject)=>{
-    const timer=setTimeout(()=>{socket.close();reject(Error('Local renderer did not respond'));},4500);
-    socket.onopen=()=>socket.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression,returnByValue:true}}));
+    const timer=setTimeout(()=>{socket.close();reject(Error('Local renderer did not respond'));},15000);
+    socket.onopen=()=>socket.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression,returnByValue:true,awaitPromise:true}}));
     socket.onerror=()=>{clearTimeout(timer);reject(Error('Could not open local renderer'));};
     socket.onmessage=({data})=>{const reply=JSON.parse(data);if(reply.id!==1)return;clearTimeout(timer);socket.close();if(reply.result.exceptionDetails)reject(Error(reply.result.exceptionDetails.text));else resolve(reply.result.result.value);};
   });
@@ -73,17 +73,13 @@ async function baselineProject(){
     const result=await pageEval('(() => {const visible=e=>e.getBoundingClientRect().width>0 && e.getBoundingClientRect().height>0; const all=[...document.querySelectorAll("button,a,div,span")]; const found=all.filter(e=>visible(e)&&e.innerText&&e.innerText.trim().replace(/[.\\u2026]+$/,"").toLowerCase()==='+JSON.stringify(label.toLowerCase())+').sort((a,b)=>a.getBoundingClientRect().height-b.getBoundingClientRect().height)[0]; if(!found)return false; found.click();return true;})()');return result;
   };
   log('Initial editor controls: '+(await pageEval('document.body.innerText')).slice(-850));
-  for(let n=0;n<3;n++){if(!await clickUi('OK'))break;await pause(700);}
+  for(const label of ['OK','OK','Not now','OK']){await clickUi(label);await pause(400);}
   key('Escape');await pause(350);
-  if(!/Garden Notes/i.test(windows())){
-    if(!await clickUi('Open Folder')){
-      assert(await clickUi('File'),'File menu was visible');
-      await pause(350);assert(await clickUi('Open Folder'),'Open Folder item was visible');
-    }
-    await chooseFolder();
-  }
-  log('After folder chooser: '+windows());
-  if(!/Garden Notes/i.test(windows())){log('Editor after folder chooser: '+(await pageEval('document.body.innerText')).slice(-1150));}
+  // Set up the pre-existing project in the real editor before filming the repair.
+  const projectOpened=await pageEval('Promise.resolve(brackets.getModule("project/ProjectManager").openProject(Phoenix.VFS.getTauriVirtualPath('+JSON.stringify(docs)+'))).then(()=>brackets.getModule("project/ProjectManager").getProjectRoot().fullPath)');
+  log('Opened sample project before recording: '+projectOpened);
+  assert(projectOpened.includes('Garden Notes'));await pause(900);
+  for(const label of ['Not now','OK']){await clickUi(label);await pause(400);}
 }
 async function searchApp(term,name){
   key('Escape');await pause(250);key('Super_L');await pause(750);event(name+'-overview');
@@ -98,7 +94,7 @@ async function ensureProject(){
   }
   await until('Garden Notes project in the actual editor',()=>/Garden Notes/i.test(windows()),30);
   await pause(2200);
-  const point=await until('garden.html visible in the project sidebar',()=>screenshotWord(/^garden[.]html$/i,'project-sidebar'),18);
+  const point=await until('garden.html visible in the project sidebar',()=>screenshotWord(/^garden[.,]?htm[lI1!|]$/i,'project-sidebar'),18);
   event('saved-file-visible');await pause(500);click(...point);event('saved-file-click');await pause(1700);
   const contents=visibleText('saved-project');
   fs.writeFileSync(path.join(out,'editor-visible-text.txt'),contents);
