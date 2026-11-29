@@ -64,8 +64,27 @@ async function pageEval(expression){
   });
 }
 async function chooseFolder(){
-  await pause(600);key('ctrl+l');await pause(180);type(docs,18);await pause(350);key('Return');await pause(1000);
-  if(!/Garden Notes/i.test(windows()))key('Return');await pause(950);
+  const native=/choose a folder|open folder|select folder|open directory|select a folder/i;
+  await until('native folder chooser',()=>native.test(windows()),12);
+  log('Native folder picker windows: '+windows());snap('folder-chooser');event('folder-chooser');
+  key('ctrl+l');await pause(280);type(docs,30);await pause(900);snap('folder-selection');event('folder-selected');key('Return');await pause(1200);
+  if(native.test(windows())){key('Return');await pause(1400);}
+  log('After selecting the saved folder: '+windows());
+}
+function phrase(label,shot){
+  const raw=snap(shot);
+  for(const mode of ['11','6']){
+    const rows=query('tesseract',[raw,'stdout','--psm',mode,'quiet','tsv']).split('\n').map(l=>l.split('\t')).filter(c=>c[0]==='5');
+    const groups=new Map();
+    for(const c of rows){const id=c.slice(1,5).join('-');if(!groups.has(id))groups.set(id,[]);groups.get(id).push(c);}
+    for(const line of groups.values()){
+      for(let i=0;i<line.length;i++){
+        const words=line.slice(i,i+2),s=words.map(c=>c[11]).join(' ').replace(/[^a-z ]/gi,'').trim();
+        if(label.test(s)){const c=words[0];return [Math.round(+c[6]+c[8]/2),Math.round(+c[7]+c[9]/2)];}
+      }
+    }
+  }
+  return null;
 }
 async function baselineProject(){
   key('Escape');focusEditor();await pause(900);
@@ -93,9 +112,13 @@ async function searchApp(term,name){
 }
 async function ensureProject(){
   if(!/Garden Notes/i.test(windows())){
-    const folder=screenshotWord(/^Folder[.…]*$/i,'find-open-folder');
-    if(folder){
-      click(...folder);await pause(650);key('ctrl+l');type(docs,12);key('Return');await pause(800);key('Return');
+    focusEditor();await pause(400);click(16,88);await pause(1000);snap('project-menu');event('project-menu');
+    const recent=phrase(/^garden notes$/i,'recent-folder');
+    if(recent){log('Opening the visible Garden Notes recent project at '+recent);click(...recent);event('open-recent-project');await pause(1200);}
+    if(!/Garden Notes/i.test(windows())){
+      const folder=phrase(/^open folder$/i,'open-folder-menu')||screenshotWord(/^Folder[.…]*$/i,'find-open-folder');
+      assert(folder,'Open Folder in the project menu. Screen: '+visibleText('no-folder-found'));
+      log('Opening the visible Open Folder control at '+folder);click(...folder);event('open-folder-action');await chooseFolder();
     }
   }
   await until('Garden Notes project in the actual editor',()=>/Garden Notes/i.test(windows()),30);
@@ -160,6 +183,7 @@ async function ensureProject(){
       const tour=await pageEval('(() => {const overlay=document.querySelector(".phoenix-tour-tooltip"); if(!overlay||!overlay.getBoundingClientRect().width)return false; const b=overlay.querySelector(".phoenix-tour-btn"); if(b)b.click();return true;})()');
       if(!tour)break;await pause(480);
     }
+    await baselineProject();await ensureProject();log('Immediately before normal exit: '+windows());
     // Exit normally so the editor can store which project was open.
     key('ctrl+q');await pause(1200);
     if(appWindow())run('wmctrl',['-ic',appWindow().split(/\s/)[0]]);
