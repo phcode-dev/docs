@@ -414,6 +414,29 @@
         "Read index.html back from Phoenix Code after saving. Its bytes match the starter with only the link href and the heading ID changed.",
         "Clicked the saved link in the preview and verified the #opening-hours fragment, scrolling and both sets of café hours."
       ]
+    },
+    {
+      "file": "static/tutorials/media/anchor-desktop-ai.mp4",
+      "project": "cafe-hours",
+      "workflow": "Select the Opening hours link, ask Visual AI to connect it to the heading below Lunch, review the HTML change, and follow the saved link.",
+      "on_screen_instructions": true,
+      "highlighted_controls": true,
+      "system_file_picker_recorded": false,
+      "duration_seconds": 29,
+      "duration_limit_seconds": 30,
+      "frame_size": [
+        1120,
+        760
+      ],
+      "captured_at": "2026-11-29T07:36:10.026Z",
+      "product_version": "5.5.11-23832",
+      "caption_placement": "Instruction strip above the desktop editor and its controls.",
+      "presentation": "Recorded the installed Linux AppImage in a signed-in Phoenix Pro session on a private virtual display. The café folder was extracted from the published ZIP and opened before recording. The real pointer, selection outline and brief amber highlights identify the actions. The recording includes the successful retry and shortens the time spent waiting for the AI.",
+      "verification": [
+        "Visual AI received the attached Opening hours link and the published prompt. It applied two edits and saved index.html on disk.",
+        "Compared the saved file with the starter byte for byte. Only the link href and the heading ID changed. The stylesheet and original café photo matched the download.",
+        "Opened Show diff in the AI panel. Manually clicked the link in the desktop Live Preview and saw the green panel with both sets of café hours."
+      ]
     }
   ],
   "sample_photo": {
