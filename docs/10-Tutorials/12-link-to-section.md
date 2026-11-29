@@ -14,6 +14,7 @@ import TutorialIcon from '@site/src/components/TutorialIcon';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import videos from '@site/src/data/anchor-tutorial-videos.json';
 import styles from '@site/src/css/anchor-tutorial.module.css';
+import aiMenuPreview from '@site/static/tutorials/media/anchor-method-ai.webp';
 
 Give visitors a way to jump from **Opening hours** at the top of a café menu to the hours at the bottom. [Try a jump on this page](#test-your-link).
 
@@ -41,7 +42,7 @@ Pick one method. Each one makes the same **Opening hours** link jump to the same
     <span><strong>Community (free)</strong><span className={styles.description}>Change two lines of HTML, one for the link and one for the heading.</span></span>
   </a>
   <a href="#desktop-ask-ai">
-    <img src="/tutorials/media/anchor-method-ai.webp" alt="The café link attached to a one-sentence request in Visual AI." width="440" height="200" />
+    <img src={aiMenuPreview} alt="The sent request in Visual AI on the left and the café menu with its Opening hours link on the right." width="440" height="200" />
     <span><strong>Ask AI (desktop)</strong><span className={styles.description}>In either edition, point to the link and tell AI where it should go.</span></span>
   </a>
 </nav>
@@ -116,7 +117,7 @@ You can use Ask AI in **Phoenix Pro** or **Community (free)** when you’re sign
 
 3. Click the paper-plane button, **Send to Visual AI**. Ask AI saves the change when it finishes.
 
-[![The Ask AI box shows the selected Opening hours link and the request to go to the hours at the bottom of the menu.](/tutorials/media/anchor-desktop-ai-prompt.png)](pathname:///tutorials/media/anchor-desktop-ai-prompt.png)
+[![The Ask AI dialog is open over the café menu. The Opening hours link is visible at the top right and attached to the request in the dialog.](/tutorials/media/anchor-desktop-ai-prompt.png)](pathname:///tutorials/media/anchor-desktop-ai-prompt.png)
 
 <RecordedVideo video={videos.desktopAI} showWatchLink />
 
