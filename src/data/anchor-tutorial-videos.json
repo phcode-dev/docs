@@ -56,5 +56,36 @@
       "Scroll back to the top and click Opening hours.",
       "Check the green heading and both sets of hours."
     ]
+  },
+  "desktopAI": {
+    "watchPath": "/videos/same-page-link-desktop-ask-ai",
+    "guidePath": "/docs/tutorials/link-to-section#desktop-ask-ai",
+    "title": "Make a same-page link with Ask AI in desktop Phoenix Code",
+    "context": "The café practice project is open to index.html in the desktop app. Live Preview is expanded and the pen is off. The recording shortens the wait for the AI response.",
+    "source": "/tutorials/media/anchor-desktop-ai.mp4",
+    "poster": "/tutorials/media/anchor-desktop-ai-poster.jpg",
+    "captions": "/tutorials/media/anchor-desktop-ai.vtt",
+    "width": 1120,
+    "height": 760,
+    "label": "Select the café link, ask Visual AI to connect it to the Opening hours heading, and test the result",
+    "metadata": {
+      "name": "Make a same-page link with Ask AI in desktop Phoenix Code",
+      "description": "Select the Opening hours link, ask Visual AI to connect it to the heading below Lunch, review the HTML change, and follow the saved link.",
+      "duration": "PT29S",
+      "dateCreated": "2026-11-29"
+    },
+    "instructions": [
+      "Open Ask AI in the Live Preview toolbar.",
+      "Click Select element in the dialog.",
+      "Click Opening hours to attach the link.",
+      "Ask it to connect the link to the heading below Lunch.",
+      "Click Send to Visual AI.",
+      "If it says Not sent, click Send again.",
+      "The request appears in the AI panel.",
+      "Wait for Visual AI to edit index.html.",
+      "Click Show diff to review the change.",
+      "Click Opening hours in the preview to test the link.",
+      "Check the weekday and weekend hours."
+    ]
   }
 }
