@@ -11,7 +11,7 @@ const user = os.homedir();
 const out = path.resolve('ubuntu-repair-artifacts');
 const docs = path.join(user, 'Documents', 'Garden Notes');
 const file = path.join(docs, 'garden.html');
-const saved = '<!doctype html>\n<html lang="en">\n  <title>Garden Notes</title>\n  <h1>My kitchen garden</h1>\n  <p>Plant basil by the window.</p>\n</html>\n';
+const saved = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Garden Notes</title>\n</head>\n<body>\n  <h1>My kitchen garden</h1>\n  <p>Plant basil by the window.</p>\n</body>\n</html>\n';
 const prefs = path.join(user, '.local/share/io.phcode/phcode.json');
 const binary = path.join(user, '.phoenix-code/phoenix-code.AppImage');
 const launcher = path.join(user, '.local/bin/phcode');
@@ -183,7 +183,10 @@ async function ensureProject(){
       const tour=await pageEval('(() => {const overlay=document.querySelector(".phoenix-tour-tooltip"); if(!overlay||!overlay.getBoundingClientRect().width)return false; const b=overlay.querySelector(".phoenix-tour-btn"); if(b)b.click();return true;})()');
       if(!tour)break;await pause(480);
     }
-    await baselineProject();await ensureProject();log('Immediately before normal exit: '+windows());
+    await baselineProject();await ensureProject();
+    const divider=await pageEval('(() => { const all=[...document.querySelectorAll(".horz-resizer")].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.width<25&&r.height>170&&r.left>180&&r.left<525).sort((a,b)=>a.left-b.left); if(!all.length)return null; const r=all[0];return [Math.round(window.screenX+r.left+r.width/2), Math.round(window.screenY+window.outerHeight-window.innerHeight+r.top+100)];})()');
+    if(divider){run('xdotool',['mousemove',String(divider[0]),String(divider[1]),'mousedown','1','sleep','0.16','mousemove','235',String(divider[1]),'sleep','0.22','mouseup','1']);await pause(500);}
+    log('Immediately before normal exit: '+windows());
     // Exit normally so the editor can store which project was open.
     key('ctrl+q');await pause(1200);
     if(appWindow())run('wmctrl',['-ic',appWindow().split(/\s/)[0]]);
