@@ -2,7 +2,7 @@
 title: Link to a section on the same page in Phoenix Code
 sidebar_label: Link to a section on the same page
 slug: /tutorials/link-to-section
-description: Make an Opening hours link jump down a café menu. Use Phoenix Pro’s visual controls, edit two HTML tags in Community, or ask desktop Visual AI to connect them.
+description: Make the Opening hours link jump to the café hours. Ask AI in plain English, use Phoenix Pro’s visual tools, or edit the HTML in Community.
 image: /tutorials/media/anchor-pro-link.png
 toc_max_heading_level: 2
 ---
@@ -13,9 +13,9 @@ import TutorialIcon from '@site/src/components/TutorialIcon';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import videos from '@site/src/data/anchor-tutorial-videos.json';
 
-Click **Opening hours** at the top of a café menu and the page scrolls down to the café’s weekday and weekend hours. This is an **HTML anchor link**. Its destination is a spot on the same page, also called a **page anchor** or *Sprungmarke* in German. You can try one right here. [Jump to the link test in this guide](#test-your-link).
+Give visitors a way to jump from **Opening hours** at the top of a café menu to the hours at the bottom. [Try a jump on this page](#test-your-link).
 
-You’ll give the link and its destination a matching name. Use the visual controls in **Phoenix Pro** or edit two HTML tags in **Community (free)**. In the desktop app, you can also [ask AI to make both edits](#desktop-ask-ai).
+In the desktop app, you can [ask AI to make the link work](#desktop-ask-ai). You can also [connect it yourself](#2-connect-the-link-to-the-heading) in Phoenix Pro or Community (free).
 
 ## 1. Open the practice café menu
 
@@ -23,11 +23,44 @@ You’ll give the link and its destination a matching name. Use the visual contr
 2. In Phoenix Code, click the <TutorialIcon name="startProject" label="folder with a plus" /> at the top left and choose **Open Folder…**. Select the extracted `cafe-hours` folder that contains `index.html`, `styles.css`, and `breakfast.jpg`. Use the desktop app on Windows, macOS, or Linux, or the web app in Chrome or Edge. If Chrome asks to view the files in **cafe-hours**, choose **Allow**. [More about opening a folder](/docs/quick-start-project#open-folder).
 3. Double-click **index.html** in the file list. If the preview is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right. If prompted for this practice folder, choose **Trust & Execute Preview**.
 
-Look for **Alder Street Café**, the **Opening hours** link at the top right, and a photo of mushroom toast. Scroll down in the preview to find the green **Opening hours** heading below the lunch menu, then scroll back up. The starter link currently points to the top of the page.
+Look for **Opening hours** at the top right of the menu. That’s the link you’ll change.
 
-## 2. Connect the link to the heading
+## 2. Use Ask AI in the desktop app {#desktop-ask-ai}
 
-Choose your edition below, or skip to [the desktop Ask AI steps](#desktop-ask-ai). You only need one method. In Chrome, the first save can bring up **Save changes to cafe-hours?** Choose **Save changes** to write your edits to the extracted folder.
+You can use Ask AI in **Phoenix Pro** or **Community (free)** when you’re signed in and have a chat available. [Set up Visual AI](https://docs.phcode.dev/docs/Pro%20Features/ai-setup) if this is your first chat.
+
+1. Click the <TutorialIcon name="askAI" label="Ask AI sparkle button" /> at the top of **Live Preview**. Choose **Select element**, then click **Opening hours** at the top of the menu. A little picture of the link appears in the dialog.
+2. In the **Ask AI** box, type this.
+
+   ```text
+   Make this link go to the hours at the bottom of the menu.
+   ```
+
+3. Click the paper-plane button, **Send to Visual AI**. Ask AI saves the change when it finishes.
+
+[![The Ask AI box shows the selected Opening hours link and the request to go to the hours at the bottom of the menu.](/tutorials/media/anchor-desktop-ai-prompt.png)](pathname:///tutorials/media/anchor-desktop-ai-prompt.png)
+
+## 3. Try the link {#test-your-link}
+
+Click **Opening hours** at the top of the preview. The menu should scroll to the green box showing **Monday to Friday, 8 am – 4 pm**, and **Saturday and Sunday, 9 am – 2 pm**.
+
+[![The green Opening hours box shows the weekday and weekend hours below the lunch menu.](/tutorials/media/anchor-desktop-ai-result.png)](pathname:///tutorials/media/anchor-desktop-ai-result.png)
+
+<RecordedVideo video={videos.desktopAI} showWatchLink />
+
+<details>
+<summary>What if it doesn’t work?</summary>
+
+- **Ask AI says “Not sent.”** Open the sidebar’s **AI** tab and choose **Visual AI with Claude Code**. Click **Send to Visual AI** again. Your draft stays in the box.
+- **Ask AI shows a plan.** If it says it will connect the link to the café hours, choose **Approve** and let it finish.
+- **Clicking selects the link.** Click the orange pen in the preview toolbar to turn editing off, then try **Opening hours** again.
+- **The whole menu fits on screen.** Make the preview shorter so there’s room to scroll, then try the link again.
+
+</details>
+
+## Connect the link yourself {#2-connect-the-link-to-the-heading}
+
+Start with the practice menu open. Choose your edition below. In Chrome, if the first save asks **Save changes to cafe-hours?**, choose **Save changes**.
 
 <Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
 <TabItem value="pro" label="Phoenix Pro">
@@ -82,35 +115,8 @@ Choose your edition below, or skip to [the desktop Ask AI steps](#desktop-ask-ai
 </TabItem>
 </Tabs>
 
-## Use Ask AI in the desktop app {#desktop-ask-ai}
+[Test your saved link](#test-your-link). You can also open the saved **index.html** in a browser. Press **Tab** to focus **Opening hours**, then press **Enter** to follow it.
 
-With **index.html** open, you can point to the café link and tell **Visual AI** where it should go. This works in **Phoenix Pro** and in **Community (free)** with a signed-in account and chats available. In the sidebar’s **AI** tab, choose **Visual AI with Claude Code**. For a first chat, follow [Set up Visual AI](https://docs.phcode.dev/docs/Pro%20Features/ai-setup).
+If you edited the HTML and the link takes you back to the top, check the two values in **index.html**. The link needs `href="#opening-hours"` and the heading needs `id="opening-hours"`. Match the spelling and give that ID to just one element. Save the file and try again.
 
-1. At the top of **Live Preview**, click the <TutorialIcon name="askAI" label="Ask AI sparkle button" />. In the dialog, click **Select element**. Move over **Opening hours** at the top of the café menu. When the blue outline surrounds the link, click it. A small picture of the link appears in the dialog.
-2. Click the **Ask AI** text box and paste this request.
-
-   ```text
-   In index.html, make this link jump to the existing Opening hours heading below Lunch. Use opening-hours as the heading ID. Keep the menu text and design.
-   ```
-
-3. Click the paper-plane button, **Send to Visual AI**, or press **Enter**. Your request and the picture appear in the AI panel. If the dialog says **Not sent**, wait for the AI panel to open, then click **Send to Visual AI** again. Your draft stays in the dialog.
-
-[![The desktop Ask AI dialog has a picture of the Opening hours link, the request to connect it to the heading, and the send button.](/tutorials/media/anchor-desktop-ai-prompt.png)](pathname:///tutorials/media/anchor-desktop-ai-prompt.png)
-
-If Visual AI offers a plan, check that it connects the existing link and heading, then choose **Approve**. When it finishes, find **Edit index.html** in the chat. Click **Show diff** on an edit to see what changed. Look for `href="#opening-hours"` on the link and `id="opening-hours"` on the heading. Visual AI saves the edits to **index.html**.
-
-If the preview pen is orange, click it to turn editing off. Then [test your saved link](#test-your-link).
-
-[![The AI edit card shows the new heading ID in green. Beside it, the café preview shows the weekday and weekend hours after the link was clicked.](/tutorials/media/anchor-desktop-ai-result.png)](pathname:///tutorials/media/anchor-desktop-ai-result.png)
-
-<RecordedVideo video={videos.desktopAI} showWatchLink />
-
-## 3. Test your link {#test-your-link}
-
-Scroll back to the **top of the preview** and click **Opening hours**. The same menu should scroll until you can see the green heading, **Monday to Friday, 8 am – 4 pm**, and **Saturday and Sunday, 9 am – 2 pm**.
-
-You can also open the saved **index.html** from your file manager in a browser. Press **Tab** to focus the link and **Enter** to follow it. The address now ends in `#opening-hours`. If the whole menu already fits on your screen, make the window shorter and try again to see the jump.
-
-**If clicking the link takes you back to the top**, check both values in `index.html`. The link needs `href="#opening-hours"` and the heading needs `id="opening-hours"`. Match the spelling, capital letters, and hyphen. Give that ID to just one element on the page, then save and try again.
-
-On your own page, choose a short name for the section you want to link to. For example, a link to `#desserts` finds the element with `id="desserts"`. To open a separate file such as a contact page, follow [Link to another page](/docs/tutorials/link-pages).
+This kind of link is called a **same-page anchor link**, or *Sprungmarke* in German. On your own page, a link to `#desserts` can take visitors to a section with `id="desserts"`. To send visitors to a separate file, follow [Link to another page](/docs/tutorials/link-pages).
