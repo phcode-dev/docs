@@ -1,0 +1,141 @@
+const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const {execFileSync, spawn, spawnSync} = require('node:child_process');
+
+assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Only exercise the installer on the disposable runner');
+const work = process.env.RUNNER_TEMP;
+const user = os.homedir();
+const out = path.resolve('ubuntu-repair-artifacts');
+const docs = path.join(user, 'Documents', 'Garden Notes');
+const file = path.join(docs, 'garden.html');
+const saved = '<!doctype html>\n<html lang="en">\n  <title>Garden Notes</title>\n  <h1>My kitchen garden</h1>\n  <p>Plant basil by the window.</p>\n</html>\n';
+const prefs = path.join(user, '.local/share/io.phcode/phcode.json');
+const binary = path.join(user, '.phoenix-code/phoenix-code.AppImage');
+const launcher = path.join(user, '.local/bin/phcode');
+const desktopEntry = path.join(user, '.local/share/applications/PhoenixCode.desktop');
+const cmd = 'wget -qO- https://updates.phcode.io/linux/installer.sh | bash';
+const terminalLog = path.join(work, 'recorded-terminal.txt');
+const started = Date.now();
+const events = [];
+let encoder, shell;
+fs.mkdirSync(out,{recursive:true});
+const log = message => {console.log(message); fs.appendFileSync(path.join(out,'verified.txt'),message+'\n');};
+function run(bin,args,opts={}) {return execFileSync(bin,args,{encoding:'utf8',maxBuffer:60*1024*1024,timeout:90000,...opts});}
+function query(bin,args) {try{return run(bin,args).trim();}catch{return '';}}
+function background(bin,args,name) {const fd=fs.openSync(path.join(out,name+'.log'),'w');const p=spawn(bin,args,{stdio:['ignore',fd,fd]});fs.closeSync(fd);return p;}
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function until(label,fn,seconds=30) {
+  const end=Date.now()+seconds*1000;
+  do {try{const result=await fn();if(result)return result;}catch(e){} await pause(350);}while(Date.now()<end);
+  throw Error('Timed out waiting for '+label);
+}
+const key=(...keys)=>run('xdotool',['key','--clearmodifiers',...keys]);
+const type=(value,delay=65)=>run('xdotool',['type','--clearmodifiers','--delay',String(delay),value]);
+function click(x,y) {run('xdotool',['mousemove','--sync',String(x),String(y)]);run('xdotool',['click','1']);}
+function windows(){return query('wmctrl',['-l']);}
+function snap(name){const file=path.join(out,name+'.png');run('scrot',['-o',file]);return file;}
+function ocr(image){return query('tesseract',[image,'stdout','--psm','11','quiet']);}
+function visibleText(name){return ocr(snap(name));}
+function event(name){const time=Date.now();events.push({name,time});fs.writeFileSync(path.join(out,'events.json'),JSON.stringify(events,null,2));log(name+' '+(time-started)+' ms');}
+function screenshotWord(rx,name){
+  const img=snap(name);
+  const tsv=query('tesseract',[img,'stdout','--psm','11','quiet','tsv']);
+  for(const line of tsv.split('\n')){const c=line.split('\t');if(c[0]==='5'&&rx.test(c[11]||'')&&+c[10]>30)return [Math.round(+c[6]+c[8]/2),Math.round(+c[7]+c[9]/2)];}
+  return null;
+}
+const digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const appWindow=()=>windows().split('\n').find(l=>/Garden Notes|default project|Phoenix Code/i.test(l)&&!/Terminal|Record the Ubuntu|ubuntu@/i.test(l));
+const termWindow=()=>query('xdotool',['search','--onlyvisible','--class','gnome-terminal']).split('\n').filter(Boolean).at(-1);
+async function searchApp(term,name){
+  key('Escape');await pause(250);key('Super_L');await pause(750);event(name+'-overview');
+  type(term,110);await pause(950);snap(name+'-search');event(name+'-result');await pause(1100);key('Return');event(name+'-launch');
+}
+async function ensureProject(){
+  if(!/Garden Notes/i.test(windows())){
+    const folder=screenshotWord(/^Folder[.…]*$/i,'find-open-folder');
+    if(folder){
+      click(...folder);await pause(650);key('ctrl+l');type(docs,12);key('Return');await pause(800);key('Return');
+    }
+  }
+  await until('Garden Notes project in the actual editor',()=>/Garden Notes/i.test(windows()),30);
+  await pause(2200);
+  const point=await until('garden.html visible in the project sidebar',()=>screenshotWord(/^garden[.]html$/i,'project-sidebar'),18);
+  event('saved-file-visible');await pause(500);click(...point);event('saved-file-click');await pause(1700);
+  const contents=visibleText('saved-project');
+  fs.writeFileSync(path.join(out,'editor-visible-text.txt'),contents);
+  assert.match(contents,/kitchen garden/i);
+  assert.match(contents,/basil by the window/i);
+  assert.match(windows(),/garden[.]html/i);
+  assert.equal(fs.readFileSync(file,'utf8'),saved);
+  await until('saved editor preference after startup',()=>JSON.parse(fs.readFileSync(prefs)).tabSize===2,8);
+  event('verified-project');log('The repaired app shows the saved file and both original text lines. Its file bytes and tab-size preference match.');
+}
+(async()=>{
+  try{
+    run('dbus-update-activation-environment',['DISPLAY','XAUTHORITY','XDG_CURRENT_DESKTOP','XDG_SESSION_TYPE','LANG']);
+    fs.mkdirSync(path.join(user,'.config'),{recursive:true});fs.mkdirSync(path.dirname(launcher),{recursive:true});
+    fs.mkdirSync(path.join(user,'.local/share/keyrings'),{recursive:true});
+    run('gnome-keyring-daemon',['--unlock'],{input:'ubuntu-example-password\n'});
+    query('gnome-keyring-daemon',['--start','--components=secrets']);
+    for(const setting of [
+      ['org.gnome.desktop.session','idle-delay','0'],['org.gnome.desktop.screensaver','lock-enabled','false'],
+      ['org.gnome.desktop.interface','enable-animations','false'],['org.gnome.desktop.interface','gtk-theme','Yaru'],
+      ['org.gnome.desktop.interface','icon-theme','Yaru'],['org.gnome.shell','welcome-dialog-last-shown-version',"'99.0'"],
+      ['org.gnome.desktop.wm.preferences','button-layout',"'appmenu:minimize,maximize,close'"],
+    ])query('gsettings',['set',...setting]);
+    const profile=query('gsettings',['get','org.gnome.Terminal.ProfilesList','default']).replaceAll("'","");
+    assert(profile.length>10);
+    const schema='org.gnome.Terminal.Legacy.Profile:/org/gnome/terminal/legacy/profiles:/:'+profile+'/';
+    for(const [k,v] of [['use-system-font','false'],['font','DejaVu Sans Mono 13'],['default-size-columns','83'],['default-size-rows','20'],['use-custom-command','true'],['custom-command',"script -q -f -c 'bash -i' "+terminalLog]])run('gsettings',['set',schema,k,v]);
+    fs.appendFileSync(path.join(user,'.bashrc'),"\nPS1='ubuntu:~$ '\n");
+    shell=background('gnome-shell',['--x11','--replace','--mode=ubuntu'],'gnome-shell');
+    await until('GNOME window manager',()=>/GNOME Shell/i.test(query('wmctrl',['-m'])),35);await pause(2000);
+    log('Ubuntu '+query('lsb_release',['-rs'])+'; '+query('gnome-shell',['--version'])+'; '+os.arch());
+    const installer=path.join(work,'official-installer.sh');
+    run('curl',['-fsSL','--retry','3','https://updates.phcode.io/linux/installer.sh','-o',installer]);
+    const initial=spawnSync('bash',['-s'],{input:fs.readFileSync(installer),encoding:'utf8',timeout:270000,maxBuffer:50*1024*1024});
+    assert.match(initial.stdout||'',/Installation completed successfully/);
+    assert(fs.existsSync(binary)&&fs.existsSync(launcher)&&fs.existsSync(desktopEntry));
+    const expected=digest(binary);const version=query(binary,['--version']);log('Official AppImage '+version+' sha256 '+expected);
+    fs.writeFileSync(path.join(out,'product.json'),JSON.stringify({version,digest:expected,installerDigest:digest(installer)}));
+    fs.mkdirSync(docs,{recursive:true});fs.writeFileSync(file,saved);fs.mkdirSync(path.dirname(prefs),{recursive:true});fs.writeFileSync(prefs,'{"tabSize":2}\n');
+    background(launcher,[docs],'first-app');await until('initial editor window',appWindow,50);
+    await pause(5500);log('Before repair windows: '+windows());snap('before-repair');
+    await ensureProject();
+    // Exit normally so the editor can store which project was open.
+    key('ctrl+q');await pause(1200);
+    if(appWindow())run('wmctrl',['-ic',appWindow().split(/\s/)[0]]);
+    await until('initial editor closed',()=>!appWindow(),15);
+    fs.renameSync(binary,path.join(work,'original.AppImage'));assert(!fs.existsSync(binary));log('Moved only the test AppImage aside in this disposable runner. The desktop launcher and user files remain.');
+    key('Escape');await pause(400);
+    event('capture-start');
+    encoder=background('ffmpeg',['-nostdin','-hide_banner','-loglevel','warning','-y','-f','x11grab','-draw_mouse','1','-framerate','12','-video_size','1160x720','-i',process.env.DISPLAY,'-c:v','libx264','-threads','2','-preset','ultrafast','-crf','19','-pix_fmt','yuv420p',path.join(out,'desktop.mkv')],'recording');
+    await pause(1200);
+    await searchApp('Terminal','terminal');
+    const id=await until('Terminal from the applications search',termWindow,18);
+    run('xdotool',['windowactivate','--sync',id]);await pause(650);event('terminal-ready');
+    const clip=spawn('xclip',['-selection','clipboard','-in','-loops','0'],{stdio:['pipe','ignore','ignore']});clip.stdin.end(cmd);await pause(250);
+    key('ctrl+shift+v');await pause(1200);snap('command');event('pasted-command');await pause(700);key('Return');event('run-repair');
+    await until('reinstall message in native terminal',()=>fs.existsSync(terminalLog)&&fs.readFileSync(terminalLog,'utf8').includes('Reinstalling Phoenix Code'),50);
+    snap('reinstalling');event('reinstalling');
+    await until('installation completed',()=>fs.readFileSync(terminalLog,'utf8').includes('Installation completed successfully'),170);
+    await pause(650);snap('installed');event('repair-complete');await pause(1600);
+    assert(fs.existsSync(binary)&&fs.existsSync(launcher)&&fs.existsSync(desktopEntry));assert.equal(digest(binary),expected);
+    assert.equal(fs.readFileSync(file,'utf8'),saved);assert.equal(JSON.parse(fs.readFileSync(prefs)).tabSize,2);
+    log('Terminal showed Reinstalling Phoenix Code then Installation completed successfully. The restored official AppImage hash matches.');
+    await searchApp('Phoenix Code','phoenix');
+    await until('repaired editor launched from its desktop entry',appWindow,55);event('repaired-window');
+    await pause(4500);log('After release windows: '+windows());snap('reopened');await ensureProject();
+    await pause(2200);event('capture-end');
+  }catch(e){
+    log(String(e.stack));log('Windows: '+windows());try{log('Screen: '+visibleText('failure').slice(0,900));}catch{}
+    process.exitCode=1;
+  }finally{
+    if(encoder){encoder.kill('SIGINT');await Promise.race([new Promise(r=>encoder.once('close',r)),pause(4000)]);}
+    if(shell)shell.kill('SIGTERM');
+    setTimeout(()=>process.exit(process.exitCode||0),300);
+  }
+})();
