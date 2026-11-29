@@ -49,6 +49,42 @@ function screenshotWord(rx,name){
 const digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const appWindow=()=>windows().split('\n').find(l=>/Garden Notes|default project|Phoenix Code/i.test(l)&&!/Terminal|Record the Ubuntu|ubuntu@/i.test(l));
 const termWindow=()=>query('xdotool',['search','--onlyvisible','--class','gnome-terminal']).split('\n').filter(Boolean).at(-1);
+function focusEditor(){
+  const id=appWindow().split(/\s/)[0];run('wmctrl',['-ia',id]);run('wmctrl',['-ir',id,'-b','add,maximized_vert,maximized_horz']);
+}
+async function pageEval(expression){
+  const targets=await (await fetch('http://127.0.0.1:9431/json/list',{signal:AbortSignal.timeout(1600)})).json();
+  const target=targets.find(t=>t.type==='page'&&t.webSocketDebuggerUrl&&/Phoenix|project|index[.]html/i.test(t.title+' '+t.url))||targets.find(t=>t.type==='page');
+  assert(target);const socket=new WebSocket(target.webSocketDebuggerUrl);
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{socket.close();reject(Error('Local renderer did not respond'));},4500);
+    socket.onopen=()=>socket.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{expression,returnByValue:true}}));
+    socket.onerror=()=>{clearTimeout(timer);reject(Error('Could not open local renderer'));};
+    socket.onmessage=({data})=>{const reply=JSON.parse(data);if(reply.id!==1)return;clearTimeout(timer);socket.close();if(reply.result.exceptionDetails)reject(Error(reply.result.exceptionDetails.text));else resolve(reply.result.result.value);};
+  });
+}
+async function chooseFolder(){
+  await pause(600);key('ctrl+l');await pause(180);type(docs,18);await pause(350);key('Return');await pause(1000);
+  if(!/Garden Notes/i.test(windows()))key('Return');await pause(950);
+}
+async function baselineProject(){
+  key('Escape');focusEditor();await pause(900);
+  const clickUi=async(label)=>{
+    const result=await pageEval('(() => {const visible=e=>e.getBoundingClientRect().width>0 && e.getBoundingClientRect().height>0; const all=[...document.querySelectorAll("button,a,div,span")]; const found=all.filter(e=>visible(e)&&e.innerText&&e.innerText.trim().replace(/[.\\u2026]+$/,"").toLowerCase()==='+JSON.stringify(label.toLowerCase())+').sort((a,b)=>a.getBoundingClientRect().height-b.getBoundingClientRect().height)[0]; if(!found)return false; found.click();return true;})()');return result;
+  };
+  log('Initial editor controls: '+(await pageEval('document.body.innerText')).slice(-850));
+  for(let n=0;n<3;n++){if(!await clickUi('OK'))break;await pause(700);}
+  key('Escape');await pause(350);
+  if(!/Garden Notes/i.test(windows())){
+    if(!await clickUi('Open Folder')){
+      assert(await clickUi('File'),'File menu was visible');
+      await pause(350);assert(await clickUi('Open Folder'),'Open Folder item was visible');
+    }
+    await chooseFolder();
+  }
+  log('After folder chooser: '+windows());
+  if(!/Garden Notes/i.test(windows())){log('Editor after folder chooser: '+(await pageEval('document.body.innerText')).slice(-1150));}
+}
 async function searchApp(term,name){
   key('Escape');await pause(250);key('Super_L');await pause(750);event(name+'-overview');
   type(term,110);await pause(950);snap(name+'-search');event(name+'-result');await pause(1100);key('Return');event(name+'-launch');
@@ -82,6 +118,7 @@ async function ensureProject(){
     query('gnome-keyring-daemon',['--start','--components=secrets']);
     for(const setting of [
       ['org.gnome.desktop.session','idle-delay','0'],['org.gnome.desktop.screensaver','lock-enabled','false'],
+      ['org.gnome.desktop.notifications','show-banners','false'],
       ['org.gnome.desktop.interface','enable-animations','false'],['org.gnome.desktop.interface','gtk-theme','Yaru'],
       ['org.gnome.desktop.interface','icon-theme','Yaru'],['org.gnome.shell','welcome-dialog-last-shown-version',"'99.0'"],
       ['org.gnome.desktop.wm.preferences','button-layout',"'appmenu:minimize,maximize,close'"],
@@ -93,18 +130,22 @@ async function ensureProject(){
     fs.appendFileSync(path.join(user,'.bashrc'),"\nPS1='ubuntu:~$ '\n");
     shell=background('gnome-shell',['--x11','--replace','--mode=ubuntu'],'gnome-shell');
     await until('GNOME window manager',()=>/GNOME Shell/i.test(query('wmctrl',['-m'])),35);await pause(2000);
+    key('Escape');await pause(400);
+    const wallpaper='/usr/share/backgrounds/warty-final-ubuntu.png';
+    if(fs.existsSync(wallpaper)){query('gsettings',['set','org.gnome.desktop.background','picture-uri','file://'+wallpaper]);}
     log('Ubuntu '+query('lsb_release',['-rs'])+'; '+query('gnome-shell',['--version'])+'; '+os.arch());
     const installer=path.join(work,'official-installer.sh');
     run('curl',['-fsSL','--retry','3','https://updates.phcode.io/linux/installer.sh','-o',installer]);
     const initial=spawnSync('bash',['-s'],{input:fs.readFileSync(installer),encoding:'utf8',timeout:270000,maxBuffer:50*1024*1024});
     assert.match(initial.stdout||'',/Installation completed successfully/);
     assert(fs.existsSync(binary)&&fs.existsSync(launcher)&&fs.existsSync(desktopEntry));
-    const expected=digest(binary);const version=query(binary,['--version']);log('Official AppImage '+version+' sha256 '+expected);
+    const expected=digest(binary);const manifest=JSON.parse(run('curl',['-fsSL','https://updates.phcode.io/tauri/update-latest-stable-prod.json']));const version=manifest.version;
+    log('Official AppImage '+version+' sha256 '+expected);
     fs.writeFileSync(path.join(out,'product.json'),JSON.stringify({version,digest:expected,installerDigest:digest(installer)}));
     fs.mkdirSync(docs,{recursive:true});fs.writeFileSync(file,saved);fs.mkdirSync(path.dirname(prefs),{recursive:true});fs.writeFileSync(prefs,'{"tabSize":2}\n');
-    background(launcher,[docs],'first-app');await until('initial editor window',appWindow,50);
+    background(launcher,['--remote-debugging-address=127.0.0.1','--remote-debugging-port=9431',docs],'first-app');await until('initial editor window',appWindow,50);
     await pause(5500);log('Before repair windows: '+windows());snap('before-repair');
-    await ensureProject();
+    await baselineProject();await ensureProject();
     // Exit normally so the editor can store which project was open.
     key('ctrl+q');await pause(1200);
     if(appWindow())run('wmctrl',['-ic',appWindow().split(/\s/)[0]]);
