@@ -83,7 +83,13 @@ async function baselineProject(){
 }
 async function searchApp(term,name){
   key('Escape');await pause(250);key('Super_L');await pause(750);event(name+'-overview');
-  type(term,110);await pause(950);snap(name+'-search');event(name+'-result');await pause(1100);key('Return');event(name+'-launch');
+  type(term,110);await pause(950);const shot=snap(name+'-search');event(name+'-result');
+  const rows=query('tesseract',[shot,'stdout','--psm','11','quiet','tsv']).split('\n').map(l=>l.split('\t'));
+  const choices=rows.filter(c=>c[0]==='5'&&+c[7]>145&&+c[7]<340&&(name==='terminal'?/^Terminal$/i:/^Phoenix$/i).test(c[11]||'')).sort((a,b)=>+a[6]-+b[6]);
+  // Ubuntu can show Byobu Terminal before Terminal. Select the GNOME Terminal tile.
+  const word=choices.at(-1), pos=word?[Math.round(+word[6]+word[8]/2),Math.round(+word[7]-48)]:(name==='terminal'?[668,184]:[580,184]);
+  log('Selected '+term+' in Ubuntu application search at '+pos.join(','));
+  run('xdotool',['mousemove',String(pos[0]),String(pos[1])]);await pause(700);run('xdotool',['click','1']);event(name+'-launch');
 }
 async function ensureProject(){
   if(!/Garden Notes/i.test(windows())){
@@ -150,6 +156,10 @@ async function ensureProject(){
     background(launcher,['--remote-debugging-address=127.0.0.1','--remote-debugging-port=9431',docs],'first-app');await until('initial editor window',appWindow,50);
     await pause(5500);log('Before repair windows: '+windows());snap('before-repair');
     await baselineProject();await ensureProject();
+    for(let i=0;i<18;i++){
+      const tour=await pageEval('(() => {const overlay=document.querySelector(".phoenix-tour-tooltip"); if(!overlay||!overlay.getBoundingClientRect().width)return false; const b=overlay.querySelector(".phoenix-tour-btn"); if(b)b.click();return true;})()');
+      if(!tour)break;await pause(480);
+    }
     // Exit normally so the editor can store which project was open.
     key('ctrl+q');await pause(1200);
     if(appWindow())run('wmctrl',['-ic',appWindow().split(/\s/)[0]]);
@@ -164,9 +174,10 @@ async function ensureProject(){
     run('xdotool',['windowactivate','--sync',id]);await pause(650);event('terminal-ready');
     const clip=spawn('xclip',['-selection','clipboard','-in','-loops','0'],{stdio:['pipe','ignore','ignore']});clip.stdin.end(cmd);await pause(250);
     key('ctrl+shift+v');await pause(1200);snap('command');event('pasted-command');await pause(700);key('Return');event('run-repair');
-    await until('reinstall message in native terminal',()=>fs.existsSync(terminalLog)&&fs.readFileSync(terminalLog,'utf8').includes('Reinstalling Phoenix Code'),50);
+    const audit=()=>fs.existsSync(terminalLog)?fs.readFileSync(terminalLog,'utf8'):'';
+    await until('reinstall message in native terminal',()=>audit().includes('Reinstalling Phoenix Code')||/Reinstalling Phoenix Code/i.test(visibleText('early-terminal')),18);
     snap('reinstalling');event('reinstalling');
-    await until('installation completed',()=>fs.readFileSync(terminalLog,'utf8').includes('Installation completed successfully'),170);
+    await until('installation completed',()=>audit().includes('Installation completed successfully')||/Installation completed successfully/i.test(visibleText('complete-terminal')),170);
     await pause(650);snap('installed');event('repair-complete');await pause(1600);
     assert(fs.existsSync(binary)&&fs.existsSync(launcher)&&fs.existsSync(desktopEntry));assert.equal(digest(binary),expected);
     assert.equal(fs.readFileSync(file,'utf8'),saved);assert.equal(JSON.parse(fs.readFileSync(prefs)).tabSize,2);
