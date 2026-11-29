@@ -70,23 +70,33 @@ On a Mac, you repair Phoenix Code by copying a fresh app into **Applications**. 
 
 <RecordedVideo video={videos.mac} showWatchLink />
 
-### Reinstall the AppImage on Linux {#linux}
+### Repair Phoenix Code on Linux with the AppImage installer {#linux}
 
-The official Linux installer downloads Phoenix Code as an **AppImage**. If you used the one-line installer before, run it again from the **same Linux account**.
+If you installed Phoenix Code with the one-line command, sign in to the **same Linux account**. Running the command again replaces the **AppImage**, the file that contains the app. A project you saved in **Documents** stays in its folder. The screenshots show Ubuntu 24.04.
 
-1. Open **Terminal** from your applications menu. Copy the following line, paste it into Terminal, and press **Enter**.
+1. **Open Terminal.** Open your desktop’s applications menu, search for **Terminal**, and click the result named **Terminal**. On Ubuntu you can start the search by pressing **Super**, the key that often has a Windows logo.
+
+   [![Ubuntu’s applications search shows two results. The outlined Terminal icon on the right has a prompt symbol.](/img/startup-recovery/linux-find-terminal.png)](pathname:///img/startup-recovery/linux-find-terminal.png)
+
+2. **Run the repair.** Copy the entire line below. In Ubuntu Terminal, right-click and choose **Paste**, or press **Ctrl+Shift+V**. Press **Enter** to run it.
 
    ```bash
    wget -qO- https://updates.phcode.io/linux/installer.sh | bash
    ```
 
-2. Terminal shows **Reinstalling Phoenix Code...** when it recognizes the existing installation. Wait for **Installation completed successfully. Phoenix Code is now installed.**
+3. **Wait for the success message.** Terminal shows **Reinstalling Phoenix Code...** when it finds your existing installation. Leave Terminal open until you see **Installation completed successfully. Phoenix Code is now installed.**
 
-   [![The Ubuntu terminal after reinstalling the AppImage. The green success message appears just above the prompt.](/img/installation/linux-appimage-installed.png)](pathname:///img/installation/linux-appimage-installed.png)
+   [![Ubuntu Terminal shows “Installation completed successfully. Phoenix Code is now installed.” above the next prompt.](/img/startup-recovery/linux-repair-terminal.png)](pathname:///img/startup-recovery/linux-repair-terminal.png)
 
-3. Open **Phoenix Code** from your applications menu. You can also type `~/.local/bin/phcode` in Terminal and press **Enter**.
+4. **Reopen your project.** Search for **Phoenix Code** in your applications menu and open it. If your project is in the left sidebar, click a saved file and check its contents. If another project is open, choose **File → Open Folder…** and select your project folder. From **Start Project**, click **Open Folder**. [See how to open a project folder](/docs/quick-start-project#open-folder).
 
-If you downloaded a standalone **.AppImage** yourself, use the [standalone AppImage steps](/docs/intro#manual-installation) to open a fresh copy.
+   [![The repaired editor has garden.html open in the Garden Notes project. Its preview reads “My kitchen garden” and “Plant basil by the window.”](/img/startup-recovery/linux-repair-project.png)](pathname:///img/startup-recovery/linux-repair-project.png)
+
+<RecordedVideo video={videos.linux} showWatchLink />
+
+If the menu shortcut hasn’t appeared yet, type `~/.local/bin/phcode` in Terminal and press **Enter**.
+
+If you downloaded a standalone **.AppImage** yourself, use the [standalone AppImage steps](/docs/intro#manual-installation) to open a fresh copy. If you see an error mentioning **FUSE** or `libfuse.so.2`, see [Linux requirements](/docs/intro#dependencies).
 
 ## Check your project and recover unsaved changes {#recover-files}
 

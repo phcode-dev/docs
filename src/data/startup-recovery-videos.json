@@ -51,5 +51,32 @@
       "Double-click Phoenix Code in Applications.",
       "The repaired app opens."
     ]
+  },
+  "linux": {
+    "watchPath": "/videos/repair-phoenix-code-linux",
+    "guidePath": "/docs/startup-crash#linux",
+    "title": "Repair the Phoenix Code AppImage on Ubuntu",
+    "context": "This Ubuntu desktop already had Phoenix Code and a saved Garden Notes project. Follow the Terminal reinstall, then reopen Phoenix Code and check garden.html. The recording shortens the download and startup waits.",
+    "source": "/tutorials/media/linux-startup-repair.mp4",
+    "poster": "/tutorials/media/linux-startup-repair-poster.jpg",
+    "captions": "/tutorials/media/linux-startup-repair.vtt",
+    "width": 960,
+    "height": 668,
+    "label": "Reinstall the Phoenix Code AppImage on Ubuntu and reopen a saved HTML file",
+    "metadata": {
+      "name": "Repair the Phoenix Code AppImage on Ubuntu",
+      "description": "See the Ubuntu Terminal repair command, its success message, and a saved project reopening in Phoenix Code from the applications menu.",
+      "duration": "PT19.666S",
+      "dateCreated": "2026-11-29T05:51:35.508Z"
+    },
+    "instructions": [
+      "Search for Terminal and click its icon.",
+      "Paste the repair command and press Enter.",
+      "Look for “Reinstalling Phoenix Code…”",
+      "Wait for “Installation completed successfully.”",
+      "Search for Phoenix Code and open it.",
+      "Click a saved file in the project sidebar.",
+      "Check that your saved work opens."
+    ]
   }
 }
