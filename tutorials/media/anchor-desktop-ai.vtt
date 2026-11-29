@@ -1,34 +1,25 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.800
-Open Ask AI in the Live Preview toolbar.
+00:00:00.000 --> 00:00:02.667
+Open Ask AI in Live Preview.
 
-00:00:02.800 --> 00:00:05.133
-Click Select element in the dialog.
+00:00:02.667 --> 00:00:04.867
+Choose Select element.
 
-00:00:05.133 --> 00:00:07.667
-Click Opening hours to attach the link.
+00:00:04.867 --> 00:00:06.867
+Click Opening hours at the top of the menu.
 
-00:00:07.667 --> 00:00:11.933
-Ask it to connect the link to the heading below Lunch.
+00:00:06.867 --> 00:00:11.867
+Make this link go to the hours at the bottom of the menu.
 
-00:00:11.933 --> 00:00:13.467
+00:00:11.867 --> 00:00:13.200
 Click Send to Visual AI.
 
-00:00:13.467 --> 00:00:15.467
-If it says Not sent, click Send again.
+00:00:13.200 --> 00:00:15.200
+Wait for Ask AI to finish.
 
-00:00:15.467 --> 00:00:17.400
-The request appears in the AI panel.
+00:00:15.200 --> 00:00:18.000
+Try the Opening hours link.
 
-00:00:17.400 --> 00:00:19.667
-Wait for Visual AI to edit index.html.
-
-00:00:19.667 --> 00:00:23.733
-Click Show diff to review the change.
-
-00:00:23.733 --> 00:00:26.600
-Click Opening hours in the preview to test the link.
-
-00:00:26.600 --> 00:00:29.000
+00:00:18.000 --> 00:00:21.000
 Check the weekday and weekend hours.
