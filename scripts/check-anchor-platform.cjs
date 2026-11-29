@@ -21,24 +21,29 @@ async function main(){
     assert.equal(await pg.locator('header a').getAttribute('href'),'#');assert.equal(await pg.locator('.hours h2').getAttribute('id'),null);
     for(const s of ['<a href="#">Opening hours</a>','<h2>Opening hours</h2>'])assert.equal(text.split(s).length,2);
     const edited=text.replace('<a href="#">Opening hours</a>',snippets[0]).replace('<h2>Opening hours</h2>',snippets[1]);
-    await fs.writeFile(entry,edited);assert.equal(await fs.readFile(entry,'utf8'),edited);
-    const savedByDesktopAI='6e76499b36d5c957094fd1b5a42597d05db9bd086ef15be0cb10f6f5f059cbdf';
-    assert.equal(createHash('sha256').update(await fs.readFile(entry)).digest('hex'),savedByDesktopAI,
-      'The tested menu must match the HTML saved by the desktop Visual AI walkthrough');
-    for(const width of [320,390,1280]){
-      await pg.setViewportSize({width,height:680});await pg.goto(pathToFileURL(entry).href);await pg.reload();
-      await pg.locator('img').evaluate(img=>img.decode());
-      assert.equal(await pg.locator('.intro img').evaluate(img=>img.naturalWidth),900);
-      assert(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-      await pg.keyboard.press('Tab');assert(await pg.locator('header a').evaluate(a=>document.activeElement===a));await pg.keyboard.press('Enter');
-      await pg.waitForFunction(()=>location.hash==='#opening-hours'&&scrollY>0);
-      const landing=await pg.locator('#opening-hours').evaluate(n=>({y:n.getBoundingClientRect().top,h:innerHeight,count:document.querySelectorAll('#opening-hours').length,text:n.closest('section').innerText}));
-      assert.equal(landing.count,1);assert(landing.y>=0&&landing.y<landing.h);assert.match(landing.text,/8 am – 4 pm/);assert.match(landing.text,/9 am – 2 pm/);
-      await pg.goBack();assert.equal(new URL(pg.url()).hash,'');
-      await pg.getByRole('link',{name:'Opening hours'}).click();await pg.waitForURL(url=>url.hash==='#opening-hours');
+    const savedByAI = execFileSync('git', ['show', 'HEAD:scripts/fixtures/cafe-hours-visual-ai.html'], {cwd:root});
+    const digest = createHash('sha256').update(savedByAI).digest('hex');
+    assert.equal(digest,'47fa8dab451666c5dc38c8bf22935ba0bb44b0234db97d7da4957be7eeb5352d');
+    const expectedAI = text.replace('href="#"','href="#hours"').replace('<section class="hours">','<section class="hours" id="hours">');
+    assert.equal(savedByAI.toString('utf8'),expectedAI);
+    for(const [contents,hash] of [[edited,'#opening-hours'],[savedByAI,'#hours']]){
+      await fs.writeFile(entry,contents);
+      for(const width of [320,390,1280]){
+        await pg.setViewportSize({width,height:680}); await pg.goto(pathToFileURL(entry).href); await pg.reload();
+        await pg.locator('img').evaluate(img=>img.decode());
+        assert.equal(await pg.locator('.intro img').evaluate(img=>img.naturalWidth),900);
+        assert(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        await pg.keyboard.press('Tab'); assert(await pg.locator('header a').evaluate(a=>document.activeElement===a)); await pg.keyboard.press('Enter');
+        await pg.waitForFunction(expected=>location.hash===expected&&scrollY>0,hash);
+        const target=pg.locator(hash); assert.equal(await target.count(),1);
+        const landing=await target.evaluate(n=>({y:n.getBoundingClientRect().top,height:innerHeight,text:n.closest('section').innerText}));
+        assert(landing.y>=0&&landing.y<landing.height); assert.match(landing.text,/8 am – 4 pm/); assert.match(landing.text,/9 am – 2 pm/);
+        await pg.goBack(); assert.equal(new URL(pg.url()).hash,'');
+        await pg.getByRole('link',{name:'Opening hours'}).click(); await pg.waitForURL(url=>url.hash===hash);
+      }
     }
     for(const [i,file]of ['breakfast.jpg','styles.css'].entries())assert.deepEqual(await fs.readFile(path.join(project,file)),originals[i]);
-    console.log(process.platform,browser.version(),'tested native ZIP extraction, packaged image and CSS, both written edits, keyboard and click navigation at 320, 390, and 1280 pixels.');
+    console.log(process.platform,browser.version(),'tested native ZIP extraction, packaged image and CSS, the manual and real desktop-AI files, keyboard and click navigation at 320, 390, and 1280 pixels.');
   }finally{await browser.close();}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
