@@ -341,6 +341,30 @@
       ],
       "verification_url": "https://github.com/phcode-dev/docs/actions/runs/46180950611",
       "capture_url": "https://github.com/phcode-dev/docs/actions/runs/46181846052"
+    },
+    {
+      "file": "static/tutorials/media/linux-startup-repair.mp4",
+      "product": "Phoenix Code Desktop and Ubuntu GNOME",
+      "product_url": "https://github.com/phcode-dev/phoenix-desktop/releases/tag/prod-app-v5.5.11",
+      "edition": "Recorded in the Phoenix Pro trial. Community (free) uses the same Ubuntu installer and file-opening steps.",
+      "platform": "Ubuntu 24.04 LTS, GNOME 46, x86_64, Phoenix Code 5.5.11",
+      "project": "Garden Notes",
+      "captured_at": "2026-11-29T05:51:35.508Z",
+      "workflow": "Open Terminal, paste the official installer command, wait for a successful reinstall, open Phoenix Code from Ubuntu’s applications search, and inspect the saved HTML file.",
+      "on_screen_instructions": true,
+      "highlighted_controls": true,
+      "duration_seconds": 19.666,
+      "duration_limit_seconds": 30,
+      "frame_size": [
+        960,
+        668
+      ],
+      "caption_placement": "Instruction strip above the Ubuntu desktop recording.",
+      "presentation": "Recorded on a disposable Ubuntu desktop. Cuts shorten the package download and app startup. The command, installer output, launcher search and editor are from the same repair.",
+      "verification": [
+        "Moved only the installed AppImage aside on the test desktop. The documented command restored the official release bytes. Verified the saved HTML contents and tab-size preference on disk and read the saved file in the reopened editor."
+      ],
+      "verification_url": "https://github.com/phcode-dev/docs/actions/runs/46230770888"
     }
   ],
   "sample_photo": {
