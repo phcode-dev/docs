@@ -84,7 +84,7 @@ Choose your edition below, or skip to [the desktop Ask AI steps](#desktop-ask-ai
 
 ## Use Ask AI in the desktop app {#desktop-ask-ai}
 
-With **index.html** open, you can point to the café link and tell **Visual AI** where it should go. This works in **Phoenix Pro** and in **Community (free)** with a signed-in account and chats available. In the sidebar’s **AI** tab, choose **Visual AI with Claude Code**. For a first chat, follow [Set up Visual AI](../03-AI/01-ai-setup.md).
+With **index.html** open, you can point to the café link and tell **Visual AI** where it should go. This works in **Phoenix Pro** and in **Community (free)** with a signed-in account and chats available. In the sidebar’s **AI** tab, choose **Visual AI with Claude Code**. For a first chat, follow [Set up Visual AI](https://docs.phcode.dev/docs/Pro%20Features/ai-setup).
 
 1. At the top of **Live Preview**, click the <TutorialIcon name="askAI" label="Ask AI sparkle button" />. In the dialog, click **Select element**. Move over **Opening hours** at the top of the café menu. When the blue outline surrounds the link, click it. A small picture of the link appears in the dialog.
 2. Click the **Ask AI** text box and paste this request.
