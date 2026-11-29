@@ -418,24 +418,24 @@
     {
       "file": "static/tutorials/media/anchor-desktop-ai.mp4",
       "project": "cafe-hours",
-      "workflow": "Select the Opening hours link, ask Visual AI to connect it to the heading below Lunch, review the HTML change, and follow the saved link.",
+      "workflow": "Select the Opening hours link, tell Ask AI where it should go in one sentence, and click it to see when the café is open.",
       "on_screen_instructions": true,
       "highlighted_controls": true,
       "system_file_picker_recorded": false,
-      "duration_seconds": 29,
+      "duration_seconds": 21,
       "duration_limit_seconds": 30,
       "frame_size": [
         1120,
         760
       ],
-      "captured_at": "2026-11-29T07:36:10.026Z",
+      "captured_at": "2026-11-29T08:45:42.367Z",
       "product_version": "5.5.11-23832",
       "caption_placement": "Instruction strip above the desktop editor and its controls.",
-      "presentation": "Recorded the installed Linux AppImage in a signed-in Phoenix Pro session on a private virtual display. The café folder was extracted from the published ZIP and opened before recording. The real pointer, selection outline and brief amber highlights identify the actions. The recording includes the successful retry and shortens the time spent waiting for the AI.",
+      "presentation": "Recorded the installed Linux AppImage on a private virtual display, signed in to Phoenix Pro. The fresh café practice folder and Visual AI were open before filming. Close-ups show the selected link, the actual prompt and the hours after the click. The wait for Visual AI is shortened.",
       "verification": [
-        "Visual AI received the attached Opening hours link and the published prompt. It applied two edits and saved index.html on disk.",
-        "Compared the saved file with the starter byte for byte. Only the link href and the heading ID changed. The stylesheet and original café photo matched the download.",
-        "Opened Show diff in the AI panel. Manually clicked the link in the desktop Live Preview and saw the green panel with both sets of café hours."
+        "Sent the published one-sentence request with the Opening hours link selected. Visual AI saved index.html without another instruction.",
+        "Compared the saved HTML with the starter. The link now points to #hours and the existing hours section has id=\"hours\". All other HTML, the stylesheet and the café photo matched the starter.",
+        "Clicked Opening hours in the desktop preview and saw both weekday and weekend hours in the green box."
       ]
     }
   ],
