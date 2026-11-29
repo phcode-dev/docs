@@ -20,12 +20,14 @@ You’ll give the link and its destination a matching name. Use the visual contr
 ## 1. Open the practice café menu
 
 1. [Download the Alder Street Café practice project](/tutorials/cafe-hours.zip). On Windows, right-click the ZIP and choose **Extract All**. On macOS, double-click the ZIP. On Linux, use your file manager’s **Extract** action.
-2. In Phoenix Code, click the <TutorialIcon name="startProject" label="folder with a plus" /> at the top left and choose **Open Folder…**. Select the extracted `cafe-hours` folder that contains `index.html`, `styles.css`, and `breakfast.jpg`. Use the desktop app on Windows, macOS, or Linux, or the web app in Chrome or Edge. [More about opening a folder](/docs/quick-start-project#open-folder).
+2. In Phoenix Code, click the <TutorialIcon name="startProject" label="folder with a plus" /> at the top left and choose **Open Folder…**. Select the extracted `cafe-hours` folder that contains `index.html`, `styles.css`, and `breakfast.jpg`. Use the desktop app on Windows, macOS, or Linux, or the web app in Chrome or Edge. If Chrome asks to view the files in **cafe-hours**, choose **Allow**. [More about opening a folder](/docs/quick-start-project#open-folder).
 3. Double-click **index.html** in the file list. If the preview is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right. If prompted for this practice folder, choose **Trust & Execute Preview**.
 
 Look for **Alder Street Café**, the **Opening hours** link at the top right, and a photo of mushroom toast. Scroll down in the preview to find the green **Opening hours** heading below the lunch menu, then scroll back up. The starter link currently points to the top of the page.
 
 ## 2. Connect the link to the heading
+
+The steps below save both changes in **index.html**. In Chrome, the first save can bring up **Save changes to cafe-hours?** Choose **Save changes** to write your edits to the extracted folder.
 
 <Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
 <TabItem value="pro" label="Phoenix Pro">
@@ -56,9 +58,9 @@ Look for **Alder Street Café**, the **Opening hours** link at the top right, an
 1. Keep the code editor and Live Preview side by side. If the preview fills the app, click the <TutorialIcon name="restore" label="restore icon" /> in its toolbar. Click the <TutorialIcon name="modes" label="small arrow beside the pen" /> and choose **Highlight Mode**. This lets you click a heading in the preview to find its HTML.
 2. Near the top of **index.html**, find the link between `<header>` and `</header>`. It reads `<a href="#">Opening hours</a>`. Select just `href="#"` and replace it with `href="#opening-hours"`. Compare your line with the example below.
 
-```html
-<a href="#opening-hours">Opening hours</a>
-```
+   ```html
+   <a href="#opening-hours">Opening hours</a>
+   ```
 
 [![The editor shows href="#opening-hours" beside the link at the top of the café preview.](/tutorials/media/anchor-community-link.png)](pathname:///tutorials/media/anchor-community-link.png)
 
@@ -67,9 +69,9 @@ Look for **Alder Street Café**, the **Opening hours** link at the top right, an
 1. Scroll down **inside the preview** and click **Opening hours** in the green panel. The editor moves to `<h2>Opening hours</h2>`.
 2. Select just the opening `<h2>` and replace it with `<h2 id="opening-hours">`. Keep the heading text and closing `</h2>` as shown below.
 
-```html
-<h2 id="opening-hours">Opening hours</h2>
-```
+   ```html
+   <h2 id="opening-hours">Opening hours</h2>
+   ```
 
 3. Click **File → Save File** or the <TutorialIcon name="save" label="Save File icon" /> beside the editor. You can also press **Ctrl+S** on Windows or Linux, or **Cmd+S** on macOS. Open the small arrow beside the preview pen and choose **Preview Mode** to try the link as a visitor.
 
