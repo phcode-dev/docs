@@ -26,3 +26,5 @@ jobs:
         run: node scripts/check-anchor-platform.cjs
       - name: Play and seek all three recordings with their English captions
         run: node scripts/check-anchor-movies.cjs
+      - name: Follow the three methods and copy the prompt on the published guide
+        run: node scripts/check-anchor-comparison.cjs
