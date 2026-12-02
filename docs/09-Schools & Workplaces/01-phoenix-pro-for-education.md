@@ -50,14 +50,16 @@ Phoenix Pro is automatically activated for users who log in with:
 Some schools, especially K-12 institutions, use custom domains.
 We support these too.
 
+Students, teachers, and administrators with a school-provided email can request that we add their school's domain if it is not already recognized.
+
 ### To onboard your school domain:
 
-Email **[support@core.ai](mailto:support@core.ai)** with:
+Email **[support@core.ai](mailto:support@core.ai)** from your school-provided email address with:
 
 * Subject:
   **`[education support] Request to onboard <School Name>`**
 * School website URL
-* Admin/teacher contact email
+* School email domain (the part after `@` in your school email address)
 
 Once your domain is approved, all users with that email domain automatically receive Phoenix Pro upon login.
 
@@ -134,6 +136,8 @@ On any device—lab or student-owned:
 ### Students without school email and no school onboarding
 
 If a student does not have a school-provided email **and the school is not onboarded**, we currently cannot issue individual student educational licenses.
+
+If you have a school-provided email but Phoenix Code does not recognize your school's domain, you can [request that we add the domain](#to-onboard-your-school-domain) on behalf of your school. Once approved, everyone using that school email domain receives Phoenix Pro upon login.
 
 ### Volume licenses must be requested by authorized school representatives
 
