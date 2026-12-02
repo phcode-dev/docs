@@ -16,6 +16,8 @@ In desktop Chrome, press **Ctrl+O** on Windows or Linux, or **Command+O** on a M
 
 ## Open a page from a folder
 
+If you’d like to start with a blank folder, follow [Create your first HTML file](/blog/how-to-create-an-html-file). The steps below use the Trail Notes sample website.
+
 1. Find the HTML file you want to open. To follow along, download the <a href="/tutorials/first-website.zip" download="first-website.zip">Trail Notes practice website</a> and extract the ZIP. Open the extracted `first-website` folder. Keep `index.html`, `styles.css`, and the `images` folder together.
 2. Click the **+** beside the current Chrome tab to open a new tab. Use **Ctrl+O** or **Command+O** to open the file picker. Browse to the extracted folder, select **index.html**, then click **Open**.
 3. Look for **A little time outside.** above an illustration of a winding trail. The address bar shows **File** and a path ending in `first-website/index.html`. Click **About** to open the second page, **Small walks. Good stories.** Use Chrome’s back arrow to return.

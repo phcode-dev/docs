@@ -1,0 +1,20 @@
+{
+  "watchPath": "/videos/create-first-html-file",
+  "guidePath": "/blog/how-to-create-an-html-file#write-and-save-your-page",
+  "title": "Create an HTML file in Phoenix Code and open it in Chrome",
+  "context": "The empty first-page folder is open in Phoenix Code, and the example HTML from the guide is on the clipboard. The folder and a Chrome window are side by side for the drag. Phoenix Pro and Community (free) use the same steps.",
+  "source": "/tutorials/media/create-first-html-file.mp4",
+  "poster": "/tutorials/media/create-first-html-file-poster.png",
+  "captions": "/tutorials/media/create-first-html-file.vtt",
+  "width": 960,
+  "height": 640,
+  "label": "Watch index.html go from a new file in Phoenix Code to a book swap notice in Chrome",
+  "metadata": {
+    "name": "Create an HTML file in Phoenix Code and open it in Chrome",
+    "description": "Name a new file index.html, replace the starter code with a book swap notice, save it, and drag the file into Chrome to check the tab title and page heading.",
+    "duration": "PT24.2S",
+    "dateCreated": "2026-12-02T21:45:50.491Z"
+  },
+  "guideLinkText": "Get the HTML for the book swap notice",
+  "durationLimitSeconds": 30
+}
