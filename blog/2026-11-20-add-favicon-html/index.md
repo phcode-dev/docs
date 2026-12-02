@@ -10,11 +10,19 @@ authors:
 tags: [Tools, HTML]
 ---
 
-A favicon is the small picture beside a page title in a browser tab. To add one, put the icon file on your website and add a `<link rel="icon">` inside each page’s `<head>`. The `href` tells the browser where to find the file.
-
-You’ll need an HTML page you can edit and a logo, or you can use the sample image below. We’ll give a site called Trail Notes the same icon on its home page and its About page, one folder deeper.
+A favicon is the small picture beside a page title in a browser tab. If you already have an icon, one line in your HTML can put it on the tab. If you’re starting with a logo, you can make the icon and use it on every page of your site.
 
 <!-- truncate -->
+
+## Add an existing favicon
+
+Put `favicon.ico` at the top of your published site. For example, if your site is `https://example.com`, the icon should open at `https://example.com/favicon.ico`. In each HTML page, add this line just before `</head>`, or update the existing icon link.
+
+```html
+<link rel="icon" href="/favicon.ico">
+```
+
+Save and publish the HTML and icon, then open the page in a new browser tab. If your site lives in a folder such as `/trail-notes/`, use `href="/trail-notes/favicon.ico"` instead. [Check the icon on both pages](#check-the-icon-on-both-pages).
 
 ## Make the icon files
 
