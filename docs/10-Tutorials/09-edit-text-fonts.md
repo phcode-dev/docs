@@ -15,6 +15,8 @@ To change the **words** on a website, edit its HTML. To change how those words *
 
 In this guide, you'll change a heading to **“Plan your next walk.”**, set its font to **Arial**, and set its font size to **40 pixels**.
 
+To change just part of a sentence, see [How to bold one word or letter in HTML](/blog/how-to-bold-text-in-html).
+
 Want to change the font of the **code editor itself**? Use [View → Themes → Font Family](/docs/customizing-editor#font-family) instead. That setting does not change your website.
 
 ## 1. Open the practice website

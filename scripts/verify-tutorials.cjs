@@ -29,7 +29,7 @@ const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-p
   'decode-base64-text-and-images', 'change-all-caps-website-text', 'change-svg-fill-and-stroke',
   'make-a-markdown-table', 'responsive-css-grid-sidebar', 'fix-trailing-comma-json',
   'unix-timestamp-seconds-or-milliseconds', 'convert-word-to-markdown', 'clickable-pdf-preview-html',
-  'css-anchor-positioning-tooltip'];
+  'css-anchor-positioning-tooltip', 'how-to-bold-text-in-html'];
 const ARTICLE_ROUTES = [...GUIDES.map(guide => '/docs/' + guide), ...BLOGS.map(slug => '/blog/' + slug)];
 const WATCH_VIDEOS = [...Object.values(imageVideos), ...Object.values(pngPdfVideos), ...Object.values(layoutVideos),
   ...Object.values(htmlPreviewVideos), ...Object.values(tableVideos), ...Object.values(startupVideos),
