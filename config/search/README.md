@@ -46,6 +46,11 @@ this directory.
    customer analytics. Test one real browser result click separately to confirm
    that DocSearch Insights receives the event.
 
+If a published guide disappears from search, look up its exact URL in the
+Crawler’s **URL inspector**. If the last fetch returned a 5xx error, verify
+that the public page loads, choose **Recrawl URL**, and check the reader’s
+query in both indices after the records update.
+
 ## Why these settings and records matter
 
 - `attributeCriteriaComputedBy: "sum"` ranks all query words together. It prevents
@@ -78,6 +83,9 @@ this directory.
   the model reads. Pro-only notices remain attached to every split record.
   An absent edition marker means unspecified, not free. Instructions reinforce
   these source boundaries, but generated answers still require sampled checks.
+  When a guide with a legacy `/Pro Features/` URL also documents a Community
+  workflow, declare `<meta name="docsearch:edition" content="pro,community" />`
+  in the page’s Docusaurus `Head` and identify the edition beside each workflow.
 - AI extraction also labels the start and end of each Docusaurus tab, including
   tabs without internal headings. Otherwise the Markdown helper places the tab
   labels together above several unlabeled workflows. The extractor matches each

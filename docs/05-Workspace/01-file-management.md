@@ -1,12 +1,16 @@
 ---
-title: File Management
+title: File management with Working Files and tabs
+sidebar_label: File Management
 slug: "/file-management"
+description: Show your open files in the Working Files sidebar, switch between tabs, browse project folders, and recover unsaved work in Phoenix Code.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
 
-This section covers how **Phoenix Code** lets you manage, organize, and navigate files and folders within your projects.
+To see your open files in Phoenix Code, click the **double-arrow** at the top right of the sidebar and choose [**Show Working Files**](#showing-or-hiding-working-files). Your open files appear in a list above the project’s file tree.
+
+Use the **file tree** to browse everything in your project and the **tab bar** to switch between files across the top of the editor.
 
 ## File Tree
 
@@ -203,7 +207,7 @@ Set the value to `true` to enable it.
 See [Editing Preferences](./editing-text#editing-preferences) if you need help in editing the preferences.
 
 ## Working Files
-**Working Files** (also called **Working Tree**) provides another way to view and manage open files. It appears in the sidebar, above the **File Tree**.
+**Working Files** lists the files you have open in each editor pane. Double-click a file in the project’s file tree to add it to the list.
 
 ![Working Files](../images/fileManagement/working-files.png "Working Files")
 
@@ -242,13 +246,12 @@ When you right-click a file in Working Files, a context menu appears with variou
 ![Working Files context menu](../images/fileManagement/working-files-context-menu.png "Working Files context menu")
 > These options provide quick access to common file operations directly from Working Files.
 
-### Showing or Hiding Working Files
-You can show or hide the Working Files panel in two ways:
+### Show or hide Working Files {#showing-or-hiding-working-files}
 
 #### 1. From the Sidebar
-Click the **double-arrow** icon in the top-right corner of the sidebar, then use the `Show Working Files` option in the dropdown to toggle Working Files.
+If the sidebar is hidden, choose **View → Show Sidebar**. At the top right of the sidebar, click the **double-arrow** labeled **Configure Working Files** when you hover. Select **Show Working Files**. A check mark means the list is visible above the file tree. Select it again to hide the list.
 
-![Disable Working Files](../images/fileManagement/disable-working-files.png "Disable Working Files")
+![Sidebar menu with Show Working Files checked](../images/fileManagement/disable-working-files.png)
 
 #### 2. From Preferences
 You can also toggle Working Files by updating the `showWorkingSet` property in the preferences file.

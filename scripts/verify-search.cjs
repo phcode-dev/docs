@@ -12,6 +12,11 @@ function verifySearchBuild(buildDirectory = path.resolve(__dirname, '../build'))
   assert.ok(robots.split(/[,\s]+/).includes('noindex'), 'Search results must emit a valid robots noindex tag in initial HTML');
   assert.equal(search('meta[property="robots"]').length, 0, 'Robots instructions use name, not property');
 
+  const markdown = readPage('docs/Pro Features/markdown-editor.html');
+  const editions = markdown('head meta[name="docsearch:edition"]').attr('content') || '';
+  assert.deepEqual(editions.split(',').map(value => value.trim()).sort(), ['community', 'pro'],
+    'The Markdown guide must declare both editions so its legacy Pro URL does not restrict printing in Ask AI');
+
   const sections = [
     ['docs/tutorials/add-images.html', 'copy-your-picture', 'community'],
     ['docs/tutorials/image-text-layout.html', 'add-four-css-settings', 'community'],

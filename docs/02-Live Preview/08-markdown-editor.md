@@ -1,11 +1,18 @@
 ---
 title: Markdown Editor
 slug: "/Pro Features/markdown-editor"
+description: Preview and print Markdown in Phoenix Code Community or Pro. Phoenix Pro also lets you edit the formatted document directly in Live Preview.
 ---
 import React from 'react';
+import Head from '@docusaurus/Head';
+import TutorialIcon from '@site/src/components/TutorialIcon';
 import VideoPlayer from '@site/src/components/Video/player';
 
-When you open a Markdown file (`.md`), **Live Preview** shows a nicely formatted version of your document — with syntax-highlighted code blocks, rendered Mermaid diagrams, and more. As you type in the editor, the preview updates in real time. With **Phoenix Pro**, you can go a step further and edit your Markdown directly in the preview with a full rich text editor.
+<Head>
+  <meta name="docsearch:edition" content="pro,community" />
+</Head>
+
+Open a Markdown file (`.md`) in **Community (free)** or **Phoenix Pro** to see the formatted document in **Live Preview**. The preview updates as you type and displays code blocks and Mermaid diagrams. Both editions can [print the formatted document](#theme-search-and-print) on supported platforms. **Phoenix Pro** also lets you [edit the formatted text directly in the preview](#editing-markdown-pro).
 
 ![Markdown Live Preview](../images/livePreview/markdown-preview.png "A Markdown file open in the editor with its rendered Live Preview alongside")
 
@@ -19,15 +26,21 @@ You can turn sync on or off using the **cursor sync toggle** *(link icon)* in th
   src="https://docs-images.phcode.dev/videos/markdown/toggle-cursor-sync.mp4"
 />
 
-## Theme, Search, and Print
+## Print a Markdown file {#theme-search-and-print}
 
-The preview toolbar also has a **theme toggle** *(sun/moon icon)* to switch between light and dark themes, a **search** bar (`Ctrl/Cmd + F`) to find text in the document, and a **print** button.
+1. Open the `.md` file you want to print. In **Community (free)** and **Phoenix Pro**, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right if Live Preview is closed.
+2. Click **Print** (the printer icon) in the toolbar above the formatted document. The print dialog shows a light version of the document, even when the preview uses a dark theme.
+3. Choose a printer and confirm. To keep a PDF, choose **Save as PDF** if your print dialog offers it.
+
+<a href="/tutorials/media/markdown-reader-print.png"><img src="/tutorials/media/markdown-reader-print.png" width="515" height="159" style={{height: 'auto'}} loading="lazy" alt="Markdown reader toolbar with the Print tooltip above the document. The printer sits between the theme and cursor sync buttons." /></a>
+
+If the printer icon is missing in the Mac desktop app, open the same file in [Phoenix Code in Chrome or Edge](https://web.phcode.dev/). To set paper size, margins, and page breaks for a README in your browser, follow [Convert Markdown to PDF with page breaks](/blog/convert-markdown-to-pdf-with-page-breaks).
+
+### Change the theme or find text
+
+The **sun or moon** in the preview toolbar switches between light and dark themes. To find text in the document, press **Ctrl+F** on Windows or Linux, or **Cmd+F** on macOS.
 
 ![Theme toggle button in the markdown toolbar with tooltip](../images/pro/markdown-theme-toggle.png "The theme toggle in the markdown toolbar")
-
-> Print is not available on macOS desktop apps.
-
-To export a README from your browser and put a section on its own page, follow [Convert Markdown to PDF with page breaks](/blog/convert-markdown-to-pdf-with-page-breaks).
 
 ## Viewing Images
 
@@ -55,8 +68,6 @@ Open any `.md` file and you get a beautiful WYSIWYG editor that stays perfectly 
 - **[Slash menu](#slash-menu)** (`/`) inserts blocks, images, tables, and more without remembering syntax.
 - **[Tables](#table-editing)** with right-click row/column controls and easy copy/paste.
 - **[Drop or paste images](#images)** straight into your document.
-- **Find in document** with `Ctrl+F` and **[print](#theme-search-and-print)** with a clean light theme.
-- **[Dark and light themes](#theme-search-and-print)** match the rest of the app.
 - **[Side-by-side sync](#scroll-and-cursor-sync)** — your source view and rich view scroll, select, and edit together.
 
 ### Enabling Edit Mode

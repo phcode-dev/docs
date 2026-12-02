@@ -5,6 +5,8 @@
   {"query":"python terminal","expectedPath":"/docs/tutorials/run-python#3-open-the-terminal","maxRank":3},
   {"query":"how to change input text colors","expectedPath":"/docs/editing-colors#change-input-text-colors","maxRank":5},
   {"query":"find in files","expectedPath":"/docs/Features/find-in-files","maxRank":1},
+  {"query":"show working files","expectedPath":"/docs/file-management","maxRank":3},
+  {"query":"show open working files","expectedPath":"/docs/file-management","maxRank":3},
   {"query":"find and replace","expectedPath":"/docs/tutorials/find-and-replace","maxRank":3},
   {"query":"run python","expectedPath":"/docs/tutorials/run-python","maxRank":3},
   {"query":"image next to text","expectedPath":"/docs/tutorials/image-text-layout","maxRank":3},
