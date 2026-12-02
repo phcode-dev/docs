@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pine Ridge loop</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f5f3ea;
+      color: #173d36;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+    main {
+      max-width: 26rem;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+    h1 { margin-bottom: 0; font: bold 2.25rem/1.2 Georgia, serif; }
+    main > p { margin: 0.4rem 0 1.5rem; }
+    .help { width: fit-content; }
+    #trail-grade {
+      display: block;
+      margin-left: 2rem;
+      padding: 0.45rem 0.85rem;
+      border: 2px solid #286951;
+      border-radius: 0.4rem;
+      background: white;
+      color: #173d36;
+      font: inherit;
+      font-weight: bold;
+      cursor: help;
+    }
+    #trail-grade:focus-visible { outline: 3px solid #183f8a; outline-offset: 2px; }
+    #grade-tip { width: max-content; max-width: min(13rem, 60vw); margin: 0; padding-top: 0.35rem; }
+    #grade-tip span {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.4rem;
+      background: #173d36;
+      color: white;
+    }
+
+    /* Add the anchor rules here. */
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pine Ridge loop</h1>
+    <p>4 km round trip</p>
+    <div class="help">
+      <button type="button" id="trail-grade" aria-describedby="grade-tip">Trail grade</button>
+      <p id="grade-tip" role="tooltip" hidden><span>Expect two steep climbs.</span></p>
+    </div>
+  </main>
+  <script>
+    const help = document.querySelector(".help");
+    const button = document.querySelector("#trail-grade");
+    const tip = document.querySelector("#grade-tip");
+
+    function showTip() { tip.hidden = false; }
+    function hideTip() { tip.hidden = true; }
+
+    button.addEventListener("pointerenter", showTip);
+    button.addEventListener("focus", showTip);
+    button.addEventListener("click", showTip);
+    help.addEventListener("pointerleave", () => {
+      if (document.activeElement !== button) hideTip();
+    });
+    button.addEventListener("blur", () => {
+      if (!help.matches(":hover")) hideTip();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") hideTip();
+    });
+    document.addEventListener("pointerdown", event => {
+      if (!help.contains(event.target)) hideTip();
+    });
+  </script>
+</body>
+</html>
