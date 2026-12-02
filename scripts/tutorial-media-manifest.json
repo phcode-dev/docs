@@ -437,6 +437,29 @@
         "Compared the saved HTML with the starter. The link now points to #hours and the existing hours section has id=\"hours\". All other HTML, the stylesheet and the café photo matched the starter.",
         "Clicked Opening hours in the desktop preview and saw both weekday and weekend hours in the green box."
       ]
+    },
+    {
+      "file": "static/tutorials/media/css-anchor-tooltip.mp4",
+      "project": "trail-tooltip",
+      "workflow": "Hover over Trail grade, paste the article’s anchor rules in index.html, save with File → Save File, then change the button’s left margin and check its tooltip.",
+      "on_screen_instructions": true,
+      "highlighted_controls": true,
+      "system_file_picker_recorded": false,
+      "duration_seconds": 25.1,
+      "duration_limit_seconds": 30,
+      "frame_size": [
+        960,
+        640
+      ],
+      "captured_at": "2026-12-02T20:01:36.837Z",
+      "product_version": "5.5.11-23832",
+      "caption_placement": "One instruction above each action, outside the editor and playback controls.",
+      "presentation": "Recorded the real Phoenix Code desktop app on Ubuntu in Preview Mode with the trail-tooltip practice file open. An orange ring marks clicks. The margin edit and its Live Preview result are two crops of the same recorded frame.",
+      "verification": [
+        "The visible hint began 32 CSS pixels left of the button. After saving, its left and top edges met the button’s left and bottom edges.",
+        "Changing the left margin from 2rem to 4rem moved both the button and tooltip 32 CSS pixels. Moving the pointer onto the hint kept it open. Escape dismissed it with keyboard focus on the button.",
+        "Read the saved index.html from disk. It matched the starter with only the published anchor rules and the margin change applied."
+      ]
     }
   ],
   "sample_photo": {

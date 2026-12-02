@@ -11,6 +11,8 @@ tags: [CSS, HTML]
 ---
 
 import TutorialIcon from '@site/src/components/TutorialIcon';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import tooltipVideo from '@site/src/data/css-anchor-tooltip-video.json';
 
 Hover over **Trail grade** on a walking guide and a hint appears. It says “Expect two steep climbs.” You’ll use CSS anchor positioning to line up that hint with the button and keep them together when the button moves.
 
@@ -44,7 +46,7 @@ In `index.html`, find the comment `/* Add the anchor rules here. */` near the en
 }
 ```
 
-Choose **File → Save** and hover over the button again. The hint now starts directly below the button’s left edge.
+Choose **File → Save File** and hover over the button again. The hint now starts directly below the button’s left edge.
 
 <a href="/tutorials/media/css-anchor-tooltip-preview.png"><img src="/tutorials/media/css-anchor-tooltip-preview.png" width="515" height="276" style={{height: 'auto'}} loading="lazy" alt="Phoenix Code Live Preview shows the dark hint “Expect two steep climbs.” aligned with the left edge of the Trail grade button." /></a>
 
@@ -55,6 +57,8 @@ Choose **File → Save** and hover over the button again. The hint now starts di
 1. Find `margin-left: 2rem` in the button’s original rule. Change `2rem` to `4rem` and save.
 2. Hover over **Trail grade** again. The button and the hint should both have moved to the right. You can move the pointer onto the hint to keep reading it.
 3. To check with a keyboard, open the saved `index.html` in a browser. Press **Tab** to focus **Trail grade** and show the hint. Press **Escape** to dismiss it. The focus outline stays on the button.
+
+<RecordedVideo video={tooltipVideo} showWatchLink />
 
 ## Why does the tooltip still appear at the left?
 

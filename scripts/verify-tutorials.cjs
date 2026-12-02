@@ -14,6 +14,7 @@ const htmlPreviewVideos = require('../src/data/html-preview-videos.json');
 const tableVideos = require('../src/data/table-tutorial-videos.json');
 const startupVideos = require('../src/data/startup-recovery-videos.json');
 const anchorVideos = require('../src/data/anchor-tutorial-videos.json');
+const cssAnchorTooltip = require('../src/data/css-anchor-tooltip-video.json');
 
 const SITE = path.join(__dirname, '..');
 const ORIGIN = 'https://docs.phcode.dev';
@@ -33,7 +34,7 @@ const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-p
 const ARTICLE_ROUTES = [...GUIDES.map(guide => '/docs/' + guide), ...BLOGS.map(slug => '/blog/' + slug)];
 const WATCH_VIDEOS = [...Object.values(imageVideos), ...Object.values(pngPdfVideos), ...Object.values(layoutVideos),
   ...Object.values(htmlPreviewVideos), ...Object.values(tableVideos), ...Object.values(startupVideos),
-  ...Object.values(anchorVideos)];
+  ...Object.values(anchorVideos), cssAnchorTooltip];
 
 function videoDuration(file) {
   const data = fs.readFileSync(file);

@@ -1,0 +1,27 @@
+{
+  "watchPath": "/videos/css-anchor-positioning-tooltip",
+  "guidePath": "/blog/css-anchor-positioning-tooltip#attach-the-tooltip-to-the-button",
+  "title": "Make a CSS tooltip follow its button in Phoenix Code",
+  "context": "The trail-tooltip project is open to index.html in Preview Mode, with the CSS from the article copied. Follow the same steps in Phoenix Pro or Community (free).",
+  "source": "/tutorials/media/css-anchor-tooltip.mp4",
+  "poster": "/tutorials/media/css-anchor-tooltip-poster.png",
+  "captions": "/tutorials/media/css-anchor-tooltip.vtt",
+  "width": 960,
+  "height": 640,
+  "label": "Watch the Trail grade tooltip follow its button in Phoenix Code Live Preview",
+  "metadata": {
+    "name": "Make a CSS tooltip follow its button in Phoenix Code",
+    "description": "Paste the anchor rules in index.html and hover over Trail grade to check the two left edges. Change the button’s margin from 2rem to 4rem and watch the tooltip follow.",
+    "duration": "PT25.1S",
+    "dateCreated": "2026-12-02T20:01:36.837Z"
+  },
+  "instructions": [
+    "Hover over Trail grade. The hint starts too far left.",
+    "Paste the anchor rules below the comment.",
+    "Choose File → Save File.",
+    "Hover again. The left edges line up.",
+    "Select the 2 in the button’s margin-left rule.",
+    "Type 4 and save. The hint moves with the button.",
+    "Move the pointer onto the hint to keep reading."
+  ]
+}
