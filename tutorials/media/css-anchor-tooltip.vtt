@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.100
+Hover over Trail grade. The hint starts too far left.
+
+00:00:03.100 --> 00:00:08.300
+Paste the anchor rules below the comment.
+
+00:00:08.300 --> 00:00:11.400
+Choose File → Save File.
+
+00:00:11.400 --> 00:00:14.400
+Hover again. The left edges line up.
+
+00:00:14.400 --> 00:00:17.300
+Select the 2 in the button’s margin-left rule.
+
+00:00:17.300 --> 00:00:22.400
+Type 4 and save. The hint moves with the button.
+
+00:00:22.400 --> 00:00:25.100
+Move the pointer onto the hint to keep reading.
