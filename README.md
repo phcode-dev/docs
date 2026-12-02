@@ -97,6 +97,15 @@ npm run serve -- --port 8208
 
 ### Deployment
 
+1. Push your changes to a topic branch and open a pull request into `main`.
+2. Once the required checks and reviews pass, use **Rebase and merge** on the pull request.
+3. Run `git fetch origin main prod`. If production has commits missing from
+   `main`, bring them through a pull request first. From a local release branch
+   based on `origin/prod`, run `git rebase origin/main` and confirm that
+   `git rev-parse HEAD origin/main` prints the same commit twice.
+4. Run `git push origin HEAD:prod` to fast-forward production and check the
+   deployment in GitHub Actions.
+
 The production workflow in `.github/workflows/gh-pages-deploy.yml` deploys reviewed
 changes pushed to `prod`. It runs the tutorial checks before publishing to
 `gh-pages`. Deployments run one at a time.
