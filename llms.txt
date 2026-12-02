@@ -39,7 +39,7 @@ Links below open the complete documentation pages, including screenshots, videos
 - [Device Preview](https://docs.phcode.dev/docs/Pro%20Features/device-preview): Upgrade to Phoenix Code Pro to access this feature.
 - [Measurements](https://docs.phcode.dev/docs/Pro%20Features/measurements): Upgrade to Phoenix Code Pro to access this feature.
 - [Image Gallery](https://docs.phcode.dev/docs/Pro%20Features/image-gallery): Upgrade to Phoenix Code Pro to access this feature.
-- [Markdown Editor](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor): When you open a Markdown file (.md), Live Preview shows a nicely formatted version of your document — with syntax-highlighted code blocks, rendered Mermaid diagrams, and more. As you type in the editor, the preview updates in real time.…
+- [Markdown Editor](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor): Preview and print Markdown in Phoenix Code Community or Pro. Phoenix Pro also lets you edit the formatted document directly in Live Preview.
 - [PHP Live Preview Setup](https://docs.phcode.dev/docs/Features/Live%20Preview/php-live-preview): This page covers running PHP pages in the Live Preview. For PHP editing features like completions and error checking, see PHP Code Intelligence.
 - [Custom Live Preview Server](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings): Phoenix Code now allows you to integrate your custom development server directly into the editor, enabling a Live Preview of your project as it would appear when served by your server. This is especially useful for dynamic projects that…
 
@@ -70,7 +70,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Workspace
 
-- [File Management](https://docs.phcode.dev/docs/file-management): This section covers how Phoenix Code lets you manage, organize, and navigate files and folders within your projects.
+- [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management): Show your open files in the Working Files sidebar, switch between tabs, browse project folders, and recover unsaved work in Phoenix Code.
 - [Find In Files](https://docs.phcode.dev/docs/Features/find-in-files): Use the magnifying glass in Phoenix Code to find words across your project, preview matching lines, and open the file you need. Includes folder and file-type filters.
 - [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor): This section provides an overview of the editor appearance and display settings in Phoenix Code.
 - [Keyboard Shortcuts](https://docs.phcode.dev/docs/Features/keyboard-shortcuts): Now you can make your own shortcuts for any menu, so you don't have to memorize a bunch of different ones for every app. It's like customizing your game controls to play your way!
