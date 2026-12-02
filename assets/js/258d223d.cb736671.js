@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkdocs=self.webpackChunkdocs||[]).push([[1973],{52424:e=>{e.exports=JSON.parse('{"name":"phoenix-tutorial-media","id":"default"}')}}]);
