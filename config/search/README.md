@@ -124,6 +124,11 @@ Algolia caches identical first messages for the same agent configuration, so
 repeating one opening question is not an independent quality sample. Include
 different natural phrasings and verify that the retrieved text contains the
 current extraction metadata after a crawl.
+When correcting an answer reported by a reader, also replay their exact
+wording in a new conversation. A fresh paraphrase can use the corrected
+index while the original wording still returns an older answer. After
+publishing a relevant agent configuration change, retest both wordings.
+See [how Agent Studio caches opening messages](https://www.algolia.com/blog/product/guardrails-agent-studio).
 Recognize the intended task, not the presence of the words "how to". Short
 requests and obvious misspellings should receive the same useful walkthrough;
 ask for clarification only when the intended task is genuinely unclear.
