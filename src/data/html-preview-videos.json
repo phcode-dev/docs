@@ -16,11 +16,8 @@
     },
     "width": 638,
     "height": 742,
-    "instructions": [
-      "The hosted stylesheet and photo are blocked.",
-      "Turn on Allow external resources.",
-      "The real hosted styles and image now load."
-    ]
+    "guideLinkText": "Read the HTML preview troubleshooting steps",
+    "durationLimitSeconds": 30
   },
   "scripts": {
     "watchPath": "/videos/html-viewer-inline-javascript",
@@ -39,12 +36,7 @@
     },
     "width": 638,
     "height": 742,
-    "instructions": [
-      "With scripts off, the button does nothing.",
-      "First, turn on Allow external resources.",
-      "Then turn on Run scripts.",
-      "Click Test button again.",
-      "Clicked confirms the inline code ran."
-    ]
+    "guideLinkText": "Read the HTML preview troubleshooting steps",
+    "durationLimitSeconds": 30
   }
 }

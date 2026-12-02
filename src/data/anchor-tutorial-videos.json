@@ -16,17 +16,8 @@
       "duration": "PT22.25S",
       "dateCreated": "2026-11-29"
     },
-    "instructions": [
-      "Enter Design Mode, then turn on the pen.",
-      "Select the Opening hours link. Click the chain.",
-      "Set the URL to #opening-hours. Press Enter.",
-      "Scroll to the green panel and select its heading.",
-      "Click h2 on the blue toolbar to edit its properties.",
-      "Enter opening-hours in ID, then press Enter.",
-      "Save the file, then turn off the orange pen.",
-      "Scroll back to the top and click Opening hours.",
-      "Check the green heading and both sets of hours."
-    ]
+    "guideLinkText": "Follow the Phoenix Pro steps and download the café menu",
+    "durationLimitSeconds": 30
   },
   "community": {
     "watchPath": "/videos/same-page-link-phoenix-community",
@@ -45,17 +36,8 @@
       "duration": "PT22S",
       "dateCreated": "2026-11-29"
     },
-    "instructions": [
-      "Open the mode menu and choose Highlight Mode.",
-      "In the link, select href=\"#\" in the editor.",
-      "Replace it with href=\"#opening-hours\".",
-      "Scroll the preview. Click the green Opening hours heading.",
-      "Select just the opening h2 tag in the editor.",
-      "Add id=\"opening-hours\" to the opening tag.",
-      "Save the file. Choose Preview Mode.",
-      "Scroll back to the top and click Opening hours.",
-      "Check the green heading and both sets of hours."
-    ]
+    "guideLinkText": "Follow the Community steps and copy the HTML",
+    "durationLimitSeconds": 30
   },
   "desktopAI": {
     "watchPath": "/videos/same-page-link-desktop-ask-ai",
@@ -74,15 +56,7 @@
       "duration": "PT21S",
       "dateCreated": "2026-11-29"
     },
-    "instructions": [
-      "Open Ask AI in Live Preview.",
-      "Choose Select element.",
-      "Click Opening hours at the top of the menu.",
-      "Make this link go to the hours at the bottom of the menu.",
-      "Click Send to Visual AI.",
-      "Wait for Ask AI to finish.",
-      "Try the Opening hours link.",
-      "Check the weekday and weekend hours."
-    ]
+    "guideLinkText": "Get the café menu and copy the Ask AI prompt",
+    "durationLimitSeconds": 30
   }
 }

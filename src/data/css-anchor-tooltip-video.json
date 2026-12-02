@@ -15,13 +15,6 @@
     "duration": "PT25.1S",
     "dateCreated": "2026-12-02T20:01:36.837Z"
   },
-  "instructions": [
-    "Hover over Trail grade. The hint starts too far left.",
-    "Paste the anchor rules below the comment.",
-    "Choose File → Save File.",
-    "Hover again. The left edges line up.",
-    "Select the 2 in the button’s margin-left rule.",
-    "Type 4 and save. The hint moves with the button.",
-    "Move the pointer onto the hint to keep reading."
-  ]
+  "guideLinkText": "Get the CSS for the tooltip",
+  "durationLimitSeconds": 30
 }

@@ -7,17 +7,13 @@ const {unzipSync} = require('fflate');
 const robotsParser = require('robots-parser');
 const {TUTORIALS, PROJECTS, projectFiles} = require('./package-tutorials.cjs');
 const {PUBLICATIONS_PATH, validatePublications} = require('../plugins/tutorial-media/publications');
-const imageVideos = require('../src/data/image-tutorial-videos.json');
-const pngPdfVideos = require('../src/data/png-pdf-videos.json');
-const layoutVideos = require('../src/data/layout-tutorial-videos.json');
-const htmlPreviewVideos = require('../src/data/html-preview-videos.json');
-const tableVideos = require('../src/data/table-tutorial-videos.json');
-const startupVideos = require('../src/data/startup-recovery-videos.json');
 const anchorVideos = require('../src/data/anchor-tutorial-videos.json');
-const cssAnchorTooltip = require('../src/data/css-anchor-tooltip-video.json');
+const {readWatchVideos} = require('../plugins/tutorial-media/watch-videos');
+const {readCaptionCues} = require('../plugins/tutorial-media/captions');
 
 const SITE = path.join(__dirname, '..');
 const ORIGIN = 'https://docs.phcode.dev';
+const WATCH_VIDEOS = readWatchVideos(SITE);
 const GUIDES = ['intro', 'startup-crash', 'tutorials', 'tutorials/add-images', 'tutorials/link-pages',
   'tutorials/share-website', 'tutorials/bootstrap', 'tutorials/run-python',
   'tutorials/find-and-replace', 'tutorials/replace-in-files', 'Features/find-in-files',
@@ -31,10 +27,8 @@ const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-p
   'make-a-markdown-table', 'responsive-css-grid-sidebar', 'fix-trailing-comma-json',
   'unix-timestamp-seconds-or-milliseconds', 'convert-word-to-markdown', 'clickable-pdf-preview-html',
   'css-anchor-positioning-tooltip', 'how-to-bold-text-in-html'];
-const ARTICLE_ROUTES = [...GUIDES.map(guide => '/docs/' + guide), ...BLOGS.map(slug => '/blog/' + slug)];
-const WATCH_VIDEOS = [...Object.values(imageVideos), ...Object.values(pngPdfVideos), ...Object.values(layoutVideos),
-  ...Object.values(htmlPreviewVideos), ...Object.values(tableVideos), ...Object.values(startupVideos),
-  ...Object.values(anchorVideos), cssAnchorTooltip];
+const ARTICLE_ROUTES = [...new Set([...GUIDES.map(guide => '/docs/' + guide), ...BLOGS.map(slug => '/blog/' + slug),
+  ...WATCH_VIDEOS.map(video => new URL(video.guidePath, ORIGIN).pathname)])];
 
 function videoDuration(file) {
   const data = fs.readFileSync(file);
@@ -107,7 +101,15 @@ function verify(build, release = false) {
   }
 
   const sitemap = load(fs.readFileSync(path.join(build, 'sitemap.xml'), 'utf8'), {xmlMode: true});
-  const indexed = new Set(sitemap('loc').map((_, element) => sitemap(element).text()).get());
+  assert.equal(sitemap('urlset').attr('xmlns:video'), 'http://www.google.com/schemas/sitemap-video/1.1');
+  const indexed = new Map(sitemap('urlset > url').toArray().map(node => [sitemap(node).children('loc').text(), node]));
+  const videoTag = 'video\\:video';
+  const listedVideos = sitemap(videoTag).toArray().map(node => sitemap(node).siblings('loc').text());
+  const watchUrls = [...indexed.keys()].filter(url =>
+    url.startsWith(ORIGIN + '/videos/') && page(target(url))('main h1#video-title').length);
+  assert.deepEqual(listedVideos.sort(), watchUrls.sort(), 'Each built watch page must have exactly one video sitemap entry');
+  assert.deepEqual(WATCH_VIDEOS.map(video => ORIGIN + video.watchPath).sort(), watchUrls,
+    'The recording definitions must match the built watch pages');
   for (const route of ARTICLE_ROUTES) {
     const document = page(target(route));
     assert(indexed.has(ORIGIN + route), `Tutorial missing from sitemap: ${route}`);
@@ -158,16 +160,15 @@ function verify(build, release = false) {
     assert.deepEqual(example(selector).map((_, node) => example(node).text()).get(),
       walked(selector).map((_, node) => walked(node).text()).get(), `Trail table example differs at ${selector}`);
   }
-  const captures = JSON.parse(fs.readFileSync(path.join(SITE, 'scripts/tutorial-media-manifest.json'), 'utf8'));
   const publications = validatePublications(JSON.parse(fs.readFileSync(path.join(build, PUBLICATIONS_PATH), 'utf8'))).videos;
   const videos = ARTICLE_ROUTES.flatMap(route => {
     const document = page(target(route));
     const schemas = document('script[type="application/ld+json"]').toArray()
       .map(element => JSON.parse(document(element).text())).filter(schema => schema['@type'] === 'VideoObject');
     assert.equal(schemas.length, document('article video').length, `Video metadata missing: ${route}`);
-    return schemas.map(schema => ({schema, document}));
+    return schemas.map(schema => ({schema, document, route}));
   });
-  assert.equal(videos.length, captures.recordings.length, 'Every recorded video must have a player and metadata');
+  assert.equal(videos.length, WATCH_VIDEOS.length, 'Every recorded video must have a player and metadata');
   assert.equal(new Set(videos.map(({schema}) => schema.contentUrl)).size, videos.length, 'Video sources must be distinct');
   assert.equal(new Set(videos.map(({schema}) => schema.name)).size, videos.length, 'Video names must be distinct');
   const captionTextBySource = new Map();
@@ -181,28 +182,22 @@ function verify(build, release = false) {
     const duration = videoDuration(target(source));
     const durationMatch = /^PT(\d+(?:\.\d+)?)S$/.exec(schema.duration);
     assert(durationMatch && Math.abs(Number(durationMatch[1]) - duration) < 0.02, `Incorrect duration: ${source}`);
-    const captured = captures.recordings.find(record => '/' + record.file.replace(/^static\//, '') === source);
-    assert(captured && Math.abs(captured.duration_seconds - duration) < 0.02, `Capture duration mismatch: ${source}`);
-    if (captured.duration_limit_seconds !== undefined) {
-      assert(Number.isFinite(captured.duration_limit_seconds) && captured.duration_limit_seconds > 0, `Invalid duration limit: ${source}`);
-      assert(duration < captured.duration_limit_seconds, `Video exceeds its duration limit: ${source}`);
+    const definition = WATCH_VIDEOS.find(video => video.source === source);
+    assert(definition, `Missing recording definition: ${source}`);
+    if (definition.durationLimitSeconds !== undefined) {
+      assert(Number.isFinite(definition.durationLimitSeconds) && definition.durationLimitSeconds > 0, `Invalid duration limit: ${source}`);
+      assert(duration < definition.durationLimitSeconds, `Video exceeds its duration limit: ${source}`);
     }
     assert.equal(schema.uploadDate, publications[source], `Publication date mismatch: ${source}`);
     if (release) assert(schema.uploadDate, `Release video has no first-publication date: ${source}`);
-    const captions = fs.readFileSync(target(schema.caption.contentUrl), 'utf8').replace(/\r\n/g, '\n');
-    assert(captions.startsWith('WEBVTT'), `Invalid caption format: ${source}`);
-    const cues = [...captions.matchAll(/(\d{2}:\d{2}:\d{2}\.\d{3}) --> (\d{2}:\d{2}:\d{2}\.\d{3})\n([^\n]+)/g)];
-    assert(cues.length, `Missing video captions: ${source}`);
-    captionTextBySource.set(source, cues.map(cue => cue[3]));
-    const seconds = stamp => {
-      const [hours, minutes, value] = stamp.split(':').map(Number);
-      return hours * 3600 + minutes * 60 + value;
-    };
+    const captions = fs.readFileSync(target(schema.caption.contentUrl), 'utf8');
+    const cues = readCaptionCues(captions, schema.caption.contentUrl);
+    captionTextBySource.set(source, cues.map(cue => cue.text));
     let previousEnd = 0;
-    for (const [, start, end] of cues) {
-      assert(previousEnd <= seconds(start) && seconds(start) < seconds(end) && seconds(end) <= duration + 0.02,
+    for (const {start, end} of cues) {
+      assert(previousEnd <= start && start < end && end <= duration + 0.02,
         `Invalid caption timing: ${source} (${start} --> ${end})`);
-      previousEnd = seconds(end);
+      previousEnd = end;
     }
   }
 
@@ -227,7 +222,17 @@ function verify(build, release = false) {
     const schemas = document('script[type="application/ld+json"]').toArray()
       .map(el => JSON.parse(document(el).text())).filter(schema => schema['@type'] === 'VideoObject');
     assert.equal(schemas.length, 1, `Expected one watch-page VideoObject: ${route}`);
-    const original = videos.find(({schema}) => new URL(schema.contentUrl).pathname === video.source);
+    const sitemapVideo = sitemap(indexed.get(ORIGIN + route)).children(videoTag);
+    for (const [field, value] of Object.entries({
+      title: schemas[0].name, description: schemas[0].description,
+      thumbnail_loc: schemas[0].thumbnailUrl[0], content_loc: schemas[0].contentUrl,
+    })) {
+      const tag = sitemapVideo.children('video\\:' + field);
+      assert.equal(tag.length, 1, `Expected one video:${field} in the sitemap for ${route}`);
+      assert.equal(tag.text(), value, `Sitemap video:${field} differs from the watch page at ${route}`);
+    }
+    const original = videos.find(({schema, route: guide}) =>
+      new URL(schema.contentUrl).pathname === video.source && guide === new URL(video.guidePath, ORIGIN).pathname);
     assert(original, `Watch page has no corresponding tutorial recording: ${route}`);
     assert.deepEqual(schemas[0], original.schema, `Watch-page metadata differs from its tutorial: ${route}`);
     assert.equal(player.attr('poster'), new URL(schemas[0].thumbnailUrl[0]).pathname, `Watch-page poster mismatch: ${route}`);

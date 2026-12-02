@@ -36,14 +36,16 @@ async function fixture(t, publishedFiles = {}) {
   }
   git(siteDir, 'init', '-b', 'main');
   git(siteDir, 'remote', 'add', 'origin', remote);
-  await fs.mkdir(path.join(siteDir, 'scripts'));
-  await fs.writeFile(path.join(siteDir, 'scripts/tutorial-media-manifest.json'), JSON.stringify({
-    recordings: [pro, community].map(source => ({file: 'static' + source})),
-  }));
+  await fs.mkdir(path.join(siteDir, 'src/data'), {recursive: true});
   for (const source of [pro, community]) {
     const file = path.join(siteDir, 'static', source);
     await fs.mkdir(path.dirname(file), {recursive: true});
     await fs.writeFile(file, 'Fixture: existence only; real media timing is verified after build.');
+    const slug = path.basename(file, '.mp4');
+    const video = {source, watchPath: '/videos/' + slug, captions: source.replace(/\.mp4$/, '.vtt')};
+    await fs.writeFile(path.join(siteDir, 'static', video.captions),
+      'WEBVTT\r\n\r\nNOTE editor note\r\n\r\nstep-one\r\n00:00.000 --> 00:02.000 align:start\r\n1. Open the\r\nproject.\r\n');
+    await fs.writeFile(path.join(siteDir, 'src/data', slug + '-video.json'), JSON.stringify(video));
   }
   return {siteDir, remote, output: path.join(root, 'previous.json'), outDir: path.join(root, 'build')};
 }
@@ -51,16 +53,43 @@ async function fixture(t, publishedFiles = {}) {
 test('first deployment assigns publication dates and saves the same dates used by the page', async t => {
   const f = await fixture(t);
   assert.deepEqual(await restorePublications(f.siteDir, f.output), {version: 1, videos: {}});
-  const plugin = tutorialMedia({siteDir: f.siteDir}, {publish: true, publicationsFile: f.output});
+  const plugin = tutorialMedia({siteDir: f.siteDir, baseUrl: '/help/'}, {publish: true, publicationsFile: f.output});
   const before = Date.now();
   const content = await plugin.loadContent();
   for (const source of [pro, community]) {
-    assert(Date.parse(content.videos[source]) >= before);
-    assert(Date.parse(content.videos[source]) <= Date.now());
+    assert(Date.parse(content.publications.videos[source]) >= before);
+    assert(Date.parse(content.publications.videos[source]) <= Date.now());
   }
-  plugin.contentLoaded({content, actions: {setGlobalData(data) {assert.deepEqual(data.uploadDates, content.videos);}}});
+  const data = new Map();
+  const routes = [];
+  await plugin.contentLoaded({content, actions: {
+    setGlobalData(global) {assert.deepEqual(global.uploadDates, content.publications.videos);},
+    createData(file, json) {data.set(file, JSON.parse(json)); return file;},
+    addRoute(route) {routes.push(route);},
+  }});
+  assert.deepEqual(routes.map(route => route.path).sort(),
+    [pro, community].map(source => '/help/videos/' + path.basename(source, '.mp4')).sort());
+  for (const route of routes) {
+    const video = data.get(route.modules.video);
+    assert.equal(route.path, '/help' + video.watchPath);
+    assert.deepEqual(video.instructions, ['Open the project.']);
+  }
   await plugin.postBuild({content, outDir: f.outDir});
-  assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.outDir, PUBLICATIONS_PATH), 'utf8')), content);
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.outDir, PUBLICATIONS_PATH), 'utf8')), content.publications);
+});
+
+test('a new topic is picked up on reload and conflicting watch URLs fail before rendering', async t => {
+  const f = await fixture(t);
+  const plugin = tutorialMedia({siteDir: f.siteDir, baseUrl: '/'}, {});
+  const existing = (await plugin.loadContent()).videos;
+  const source = '/tutorials/media/new.mp4';
+  const video = {source, watchPath: '/videos/new', captions: existing[0].captions};
+  const file = path.join(f.siteDir, 'src/data/example-videos.json');
+  await fs.writeFile(path.join(f.siteDir, 'static', source), 'new fixture');
+  await fs.writeFile(file, JSON.stringify({example: video}));
+  assert.equal((await plugin.loadContent()).videos.length, existing.length + 1);
+  await fs.writeFile(file, JSON.stringify({example: {...video, watchPath: existing[0].watchPath}}));
+  await assert.rejects(plugin.loadContent(), /duplicate watch page/);
 });
 
 test('later deployments preserve original dates and date only newly introduced videos', async t => {
@@ -99,7 +128,8 @@ test('malformed deployment history and unexpected paths are rejected', () => {
 
 test('preview builds do not fabricate dates; publishing requires restored history', async t => {
   const f = await fixture(t);
-  assert.deepEqual(await tutorialMedia({siteDir: f.siteDir}, {publish: false}).loadContent(), {version: 1, videos: {}});
+  const preview = await tutorialMedia({siteDir: f.siteDir}, {publish: false}).loadContent();
+  assert.deepEqual(preview.publications, {version: 1, videos: {}});
   await assert.rejects(tutorialMedia({siteDir: f.siteDir}, {publish: true}).loadContent(), /PHCODE_VIDEO_PUBLICATIONS_FILE/);
 });
 

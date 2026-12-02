@@ -357,63 +357,35 @@ these studies establishes an optimal duration for a sub-30-second silent clip:
 | [Garrett (2021), *British Journal of Educational Technology*](https://doi.org/10.1111/bjet.13000) | Imposed segmentation did not improve transfer or reduce cognitive load in the tested Excel tutorial; viewers used pause and rewind. | Preserve viewer control and purposeful short holds; avoid automatic long pauses at every step. |
 | [Guo, Kim & Rubin (2014), ACM Learning at Scale](https://doi.org/10.1145/2556325.2566239) | This observational study of 6.9 million MOOC viewing sessions measured engagement proxies, not mastery; tutorial and lecture viewing differed. | Do not treat watch time, speed, or a specific clip length as proof that readers can perform the task. |
 
-## Files to use as the reference
-
-The image and layout tutorials share the same player and watch-page layout as the
-PNG-to-PDF blog guides:
-
-| File | Responsibility |
-| --- | --- |
-| [TutorialVideo.js](src/components/Video/TutorialVideo.js) | Shared playback behavior and `VideoObject` generated from the actual media URLs. |
-| [RecordedVideo.js](src/components/Video/RecordedVideo.js) | Shared recording player and small **Open video →** action for any guide. |
-| [image-tutorial-videos.json](src/data/image-tutorial-videos.json) | Shared recording details, metadata, watch and guide paths, and on-screen instructions for both image editions. |
-| [layout-tutorial-videos.json](src/data/layout-tutorial-videos.json) | Shared recording details for the image-next-to-text tutorial's Pro walkthrough. |
-| [png-pdf-videos.json](src/data/png-pdf-videos.json) | Recording details for the conversion and page-settings blog walkthroughs. |
-| [ImageTutorialVideo.js](src/components/Video/ImageTutorialVideo.js) and [PngPdfVideo.js](src/components/Video/PngPdfVideo.js) | Thin article components that choose a recording; `showWatchLink` adds **Open video →**. |
-| [VideoWatchPage.js](src/components/Video/VideoWatchPage.js) and [its styles](src/components/Video/VideoWatchPage.module.css) | Shared watch-page layout, metadata, return link, transcript, and responsive presentation. |
-| [Pro route](src/pages/videos/add-image-phoenix-pro.js) and [Community route](src/pages/videos/add-image-phoenix-community.js) | Separate `/videos/...` pages, one recording per page. |
-| [Pro layout route](src/pages/videos/image-next-to-text-phoenix-pro.js) | The same watch-page pattern linked to the image-next-to-text tutorial. |
-| [PNG conversion route](src/pages/videos/convert-png-to-pdf.js) and [page-settings route](src/pages/videos/png-to-pdf-page-settings.js) | The same watch-page pattern linked to blog guides. |
-| [tutorial-media-manifest.json](scripts/tutorial-media-manifest.json) | Capture provenance, project, measured duration, and any requested duration limit. |
-| [verify-tutorials.cjs](scripts/verify-tutorials.cjs) | Checks the built tutorial pages, media, watch pages, and publication metadata. |
-
-Keep each topic's recordings in its own data file. Reuse `RecordedVideo` and
-`VideoWatchPage` with that data and add verification coverage. The `Image...`
-wrappers remain specific to the image tutorial; do not put unrelated recordings
-into its registry.
-
 ## Adding a recording and watch page
 
-1. Record the correct practice project, active file, and product edition. Show
-   the controls a new user should click, with short on-screen instructions and
-   highlights. Keep menus and properties fully visible. State any setup already
-   completed or system file-picker steps that are outside the recording. Keep
-   clips focused and honor the requested duration limit; the existing search
-   walkthroughs must remain under 30 seconds.
-2. Save the MP4, representative poster image, and timed English `.vtt` captions
-   under `static/tutorials/media/`. Use stable filenames. Export the MP4 with
-   fast-start metadata and register it in `scripts/tutorial-media-manifest.json`
-   with its actual duration and capture details. Record verification only after
-   performing it.
-3. Share one recording definition between its inline player and watch page.
-   Include the source, poster, captions, accessible label, descriptive name and
-   description, exact ISO 8601 duration (for example, `PT24S`), and actual recording
-   date in `dateCreated`. With the current verifier, write duration as `PT…S`.
-   Match the watch page's on-screen instructions to the caption cues; do not
-   invent spoken narration for a silent recording.
-4. Add the `/videos/...` route using the existing Docusaurus layout. Give it a
-   unique page title and description, a representative social image, one player,
-   and one matching `VideoObject`. Reuse `TutorialVideo` rather than adding a
-   second hand-written schema. The article and watch page must describe the same
-   recording, poster, captions, duration, and publication date.
-5. Add **Open video →** below the inline player and a return link to the matching
-   guide or edition. Confirm that the watch page has its own canonical URL and
-   appears in the generated sitemap, with no indexing or crawl block.
-6. Extend `scripts/verify-tutorials.cjs` for the new article and watch route. Its
-   `GUIDES`, `BLOGS`, and `WATCH_VIDEOS` lists are explicit; it does not
-   automatically discover every new video page. Keep verification code in
-   JavaScript and preserve the checks for shared metadata, links, captions,
-   publication dates, and a single visible watch-page player.
+1. **Save the media.** Put the fast-start MP4, a representative poster, and
+   timed English WebVTT captions in `static/tutorials/media/`. Keep published
+   filenames stable. Write each on-screen instruction as one plain-text caption
+   cue. The watch page uses those same cues for its expandable transcript.
+2. **Describe the recording once.** Copy the [single-video example](src/data/css-anchor-tooltip-video.json)
+   to `src/data/<topic>-video.json`, or add an entry to a [topic with several recordings](src/data/find-replace-videos.json).
+   Use `watchPath` for the public `/videos/...` URL and `guidePath` for the
+   article, including its edition or section if relevant. Fill in the media
+   paths, dimensions, title, accessible label and description. In `context`,
+   mention any setup the viewer should already have completed. Use the actual
+   recording date and measured duration (for example, `PT25.1S`). Set
+   `durationLimitSeconds` when the recording has a requested time limit.
+3. **Place the player beside the step it shows.** Import the definition and
+   use `RecordedVideo` in the guide or blog post. This example adds the tooltip
+   recording and its **Open video** link.
+
+```mdx
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import video from '@site/src/data/css-anchor-tooltip-video.json';
+
+<RecordedVideo video={video} showWatchLink />
+```
+
+The next build generates the watch page, structured data, and video entry in
+`/sitemap.xml`. The [release checks](README.md#tutorial-release-checks) discover
+the guide and check the player, captions, links, duration, and sitemap against
+the recording. Deployment supplies its first publication date.
 
 ## Preserve publication dates
 
@@ -441,6 +413,9 @@ is respected, and the return link selects the correct edition. Also navigate
 from the article to the watch page to catch stale metadata after client navigation.
 
 After deployment, check the live watch URL, MP4, poster, captions, and sitemap.
+Future recordings appear in the same submitted `/sitemap.xml`. Google periodically
+reads it again. Check its last read date and discovered videos in the
+[Search Console Sitemaps report](https://support.google.com/webmasters/answer/7451001?hl=en).
 Use Search Console URL Inspection on the **watch page**: page indexing comes
 before video indexing, and neither valid metadata nor a successful build
 guarantees inclusion. The article's supplementary-video warning can remain;

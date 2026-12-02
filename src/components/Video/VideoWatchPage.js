@@ -6,7 +6,7 @@ import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import RecordedVideo from './RecordedVideo';
 import styles from './VideoWatchPage.module.css';
 
-export default function VideoWatchPage({video, guideLinkText = 'Read the full guide'}) {
+export default function VideoWatchPage({video}) {
   const {withBaseUrl} = useBaseUrlUtils();
   const poster = withBaseUrl(video.poster, {absolute: true});
   const seconds = Math.round(Number(video.metadata.duration.slice(2, -1)));
@@ -25,11 +25,11 @@ export default function VideoWatchPage({video, guideLinkText = 'Read the full gu
         <RecordedVideo video={video} className={styles.player} />
         <div className={`${styles.description} ${styles.links}`}>
           <p>{video.context}</p>
-          <p><Link to={video.guidePath}>{guideLinkText}</Link></p>
+          <p><Link to={video.guidePath}>{video.guideLinkText || 'Read the full guide'}</Link></p>
           <details className={styles.transcript}>
             <summary>Read the video’s on-screen instructions</summary>
             <ol>
-              {video.instructions.map(instruction => <li key={instruction}>{instruction}</li>)}
+              {video.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}
             </ol>
           </details>
         </div>

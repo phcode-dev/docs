@@ -16,15 +16,6 @@
     },
     "width": 1360,
     "height": 964,
-    "instructions": [
-      "Select the container around the photo and text.",
-      "Open Layout. Change Block to Flex.",
-      "Keep Row. Choose the middle-left placement dot.",
-      "Choose Wrap so the items can stack on a phone.",
-      "Set Gap to 24 px, then press Enter.",
-      "Close the panel. Click Save File to save index.html.",
-      "Turn off Edit Mode to check the finished row.",
-      "Choose iPhone 14 to check the narrow layout."
-    ]
+    "durationLimitSeconds": 30
   }
 }

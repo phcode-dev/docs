@@ -16,15 +16,7 @@
       "duration": "PT23.3S",
       "dateCreated": "2026-11-28"
     },
-    "instructions": [
-      "Choose Add/Reinstall components.",
-      "Click Next to keep this installation.",
-      "Keep the app folder and click Next.",
-      "Keep the Start Menu folder and click Install.",
-      "Wait while Setup replaces the app files.",
-      "At Installation Complete, click Next.",
-      "Leave Run Phoenix Code checked and click Finish."
-    ]
+    "guideLinkText": "Follow the Windows repair steps"
   },
   "mac": {
     "watchPath": "/videos/repair-phoenix-code-mac",
@@ -43,14 +35,8 @@
       "duration": "PT19.583S",
       "dateCreated": "2026-11-28T19:34:38.102Z"
     },
-    "instructions": [
-      "Drag Phoenix Code onto the Applications folder.",
-      "When Finder asks, click Replace.",
-      "Wait for Finder to finish copying.",
-      "In Finder, choose Go → Applications.",
-      "Double-click Phoenix Code in Applications.",
-      "The repaired app opens."
-    ]
+    "guideLinkText": "Follow the Mac repair steps",
+    "durationLimitSeconds": 30
   },
   "linux": {
     "watchPath": "/videos/repair-phoenix-code-linux",
@@ -69,14 +55,7 @@
       "duration": "PT19.666S",
       "dateCreated": "2026-11-29T05:51:35.508Z"
     },
-    "instructions": [
-      "Search for Terminal and click its icon.",
-      "Paste the repair command and press Enter.",
-      "Look for “Reinstalling Phoenix Code…”",
-      "Wait for “Installation completed successfully.”",
-      "Search for Phoenix Code and open it.",
-      "Click a saved file in the project sidebar.",
-      "Check that your saved work opens."
-    ]
+    "guideLinkText": "Follow the Linux repair steps",
+    "durationLimitSeconds": 30
   }
 }

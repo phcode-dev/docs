@@ -7,7 +7,8 @@ toc_max_heading_level: 2
 ---
 
 import TutorialIcon from '@site/src/components/TutorialIcon';
-import TutorialVideo from '@site/src/components/Video/TutorialVideo';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import videos from '@site/src/data/find-replace-videos.json';
 
 Use **Find → Replace in Files** to change the same text on several pages, such as your website's name. Review the matching lines before applying your changes.
 
@@ -35,18 +36,7 @@ The example uses a project named `first-website`. Your project can have a differ
 
 The video starts with the project already open.
 
-<TutorialVideo
-  metadata={{
-    name: 'Find and replace text across files in Phoenix Code',
-    description: 'Click the magnifying glass to find a website name across the first-website project, switch to Replace in Files, review the matches, and save the changes. Click the magnifying glass again to check the old name in this 28-second walkthrough.',
-    duration: 'PT28S',
-    dateCreated: '2026-11-10',
-  }}
-  poster="/tutorials/media/replace-in-files-poster.png" width="1120" height="800" style={{width: '100%', height: 'auto'}} aria-label="28-second walkthrough: use the magnifying glass to find text, then replace and save it across files">
-  <source src="/tutorials/media/replace-in-files.mp4" type="video/mp4" />
-  <track kind="captions" src="/tutorials/media/replace-in-files.vtt" srcLang="en" label="English" />
-  <a href="/tutorials/media/replace-in-files.mp4">Watch the project replacement walkthrough</a>.
-</TutorialVideo>
+<RecordedVideo video={videos.replaceInFiles} showWatchLink />
 
 ## 2. Enter the old and new text
 

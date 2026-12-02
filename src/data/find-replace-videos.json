@@ -1,0 +1,62 @@
+{
+  "findInFiles": {
+    "watchPath": "/videos/find-in-files",
+    "guidePath": "/docs/Features/find-in-files",
+    "title": "Find text across project files in Phoenix Code",
+    "context": "The first-website practice project is already open. Search for “Trail Notes” and open a matching line in about.html. You can follow the same steps in Phoenix Pro and Community (free).",
+    "source": "/tutorials/media/find-in-files.mp4",
+    "poster": "/tutorials/media/find-in-files-poster.png",
+    "captions": "/tutorials/media/find-in-files.vtt",
+    "width": 1120,
+    "height": 800,
+    "label": "Find text with the magnifying glass, preview a match, and open its file",
+    "metadata": {
+      "name": "Find text across project files in Phoenix Code",
+      "description": "Click the magnifying glass, search for Trail Notes in the first-website project, preview a matching line, and double-click it to open about.html at line 21 in this 24-second walkthrough.",
+      "duration": "PT24S",
+      "dateCreated": "2026-11-11"
+    },
+    "guideLinkText": "Follow the Find in Files guide",
+    "durationLimitSeconds": 30
+  },
+  "replaceInFile": {
+    "watchPath": "/videos/find-and-replace-in-one-file",
+    "guidePath": "/docs/tutorials/find-and-replace",
+    "title": "Find and replace text in one file in Phoenix Code",
+    "context": "Start with the first-website practice project open. In index.html, change the heading “A little time outside.” to “My weekend walks.” The steps work in Phoenix Pro and Community (free).",
+    "source": "/tutorials/media/find-replace-one-file.mp4",
+    "poster": "/tutorials/media/find-replace-one-file-poster.png",
+    "captions": "/tutorials/media/find-replace-one-file.vtt",
+    "width": 1120,
+    "height": 800,
+    "label": "Find and replace a heading in one file",
+    "metadata": {
+      "name": "Find and replace text in one file in Phoenix Code",
+      "description": "Open index.html in the first-website project, use Find > Replace to change a heading, review the highlighted match, and save the file. A 26-second walkthrough using features available in Community and Pro.",
+      "duration": "PT26S",
+      "dateCreated": "2026-11-10"
+    },
+    "guideLinkText": "Try replacing a heading in the practice file",
+    "durationLimitSeconds": 30
+  },
+  "replaceInFiles": {
+    "watchPath": "/videos/replace-in-files",
+    "guidePath": "/docs/tutorials/replace-in-files",
+    "title": "Find and replace text across files in Phoenix Code",
+    "context": "The first-website practice project is already open. Change “Trail Notes” to “Weekend Notes” across three HTML files, then search for the old name to check your work. The steps work in Phoenix Pro and Community (free).",
+    "source": "/tutorials/media/replace-in-files.mp4",
+    "poster": "/tutorials/media/replace-in-files-poster.png",
+    "captions": "/tutorials/media/replace-in-files.vtt",
+    "width": 1120,
+    "height": 800,
+    "label": "Find a name with the magnifying glass, review the replacements, and save across files",
+    "metadata": {
+      "name": "Find and replace text across files in Phoenix Code",
+      "description": "Click the magnifying glass to find a website name across the first-website project, switch to Replace in Files, review the matches, and save the changes. Click the magnifying glass again to check the old name in this 28-second walkthrough.",
+      "duration": "PT28S",
+      "dateCreated": "2026-11-10"
+    },
+    "guideLinkText": "Try replacing the name in the practice project",
+    "durationLimitSeconds": 30
+  }
+}

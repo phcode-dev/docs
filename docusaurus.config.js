@@ -8,6 +8,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import searchTabHeadings from "./plugins/search-tabs/rehype.js";
+import {readWatchVideos} from "./plugins/tutorial-media/watch-videos.js";
 import { appLinks } from "./app-links.js";
 
 /** @type {import('@docusaurus/types').Config} */
@@ -100,7 +101,19 @@ const config = {
 					filename: "sitemap.xml",
 					createSitemapItems: async ({defaultCreateSitemapItems, ...rest}) => {
 						const items = await defaultCreateSitemapItems(rest);
+						const siteBase = new URL(rest.siteConfig.baseUrl, rest.siteConfig.url);
+						const absoluteUrl = sitePath => new URL(sitePath.replace(/^\//, ''), siteBase).href;
+						const videosByUrl = new Map(readWatchVideos(__dirname).map(video => [absoluteUrl(video.watchPath), video]));
 						return items.map((item) => {
+							const video = videosByUrl.get(item.url);
+							if (video) {
+								return {...item, video: [{
+									title: video.metadata.name,
+									description: video.metadata.description,
+									thumbnail_loc: absoluteUrl(video.poster),
+									content_loc: absoluteUrl(video.source),
+								}]};
+							}
 							if (item.url === 'https://docs.phcode.dev/') {
 								return {...item, priority: 1.0, changefreq: 'weekly'};
 							}

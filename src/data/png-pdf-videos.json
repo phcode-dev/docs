@@ -16,16 +16,8 @@
     },
     "width": 1000,
     "height": 860,
-    "instructions": [
-      "Load two sample PNGs.",
-      "Drag the parrot above the coast.",
-      "Choose A4; keep Automatic orientation.",
-      "Add 10 mm margins.",
-      "Create the PDF.",
-      "Download the finished file.",
-      "Downloaded PDF in Chrome: page 1 of 2.",
-      "Scroll down to see page 2."
-    ]
+    "guideLinkText": "Read the PNG-to-PDF conversion guide",
+    "durationLimitSeconds": 30
   },
   "settings": {
     "watchPath": "/videos/png-to-pdf-page-settings",
@@ -44,13 +36,7 @@
     },
     "width": 1000,
     "height": 640,
-    "instructions": [
-      "Choose A4; keep Automatic orientation.",
-      "Add 10 mm margins.",
-      "Keep transparent image areas.",
-      "Create the PDF.",
-      "Download the finished file.",
-      "Downloaded PDF in Chrome: A4 landscape."
-    ]
+    "guideLinkText": "Read the PNG-to-PDF quality guide",
+    "durationLimitSeconds": 30
   }
 }

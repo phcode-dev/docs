@@ -7,7 +7,8 @@ toc_max_heading_level: 2
 ---
 
 import TutorialIcon from '@site/src/components/TutorialIcon';
-import TutorialVideo from '@site/src/components/Video/TutorialVideo';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import videos from '@site/src/data/find-replace-videos.json';
 
 Use **Find → Replace** to change a heading or correct a word in the file you have open. Enter the old text and the words you want to use in its place.
 
@@ -33,18 +34,7 @@ This example uses `index.html` in the `first-website` project. You can follow th
 
 The video starts with the project already open.
 
-<TutorialVideo
-  metadata={{
-    name: 'Find and replace text in one file in Phoenix Code',
-    description: 'Open index.html in the first-website project, use Find > Replace to change a heading, review the highlighted match, and save the file. A 26-second walkthrough using features available in Community and Pro.',
-    duration: 'PT26S',
-    dateCreated: '2026-11-10',
-  }}
-  poster="/tutorials/media/find-replace-one-file-poster.png" width="1120" height="800" style={{width: '100%', height: 'auto'}} aria-label="26-second walkthrough: find and replace a heading in one file">
-  <source src="/tutorials/media/find-replace-one-file.mp4" type="video/mp4" />
-  <track kind="captions" src="/tutorials/media/find-replace-one-file.vtt" srcLang="en" label="English" />
-  <a href="/tutorials/media/find-replace-one-file.mp4">Watch the single-file replacement walkthrough</a>.
-</TutorialVideo>
+<RecordedVideo video={videos.replaceInFile} showWatchLink />
 
 ## 2. Enter the old and new text
 

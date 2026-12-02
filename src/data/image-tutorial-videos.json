@@ -14,19 +14,7 @@
       "duration": "PT38.28S",
       "dateCreated": "2026-11-10"
     },
-    "instructions": [
-      "Phoenix Pro: open first-website in Design Mode for a larger preview.",
-      "Click the grey pen to turn on Edit Mode. An orange pen means editing is on.",
-      "Click the hills. The Image Gallery opens at the bottom.",
-      "Click Select from device, then choose photo.jpg in your file picker.",
-      "If asked where to save the picture, enter images and click OK.",
-      "Click the photo, close the Image Gallery, then click img to open its properties.",
-      "Scroll inside Element Properties to show all the Attributes.",
-      "Replace the alt text with a short description. Press Enter to apply it.",
-      "Click Save File in the narrow toolbar on the left. Stay in Design Mode.",
-      "Click the orange pen to turn editing off and check the finished page.",
-      "Your photo and description are saved. The image is inside your project."
-    ]
+    "guideLinkText": "Read the full tutorial and get the practice website"
   },
   "community": {
     "watchPath": "/videos/add-image-phoenix-community",
@@ -45,13 +33,7 @@
       "duration": "PT28S",
       "dateCreated": "2026-11-19"
     },
-    "instructions": [
-      "Community: choose Highlight Mode beside the pen.",
-      "Click the picture to find its existing image tag.",
-      "Change only the src path to images/photo.jpg.",
-      "Update the alt description. Keep the other attributes.",
-      "Save with Ctrl+S on Windows/Linux or Cmd+S on Mac.",
-      "Check your photo. Width and height are unchanged."
-    ]
+    "guideLinkText": "Read the full tutorial and get the practice website",
+    "durationLimitSeconds": 30
   }
 }

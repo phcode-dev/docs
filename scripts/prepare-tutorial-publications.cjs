@@ -2,6 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {spawnSync} = require('node:child_process');
 const {PUBLICATIONS_PATH, validatePublications} = require('../plugins/tutorial-media/publications');
+const {readWatchVideos} = require('../plugins/tutorial-media/watch-videos');
 
 function git(cwd, args, allowed = [0]) {
   const result = spawnSync('git', args, {cwd, encoding: 'utf8'});
@@ -12,7 +13,7 @@ function git(cwd, args, allowed = [0]) {
 }
 
 async function restorePublications(siteDir, outputFile) {
-  const manifest = JSON.parse(await fs.readFile(path.join(siteDir, 'scripts/tutorial-media-manifest.json'), 'utf8'));
+  const videos = readWatchVideos(siteDir);
   let previous = {version: 1, videos: {}};
   const branch = git(siteDir, ['ls-remote', '--exit-code', '--heads', 'origin', 'refs/heads/gh-pages'], [0, 2]);
   if (branch.status === 0) {
@@ -23,8 +24,7 @@ async function restorePublications(siteDir, outputFile) {
     }
     // If a video is already public, missing history needs repair. Never silently
     // replace its first-publication date with today's date.
-    for (const recording of manifest.recordings) {
-      const source = recording.file.slice('static'.length);
+    for (const {source} of videos) {
       const deployedPath = source.slice(1);
       const deployed = git(siteDir, ['ls-tree', '--name-only', 'FETCH_HEAD', '--', deployedPath]).stdout.trim();
       if (deployed && !previous.videos[source]) {
