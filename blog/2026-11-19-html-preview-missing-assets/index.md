@@ -34,11 +34,11 @@ are in both Phoenix Pro and the free Community edition.
 
 | What you see | First check | Next step |
 |---|---|---|
-| Hosted CSS is not loading | Is external access enabled? | For trusted content, turn on **Allow external resources**. Then [try the hosted example](#distinguish-hosted-addresses-from-relative-paths). |
-| A local `styles.css` file is not loading | Did you open only the HTML file? | [Open the full project folder](#open-the-complete-project-in-phoenix-code) in Phoenix Code. |
-| An image is not showing | Is its address a hosted URL or a local path? | [Check the path and filename](#keep-local-files-in-the-expected-folders). |
-| A hosted file still does not load | What URL did the browser request? | [Check the failed request](#check-a-failed-resource). |
-| A button does nothing | Is JavaScript allowed? | [Test a small inline script](#check-a-small-javascript-interaction) before you debug a bigger one. |
+| [Hosted CSS is not loading](#distinguish-hosted-addresses-from-relative-paths) | Is external access enabled? | For trusted content, turn on **Allow external resources**. Then [try the hosted example](#distinguish-hosted-addresses-from-relative-paths). |
+| [A local `styles.css` file is not loading](#open-the-complete-project-in-phoenix-code) | Did you open only the HTML file? | [Open the full project folder](#open-the-complete-project-in-phoenix-code) in Phoenix Code. |
+| [An image is not showing](#keep-local-files-in-the-expected-folders) | Is its address a hosted URL or a local path? | [Check the path and filename](#keep-local-files-in-the-expected-folders). |
+| [A hosted file still does not load](#check-a-failed-resource) | What URL did the browser request? | [Check the failed request](#check-a-failed-resource). |
+| [A button does nothing](#check-a-small-javascript-interaction) | Is JavaScript allowed? | [Test a small inline script](#check-a-small-javascript-interaction) before you debug a bigger one. |
 
 If the stylesheet loads but the page still looks wrong, check whether the CSS
 rule targets the right element or another rule overrides it. For a heading that

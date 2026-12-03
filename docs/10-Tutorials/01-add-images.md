@@ -12,10 +12,10 @@ import TabItem from '@theme/TabItem';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 import ImageTutorialVideo from '@site/src/components/Video/ImageTutorialVideo';
 
-You can add your own photo to an HTML page in either edition of **Phoenix Code**:
+You can add your own photo to an HTML page in either edition of **Phoenix Code**.
 
-- **Phoenix Pro:** select the picture in Live Preview, open **Image Gallery**, and choose **Select from device**. Phoenix Code copies the photo into your project and updates the page.
-- **Community (free):** copy the photo into your project's `images` folder. Use **Highlight Mode** to find the picture's `<img>` tag, then replace its `src` filename and `alt` description.
+- In **[Phoenix Pro](/docs/tutorials/add-images?edition=pro#turn-on-visual-editing)**, select the picture in Live Preview, open **Image Gallery**, and choose **Select from device**. Phoenix Code copies the photo into your project and updates the page.
+- In **[Community (free)](/docs/tutorials/add-images?edition=community#copy-your-picture)**, copy the photo into your project's `images` folder. Use **Highlight Mode** to find the picture's `<img>` tag, then replace its `src` filename and `alt` description.
 
 In this guide, you'll open a small practice website and replace its landscape illustration with your picture.
 
