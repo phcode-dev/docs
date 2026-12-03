@@ -54,13 +54,17 @@
       "project": "first-website",
       "workflow": "Design Mode throughout: pen enables Edit Mode, Select from device, choose images folder, close gallery, open Element Properties and scroll to show all Attributes, set alt description, Save File, pen disables editing to check result",
       "on_screen_instructions": true,
-      "system_file_picker_recorded": false,
-      "duration_seconds": 38.28,
+      "highlighted_controls": true,
+      "system_file_picker_recorded": true,
+      "presentation_updated_at": "2026-12-04",
+      "duration_seconds": 29.6,
+      "duration_limit_seconds": 30,
       "frame_size": [
-        1360,
-        980
+        960,
+        820
       ],
-      "caption_placement": "Above the screen recording, clear of player controls"
+      "caption_placement": "Instructions above the recording, with the active control framed above the playback bar.",
+      "presentation": "A single view of the original first-website recording fills the player. Short dissolves connect the close-ups between actions. Each view holds steady through the click, with a pointer and outline identifying the control. The file picker is a separate screen capture of Chrome on Linux selecting the published practice photo."
     },
     {
       "file": "static/tutorials/media/find-replace-one-file.mp4",
