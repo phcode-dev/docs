@@ -255,6 +255,7 @@ When you right-click a file in Working Files, a context menu appears with variou
 > These options provide quick access to common file operations directly from Working Files.
 
 ### Change the Working Files preference {#2-from-preferences}
+
 You can also toggle Working Files by updating the `showWorkingSet` property in the preferences file.
 ```json
 "showWorkingSet": true
