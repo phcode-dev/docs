@@ -1,34 +1,40 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.529
-Phoenix Pro: open first-website in Design Mode for a larger preview.
+00:00:00.000 --> 00:00:02.520
+In Design Mode, click the pen to edit.
 
-00:00:02.529 --> 00:00:04.977
-Click the grey pen to turn on Edit Mode. An orange pen means editing is on.
+00:00:02.520 --> 00:00:05.640
+Click the hills to open Image Gallery.
 
-00:00:04.977 --> 00:00:09.536
-Click the hills. The Image Gallery opens at the bottom.
+00:00:05.640 --> 00:00:07.720
+Click Select from device.
 
-00:00:09.536 --> 00:00:13.197
-Click Select from device, then choose photo.jpg in your file picker.
+00:00:07.720 --> 00:00:10.640
+Choose photo.jpg, then click Select.
 
-00:00:13.197 --> 00:00:18.812
-If asked where to save the picture, enter images and click OK.
+00:00:10.640 --> 00:00:13.480
+If asked, enter images and click OK.
 
-00:00:18.812 --> 00:00:21.861
-Click the photo, close the Image Gallery, then click img to open its properties.
+00:00:13.480 --> 00:00:15.640
+Click your new photo.
 
-00:00:21.861 --> 00:00:24.537
-Scroll inside Element Properties to show all the Attributes.
+00:00:15.640 --> 00:00:17.440
+Click × to close Image Gallery.
 
-00:00:24.537 --> 00:00:30.703
-Replace the alt text with a short description. Press Enter to apply it.
+00:00:17.440 --> 00:00:19.880
+Click img to open Element Properties.
 
-00:00:30.703 --> 00:00:32.933
-Click Save File in the narrow toolbar on the left. Stay in Design Mode.
+00:00:19.880 --> 00:00:21.680 line:26%
+Scroll down to Attributes.
 
-00:00:32.933 --> 00:00:36.230
-Click the orange pen to turn editing off and check the finished page.
+00:00:21.680 --> 00:00:23.840 line:26%
+For alt, type Sunlit forest path.
 
-00:00:36.230 --> 00:00:38.271
-Your photo and description are saved. The image is inside your project.
+00:00:23.840 --> 00:00:25.160 line:26%
+Press Enter to apply it.
+
+00:00:25.160 --> 00:00:27.120
+Click Save File in the left toolbar.
+
+00:00:27.120 --> 00:00:29.600
+Turn off the pen to check the photo.
