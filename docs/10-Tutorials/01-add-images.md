@@ -54,7 +54,7 @@ Choose your edition below. In **Phoenix Pro**, choose a replacement picture dire
 
 ### Watch the Pro steps
 
-This recording uses `first-website` in **Design Mode** from start to finish. Your computer's file picker opens outside the recorded browser view.
+Start with `first-website` open in **Design Mode**. The file picker shown is from Chrome on Linux.
 
 <ImageTutorialVideo edition="pro" showWatchLink />
 
@@ -73,7 +73,7 @@ This recording uses `first-website` in **Design Mode** from start to finish. You
 1. Click the green-hills picture in the preview.
 2. Find the Image Gallery at the bottom of the preview. If it is closed, click the <TutorialIcon name="gallery" label="Image Gallery" /> picture icon in the floating toolbar near the picture.
 3. Click **Select from device**.
-4. Choose your photo in the file picker and click **Open**.
+4. Choose your photo in the file picker. Click **Open** or **Select**, depending on the button your computer shows.
 
 [![Select from device beside the search box in the practice project's Image Gallery](/tutorials/media/pro-select-from-device.png)](/tutorials/media/pro-select-from-device.png)
 

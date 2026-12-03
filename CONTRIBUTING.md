@@ -334,8 +334,16 @@ limit is a ceiling, not time to fill with a stationary screen.
 - Remove setup, hesitation, and waiting that teaches nothing. Keep enough time
   to read the instruction and recognize the response; do not speed through a
   gesture or chain several unexplained changes to meet a duration target.
-- Use a tighter crop when a control would otherwise be unreadable, retaining
-  enough context to locate it. Avoid decorative zooms and constant cursor motion.
+- Hold the workspace at one position and scale through a click and its result.
+  Use a steady close-up for a small control. When the next control is far away,
+  a short dissolve between views lets readers settle on the new location before
+  the click.
+  [Massachusetts accessibility guidance on video transitions](https://accessibility.mass.gov/training/video/)
+- Pause the exported video on each click at phone width with the player controls
+  showing. Check that you can see the pointer, read the target, and recognize what
+  changed. Some browser recorders omit the system pointer or file picker. Add a
+  pointer cue at the actual target, or capture the picker with the practice file
+  when readers need to see that step.
 - Finish on the actual result. For a conversion, inspect and show the downloaded
   file, with an explicit label when cutting from the app to a result preview.
   Record the file in a real viewer and preserve its page layout. Identify the
