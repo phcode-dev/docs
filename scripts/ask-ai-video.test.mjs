@@ -2,26 +2,31 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {fileURLToPath} from 'node:url';
 import catalog from '../plugins/tutorial-media/watch-videos.js';
-import {findAnswerVideo, prefersTextOnly} from '../src/components/SearchPageAskAi/find-answer-video.mjs';
+import {findAnswerVideo} from '../src/components/SearchPageAskAi/find-answer-video.mjs';
 
 const origin = 'https://docs.phcode.dev';
 const videos = catalog.readWatchVideos(fileURLToPath(new URL('../', import.meta.url)));
+const byWatchPath = new Map(videos.map(video => [video.watchPath, video]));
 const match = (...urls) => findAnswerVideo(videos, urls.map(url => ({url})), origin)?.watchPath;
 
-test('every published watch URL selects its own recording in relative and absolute form', () => {
+test('every published video file selects its own player and written sources work as links', () => {
   for (const video of videos) {
-    assert.equal(match(video.watchPath), video.watchPath);
-    assert.equal(match(origin + video.watchPath, video.guidePath), video.watchPath);
+    assert.equal(match(video.source), video.watchPath);
+    assert.equal(match(origin + video.source, video.watchPath, video.guidePath), video.watchPath);
     assert.equal(match(origin + video.guidePath), undefined);
+    assert.equal(match(video.watchPath, video.guidePath), undefined);
+    assert.equal(match(video.source + '/', video.watchPath), undefined);
+    assert.equal(match(video.source + '#t=5'), undefined);
   }
 });
 
 test('repeating the same recording is unambiguous, but two distinct recordings need a reader choice', () => {
-  const watch = '/videos/add-image-phoenix-community';
-  assert.equal(match('/docs/tutorials/find-and-replace', watch + '/?ref=chat', watch), watch);
-  const pro = '/videos/add-image-phoenix-pro';
-  assert.equal(match(watch, pro), undefined);
-  assert.equal(match(pro, watch), undefined);
+  const community = byWatchPath.get('/videos/add-image-phoenix-community');
+  const pro = byWatchPath.get('/videos/add-image-phoenix-pro');
+  assert.equal(match(community.watchPath + '/?ref=chat', community.source, origin + community.source), community.watchPath);
+  assert.equal(match(community.source, pro.source), undefined);
+  assert.equal(match(pro.watchPath, community.source), undefined);
+  assert.equal(match(community.source, pro.watchPath), undefined);
 });
 
 test('factual answers and nearby tasks can cite multiple guides without recommending a recording', () => {
@@ -31,29 +36,36 @@ test('factual answers and nearby tasks can cite multiple guides without recommen
     '/docs/tutorials/add-images#add-another-image'), undefined);
 });
 
-test('a watch link cannot override conflicting edition or platform evidence', () => {
-  const watch = '/videos/add-image-phoenix-pro';
-  assert.equal(match(watch, '/docs/tutorials/add-images?edition=community#copy-your-picture'), undefined);
-  assert.equal(match(watch + '?edition=community'), undefined);
-  assert.equal(match('/videos/add-html-table-phoenix-pro', '/docs/tutorials/add-html-table#community-insert-table'), undefined);
-  assert.equal(match('/docs/startup-crash#linux', '/videos/repair-phoenix-code-windows'), undefined);
-  assert.equal(match('/videos/repair-phoenix-code-linux', '/docs/startup-crash#linux'), '/videos/repair-phoenix-code-linux');
-  assert.equal(match('/docs/Features/find-in-files?edition=community', '/videos/find-in-files'), '/videos/find-in-files');
+test('a media link cannot override conflicting edition or platform evidence', () => {
+  const pro = byWatchPath.get('/videos/add-image-phoenix-pro');
+  assert.equal(match(pro.source, '/docs/tutorials/add-images?edition=community#copy-your-picture'), undefined);
+  assert.equal(match(pro.source, pro.watchPath + '?edition=community'), undefined);
+  assert.equal(match(byWatchPath.get('/videos/add-html-table-phoenix-pro').source, '/docs/tutorials/add-html-table#community-insert-table'), undefined);
+  assert.equal(match('/docs/startup-crash#linux', byWatchPath.get('/videos/repair-phoenix-code-windows').source), undefined);
+  const linux = byWatchPath.get('/videos/repair-phoenix-code-linux');
+  assert.equal(match(linux.source, '/docs/startup-crash#linux'), linux.watchPath);
+  assert.equal(match('/docs/Features/find-in-files?edition=community', '/tutorials/media/find-in-files.mp4'), '/videos/find-in-files');
 });
 
 test('unknown media, malformed links and lookalike hosts cannot supply a player', () => {
-  for (const url of ['https://example.com/videos/find-in-files', '//example.com/videos/find-in-files',
-    'https://docs.phcode.dev.example.com/videos/find-in-files', 'https://user@docs.phcode.dev/videos/find-in-files',
-    'https://[', 'javascript:alert(1)', '/videos/missing', '/tutorials/media/find-in-files.mp4', '#windows']) {
+  const media = '/tutorials/media/find-in-files.mp4';
+  for (const url of ['https://example.com' + media, '//example.com' + media,
+    'https://docs.phcode.dev.example.com' + media, 'https://user@docs.phcode.dev' + media,
+    'https://[', 'javascript:alert(1)', '/videos/missing', '/tutorials/media/unpublished.mp4', '#windows']) {
     assert.equal(match(url), undefined, url);
   }
-  assert.equal(match('https://[', '/videos/find-in-files'), '/videos/find-in-files');
-  assert.equal(findAnswerVideo(videos, [{url: '/videos/find-in-files'}], origin + '/').watchPath, '/videos/find-in-files');
+  assert.equal(match('/videos/find-in-files', '/tutorials/media/unpublished.mp4'), undefined);
+  assert.equal(match('https://[', media), '/videos/find-in-files');
+  assert.equal(findAnswerVideo(videos, [{url: media}], origin + '/').watchPath, '/videos/find-in-files');
 });
 
-test('respects plain-text requests and permits questions about text editing', () => {
-  for (const question of ['Text only, please.', 'Give me text-only instructions.', 'How do I add a photo without a video?']) {
-    assert.equal(prefersTextOnly(question), true);
-  }
-  assert.equal(prefersTextOnly('How can I find a text-only file?'), false);
+test('new guide variants use all the parameters in their metadata', () => {
+  const video = {source: '/tutorials/media/arrange.mp4', watchPath: '/videos/customize-a-layout',
+    guidePath: '/guide/layout?input=touch&layout=wide#arrange'};
+  const select = (...urls) => findAnswerVideo([video], urls.map(url => ({url})), origin);
+  assert.equal(select(video.source, '/guide/layout?layout=wide&input=touch&ref=search'), video);
+  assert.equal(select(video.source, '/guide/layout?layout=compact'), undefined);
+  assert.equal(select(video.source, '/guide/layout?layout=wide&input=touch&input=keys'), undefined);
+  assert.equal(select(video.source + '?input=keys'), undefined);
+  assert.equal(select(video.guidePath), undefined);
 });
