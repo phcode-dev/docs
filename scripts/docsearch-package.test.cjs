@@ -42,8 +42,29 @@ test('all DocSearch integrations use the integrity-locked package and the same R
   assert.equal(createRequire(entry).resolve('react-dom'), require.resolve('react-dom'));
 });
 
+test('the optional answer component receives citations and stays empty without a site component or links', async () => {
+  const React = require('react');
+  const {renderToStaticMarkup} = require('react-dom/server');
+  const {AnswerContent, AnswerContentContext} = await import('@docsearch/react/answerContent');
+  const link = {url: '/videos/find-in-files'};
+  const question = 'How do I find text?';
+  function SiteContent(props) {
+    assert.deepEqual(props.links, [link]);
+    assert.equal(props.question, question);
+    return React.createElement('p', null, 'Optional recording');
+  }
+  const answer = links => React.createElement(AnswerContent, {links, question});
+  const withSite = links => React.createElement(AnswerContentContext.Provider, {value: SiteContent}, answer(links));
+  assert.equal(renderToStaticMarkup(answer([link])), '');
+  assert.equal(renderToStaticMarkup(withSite([])), '');
+  assert.equal(renderToStaticMarkup(withSite([link])), '<p>Optional recording</p>');
+});
+
 test('the installed artifact contains the reviewed source fixes', () => {
   const expectedFiles = [
+    'src/AnswerContent.tsx',
+    'src/AskAiScreen.tsx',
+    'src/Sidepanel/ConversationScreen.tsx',
     'src/utils/markdown.ts',
     'src/utils/sanitize.ts',
     'src/Sidepanel/Sidepanel.tsx',

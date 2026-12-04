@@ -46,11 +46,13 @@ will not bring Algolia's changes into that package. Follow the
   accessible name (including its header translations), and linked-image Markdown
   rendering. Verify the behavior with the regression cases; keep unsafe URL
   scheme rejection and HTML escaping intact.
-- If all three fixes are included, return to the official package and retire the
-  custom build and override. Update packaging-specific tests while retaining
+- Check for a supported completed-answer component in both the modal and
+  sidepanel so the site can preserve its optional tutorial video.
+- If all three fixes and the answer component are supported, return to the
+  official package and retire the custom build and override. Update packaging-specific tests while retaining
   the behavior checks.
-- If a fix is still missing, update the custom build to the newer compatible
-  upstream release and retain only the fixes still needed. Refresh its source,
+- If a fix or the slot still needs local support, update the custom build to the
+  newer compatible upstream release and retain the changes still needed. Refresh its source,
   provenance, reviewed diff, version, packaged artifact, and lockfile together.
 
 Keep related DocSearch packages compatible and run the

@@ -2,6 +2,7 @@ import type { UseChatHelpers } from '@ai-sdk/react';
 import React, { type JSX, useMemo } from 'react';
 
 import { AggregatedSearchBlock } from './AggregatedSearchBlock';
+import { AnswerContent } from './AnswerContent';
 import type { AskAiScreenStateProps } from './AskAiScreenState';
 import { ConversationPromptSuggestions } from './components/ConversationPromptSuggestions';
 import { FeedbackActions } from './components/FeedbackActions';
@@ -355,6 +356,9 @@ function AskAiExchangeCard({
             })}
           </div>
 
+          {showActions && (
+            <AnswerContent links={urlsToDisplay} question={userContent} />
+          )}
           {wasStopped && (
             <p className="DocSearch-AskAiScreen-MessageContent-Stopped">
               {stoppedStreamingText}

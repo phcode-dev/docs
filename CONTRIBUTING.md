@@ -390,6 +390,10 @@ import video from '@site/src/data/css-anchor-tooltip-video.json';
 <RecordedVideo video={video} showWatchLink />
 ```
 
+Ask AI also uses the recording’s `watchPath` and `guidePath` to offer it
+beside a relevant answer. Include the edition or section in `guidePath` when
+it identifies which workflow the recording shows.
+
 The next build generates the watch page, structured data, and video entry in
 `/sitemap.xml`. The [release checks](README.md#tutorial-release-checks) discover
 the guide and check the player, captions, links, duration, and sitemap against

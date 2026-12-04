@@ -28,6 +28,7 @@ export default defineConfig([
       docsearch: 'src/DocSearch.tsx',
       docsearchAi: 'src/DocSearchAI.tsx',
       askaiModal: 'src/DocSearchAskAiModal.tsx',
+      answerContent: 'src/AnswerContent.tsx',
       button: 'src/DocSearchButton.tsx',
       modal: 'src/DocSearchModal.tsx',
       useDocSearchKeyboardEvents: 'src/useDocSearchKeyboardEvents.ts',
