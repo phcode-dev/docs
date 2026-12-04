@@ -15,6 +15,7 @@ function VideoPreview({video}) {
   const watchPage = useBaseUrl(video.watchPath);
   const minutes = Math.floor(video.seconds / 60);
   const duration = minutes ? `${minutes} min ${video.seconds % 60} sec` : `${video.seconds} sec`;
+  const action = open ? 'Hide video' : 'Play video';
 
   return <div className={styles.preview}>
     <button className={styles.toggle} type="button" aria-expanded={open} aria-controls={playerId}
@@ -30,7 +31,7 @@ function VideoPreview({video}) {
       </span>
       <span className={styles.label}>
         <strong>{video.title}</strong>
-        <span>{open ? 'Hide video' : 'Play video'} · {duration}</span>
+        <span>{`${action} · ${duration}`}</span>
       </span>
     </button>
     <div id={playerId} hidden={!open}>
@@ -50,8 +51,8 @@ function VideoPreview({video}) {
 }
 
 export default function TutorialVideoAnswer({links, question}) {
-  const {siteConfig} = useDocusaurusContext();
+  const origin = useDocusaurusContext().siteConfig.url;
   if (prefersTextOnly(question)) return null;
-  const video = findAnswerVideo(videos, links, siteConfig.url);
+  const video = findAnswerVideo(videos, links, origin);
   return video ? <VideoPreview key={video.watchPath} video={video} /> : null;
 }

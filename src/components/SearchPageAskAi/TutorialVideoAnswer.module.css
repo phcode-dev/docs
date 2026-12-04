@@ -22,11 +22,6 @@
   background: var(--ifm-hover-overlay);
 }
 
-.toggle:focus-visible, .watchLink:focus-visible {
-  outline: 2px solid var(--docsearch-primary-color, var(--ifm-color-primary));
-  outline-offset: 2px;
-}
-
 .thumbnail {
   position: relative;
   flex: 0 0 5rem;
@@ -100,6 +95,11 @@
 
 .watchLink:hover {
   color: var(--ifm-font-color-base);
+}
+
+.toggle:focus-visible, .watchLink:focus-visible {
+  outline: 2px solid var(--docsearch-primary-color, var(--ifm-color-primary));
+  outline-offset: 2px;
 }
 
 .error {
