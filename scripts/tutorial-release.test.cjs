@@ -75,6 +75,8 @@ test('first deployment assigns publication dates and saves the same dates used b
     const video = data.get(route.modules.video);
     assert.equal(route.path, '/help' + video.watchPath);
     assert.deepEqual(video.instructions, ['Open the project.']);
+    const answerVideo = data.get('ask-ai-videos.json').find(entry => entry.watchPath === video.watchPath);
+    assert.deepEqual(answerVideo.instructions, video.instructions);
   }
   await plugin.postBuild({content, outDir: f.outDir});
   assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.outDir, PUBLICATIONS_PATH), 'utf8')), content.publications);

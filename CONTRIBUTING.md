@@ -370,7 +370,7 @@ these studies establishes an optimal duration for a sub-30-second silent clip:
 1. **Save the media.** Put the fast-start MP4, a representative poster, and
    timed English WebVTT captions in `static/tutorials/media/`. Keep published
    filenames stable. Write each on-screen instruction as one plain-text caption
-   cue. The watch page uses those same cues for its expandable transcript.
+   cue. The watch page and Ask AI both use those cues for their transcripts.
 2. **Describe the recording once.** Copy the [single-video example](src/data/css-anchor-tooltip-video.json)
    to `src/data/<topic>-video.json`, or add an entry to a [topic with several recordings](src/data/find-replace-videos.json).
    Use `watchPath` for the public `/videos/...` URL and `guidePath` for the

@@ -36,8 +36,8 @@ module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
       actions.setGlobalData({uploadDates: content.publications.videos});
       // Only the Ask AI answer component imports this catalog. Media loads on demand.
       const answerVideos = content.videos.map(({watchPath, guidePath, title, poster,
-        source, captions, width, height, metadata}) => ({
-        watchPath, guidePath, title, poster, source, captions, width, height,
+        source, captions, instructions, width, height, metadata}) => ({
+        watchPath, guidePath, title, poster, source, captions, instructions, width, height,
         seconds: Math.round(Number(metadata.duration.slice(2, -1))),
       }));
       await actions.createData('ask-ai-videos.json', JSON.stringify(answerVideos));

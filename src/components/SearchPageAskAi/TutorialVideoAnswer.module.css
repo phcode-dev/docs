@@ -61,7 +61,7 @@
   font-size: .9375rem;
 }
 
-.label > span, .watchLink {
+.label > span, .watchLink, .transcript summary {
   font-size: .8125rem;
 }
 
@@ -75,23 +75,55 @@
   background: black;
 }
 
-.watchLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  color: var(--ifm-color-primary-darkest);
+.actions {
+  --video-action-color: var(--ifm-color-primary-darkest);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+}
+
+.transcript[open] {
+  flex-basis: 100%;
+}
+
+.transcript ol {
+  list-style: decimal;
+  padding-inline-start: 1.75rem;
+  margin-block: 0 .5rem;
+}
+
+.transcript li + li {
+  margin-block-start: .375rem;
+}
+
+.watchLink, .transcript summary {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding-block: .625rem;
+  color: var(--video-action-color);
   text-decoration: underline;
+  cursor: pointer;
 }
 
-[data-theme='dark'] .watchLink {
-  color: var(--ifm-color-primary);
+[data-theme='dark'] .actions {
+  --video-action-color: var(--ifm-color-primary);
 }
 
-.watchLink:hover {
+.watchLink {
+  display: inline-block;
+}
+
+.transcript summary {
+  display: list-item;
+}
+
+.watchLink:hover, .transcript summary:hover {
   color: var(--ifm-font-color-base);
 }
 
-.toggle:focus-visible, .watchLink:focus-visible {
+.toggle:focus-visible, .watchLink:focus-visible, .transcript summary:focus-visible {
   outline: 2px solid var(--docsearch-primary-color, var(--ifm-color-primary));
   outline-offset: 2px;
 }
