@@ -2,7 +2,7 @@
 title: Edit text and change fonts in Phoenix Code
 sidebar_label: Edit text and fonts
 slug: /tutorials/edit-text-fonts
-description: Change a heading, choose its font, and adjust its size in Phoenix Code. Follow Phoenix Pro's visual steps or edit HTML and CSS in Community with a practice website and screenshots.
+description: Edit a heading, change its font and size, or change the color of one word in HTML. Follow along in Phoenix Pro or Community with the Trail Notes practice website.
 image: /tutorials/media/text-font-pro-font-picker.png
 toc_max_heading_level: 2
 ---
@@ -15,7 +15,7 @@ To change the **words** on a website, edit its HTML. To change how those words *
 
 In this guide, you'll change a heading to **“Plan your next walk.”**, set its font to **Arial**, and set its font size to **40 pixels**.
 
-To change just part of a sentence, see [How to bold one word or letter in HTML](/blog/how-to-bold-text-in-html).
+To style just part of a sentence, you can [change the color of one word](#change-the-color-of-one-word-in-html) or [make one word bold](/blog/how-to-bold-text-in-html).
 
 Want to change the font of the **code editor itself**? Use [View → Themes → Font Family](/docs/customizing-editor#font-family) instead. That setting does not change your website.
 
@@ -117,6 +117,24 @@ In Pro, turn off the <TutorialIcon name="pen" label="pen button" /> to see the p
 - The heading should read **“Plan your next walk.”** The paragraph below it should keep its original text and font.
 - Try a narrow preview: open **All device sizes**, the down arrow beside the device icon, and choose **iPhone 14 (390px)** or another phone width. The heading may wrap onto another line; it should not run off the page. Choose **Fit to screen** to return to the wider view.
 - Use the preview's **Reload Page** button after saving. Your new words and font should remain.
+
+## Change the color of one word in HTML {#change-the-color-of-one-word-in-html}
+
+In both **Phoenix Pro** and **Community (free)**, wrap the word in a `<span>` and set its CSS `color`. Try it on the word **walks** in Trail Notes.
+
+1. Open `index.html` with Live Preview beside the code. If the preview fills the workspace, click the <TutorialIcon name="restore" label="restore icon" /> to bring the editor back.
+2. Click the <TutorialIcon name="modes" label="down arrow" /> beside the pen and choose **Highlight Mode**. Click the paragraph beginning **Welcome to Trail Notes**. Phoenix Code takes you to that paragraph in the HTML.
+3. In the code, select just `walks` in `favorite walks, quiet views`. Leave the comma in place. Paste this over the selected word:
+
+```html
+<span style="color: #9c2c48">walks</span>
+```
+
+4. Save `index.html` with **Ctrl+S** (Windows/Linux) or **Cmd+S** (macOS). If your browser asks for permission to save, choose **Save changes**. Switch back to **Preview Mode** to check the result.
+
+[![The Trail Notes paragraph with only the word walks in burgundy](/tutorials/media/text-font-one-word-color.png)](/tutorials/media/text-font-one-word-color.png)
+
+Only **walks** should appear burgundy. The comma and **quiet views** keep their original color because they come after `</span>`. To try another color, replace `#9c2c48` with a CSS color such as `navy` and save again.
 
 ## Common questions
 
