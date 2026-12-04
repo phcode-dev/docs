@@ -390,9 +390,11 @@ import video from '@site/src/data/css-anchor-tooltip-video.json';
 <RecordedVideo video={video} showWatchLink />
 ```
 
-Ask AI also uses the recording’s `watchPath` and `guidePath` to offer it
-beside a relevant answer. Include the edition or section in `guidePath` when
-it identifies which workflow the recording shows.
+Give the recording a title that names the action visible on screen. For example,
+a clip that changes an existing picture should say “Replace an existing image.”
+Ask AI can display the clip when an answer cites its published `watchPath`.
+Include the edition or section in `guidePath` so the player can detect
+conflicting citations and the watch page can send readers to the right steps.
 
 The next build generates the watch page, structured data, and video entry in
 `/sitemap.xml`. The [release checks](README.md#tutorial-release-checks) discover

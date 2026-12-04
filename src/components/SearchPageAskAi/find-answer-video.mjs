@@ -1,4 +1,4 @@
-// The answer's cited links determine relevance. Tool results can include discarded matches.
+// A guide can cover several tasks. Only a citation to the recording selects a player.
 export function findAnswerVideo(videos, links, origin) {
   const siteOrigin = new URL(origin).origin;
   const citations = [];
@@ -12,33 +12,25 @@ export function findAnswerVideo(videos, links, origin) {
     }
     if (citation.origin !== siteOrigin || citation.username || citation.password) continue;
     citation.pathname = citation.pathname.replace(/\/$/, '');
-    const direct = videos.find(video => video.watchPath === citation.pathname);
-    if (direct) return direct;
     citations.push(citation);
   }
 
-  const catalog = videos.map(video => ({video, guide: new URL(video.guidePath, origin)}));
-  let editionMatch;
-  let pageMatch;
+  const matches = videos.filter(video => citations.some(citation => citation.pathname === video.watchPath));
+  if (matches.length !== 1) return;
+  const [video] = matches;
+  const guide = new URL(video.guidePath, siteOrigin);
+  const edition = guide.searchParams.get('edition');
+  // Other named sections may simply be drawing on steps in the same walkthrough.
+  // Only a section assigned to a different recording establishes a conflict.
+  const otherSections = videos.map(entry => new URL(entry.guidePath, siteOrigin))
+    .filter(other => other.pathname === guide.pathname && other.hash && other.hash !== guide.hash)
+    .map(other => other.hash);
   for (const citation of citations) {
-    const edition = citation.searchParams.get('edition');
-    const page = catalog.filter(({guide}) => guide.pathname === citation.pathname);
-    // A single recording for both editions can be cited from either tab.
-    const shared = page.length === 1 && !page[0].guide.searchParams.has('edition');
-    const candidates = !edition || shared ? page :
-      page.filter(({guide}) => guide.searchParams.get('edition') === edition);
-    if (citation.hash) {
-      const section = candidates.filter(({guide}) => guide.hash === citation.hash);
-      if (section.length === 1) return section[0].video;
-    }
-    if (candidates.length !== 1) continue;
-    const {video, guide} = candidates[0];
-    // A different named step can describe a different task on the same page.
-    if (guide.hash && citation.hash) continue;
-    if (edition) editionMatch ??= video;
-    else if (!guide.searchParams.has('edition')) pageMatch ??= video;
+    if (citation.pathname !== video.watchPath && citation.pathname !== guide.pathname) continue;
+    if (edition && citation.searchParams.getAll('edition').some(value => value !== edition)) return;
+    if (citation.pathname === guide.pathname && otherSections.includes(citation.hash)) return;
   }
-  return editionMatch ?? pageMatch;
+  return video;
 }
 
 export function prefersTextOnly(question) {
