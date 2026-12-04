@@ -34,17 +34,21 @@ function VideoPreview({video}) {
       </span>}
     </button>
     <div id={playerId} hidden={!open}>
-      {open && <>
-        {failed ? <p role="status" className={styles.error}>The video couldn’t load.</p> :
-          <video controls muted playsInline autoPlay width={video.width} height={video.height}
-            poster={poster} aria-label={video.title} onError={() => setFailed(true)}>
-            <source src={source} type="video/mp4" onError={() => setFailed(true)} />
-            <track kind="captions" src={captions} srcLang="en" label="English" />
-          </video>}
-        <a className={styles.watchLink} href={watchPage} target="_blank" rel="noopener noreferrer">
-          Video and transcript<span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      </>}
+      {open && (failed ? <p role="status" className={styles.error}>The video couldn’t load.</p> :
+        <video controls muted playsInline autoPlay width={video.width} height={video.height}
+          poster={poster} aria-label={video.title} onError={() => setFailed(true)}>
+          <source src={source} type="video/mp4" onError={() => setFailed(true)} />
+          <track kind="captions" src={captions} srcLang="en" label="English" />
+        </video>)}
+    </div>
+    <div className={styles.actions}>
+      <details className={styles.transcript}>
+        <summary>Read transcript</summary>
+        <ol>{video.instructions.map((step, index) => <li key={index}>{step}</li>)}</ol>
+      </details>
+      {open && <a className={styles.watchLink} href={watchPage} target="_blank" rel="noopener noreferrer">
+        Open video page<span className="sr-only"> (opens in a new tab)</span>
+      </a>}
     </div>
   </div>;
 }
