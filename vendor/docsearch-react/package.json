@@ -1,7 +1,7 @@
 {
   "name": "@docsearch/react",
   "description": "React package for DocSearch, the best search experience for docs.",
-  "version": "5.2.0-phcode.2",
+  "version": "5.2.0-phcode.3",
   "license": "MIT",
   "homepage": "https://docsearch.algolia.com",
   "repository": {
@@ -24,6 +24,7 @@
   ],
   "exports": {
     ".": "./dist/esm/index.js",
+    "./answerContent": "./dist/esm/answerContent.js",
     "./askaiModal": "./dist/esm/askaiModal.js",
     "./button": "./dist/esm/button.js",
     "./docsearch": "./dist/esm/docsearch.js",

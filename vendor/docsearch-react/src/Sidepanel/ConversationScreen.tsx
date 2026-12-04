@@ -4,6 +4,7 @@ import React, { memo, useMemo } from 'react';
 
 import { type Exchange } from '../AskAiScreen';
 import { ConversationPromptSuggestions } from '../components/ConversationPromptSuggestions';
+import { AnswerContent } from '../AnswerContent';
 import { FeedbackActions } from '../components/FeedbackActions';
 import { SourcesPanel } from '../components/SourcesPanel';
 import { ToolCall, type ToolCallTranslations } from '../components/ToolCall';
@@ -277,6 +278,9 @@ const ConversationExchange = React.forwardRef<
               )}
             </div>
 
+            {showActions && (
+              <AnswerContent links={urlsToDisplay} question={userContent} />
+            )}
             {wasStopped && (
               <p className="DocSearch-AskAiScreen-MessageContent-Stopped">
                 {stoppedStreamingText}

@@ -106,6 +106,13 @@ encoded URLs, give the Ask AI dialog an accessible name, and render linked
 screenshots safely. Do not edit installed
 dependencies, intercept global networking, or rewrite rendered citations.
 
+The modal and the sidepanel can show one optional recording below a completed
+answer. The site matches its citations to published video definitions. A direct
+watch link takes priority, followed by a matching guide section, edition, or
+unambiguous guide. New recordings use the same catalog as the watch pages.
+Check a Community-only answer, an unrelated answer, and keyboard playback in
+both chat views when updating the integration.
+
 After changing the dependency, test an absolute URL containing `%20` in both an
 AI answer and its Sources menu; verify that it reaches the correct guide. Check
 full-page Ask AI submission, keyboard close/focus restoration, and desktop/mobile

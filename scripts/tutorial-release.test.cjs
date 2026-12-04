@@ -42,7 +42,8 @@ async function fixture(t, publishedFiles = {}) {
     await fs.mkdir(path.dirname(file), {recursive: true});
     await fs.writeFile(file, 'Fixture: existence only; real media timing is verified after build.');
     const slug = path.basename(file, '.mp4');
-    const video = {source, watchPath: '/videos/' + slug, captions: source.replace(/\.mp4$/, '.vtt')};
+    const video = {source, watchPath: '/videos/' + slug, captions: source.replace(/\.mp4$/, '.vtt'),
+      guidePath: '/docs/example', metadata: {duration: 'PT2S'}};
     await fs.writeFile(path.join(siteDir, 'static', video.captions),
       'WEBVTT\r\n\r\nNOTE editor note\r\n\r\nstep-one\r\n00:00.000 --> 00:02.000 align:start\r\n1. Open the\r\nproject.\r\n');
     await fs.writeFile(path.join(siteDir, 'src/data', slug + '-video.json'), JSON.stringify(video));
@@ -69,6 +70,7 @@ test('first deployment assigns publication dates and saves the same dates used b
   }});
   assert.deepEqual(routes.map(route => route.path).sort(),
     [pro, community].map(source => '/help/videos/' + path.basename(source, '.mp4')).sort());
+  assert.deepEqual(data.get('ask-ai-videos.json').map(video => video.seconds), [2, 2]);
   for (const route of routes) {
     const video = data.get(route.modules.video);
     assert.equal(route.path, '/help' + video.watchPath);

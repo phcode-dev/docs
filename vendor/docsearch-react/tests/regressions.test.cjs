@@ -132,6 +132,8 @@ test('vendored production source differs only in the reviewed fixes and version'
     if (actual !== expected) changed.push(relative);
   }
   assert.deepEqual(changed.sort(), [
+    'src/AskAiScreen.tsx',
+    'src/Sidepanel/ConversationScreen.tsx',
     'src/Sidepanel/Sidepanel.tsx',
     'src/Sidepanel/SidepanelHeader.tsx',
     'src/utils/markdown.ts',
