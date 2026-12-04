@@ -107,11 +107,12 @@ screenshots safely. Do not edit installed
 dependencies, intercept global networking, or rewrite rendered citations.
 
 The modal and the sidepanel can show one optional recording below a completed
-answer. The site matches its citations to published video definitions. A direct
-watch link takes priority, followed by a matching guide section, edition, or
-unambiguous guide. New recordings use the same catalog as the watch pages.
-Check a Community-only answer, an unrelated answer, and keyboard playback in
-both chat views when updating the integration.
+answer. The answer must cite one distinct watch URL from the published catalog.
+An article can cover additional tasks and limitations beyond the recording.
+Guide-only citations, multiple different watch links, or evidence for the
+wrong edition or recorded section leave the answer with its ordinary links.
+Check a matching walkthrough, a Community-only question, a factual question
+about a guide with a recording, and keyboard playback in both chat views.
 
 After changing the dependency, test an absolute URL containing `%20` in both an
 AI answer and its Sources menu; verify that it reaches the correct guide. Check
@@ -164,6 +165,8 @@ source guides so future documentation changes do not require prompt recipes.
 | `Show the Image Gallery screenshot from the tutorial` | A relevant source screenshot that loads, meaningful alternative text, a separate full-size link, and the source guide. Check that it fits the desktop and mobile answer panel. |
 | `I cannot find Auto Update in Help` | Never infer a menu from `HELP_AUTO_UPDATE`. Once the updated Managing App Updates guide is deployed and crawled, explain the desktop `autoUpdate` preference in `phcode.json`, valid JSON, saving, and its limits. Until that evidence is retrieved, state the documentation gap without guessing a setting or substituting an update-server setup. |
 | A request for an undocumented scheduled sync control | Search the docs, distinguish missing evidence from an impossible feature, and avoid invented menus, intervals, or configuration keys. Ask for the visible label if needed; do not turn related Git or publishing features into the requested control. |
+| Can the PNG to PDF converter do OCR? | Cite the documented limitation. A recording of the conversion process adds no evidence about OCR. |
+| Six 10-megapixel PNGs are only 1 MB each. Can I convert them together? | Explain that 60 megapixels exceeds the 48-megapixel batch limit. Smaller batches can meet that limit. The image count and input sizes alone do not establish the finished PDF size. |
 
 Retain modes, dialogs, locations, and saving when shortening prose. A documentation
 link can provide screenshots and optional practice files; it should not replace

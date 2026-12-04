@@ -8,31 +8,37 @@ const origin = 'https://docs.phcode.dev';
 const videos = catalog.readWatchVideos(fileURLToPath(new URL('../', import.meta.url)));
 const match = (...urls) => findAnswerVideo(videos, urls.map(url => ({url})), origin)?.watchPath;
 
-test('every published watch page and edition or section-specific guide matches its recording', () => {
+test('every published watch URL selects its own recording in relative and absolute form', () => {
   for (const video of videos) {
     assert.equal(match(video.watchPath), video.watchPath);
-    assert.equal(match(origin + video.guidePath), video.watchPath);
+    assert.equal(match(origin + video.watchPath, video.guidePath), video.watchPath);
+    assert.equal(match(origin + video.guidePath), undefined);
   }
 });
 
-test('one explicit watch link wins over guide links and repeated references', () => {
+test('repeating the same recording is unambiguous, but two distinct recordings need a reader choice', () => {
   const watch = '/videos/add-image-phoenix-community';
   assert.equal(match('/docs/tutorials/find-and-replace', watch + '/?ref=chat', watch), watch);
-  assert.equal(match('/docs/tutorials/add-images?edition=pro#turn-on-visual-editing',
-    '/docs/tutorials/add-images?edition=community#copy-your-picture'), '/videos/add-image-phoenix-pro');
+  const pro = '/videos/add-image-phoenix-pro';
+  assert.equal(match(watch, pro), undefined);
+  assert.equal(match(pro, watch), undefined);
 });
 
-test('distinguishes editions, operating systems and different tasks on the same page', () => {
-  assert.equal(match('/docs/tutorials/add-images?edition=community#copy-your-picture'), '/videos/add-image-phoenix-community');
-  assert.equal(match('/docs/tutorials/add-html-table#community-insert-table'), '/videos/add-html-table-phoenix-community');
-  assert.equal(match('/docs/startup-crash?source=help#linux'), '/videos/repair-phoenix-code-linux');
-  assert.equal(match('/docs/Features/find-in-files?edition=community'), '/videos/find-in-files');
-  assert.equal(match('/docs/tutorials/add-images'), undefined);
-  assert.equal(match('/docs/startup-crash'), undefined);
-  assert.equal(match('/docs/tutorials/image-text-layout?edition=community'), undefined);
-  assert.equal(match('/docs/tutorials/link-to-section#test-your-link'), undefined);
-  assert.equal(match('/docs/tutorials/add-html-table?edition=community#pro-insert-table'), undefined);
-  assert.equal(match('/docs/Features/keyboard-shortcuts'), undefined);
+test('factual answers and nearby tasks can cite multiple guides without recommending a recording', () => {
+  assert.equal(match('/blog/how-to-convert-png-to-pdf-free-online',
+    '/blog/how-to-convert-png-to-pdf-without-losing-quality'), undefined);
+  assert.equal(match('/docs/tutorials/add-images?edition=community#copy-your-picture',
+    '/docs/tutorials/add-images#add-another-image'), undefined);
+});
+
+test('a watch link cannot override conflicting edition or platform evidence', () => {
+  const watch = '/videos/add-image-phoenix-pro';
+  assert.equal(match(watch, '/docs/tutorials/add-images?edition=community#copy-your-picture'), undefined);
+  assert.equal(match(watch + '?edition=community'), undefined);
+  assert.equal(match('/videos/add-html-table-phoenix-pro', '/docs/tutorials/add-html-table#community-insert-table'), undefined);
+  assert.equal(match('/docs/startup-crash#linux', '/videos/repair-phoenix-code-windows'), undefined);
+  assert.equal(match('/videos/repair-phoenix-code-linux', '/docs/startup-crash#linux'), '/videos/repair-phoenix-code-linux');
+  assert.equal(match('/docs/Features/find-in-files?edition=community', '/videos/find-in-files'), '/videos/find-in-files');
 });
 
 test('unknown media, malformed links and lookalike hosts cannot supply a player', () => {
@@ -41,7 +47,7 @@ test('unknown media, malformed links and lookalike hosts cannot supply a player'
     'https://[', 'javascript:alert(1)', '/videos/missing', '/tutorials/media/find-in-files.mp4', '#windows']) {
     assert.equal(match(url), undefined, url);
   }
-  assert.equal(match('https://[', '/docs/Features/find-in-files#results'), '/videos/find-in-files');
+  assert.equal(match('https://[', '/videos/find-in-files'), '/videos/find-in-files');
   assert.equal(findAnswerVideo(videos, [{url: '/videos/find-in-files'}], origin + '/').watchPath, '/videos/find-in-files');
 });
 
