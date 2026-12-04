@@ -20,19 +20,18 @@ function VideoPreview({video}) {
   return <div className={styles.preview}>
     <button className={styles.toggle} type="button" aria-expanded={open} aria-controls={playerId}
       onClick={() => {setFailed(false); setOpen(!open);}}>
-      <span className={styles.thumbnail} aria-hidden="true">
-        <img src={poster} alt="" loading="lazy" />
-        <span className={styles.icon}>
-          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            {open ? <path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2.5" /> :
-              <path d="M8 4.5v15l12-7.5z" fill="currentColor" />}
-          </svg>
-        </span>
-      </span>
       <span className={styles.label}>
         <strong>{video.title}</strong>
         <span>{`${action} · ${duration}`}</span>
       </span>
+      {!open && <span className={styles.poster} aria-hidden="true">
+        <img src={poster} alt="" width={video.width} height={video.height} loading="lazy" />
+        <span className={styles.icon}>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 4.5v15l12-7.5z" fill="currentColor" />
+          </svg>
+        </span>
+      </span>}
     </button>
     <div id={playerId} hidden={!open}>
       {open && <>
