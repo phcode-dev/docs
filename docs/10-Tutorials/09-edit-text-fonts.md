@@ -126,9 +126,9 @@ In both **Phoenix Pro** and **Community (free)**, wrap the word in a `<span>` an
 2. Click the <TutorialIcon name="modes" label="down arrow" /> beside the pen and choose **Highlight Mode**. Click the paragraph beginning **Welcome to Trail Notes**. Phoenix Code takes you to that paragraph in the HTML.
 3. In the code, select just `walks` in `favorite walks, quiet views`. Leave the comma in place. Paste this over the selected word:
 
-```html
-<span style="color: #9c2c48">walks</span>
-```
+   ```html
+   <span style="color: #9c2c48">walks</span>
+   ```
 
 4. Save `index.html` with **Ctrl+S** (Windows/Linux) or **Cmd+S** (macOS). If your browser asks for permission to save, choose **Save changes**. Switch back to **Preview Mode** to check the result.
 
