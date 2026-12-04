@@ -4,11 +4,10 @@
 }
 
 .toggle {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
+  display: block;
   width: 100%;
-  padding: .5rem;
+  padding: 0;
+  overflow: hidden;
   background: transparent;
   color: inherit;
   border: 1px solid var(--ifm-color-emphasis-300);
@@ -22,20 +21,18 @@
   background: var(--ifm-hover-overlay);
 }
 
-.thumbnail {
+.poster {
   position: relative;
-  flex: 0 0 5rem;
-  aspect-ratio: 8 / 5;
-  overflow: hidden;
-  border-radius: .25rem;
+  display: block;
   background: var(--ifm-color-emphasis-200);
 }
 
-.thumbnail img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.poster img, .preview video {
   display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
 }
 
 .icon {
@@ -44,8 +41,9 @@
   margin: auto;
   display: grid;
   place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(255 255 255 / 75%);
   border-radius: 50%;
   color: white;
   background: rgb(0 0 0 / 78%);
@@ -54,7 +52,7 @@
 .label {
   display: grid;
   gap: .125rem;
-  min-width: 0;
+  padding: .5rem .75rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -72,10 +70,6 @@
 }
 
 .preview video {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 52vh;
   margin-block-start: .375rem;
   border-radius: .375rem;
   background: black;
