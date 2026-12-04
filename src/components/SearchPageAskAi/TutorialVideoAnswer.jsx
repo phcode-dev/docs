@@ -2,7 +2,7 @@ import React, {useId, useState} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import videos from '@generated/phoenix-tutorial-media/default/ask-ai-videos.json';
-import {findAnswerVideo, prefersTextOnly} from './find-answer-video.mjs';
+import {findAnswerVideo} from './find-answer-video.mjs';
 import styles from './TutorialVideoAnswer.module.css';
 
 function VideoPreview({video}) {
@@ -53,9 +53,8 @@ function VideoPreview({video}) {
   </div>;
 }
 
-export default function TutorialVideoAnswer({links, question}) {
+export default function TutorialVideoAnswer({links}) {
   const origin = useDocusaurusContext().siteConfig.url;
-  if (prefersTextOnly(question)) return null;
   const video = findAnswerVideo(videos, links, origin);
   return video ? <VideoPreview key={video.watchPath} video={video} /> : null;
 }

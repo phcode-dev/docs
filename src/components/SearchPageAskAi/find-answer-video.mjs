@@ -1,4 +1,4 @@
-// A guide can cover several tasks. Only a citation to the recording selects a player.
+// A watch page can be a written source. The recording's published media URL offers playback.
 export function findAnswerVideo(videos, links, origin) {
   const siteOrigin = new URL(origin).origin;
   const citations = [];
@@ -11,28 +11,27 @@ export function findAnswerVideo(videos, links, origin) {
       continue;
     }
     if (citation.origin !== siteOrigin || citation.username || citation.password) continue;
-    citation.pathname = citation.pathname.replace(/\/$/, '');
     citations.push(citation);
   }
 
-  const matches = videos.filter(video => citations.some(citation => citation.pathname === video.watchPath));
+  const citedPaths = new Set(citations.map(citation => citation.pathname.replace(/\/$/, '')));
+  const matches = videos.filter(video => citedPaths.has(video.source) || citedPaths.has(video.watchPath));
   if (matches.length !== 1) return;
   const [video] = matches;
+  if (!citations.some(citation => citation.pathname === video.source && !citation.hash)) return;
   const guide = new URL(video.guidePath, siteOrigin);
-  const edition = guide.searchParams.get('edition');
-  // Other named sections may simply be drawing on steps in the same walkthrough.
   // Only a section assigned to a different recording establishes a conflict.
   const otherSections = videos.map(entry => new URL(entry.guidePath, siteOrigin))
     .filter(other => other.pathname === guide.pathname && other.hash && other.hash !== guide.hash)
     .map(other => other.hash);
+  const relatedPaths = new Set([video.source, video.watchPath, guide.pathname]);
   for (const citation of citations) {
-    if (citation.pathname !== video.watchPath && citation.pathname !== guide.pathname) continue;
-    if (edition && citation.searchParams.getAll('edition').some(value => value !== edition)) return;
-    if (citation.pathname === guide.pathname && otherSections.includes(citation.hash)) return;
+    const path = citation.pathname.replace(/\/$/, '');
+    if (!relatedPaths.has(path)) continue;
+    for (const [key, value] of citation.searchParams) {
+      if (guide.searchParams.has(key) && !guide.searchParams.getAll(key).includes(value)) return;
+    }
+    if (path === guide.pathname && otherSections.includes(citation.hash)) return;
   }
   return video;
-}
-
-export function prefersTextOnly(question) {
-  return /\b(?:no|without|skip) (?:(?:a|the|any) )?(?:videos?|visuals?)\b|\b(?:text[- ]only|only text)\b(?:\s*(?:[,.!?]|$)|\s+(?:answer|instructions|steps|please)\b)/i.test(question);
 }

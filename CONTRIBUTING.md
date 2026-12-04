@@ -232,9 +232,10 @@ Answer problems observed while following these steps.
 - Add FAQs for real reader problems, with direct answers and concrete fixes.
   Do not pad a page with repeated questions or keywords. Keep any structured
   data consistent with visible content and reuse the site's existing mechanisms.
-- Fix missing or incorrect information in the source guide. Do not add a recipe
-  for each question to the AI prompt. Readers may use a short request, a typo,
-  or a follow-up; sample varied wording when reviewing generated answers.
+- Fix missing or incorrect information in the source guide. Keep examples of
+  individual questions in regression checks. Ground the assistant's answers
+  in the guide and drive the player from published recording metadata. Review
+  varied wording, languages, and follow-ups when a real question exposes a gap.
 - Check the generated canonical URL, sitemap entry, and crawl/index permissions
   for new public pages. Review generated `llms.txt` entries where applicable;
   change the source or generator rather than hand-editing build output.
@@ -390,11 +391,11 @@ import video from '@site/src/data/css-anchor-tooltip-video.json';
 <RecordedVideo video={video} showWatchLink />
 ```
 
-Give the recording a title that names the action visible on screen. For example,
-a clip that changes an existing picture should say “Replace an existing image.”
-Ask AI can display the clip when an answer cites its published `watchPath`.
-Include the edition or section in `guidePath` so the player can detect
-conflicting citations and the watch page can send readers to the right steps.
+Give the recording a title that names the action visible on screen.
+Ask AI can offer playback when an answer links to its published `source`.
+The `watchPath` page provides the transcript for readers who want the written
+steps. Include the guide's applicable tab parameters and section in
+`guidePath` so readers land on the right steps.
 
 The next build generates the watch page, structured data, and video entry in
 `/sitemap.xml`. The [release checks](README.md#tutorial-release-checks) discover

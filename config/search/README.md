@@ -106,11 +106,12 @@ encoded URLs, give the Ask AI dialog an accessible name, and render linked
 screenshots safely. Do not edit installed
 dependencies, intercept global networking, or rewrite rendered citations.
 
-The modal and the sidepanel can show one optional recording below a completed
-answer. The answer must cite one distinct watch URL from the published catalog.
-An article can cover additional tasks and limitations beyond the recording.
-Guide-only citations, multiple different watch links, or evidence for the
-wrong edition or recorded section leave the answer with its ordinary links.
+The assistant uses the conversation to choose the format the reader wants.
+The modal and sidepanel offer a player when the finished answer links to a
+video file in the published catalog. A guide or watch page can be cited for
+its written material. Those citations work as ordinary links. Competing
+recordings or conflicting guide parameters and sections also leave the
+choice with the reader. New recordings use their existing media definitions.
 Check a matching walkthrough, a Community-only question, a factual question
 about a guide with a recording, and keyboard playback in both chat views.
 
