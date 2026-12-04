@@ -17,7 +17,7 @@ Links below open the complete documentation pages, including screenshots, videos
 - [Find and replace text in one file](https://docs.phcode.dev/docs/tutorials/find-and-replace): Find and replace a word or phrase in the file you have open in Phoenix Code. Review each match, replace the text, and save your changes.
 - [Replace text across files](https://docs.phcode.dev/docs/tutorials/replace-in-files): Find text across your project with the magnifying glass, then use Replace in Files in Phoenix Code to review, replace, and save your changes.
 - [Put an image next to text in Phoenix Code](https://docs.phcode.dev/docs/tutorials/image-text-layout): Put an image next to text using Phoenix Pro's Layout controls or CSS in Community. Follow the steps with a practice project, screenshots, and a short video.
-- [Edit text and change fonts in Phoenix Code](https://docs.phcode.dev/docs/tutorials/edit-text-fonts): Change a heading, choose its font, and adjust its size in Phoenix Code. Follow Phoenix Pro's visual steps or edit HTML and CSS in Community with a practice website and screenshots.
+- [Edit text and change fonts in Phoenix Code](https://docs.phcode.dev/docs/tutorials/edit-text-fonts): Edit a heading, change its font and size, or change the color of one word in HTML. Follow along in Phoenix Pro or Community with the Trail Notes practice website.
 - [Upload your website with SFTP](https://docs.phcode.dev/docs/tutorials/upload-website-sftp): Use FileZilla Client to upload a Phoenix Code website to your web host, open it in a browser, and publish one small edit. Follow along on Windows, macOS, or Linux.
 - [Add a table to an HTML page](https://docs.phcode.dev/docs/tutorials/add-html-table): Build an illustrated trail-distance table in Phoenix Pro or Community (free). Add a caption, style the table, and compare two walks in Live Preview.
 - [Link to a section on the same page in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-to-section): Make the Opening hours link jump to the café hours. Ask AI in plain English, use Phoenix Pro’s visual tools, or edit the HTML in Community.
@@ -31,7 +31,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Live Preview
 
-- [Live Preview](https://docs.phcode.dev/docs/Features/Live%20Preview): The Live Preview feature in Phoenix Code provides instant feedback on changes made to HTML and CSS files, letting you see your edits in real-time.
+- [Live Preview](https://docs.phcode.dev/docs/Features/Live%20Preview): Preview HTML and CSS in Phoenix Code, use the Live Preview toolbar, and open the JavaScript console in Chrome to see messages and errors from your page.
 - [Design Mode](https://docs.phcode.dev/docs/design-mode): Design Mode is a layout that hides the code editor and gives that entire space to your Live Preview. It is built for visual-first work: chatting with the AI while you watch changes land in the preview, editing your page directly in Live…
 - [Live Preview Edit](https://docs.phcode.dev/docs/Pro%20Features/live-preview-edit): Upgrade to Phoenix Code Pro to access this feature.
 - [Styles Bar](https://docs.phcode.dev/docs/Pro%20Features/styles-bar): Upgrade to Phoenix Code Pro to access this feature.
