@@ -1,5 +1,5 @@
 ---
-title: Replace text in one file
+title: Find and replace text in one file
 slug: /tutorials/find-and-replace
 description: Find and replace a word or phrase in the file you have open in Phoenix Code. Review each match, replace the text, and save your changes.
 image: /tutorials/media/find-replace-one-file.png

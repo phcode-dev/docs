@@ -107,4 +107,4 @@ On larger projects, Phoenix Code may show **Replace Without Undo**. That option 
 
 </details>
 
-For a change in just one file, follow [Replace text in one file](/docs/tutorials/find-and-replace). For search instructions, see [Find in Files](/docs/Features/find-in-files).
+For a change in just one file, follow [Find and replace text in one file](/docs/tutorials/find-and-replace). For search instructions, see [Find in Files](/docs/Features/find-in-files).

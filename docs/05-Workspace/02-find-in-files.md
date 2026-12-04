@@ -104,7 +104,7 @@ To remove a file filter, open its dropdown and choose **Don't Exclude Files**. T
 <details>
 <summary>How do I change the text I found?</summary>
 
-Follow [Replace text in one file](/docs/tutorials/find-and-replace) to edit the open file, or [Replace text across files](/docs/tutorials/replace-in-files) to review and apply changes throughout a project.
+Follow [Find and replace text in one file](/docs/tutorials/find-and-replace) to edit the open file, or [Replace text across files](/docs/tutorials/replace-in-files) to review and apply changes throughout a project.
 
 </details>
 
