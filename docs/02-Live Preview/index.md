@@ -1,8 +1,10 @@
 ---
 title: Live Preview
 slug: "/Features/Live Preview"
+description: Preview HTML and CSS in Phoenix Code, use the Live Preview toolbar, and open the JavaScript console in Chrome to see messages and errors from your page.
 ---
 import React from 'react';
+import TutorialIcon from '@site/src/components/TutorialIcon';
 import VideoPlayer from '@site/src/components/Video/player';
 
 The **Live Preview** feature in **Phoenix Code** provides instant feedback on changes made to **HTML** and **CSS** files, letting you see your edits in real-time.
@@ -112,7 +114,7 @@ The center section of the toolbar groups three controls for the currently previe
 
 * **File Name**: The label in the middle shows the name of the currently previewed file. Click it to open that file in the editor (if not already open).
 
-* **Pop Out to New Window**: The arrow icon on the right. Opens Live Preview in your default browser. Use this when you want to see how your page looks in a full browser window.
+* **Pop Out to New Window**: The arrow icon on the right. Opens Live Preview in your default browser. Use this to see the page in a full browser window or [check its JavaScript console](#javascript-console).
 
 
 ![Live Preview browsers](../images/livePreview/lp-browsers.png "Live Preview browsers")
@@ -146,6 +148,30 @@ The right end of the toolbar has two controls:
 3. Make changes to the HTML file and see them update in Live Preview in real-time.
 
 > If changes don't appear, reload Live Preview and wait until the bolt icon turns full yellow.
+
+
+## See JavaScript errors in Live Preview {#javascript-console}
+
+When a button does nothing or a script stops halfway through, open the **Console** for the page you're previewing. These steps work in **Phoenix Pro** and **Community (free)**.
+
+1. In Phoenix Code, open your HTML file. If Live Preview is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right.
+2. Click the <TutorialIcon name="popout" label="arrow pointing out of a square" /> beside the filename in the preview toolbar. This opens the preview in your browser. If Chrome isn't your default browser, the desktop app also lets you hover over the toolbar and choose the Chrome icon. If the new preview asks you to **Trust & Execute Preview**, choose it for a project you trust.
+3. With the **preview tab** active in Chrome, press **Ctrl+Shift+J** (Windows/Linux) or **Cmd+Option+J** (macOS). You can also open Chrome's **⋮** menu, choose **More tools → Developer tools**, then select **Console**.
+4. Reload the preview tab and repeat the action that failed. Look for the first red error from your own file. Click the filename and line number on the right, such as `app.js:12`, to see where it happened. Make your fix in Phoenix Code, save, and try the action again.
+
+To keep the Console **below the page**, open the **⋮** menu *inside DevTools*. In **Dock side**, choose **Dock to bottom** (the rectangle with a strip along its lower edge). To keep it visible while you edit, place that browser window beside Phoenix Code. [Chrome's docking guide](https://developer.chrome.com/docs/devtools/customize/placement)
+
+### Check that you're seeing your page's messages
+
+In your HTML file, add this line just before `</body>`:
+
+```html
+<script>console.log("Preview connected");</script>
+```
+
+Save in Phoenix Code and reload the preview tab. You should see **Preview connected** in the Console. If there are several messages, type `Preview connected` in the Console's **Filter** box. Clear the filter when you want to see errors again. You can remove the test line after checking.
+
+[![Chrome Console docked below the Trail Notes preview, showing Preview connected and its source in index.html](/tutorials/media/live-preview-chrome-console.png)](/tutorials/media/live-preview-chrome-console.png)
 
 
 ## Live Preview Demonstrated
