@@ -1,0 +1,42 @@
+{
+  "pro": {
+    "watchPath": "/videos/bold-one-word-phoenix-pro",
+    "guidePath": "/blog/how-to-bold-text-in-html?edition=pro#pro-bold-text",
+    "title": "Bold one word in Phoenix Pro Design Mode",
+    "context": "The Trail Notes practice project is open to index.html in Design Mode. Watch the selection end just before the comma as you apply bold to walks.",
+    "source": "/tutorials/media/bold-one-word-pro.mp4",
+    "poster": "/tutorials/media/bold-one-word-pro-poster.png",
+    "captions": "/tutorials/media/bold-one-word-pro.vtt",
+    "width": 920,
+    "height": 928,
+    "label": "Select walks in the Trail Notes preview, click Bold, and check the saved paragraph",
+    "metadata": {
+      "name": "Bold one word in Phoenix Pro Design Mode",
+      "description": "Select walks in a paragraph, apply bold with the formatting toolbar, save index.html, and check that the comma and surrounding words stay in regular type.",
+      "duration": "PT22.36S",
+      "dateCreated": "2026-12-05T06:34:29.520Z"
+    },
+    "guideLinkText": "Follow the Phoenix Pro steps and get the practice website",
+    "durationLimitSeconds": 30
+  },
+  "community": {
+    "watchPath": "/videos/bold-one-word-html-community",
+    "guidePath": "/blog/how-to-bold-text-in-html?edition=community#community-bold-text",
+    "title": "Bold one word with HTML in Phoenix Code Community",
+    "context": "The Trail Notes practice project is open to index.html beside Live Preview. The code snippet from the article is on the clipboard. This recording uses features available in Community (free).",
+    "source": "/tutorials/media/bold-one-word-community.mp4",
+    "poster": "/tutorials/media/bold-one-word-community-poster.png",
+    "captions": "/tutorials/media/bold-one-word-community.vtt",
+    "width": 1056,
+    "height": 934,
+    "label": "Find the Trail Notes paragraph in Highlight Mode, wrap walks in bold tags, and check the preview",
+    "metadata": {
+      "name": "Bold one word with HTML in Phoenix Code Community",
+      "description": "Use Highlight Mode to find a paragraph in index.html, replace one word with the bold HTML example, save the file, and check the punctuation in Preview Mode.",
+      "duration": "PT23.84S",
+      "dateCreated": "2026-12-05T06:37:52.590Z"
+    },
+    "guideLinkText": "Get the HTML snippet and follow the Community steps",
+    "durationLimitSeconds": 30
+  }
+}

@@ -169,7 +169,11 @@ screenshots, and recordings in agreement.
 
 Read the [video contributor notes](#adding-or-updating-tutorial-videos) before
 changing any recording, player, metadata, or watch page. Use a recording when
-motion helps explain the task. Aim for under 30 seconds for a new short task clip,
+motion helps explain a documentation task. Every new blog post must include a
+video. For a how-to, show the action and its result using the article's example.
+For a comparison or release, show the difference or feature the post describes.
+Embed it beside the relevant passage and check that it plays there. Aim for
+under 30 seconds for a new short task clip,
 and honor any explicit duration limit; preserve understandable actions rather
 than rushing to fit a target. For longer tasks, consider separate focused clips.
 
@@ -341,8 +345,9 @@ limit is a ceiling, not time to fill with a stationary screen.
   the click.
   [Massachusetts accessibility guidance on video transitions](https://accessibility.mass.gov/training/video/)
 - Pause the exported video on each click at phone width with the player controls
-  showing. Check that you can see the pointer, read the target, and recognize what
-  changed. Some browser recorders omit the system pointer or file picker. Add a
+  and captions showing. Place captions where readers can still see the pointer,
+  read the target, and recognize what changed. Some browser recorders omit the
+  system pointer or file picker. Add a
   pointer cue at the actual target, or capture the picker with the practice file
   when readers need to see that step.
 - Finish on the actual result. For a conversion, inspect and show the downloaded

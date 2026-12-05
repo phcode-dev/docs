@@ -14,6 +14,8 @@ toc_max_heading_level: 2
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import TutorialIcon from '@site/src/components/TutorialIcon';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import boldVideos from '@site/src/data/bold-text-videos.json';
 
 Want just one word to stand out? In Phoenix Pro, select the word in Live Preview and click **B**. In Community (free), wrap the word in HTML tags, as in `<b>walks</b>`. Both methods give you “favorite **walks**, quiet views” with the comma and the rest of the sentence in regular type.
 
@@ -36,9 +38,11 @@ Double-click `index.html` in the file list. If Live Preview is closed, click the
 2. Click the paragraph to select it, then double-click its text. The formatting toolbar appears above or below the paragraph.
 3. Drag across just the five letters in **walks**. Leave the comma outside the selection. Click **B**, the first button on the formatting toolbar.
 
-<a href="/tutorials/media/bold-text-pro-selection.png"><img src="/tutorials/media/bold-text-pro-selection.png" width="696" height="150" style={{height: 'auto'}} loading="lazy" alt="Phoenix Pro shows the formatting toolbar above the paragraph. Only the word walks is selected, and the comma is outside the highlight." /></a>
+   <a href="/tutorials/media/bold-text-pro-selection.png"><img src="/tutorials/media/bold-text-pro-selection.png" width="696" height="150" style={{height: 'auto'}} loading="lazy" alt="Phoenix Pro shows the formatting toolbar above the paragraph. Only the word walks is selected, and the comma is outside the highlight." /></a>
 
 4. Press **Enter** to finish editing. With `index.html` active, click the <TutorialIcon name="save" label="floppy-disk icon" /> beside the file list to save the change. Click the orange pen to see the result without editing outlines.
+
+<RecordedVideo video={boldVideos.pro} showWatchLink />
 
 For **one letter**, place the cursor just before it while editing the paragraph. Hold **Shift** and press **Right Arrow** once to select it. Click **B**, press **Enter**, and save as before.
 
@@ -49,13 +53,15 @@ For **one letter**, place the cursor just before it while editing the paragraph.
 
 1. Keep the code editor and Live Preview side by side. If the preview fills the workspace, click its <TutorialIcon name="restore" label="restore icon" />. Open the <TutorialIcon name="modes" label="small down arrow beside the pen" /> and choose **Highlight Mode**.
 2. Click the **“Welcome to Trail Notes.”** paragraph in the preview. Phoenix Code takes you to its `<p>` line in `index.html`.
-3. In that line, replace only `walks` with `<b>walks</b>`. The opening tag goes before the **w** and the closing tag goes after the **s**, before the comma. That part of your sentence should now look like this.
+3. In the code, double-click `walks` to select just that word. Leave the comma outside the selection. Copy this snippet and paste it over the selected word.
 
-```html
-favorite <b>walks</b>, quiet views
-```
+   ```html
+   <b>walks</b>
+   ```
 
-4. Choose **File → Save**, then choose **Preview Mode** from the arrow beside the pen. You should see **walks** in bold and the surrounding words in regular type.
+4. Save `index.html` with **Ctrl+S** (Windows/Linux) or **Cmd+S** (macOS). Choose **Preview Mode** from the arrow beside the pen. You should see **walks** in bold and the surrounding words in regular type.
+
+<RecordedVideo video={boldVideos.community} showWatchLink />
 
 For **one letter**, put the tags around that letter alone. For example, `<b>W</b>elcome` makes only the first letter of “Welcome” bold.
 

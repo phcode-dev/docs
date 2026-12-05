@@ -13,6 +13,8 @@ When the steps are the same, name both editions and give the procedure once.
 Before adding or changing tutorial recordings, video players, video metadata,
 or watch pages, read the
 [video contributor notes](CONTRIBUTING.md#adding-or-updating-tutorial-videos).
+Every new blog post must include a video that demonstrates or illustrates its
+main subject. Place it in the article and verify playback before publication.
 Add the media, describe it once in `src/data/<topic>-video.json` or an existing
 `<topic>-videos.json`, and embed it in the guide. The build generates the watch
 page, transcript, and video sitemap entry. Deployment preserves original publication dates.
