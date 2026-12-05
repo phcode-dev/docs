@@ -1,7 +1,7 @@
 ---
 title: Find and replace text in one file
 slug: /tutorials/find-and-replace
-description: Find and replace a word or phrase in the file you have open in Phoenix Code. Review each match, replace the text, and save your changes.
+description: Find and replace a word or phrase in one file in Phoenix Code, or turn a comma-separated list into one item per line.
 image: /tutorials/media/find-replace-one-file.png
 toc_max_heading_level: 2
 ---
@@ -59,6 +59,27 @@ A **match** is one place where the old text appears. Phoenix Code highlights a m
 **Check that the new text appears where you expected.** In the example, the heading in `index.html` should now read `My weekend walks.`
 
 **Shortcut:** open Replace with **Ctrl+H** on Windows/Linux or **Cmd+Option+F** on macOS. Use **Find → Replace** if your browser or operating system handles the shortcut instead.
+
+## Replace commas with line breaks
+
+To try this, type `red,green,blue` on one line in a plain text file.
+
+1. In the editor, click just before the first comma. Hold **Shift** and press **Right Arrow** once to select only the comma.
+2. Choose **Find → Select All Occurrences**. Check that every highlighted comma in this file is one you want to replace.
+
+   [![The Find menu with Select All Occurrences outlined](/tutorials/media/find-select-all-occurrences.png)](/tutorials/media/find-select-all-occurrences.png)
+
+3. Press **Enter**. Each selected comma becomes a line break, leaving one item per line.
+
+```text
+red
+green
+blue
+```
+
+Choose **File → Save File** to keep the result, or **Edit → Undo** to bring the commas back.
+
+Typing `\n` in **Replace with…** inserts a backslash and the letter `n`, even with **Regular Expression** turned on.
 
 ## Need help?
 
