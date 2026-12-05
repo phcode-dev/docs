@@ -81,6 +81,8 @@ Choose **File → Save File** to keep the result, or **Edit → Undo** to bring 
 
 Typing `\n` in **Replace with…** inserts a backslash and the letter `n`, even with **Regular Expression** turned on.
 
+<RecordedVideo video={videos.replaceCommasWithLineBreaks} showWatchLink />
+
 ## Need help?
 
 <details>

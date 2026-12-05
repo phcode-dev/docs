@@ -39,6 +39,26 @@
     "guideLinkText": "Try replacing a heading in the practice file",
     "durationLimitSeconds": 30
   },
+  "replaceCommasWithLineBreaks": {
+    "watchPath": "/videos/replace-commas-with-line-breaks",
+    "guidePath": "/docs/tutorials/find-and-replace#replace-commas-with-line-breaks",
+    "title": "Replace commas with line breaks in Phoenix Code",
+    "context": "The plain text file colors.txt is already open with red,green,blue on one line. You can follow along in Phoenix Pro or Community (free).",
+    "source": "/tutorials/media/replace-commas-with-line-breaks.mp4",
+    "poster": "/tutorials/media/replace-commas-with-line-breaks.png",
+    "captions": "/tutorials/media/replace-commas-with-line-breaks.vtt",
+    "width": 744,
+    "height": 746,
+    "label": "Select both commas in colors.txt, press Enter, and save one color per line",
+    "metadata": {
+      "name": "Replace commas with line breaks in Phoenix Code",
+      "description": "Use Find → Select All Occurrences to select the commas in red,green,blue. Press Enter to put each color on its own line, then save the file.",
+      "duration": "PT18.88S",
+      "dateCreated": "2026-12-05"
+    },
+    "guideLinkText": "Follow the steps to replace commas with line breaks",
+    "durationLimitSeconds": 30
+  },
   "replaceInFiles": {
     "watchPath": "/videos/replace-in-files",
     "guidePath": "/docs/tutorials/replace-in-files",
