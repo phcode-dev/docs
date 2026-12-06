@@ -4,10 +4,10 @@ description: Turn on HTML linting in Phoenix Code, see errors in the Problems pa
 image: /tutorials/media/html-lint-duplicate-id.png
 ---
 
+# HTML Validator
+
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import video from '@site/src/data/html-lint-video.json';
-
-# HTML Validator
 
 Phoenix Code can check your HTML for mistakes when you save. These steps work in Phoenix Pro and Community (free).
 
@@ -50,7 +50,7 @@ Change the paragraph’s `id="trail"` to `id="walk"` and leave the heading as it
 
 Phoenix Code uses [HTML-validate](https://html-validate.org/) to check your HTML. To change which rules it checks, save a file named `.htmlvalidate.json` in the top level of your project folder.
 
-### Example `.htmlvalidate.json` config file for stricter HTML validation.
+### Example `.htmlvalidate.json` config file for stricter HTML validation
 
 To use the recommended rules, put this in `.htmlvalidate.json` and save the file.
 
@@ -62,8 +62,8 @@ To use the recommended rules, put this in `.htmlvalidate.json` and save the file
 
 ### Read more on supported configurations
 
--   [Custom rules usage guide](https://html-validate.org/usage/index.html#configuration)
--   [Choose a configuration preset](https://html-validate.org/rules/presets.html)
+- [Custom rules usage guide](https://html-validate.org/usage/index.html#configuration)
+- [Choose a configuration preset](https://html-validate.org/rules/presets.html)
 
 ## FAQ
 
