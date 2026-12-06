@@ -114,7 +114,8 @@ function verify(build, release = false) {
     const document = page(target(route));
     assert(indexed.has(ORIGIN + route), `Tutorial missing from sitemap: ${route}`);
     assert.equal(document('article h1').length, 1, `Expected one tutorial title: ${route}`);
-    const canonicals = document('link[rel="canonical"]').map((_, element) => document(element).attr('href')).get();
+    const canonicals = document('link[rel="canonical"]')
+      .map((_, element) => new URL(document(element).attr('href')).href).get();
     assert.deepEqual(canonicals, [ORIGIN + route], `Incorrect canonical URL: ${route}`);
     document('meta[name="robots"]').each((_, element) => {
       assert(!/noindex/i.test(document(element).attr('content') || ''), `Tutorial marked noindex: ${route}`);
@@ -231,15 +232,16 @@ function verify(build, release = false) {
       assert.equal(tag.length, 1, `Expected one video:${field} in the sitemap for ${route}`);
       assert.equal(tag.text(), value, `Sitemap video:${field} differs from the watch page at ${route}`);
     }
+    const guideUrl = new URL(video.guidePath, ORIGIN);
     const original = videos.find(({schema, route: guide}) =>
-      new URL(schema.contentUrl).pathname === video.source && guide === new URL(video.guidePath, ORIGIN).pathname);
+      new URL(schema.contentUrl).pathname === video.source && guide === guideUrl.pathname);
     assert(original, `Watch page has no corresponding tutorial recording: ${route}`);
     assert.deepEqual(schemas[0], original.schema, `Watch-page metadata differs from its tutorial: ${route}`);
     assert.equal(player.attr('poster'), new URL(schemas[0].thumbnailUrl[0]).pathname, `Watch-page poster mismatch: ${route}`);
     assert.equal(player.find('track[kind="captions"]').attr('src'), video.captions, `Watch-page captions missing: ${route}`);
     assert(original.document('article a').toArray().some(el => original.document(el).attr('href') === route),
       `Tutorial does not link to watch page: ${route}`);
-    assert(document('main a').toArray().some(el => document(el).attr('href') === video.guidePath),
+    assert(document('main a[href]').toArray().some(el => new URL(document(el).attr('href'), ORIGIN + route).href === guideUrl.href),
       `Watch page does not link to its edition's tutorial: ${route}`);
     target(video.guidePath);
     assert.deepEqual(document('main details li').map((_, el) => document(el).text()).get(),
