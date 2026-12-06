@@ -47,13 +47,13 @@
     "source": "/tutorials/media/replace-commas-with-line-breaks.mp4",
     "poster": "/tutorials/media/replace-commas-with-line-breaks.png",
     "captions": "/tutorials/media/replace-commas-with-line-breaks.vtt",
-    "width": 744,
-    "height": 746,
+    "width": 888,
+    "height": 656,
     "label": "Select both commas in colors.txt, press Enter, and save one color per line",
     "metadata": {
       "name": "Replace commas with line breaks in Phoenix Code",
-      "description": "Use Find → Select All Occurrences to select the commas in red,green,blue. Press Enter to put each color on its own line, then save the file.",
-      "duration": "PT18.88S",
+      "description": "Follow the pointer through Find → Select All Occurrences, check both highlighted commas, and press Enter to put each color on its own line. The last few seconds show what opens when you click the keyboard icon beside the command.",
+      "duration": "PT25.24S",
       "dateCreated": "2026-12-05"
     },
     "guideLinkText": "Follow the steps to replace commas with line breaks",
