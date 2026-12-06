@@ -65,11 +65,11 @@ A **match** is one place where the old text appears. Phoenix Code highlights a m
 To try this, type `red,green,blue` on one line in a plain text file.
 
 1. In the editor, click just before the first comma. Hold **Shift** and press **Right Arrow** once to select only the comma.
-2. Choose **Find → Select All Occurrences**. Check that every highlighted comma in this file is one you want to replace.
+2. Open **Find** and click the words **Select All Occurrences**. The menu closes and both commas in `red,green,blue` are highlighted. In your own file, check that you want to replace every highlighted comma.
 
    [![The Find menu with Select All Occurrences outlined](/tutorials/media/find-select-all-occurrences.png)](/tutorials/media/find-select-all-occurrences.png)
 
-3. Press **Enter**. Each selected comma becomes a line break, leaving one item per line.
+3. With the commas still selected, press **Enter**. Each comma becomes a line break, leaving one item per line.
 
 ```text
 red
@@ -84,6 +84,13 @@ Typing `\n` in **Replace with…** inserts a backslash and the letter `n`, even 
 <RecordedVideo video={videos.replaceCommasWithLineBreaks} showWatchLink />
 
 ## Need help?
+
+<details>
+<summary>Why did Change Keyboard Shortcut open?</summary>
+
+The small keyboard icon beside **Select All Occurrences** opens the shortcut settings. Click **Cancel**, open **Find** again, and click the words **Select All Occurrences**. Both commas should now be highlighted in the example.
+
+</details>
 
 <details>
 <summary>Why can't I find the text?</summary>
