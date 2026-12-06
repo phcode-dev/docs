@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.984 line:55%,center position:50% align:center size:96%
+Open the View menu.
+
+00:00:02.984 --> 00:00:05.375 line:28%,center position:50% align:center size:96%
+Click Lint Files on Save
+to turn it on.
+
+00:00:05.375 --> 00:00:09.840 line:28%,center position:50% align:center size:96%
+Choose File → Save File.
+
+00:00:09.840 --> 00:00:12.030 line:55%,center position:50% align:center size:96%
+Open View again.
+
+00:00:12.030 --> 00:00:13.965 line:28%,center position:50% align:center size:96%
+Click Problems
+to see the results.
+
+00:00:13.965 --> 00:00:15.665 line:28%,center position:50% align:center size:96%
+Both elements use
+the same ID, trail.
+
+00:00:15.665 --> 00:00:18.068 line:28%,center position:50% align:center size:96%
+Click the error to jump
+to the second ID.
+
+00:00:18.068 --> 00:00:20.403 line:28%,center position:50% align:center size:96%
+Double-click the second trail.
+Type walk.
+
+00:00:20.403 --> 00:00:23.440 line:28%,center position:50% align:center size:96%
+Save again (Ctrl+S or Cmd+S).
+The error clears.

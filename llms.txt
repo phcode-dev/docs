@@ -80,7 +80,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Code Quality
 
-- [HTML Validator](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint): HTML Validator helps you find errors when you open or edit an HTML file. E.g.
+- [HTML Validator](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint): Turn on HTML linting in Phoenix Code, see errors in the Problems panel, and fix a duplicate ID.
 - [ESLint for Javascript Problems](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint): Phoenix Code provides a comprehensive interface for identifying and resolving
 
 ## Code Intelligence
