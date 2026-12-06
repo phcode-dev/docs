@@ -1,28 +1,58 @@
 ---
 slug: "/Features/Problems Panel/html-lint"
+description: Turn on HTML linting in Phoenix Code, see errors in the Problems panel, and fix a duplicate ID.
+image: /tutorials/media/html-lint-duplicate-id.png
 ---
+
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import video from '@site/src/data/html-lint-video.json';
 
 # HTML Validator
 
-HTML Validator helps you find errors when you open or edit an HTML file. E.g.
-duplicate IDs, unrecognized tags, Etc. The validator works on `HTML` and related
-files like `XHTML` and `HTM`. Fragments of`HTML` inside `PHP`, `JSP` and `ASP`
-files are also supported.
+Phoenix Code can check your HTML for mistakes when you save. These steps work in Phoenix Pro and Community (free).
 
-![HTML validate](https://github.com/phcode-dev/phoenix/assets/5336369/5bc4a1cc-2429-477c-83ca-91f19dcc0b0f)
+## Turn on HTML linting
 
-### Advanced Use Cases
+1. Open the `.html` file you want to check.
+2. Open **View** in the top menu and look for **Lint Files on Save**. A checkmark means it’s on. If the checkmark is missing, click **Lint Files on Save**.
+3. After editing your HTML, choose **File → Save File** (`Ctrl+S` on Windows or Linux, `Cmd+S` on macOS).
+4. If the **Problems** panel is hidden, choose **View → Problems**. The panel opens below the editor. Click an error to jump to its line.
 
-HTML Validator is based on the powerful
-[HTML-validate](https://html-validate.org/) library. You can customize the
-behavior by using a `.htmlvalidate.json` configuration file. See
-[this link](https://html-validate.org/usage/index.html#configuration) to
-understand how to write custom config files and supported options.
+## Try it with a duplicate ID
 
-#### Example `.htmlvalidate.json` config file for stricter HTML validation.
+An ID names one element on a page. To see what happens when two elements share an ID, [create a new HTML file](/blog/how-to-create-an-html-file) in your project and name it `lint-check.html`. Paste this HTML and save the file.
 
-Create a new file with name `.htmlvalidate.json` in your project and add the
-following text:
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Trail notes</title>
+</head>
+<body>
+  <h1 id="trail">Trail notes</h1>
+  <p id="trail">Forest walk</p>
+</body>
+</html>
+```
+
+In **Problems**, click **Duplicate ID "trail" (no-dup-id)**. Phoenix Code takes you to the paragraph on line 9.
+
+<a href="/tutorials/media/html-lint-duplicate-id.png"><img src="/tutorials/media/html-lint-duplicate-id.png" loading="lazy" style={{height: 'auto'}} width="1096" height="404" alt='The heading and paragraph both use id="trail". The Problems panel flags the paragraph on line 9 with Duplicate ID "trail".' /></a>
+
+Change the paragraph’s `id="trail"` to `id="walk"` and leave the heading as it is. Save again. The panel now says **No HTML problems found**.
+
+<div style={{maxWidth: '27rem', marginInline: 'auto'}}>
+  <RecordedVideo video={video} showWatchLink />
+</div>
+
+## Advanced Use Cases
+
+Phoenix Code uses [HTML-validate](https://html-validate.org/) to check your HTML. To change which rules it checks, save a file named `.htmlvalidate.json` in the top level of your project folder.
+
+### Example `.htmlvalidate.json` config file for stricter HTML validation.
+
+To use the recommended rules, put this in `.htmlvalidate.json` and save the file.
 
 ```json
 {
@@ -30,21 +60,20 @@ following text:
 }
 ```
 
-#### Read more on supported configurations
+### Read more on supported configurations
 
 -   [Custom rules usage guide](https://html-validate.org/usage/index.html#configuration)
--   Or
-    [use quick configuration presets](https://html-validate.org/rules/presets.html)
-    in your `.htmlvalidate.json`
+-   [Choose a configuration preset](https://html-validate.org/rules/presets.html)
 
 ## FAQ
 
-#### Q: Why is my HTML Validator custom configuration not working?
+### Q: Why is my HTML Validator custom configuration not working?
 
 Phoenix Code only supports plain JSON configuration file
 [.htmlvalidate.json](https://html-validate.org/usage/index.html#configuration).
 Other config files like `.htmlvalidate.js` and `.htmlvalidate.cjs` are not
 supported.
 
-#### Q: How is HTML linting triggered in Phoenix Code?
-HTML linting is automatically triggered when you save your file- errors and warnings are displayed in the problems panel.
+### Q: How is HTML linting triggered in Phoenix Code?
+
+With **View → Lint Files on Save** checked, saving the active HTML file runs the validator. Open **View → Problems** to see the results. The validator also supports HTM and XHTML files and HTML inside PHP, JSP, and ASP files. For a JavaScript file, see [JavaScript linting in Phoenix Code](./02-ESLint.md).

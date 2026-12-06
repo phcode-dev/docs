@@ -1,0 +1,20 @@
+{
+  "watchPath": "/videos/html-lint-on-save",
+  "guidePath": "/docs/Features/Problems%20Panel/html-lint#turn-on-html-linting",
+  "title": "Turn on HTML linting in Phoenix Code",
+  "context": "The practice file lint-check.html is open with the same ID on a heading and a paragraph. Follow these steps in Phoenix Pro or Community (free).",
+  "source": "/tutorials/media/html-lint-on-save.mp4",
+  "poster": "/tutorials/media/html-lint-on-save.png",
+  "captions": "/tutorials/media/html-lint-on-save.vtt",
+  "width": 796,
+  "height": 1258,
+  "label": "Turn on linting, find a duplicate HTML ID in Problems, and fix it",
+  "metadata": {
+    "name": "Turn on HTML linting in Phoenix Code",
+    "description": "Enable Lint Files on Save, save an HTML file, and use the Problems panel to find and correct its duplicate ID.",
+    "duration": "PT23.44S",
+    "dateCreated": "2026-12-06T10:44:34.600Z"
+  },
+  "guideLinkText": "Read the HTML linting steps",
+  "durationLimitSeconds": 30
+}
