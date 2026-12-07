@@ -1,0 +1,19 @@
+{
+  "watchPath": "/videos/gpui-vs-electron",
+  "guidePath": "/blog/gpui-vs-electron",
+  "title": "Watch GPUI and Electron play the same Brick Breaker rally",
+  "context": "GPUI plays on the left and Electron on the right. Each game draws its live update rate beside the score. The video runs at 30 frames per second.",
+  "source": "/tutorials/media/gpui-vs-electron.mp4",
+  "poster": "/tutorials/media/gpui-vs-electron.jpg",
+  "captions": "/tutorials/media/gpui-vs-electron.vtt",
+  "width": 1920,
+  "height": 776,
+  "label": "Compare Brick Breaker gameplay and in-game FPS on Linux, macOS and Windows",
+  "metadata": {
+    "name": "GPUI vs Electron in Brick Breaker",
+    "description": "Four desktops run the same rally side by side. The final card compares memory use from separate benchmark runs.",
+    "duration": "PT30S",
+    "dateCreated": "2026-12-04"
+  },
+  "guideLinkText": "See the startup, memory and frame-rate results"
+}
