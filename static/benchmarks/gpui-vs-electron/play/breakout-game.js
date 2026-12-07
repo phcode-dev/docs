@@ -74,10 +74,11 @@ class BrickBreaker {
   }
 
   state() {
+    const bricks = this.bricks.map(live => live ? '1' : '0').join('');
     return {
       steps: this.steps, paddle_x: this.paddleX, ball_x: this.x, ball_y: this.y,
       vx: this.vx, vy: this.vy, bricks_hit: this.bricksHit, misses: this.misses,
-      bricks: this.bricks.map(live => live ? '1' : '0').join('')
+      bricks
     };
   }
 }
