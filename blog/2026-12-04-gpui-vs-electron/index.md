@@ -17,7 +17,7 @@ Watch the ball on our M2 MacBook Air. Can you tell which Brick Breaker game was 
 ## Before the first bounce {#startup-time-cpu-and-memory-during-play}
 
 | M2 MacBook Air · 60 Hz | GPUI | Electron |
-|---|---:|---:|
+| --- | ---: | ---: |
 | Warm launch | 90 ms | 311 ms |
 | RAM during play | 79 MiB | 374 MiB |
 | CPU during play (% of one core) | 6.9% | 21.2% |
@@ -56,7 +56,7 @@ CPU is the share of one core. RAM is resident memory summed across each app’s 
 <summary>Linux and hosted results, GPU acceleration and the 120 Hz test</summary>
 
 | Machine | GPUI updates/s | Electron updates/s | GPUI / Electron RAM |
-|---|---:|---:|---:|
+| --- | ---: | ---: | ---: |
 | Radeon Linux laptop · 60 Hz test desktop | 60.0 | 39.7 | 82 / 644 MiB |
 | Hosted Mac · virtual Metal GPU, repeat run | 59.8 | 59.9 | 41 / 312 MiB |
 | Hosted Windows · software graphics | 38.5 | 64.0 | 28 / 247 MiB |
