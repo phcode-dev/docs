@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.500
+Radeon Linux laptop. GPUI plays on the left and Electron on the right. Each game displays its FPS beside the score.
+
+00:00:06.500 --> 00:00:13.000
+Hosted Apple silicon Mac. Both games move the ball at roughly 60 updates per second.
+
+00:00:13.000 --> 00:00:19.500
+Hosted Windows with software graphics. Watch the two live FPS counters as the paddles follow the ball.
+
+00:00:19.500 --> 00:00:26.000
+Hosted Ubuntu with software graphics. Both games continue the same rally.
+
+00:00:26.000 --> 00:00:30.000
+Memory during play on the Radeon laptop was 82 MiB for GPUI and 644 MiB for Electron. The card also lists the three hosted desktops.
