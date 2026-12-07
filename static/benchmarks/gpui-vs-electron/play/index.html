@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'">
+  <title>Brick Breaker</title>
+  <style>
+    html, body { margin: 0; min-height: 100%; background: #121d32; }
+    canvas { display: block; width: min(100%, 640px); height: auto; margin: 0 auto; touch-action: none; }
+    .board { position: relative; width: min(100%, 640px); margin: auto; container-type: inline-size; }
+    #fps { position: absolute; top: 1%; left: 28%; color: #d8eaff; background: #1c304c; border: 1px solid #526780; border-radius: 4px; padding: .25em .55em; font: 600 clamp(11px, 2.4cqw, 15px) system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; }
+    #fps:focus-visible { outline: 2px solid white; }
+    p { max-width: 608px; margin: 12px auto; padding: 0 16px; color: #f8fafc; font: 16px system-ui, sans-serif; }
+  </style>
+  <script defer src="breakout-game.js"></script>
+  <script defer src="breakout.js"></script>
+</head>
+<body>
+  <div class="board">
+    <canvas width="640" height="480" aria-label="Brick Breaker. Use arrow keys or drag to move the paddle."></canvas>
+    <button id="fps" type="button" hidden aria-label="Save frame timings" title="Save the last 10 seconds of frame timings (F)">— FPS ↓</button>
+  </div>
+  <p hidden>Use the left and right arrow keys, or drag across the board to move the paddle. Click the FPS counter or press F to save the last 10 seconds of game updates as JSON.</p>
+</body>
+</html>
