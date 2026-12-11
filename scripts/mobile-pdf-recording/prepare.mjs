@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {adb, shell, ui, match, mid, tap, sleep, connectPage, until} from './android.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const urls = [process.env.CONVERTER_URL || 'https://phcode.dev/tools/jpg-to-pdf.html',process.env.CONVERTER_FALLBACK_URL].filter(Boolean);
+const url = 'https://phcode.dev/tools/jpg-to-pdf.html';
 assert([shell('getprop','ro.kernel.qemu'),shell('getprop','ro.boot.qemu')].includes('1'),
   'Run the recording only on a disposable Android emulator.');
 shell('wm','size','720x1440');
@@ -34,26 +34,18 @@ await until(() => {
 shell('am','force-stop','com.android.chrome');
 shell('am','set-debug-app','--persistent','com.android.chrome');
 shell("echo 'chrome --disable-fre --no-first-run --no-default-browser-check --force-renderer-accessibility --remote-debugging-socket-name=chrome_devtools_remote' > /data/local/tmp/chrome-command-line");
-for (const url of urls) {
-  const open = () => shell('am','start','-W','-a','android.intent.action.VIEW','-d',url,'-p','com.android.chrome');
-  open();
-  await sleep(1400);
-  let page;
-  try {
-    for (let i=0; i<7; i++) {
-      const nodes = await until(()=>ui(), 'Chrome startup');
-      const dismiss = nodes.find(n=>match(n,/^(No thanks|Use without an account|Continue without an account|Got it)$/i));
-      if (!dismiss && nodes.some(n=>n.id==='url_bar' && n.text.includes('jpg-to-pdf'))) break;
-      if (dismiss) tap(mid(dismiss));
-      await sleep(800);
-      open();
-    }
-    page=await connectPage();
-    await until(()=>page.evaluate("document.querySelector('#jpgPdfChoose')?.disabled === false"),'the actual JPG file picker control',35);
-    console.log('Ready',await page.evaluate('location.href'),shell('getprop','ro.build.version.release'));
-    break;
-  } catch(error) {
-    if(url===urls.at(-1)) throw error;
-    console.log('Trying the pinned production build on the runner:',error.message);
-  } finally {page?.close();}
+const open = () => shell('am','start','-W','-a','android.intent.action.VIEW','-d',url,'-p','com.android.chrome');
+open();
+await sleep(1500);
+for (let i=0; i<7; i++) {
+  const nodes = await until(()=>ui(), 'Chrome startup');
+  if (nodes.some(n=>n.id==='url_bar' && n.text.includes('jpg-to-pdf'))) break;
+  const dismiss = nodes.find(n=>match(n,/^(No thanks|Use without an account|Continue without an account|Got it)$/i));
+  if (dismiss) { tap(mid(dismiss)); await sleep(800); open(); }
+  await sleep(800);
 }
+const page=await connectPage();
+try {
+  await until(()=>page.evaluate("document.querySelector('#jpgPdfChoose')?.disabled === false"),'the actual JPG file picker control',35);
+  console.log('Ready',await page.evaluate('location.href'),shell('getprop','ro.build.version.release'));
+} finally {page.close();}
