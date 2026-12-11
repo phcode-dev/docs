@@ -60,6 +60,14 @@ function match(rx, preferText=false) {
 async function get(rx,tries=3) {
   for(let attempt=0;attempt<tries;attempt++){if(attempt)cache={};const result=match(rx);if(result)return result;await wait(400);}
 }
+async function waitForAny(expressions,timeout=65000){
+  const deadline=Date.now()+timeout;
+  do{
+    cache={};
+    for(const rx of expressions){const result=match(rx);if(result)return result;}
+    await wait(650);
+  }while(Date.now()<deadline);
+}
 async function tap(target,tag){
   assert(target,'Missing '+tag);
   const {p}=target;mark(tag,{point:p});
@@ -100,6 +108,7 @@ async function filePicker(){
   await tap(await get(choose,2)??await webPoint('#jpgPdfChoose'),'choose');
   snap('menu');
   await press(/^(Choose|Select|Browse) Files?$/i,'choose-files');
+  assert(await waitForAny([/^Browse$/i,/^Recents$/i,/^Workshop(?:,|$)/i]),'The native file picker did not open');
   snap('picker');
   await enterFolder();await wait(500);snap('photos');
 }
@@ -112,7 +121,7 @@ async function observeNames(expected,ms){
 }
 async function importOne(file,tag){
   await filePicker();
-  await press(file,tag);
+  await tap(await waitForAny([file],50000),tag);
   await wait(850);
   snap(tag+'-selected');
   for(let attempt=0;attempt<3;attempt++){
@@ -121,7 +130,7 @@ async function importOne(file,tag){
     cache={};
     const open=await get(/^Open$/i,2);
     if(open)await tap(open,'open-'+tag+(attempt?'-again':''));
-    names=await observeNames(file,10500);
+    names=await observeNames(file,15500);
     if(names.some(n=>file.test(n)))return names;
     snap(tag+'-waiting-'+attempt);
   }
@@ -180,22 +189,71 @@ async function findOnPage(rx){
   for(let i=0;i<12;i++){const found=match(rx,true);if(found&&found.p.y>90&&found.p.y<height-90)return found;await scroll(-140);}
   throw Error('Control not visible: '+rx);
 }
+async function verifyDeviceFile(){
+  const data=path.join(os.homedir(),'Library/Developer/CoreSimulator/Devices',udid,'data');
+  const audit=path.join(out,'exported.pdf'),expected=fs.existsSync(audit)?fs.readFileSync(audit):null;
+  for(let attempt=0;attempt<5;attempt++){
+    let found='';
+    try{found=execFileSync('find',[data,'-type','f','-iname','*.pdf','-mmin','-30'],{encoding:'utf8'});}
+    catch(error){found=String(error.stdout??'');}
+    for(const file of found.trim().split('\n')){
+      if(!file||!fs.existsSync(file)||fs.statSync(file).size<100000)continue;
+      const bytes=fs.readFileSync(file);
+      if(bytes.subarray(0,5).toString()!=='%PDF-' || (expected&&!expected.equals(bytes)))continue;
+      fs.writeFileSync(path.join(out,'saved.pdf'),bytes);
+      mark('file-saved',{filename:path.basename(file)});return true;
+    }
+    await wait(600);
+  }
+  return false;
+}
+async function savePreview(){
+  let share=await get(/^Share(?:…|\.\.\.)?$/i,1);
+  if(!share){
+    let more=await get(/^More$/i,1);
+    if(!more){await gesture({x:189,y:345},{x:189,y:505});more=await waitForAny([/^More$/i],12000);}
+    await tap(more,'safari-more');snap('safari-menu');
+    share=await waitForAny([/^Share(?:…|\.\.\.| Page)?$/i,/^ShareButton$/i],19000);
+  }
+  await tap(share,'share-pdf');
+  let save;
+  for(let i=0;i<4;i++){
+    save=await waitForAny([/Save to Files/i],8000);if(save)break;
+    await gesture({x:197,y:740},{x:197,y:300});
+  }
+  snap('share-sheet');await tap(save,'save-to-files');
+  const button=await waitForAny([/^Save$/i],35000);
+  snap('save-location');await tap(button,'save-file');
+  await wait(800);
+  return verifyDeviceFile();
+}
+async function reviewInlinePDF(){
+  trace.finalViewer='Safari PDF preview';snap('pdf-first');
+  let from={x:201,y:640},to={x:201,y:245};
+  mark('swipe',{start:from,end:to});await gesture(from,to);await wait(800);
+  const secondPageVisible=()=>labels(screen('current')).some(e=>e.p.y>65 && e.p.y<600 && /Materials list|WORKSHOP SUPPLIES|Two soft pencils|One clean eraser/i.test(e.label));
+  if(!secondPageVisible()){await gesture(from,to);await wait(1100);}
+  snap('pdf-second');
+  assert(secondPageVisible(),'Page 2 must be readable in the Safari PDF viewer');
+  mark('reviewed-pdf');
+  try{trace.savedToFiles=await savePreview();}catch(error){console.log('Native Save to Files:',error.message);snap('save-detail');}
+  assert(trace.savedToFiles||fs.existsSync(path.join(out,'exported.pdf')),'Missing the bytes from Safari’s PDF export');
+}
 async function download(){
   await frame('#jpgPdfBuild');
   await tap((await get(/Create PDF/i,1))??(await webPoint('#jpgPdfBuild'))??await findOnPage(/^Create PDF$/i),'create');
   await frame('#jpgPdfDownload');
   await tap(await get(/^Download PDF$/i,2)??await webPoint('#jpgPdfDownload'),'download-pdf');
-  await wait(700);
-  snap('download-confirmation');
-  const confirm=await get(/^Download$/i,2);if(confirm)await tap(confirm,'confirm-download');
-  const data=path.join(os.homedir(),'Library/Developer/CoreSimulator/Devices',udid,'data');
-  for(let i=0;i<8;i++){
-    const arr=execFileSync('find',[data,'-type','f','-iname','images*.pdf'],{encoding:'utf8'}).trim().split('\n');
-    const file=arr.find(f=>f&&fs.statSync(f).size>1000&&fs.readFileSync(f).subarray(0,5).toString()==='%PDF-');
-    if(file){fs.copyFileSync(file,path.join(out,'saved.pdf'));mark('file-saved');return;}
-    await wait(550);
+  await wait(900);snap('download-confirmation');
+  let preview=await waitForAny([/Workshop registration/i,/REGISTRATION FORM/i,/Do you want to download/i,/^Download$/i],50000);
+  if(preview&&/download/i.test(preview.label)){
+    const confirm=await get(/^Download$/i,2);if(confirm)await tap(confirm,'confirm-download');
+    trace.savedToFiles=await verifyDeviceFile();
+    if(trace.savedToFiles){await showPDF();return;}
+    preview=await waitForAny([/Workshop registration/i,/REGISTRATION FORM/i],20000);
   }
-  throw Error('Safari download missing');
+  assert(preview,'Could not identify Safari’s PDF preview or download');
+  await reviewInlinePDF();
 }
 async function showPDF(){
   sim('launch',udid,'com.apple.DocumentsApp');await wait(1100);
@@ -270,7 +328,7 @@ try {
     await wait(2800);await inspector.prepareFixture();await wait(900);
     mark('already-loaded',{selected:await inspector.names()});
   }
-  await arrange();await download();await showPDF();
+  await arrange();await download();await wait(750);mark('complete');
 } catch(error){
   console.error(error.stack);process.exitCode=1;
   try{snap('failure')}catch{screen('failure');}

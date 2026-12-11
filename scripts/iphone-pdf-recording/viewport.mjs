@@ -7,6 +7,22 @@ import {setTimeout as wait} from 'node:timers/promises';
 // used only for a clearly labelled clip that begins with both photos loaded.
 function bridge(){
   let seen=0;
+  const createObjectURL=URL.createObjectURL;
+  URL.createObjectURL=function(blob){
+    const result=createObjectURL.call(this,blob);
+    if(blob instanceof Blob && blob.type==='application/pdf'){
+      fetch('/__record/export',{method:'POST',body:blob}).catch(()=>{});
+    }
+    return result;
+  };
+  // Preserve the exact bytes sent to Safari from the genuine Download PDF
+  // action so that the file shown in the preview can be checked independently.
+  document.addEventListener('click',e=>{
+    const link=e.target.closest?.('a[download]');
+    if(link?.href.startsWith('blob:') && link.download.endsWith('.pdf')){
+      fetch(link.href).then(r=>r.blob()).then(file=>fetch('/__record/export',{method:'POST',body:file})).catch(()=>{});
+    }
+  },true);
   async function check(){
     try{
       const req=await (await fetch('/__record/frame?seen='+seen,{cache:'no-store'})).json();
@@ -36,6 +52,13 @@ export async function serveLiveBuild(){
   const root='https://phcode.dev';
   const server=http.createServer(async(req,res)=>{
     const target=new URL(req.url,'http://localhost');
+    if(target.pathname==='/__record/export' && req.method==='POST'){
+      const chunks=[];let size=0;
+      for await(const p of req){size+=p.length;if(size>4000000){res.writeHead(413);return res.end();}chunks.push(p);}
+      const file=Buffer.concat(chunks);
+      if(file.subarray(0,5).toString()==='%PDF-')fs.writeFileSync(process.env.RUNNER_TEMP+'/iphone-take/exported.pdf',file);
+      res.writeHead(204);return res.end();
+    }
     if(/^\/__record\/sample\/(materials|registration)\.jpg$/.test(target.pathname)){
       const name=target.pathname.split('/').pop();
       res.writeHead(200,{'Content-Type':'image/jpeg'});
