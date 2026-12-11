@@ -29,7 +29,7 @@ function datePosition(file) {
   const year = words.find(w => /^2027\W*$/.test(w[11] || ''));
   const month = words.find(w => /^March$/i.test(w[11] || ''));
   if (!year || !month || Math.abs(Number(month[7])-Number(year[7])) > 15) return;
-  return {x: Math.round(Number(month[6])+Number(month[8])/2), y: Math.round(Number(month[7])+Number(month[9])/2)};
+  return {x: Math.round(Number(month[6])+Number(month[8])/2), y: Math.round(Number(month[7])+Number(month[9])/2), height:Number(year[9])};
 }
 
 shell('wm', 'size', '720x1440');
@@ -74,17 +74,30 @@ const proc = spawn('adb', ['shell', 'screenrecord', '--size', '720x1440', '--bit
 const closed = once(proc, 'close');
 const begin = performance.now();
 const seconds = () => (performance.now()-begin)/1000;
-let open, start, pan, end;
+let open, ready, start, pan, end;
 try {
   await wait(2700);
   open = seconds();
   shell('input', 'tap', String(pdf.x), String(pdf.y));
-  await wait(2700);
+  // The activity can be open several seconds before it has painted its PDF.
+  // Wait for text from the actual document before touching the screen.
+  let loaded;
+  for (let i=0; i<12 && !loaded; i++) {
+    await wait(400);
+    loaded = datePosition(screenshot('check-page'));
+  }
+  assert(loaded, 'The reopened PDF must finish rendering before the gesture');
+  ready = seconds();
+  target = loaded;
+  await wait(2450);
   start = seconds();
-  shell('input tap '+target.x+' '+target.y+'; input tap '+target.x+' '+target.y);
-  await wait(1700);
-  pan = seconds();
-  shell('input', 'swipe', '355', '565', '355', '915', '760');
+  shell('cmd input tap '+target.x+' '+target.y+'; cmd input tap '+target.x+' '+target.y);
+  await wait(850);
+  let enlarged = datePosition(screenshot('check-position'));
+  if (!enlarged) {
+    pan = seconds();
+    shell('input', 'swipe', '355', '565', '355', '915', '760');
+  }
   end = seconds();
   await wait(3450);
 } finally {
@@ -95,8 +108,9 @@ try {
 adb('pull', remote, path.join(out, 'check-raw.mp4'));
 const zoom = datePosition(screenshot('check-zoom'));
 assert(zoom, 'The full date is not visible in the PDF after the double tap');
+assert(zoom.height > target.height*1.28, 'The year should enlarge after the real double tap: '+target.height+' to '+zoom.height);
 fs.writeFileSync(path.join(out, 'check-take.json'), JSON.stringify({
-  platform: 'android', started, point: {x:target.x/720, y:target.y/1440}, start, end, open,
+  platform: 'android', started, point: {x:target.x/720, y:target.y/1440}, start, end, open, ready,
   openPoint: {x:pdf.x/720, y:pdf.y/1440}, pan,
   gesture: 'double-tap', source: active()
 }, null, 2));
