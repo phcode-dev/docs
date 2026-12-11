@@ -6,6 +6,7 @@ import {execFileSync,spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {setTimeout as wait} from 'node:timers/promises';
 import {connect} from './inspect.mjs';
+import {serveLiveBuild} from './viewport.mjs';
 
 const out=path.resolve(process.argv[2]), udid=process.env.IPHONE_UDID;
 const url='https://phcode.dev/tools/jpg-to-pdf.html';
@@ -74,12 +75,13 @@ async function gesture(a,b,drag=false) {
 async function scroll(delta){const y=525;await gesture({x:width-34,y},{x:width-34,y:y-delta});}
 async function frame(selector){
   if(!inspector)return;
-  await inspector.js('document.querySelector(arguments[0]).scrollIntoView({block:"center",behavior:"instant"});return true',selector);
+  assert(await inspector.frame(selector),'No visible '+selector);
   await wait(550);cache={};
 }
 async function webPoint(selector){
   if(!inspector)return undefined;
-  const p=await inspector.js('const b=document.querySelector(arguments[0]).getBoundingClientRect();return {x:Math.round(b.x+b.width/2),y:Math.round(b.y+b.height/2)}',selector);
+  const p=await inspector.point(selector);
+  if(!p)return;
   return {p:{x:p.x,y:p.y+60}};
 }
 async function enterFolder(){
@@ -94,6 +96,7 @@ async function enterFolder(){
   await press(/^Workshop(?:,|$)/i,'folder');
 }
 async function filePicker(){
+  await frame('#jpgPdfChoose');
   await tap(await get(choose,2)??await webPoint('#jpgPdfChoose'),'choose');
   snap('menu');
   await press(/^(Choose|Select|Browse) Files?$/i,'choose-files');
@@ -111,6 +114,19 @@ async function addFiles(){
   const open=await get(/^(Open|Add|Done)(?:\s*\(2\))?$/i,1);
   if(open)await tap(open,'open-jpgs');
   await wait(900);
+  let selected=await inspector.names();
+  mark('imported',{selected});
+  if(selected.length===1){
+    await filePicker();
+    const missing=registration.test(selected[0])?materials:registration;
+    await press(missing,'missing-photo');
+    const confirm=await get(/^(Open|Add|Done)$/i,2);
+    if(confirm)await tap(confirm,'confirm-extra');
+    await wait(700);
+    selected=await inspector.names();
+    mark('imported-both',{selected});
+  }
+  assert.equal(selected.length,2,'Two selected JPGs must appear in the converter: '+selected);
 }
 async function alignRows(){
   await frame('#jpgPdfList');
@@ -119,7 +135,7 @@ async function alignRows(){
     let a=list.find(e=>materials.test(e.label)),b=list.find(e=>registration.test(e.label));
     if(a&&b&&Math.min(a.p.y,b.p.y)>125&&Math.max(a.p.y,b.p.y)<height-125)return {a,b};
     if(inspector && i===0){
-      const names=await inspector.js('return Array.from(document.querySelectorAll("#jpgPdfList li"),e=>e.querySelector(".png-pdf-name").textContent)');
+      const names=await inspector.names();
       assert.equal(names.length,2,'Expected two user-selected photos: '+names);
       const ai=names.findIndex(n=>materials.test(n)),bi=names.findIndex(n=>registration.test(n));
       assert(ai>=0&&bi>=0,'Unexpected filenames: '+names);
@@ -141,7 +157,14 @@ async function arrange(){
     ({a,b}=await alignRows());
   }
   assert(b.p.y>a.p.y,'Registration needs to start as the second page');
-  const from=center(b.p),to={x:from.x,y:center(a.p).y-24};
+  const positions=await inspector.names();
+  const firstThumb=await inspector.point('#jpgPdfList li:first-child .png-pdf-preview');
+  const secondThumb=await inspector.point('#jpgPdfList li:last-child .png-pdf-preview');
+  const title=await inspector.point('#jpgPdfList li:last-child .png-pdf-name');
+  const offset=b.p.y-title.y;
+  const from={x:secondThumb.x,y:Math.round(secondThumb.y+offset)};
+  const to={x:from.x,y:Math.round(firstThumb.y+offset-22)};
+  mark('touch-geometry',{positions,from,to,offset});
   snap('before-drag');mark('drag',{start:from,end:to});
   await gesture(from,to,true);mark('drag-after');await wait(550);
   ({a,b}=await alignRows());assert(b.p.y<a.p.y,'The registration sheet did not move to page 1');
@@ -194,9 +217,22 @@ async function showPDF(){
 }
 try {
   sim('launch',udid,'com.apple.mobilesafari');
-  sim('openurl',udid,url+'#jpgPdfDropzone');
-  await wait(2200);
-  try{inspector=await connect(sim,udid,url);console.log('Safari inspector connected');}catch(error){console.log('Native framing in use:',error.message);}
+  sim('openurl',udid,url+'#:~:text=Choose%20JPG%20files');
+  await wait(2500);
+  try{
+    inspector=await connect(sim,udid,url);
+    if(!await inspector.frame('#jpgPdfChoose')){
+      sim('openurl',udid,url+'#jpgPdfDropzone');await wait(4500);
+      if(!await inspector.frame('#jpgPdfChoose'))throw Error('Converter still loading in Safari');
+    }
+    trace.servedFrom=url;
+  }catch(error){
+    console.log('Serving the published converter to the simulator locally:',error.message);
+    if(inspector)await inspector.close().catch(()=>{});
+    inspector=await serveLiveBuild();trace.servedFrom=inspector.url;
+    sim('openurl',udid,inspector.url+'#jpgPdfDropzone');
+    await wait(2500);
+  }
   await frame('#jpgPdfChoose');snap('arrival');
   let start;
   for(let i=0;i<7;i++){
