@@ -84,10 +84,18 @@ try{
     await sleep(1500);
   });
   screenshot('order');
-  await align('#jpgPdfBuild',190);
-  const build=await point('#jpgPdfBuild');
-  await shot('create','Tap Create PDF.',async()=>{await sleep(930);markTap(build);await sleep(1050);});
-  await until(()=>evalJs("!document.querySelector('#jpgPdfDownload').hidden"),'the generated download');
+  for(let attempt=0;attempt<2;attempt++) {
+    await align('#jpgPdfBuild',190);
+    const build=await point('#jpgPdfBuild');
+    await shot('create','Tap Create PDF.',async()=>{await sleep(930);markTap(build);await sleep(1050);});
+    const result=await until(()=>evalJs(`(()=>{if(!document.querySelector('#jpgPdfDownload').hidden)return 'ready';
+      const e=document.querySelector('#jpgPdfError');return e&&!e.hidden&&e.textContent.trim()||false;})()`),'the generated download',40);
+    if(result==='ready') break;
+    if(attempt===1) throw new Error('The published converter reported '+result);
+    console.log('Retrying the native Create PDF button after:',result);
+    clip.pop();
+    await sleep(900);
+  }
   const download=await point('#jpgPdfDownload');
   await shot('download','Tap Download PDF to save the file.',async()=>{await sleep(930);markTap(download);await sleep(1010);});
   let ns=await until(()=>ui(),'Android download screen');

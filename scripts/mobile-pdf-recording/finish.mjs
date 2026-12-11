@@ -32,15 +32,29 @@ function ring(from,to,start,end,pulse){
   const motion=xy(from)===xy(to)?'\\pos('+xy(from)+')':'\\move('+xy(from)+','+xy(to)+')';
   return 'Dialogue: 0,'+stamp(Math.max(0,start),2)+','+stamp(end,2)+',Touch,,0,0,0,,{'+motion+'\\an7\\p1'+(pulse?'\\fad(20,100)':'')+'}'+circle+'\n';
 }
+// Android encodes only changed screen frames. Make static intervals explicit
+// before seeking, so each shot begins on the screen the reader actually saw.
+ff(['-i','raw.mp4','-map','0:v:0','-an','-vf','fps=25:start_time=0,setsar=1,tpad=stop_mode=clone:stop=-1',
+  '-frames:v',String(Math.ceil((take.clip.at(-1).end+1)*fps)),'-c:v','libx264','-preset','veryfast','-crf','15','-threads','2','timeline.mp4']);
+// Some Android activities briefly show a black surface as the PDF viewer opens.
+// End the shot on its last useful frame if the blank screen follows the tap.
+ff(['-i','timeline.mp4','-an','-vf','scale=90:180,blackdetect=d=0.12:pix_th=0.05:pic_th=0.93,metadata=print:file=blanks.txt','-f','null','-']);
+const blackTimes=Array.from(fs.readFileSync(path.join(out,'blanks.txt'),'utf8').matchAll(/lavfi\.black_(start|end)=([\d.]+)/g));
+const blacks=[];
+for(const [,kind,value] of blackTimes){
+  if(kind==='start') blacks.push({start:+value,end:Infinity});
+  else if(blacks.length) blacks.at(-1).end=+value;
+}
+for(const s of take.clip){
+  const tap=s.touches.at(-1);
+  const blank=tap && blacks.find(b=>b.start>tap.start+.12 && b.start<s.end && b.end>=s.end);
+  if(blank) s.end=blank.start-1/fps;
+}
 const frames=take.clip.map(s=>Math.round((s.end-s.start)*fps));
 const originalLength=frames.reduce((a,b)=>a+b,0)-fadeFrames*(frames.length-1);
 const extra=Math.max(0,Math.ceil(21*fps)-originalLength);
 const holds=take.clip.map((s,i)=>['select','drag','create','pages'].includes(s.label)?i:-1).filter(i=>i>=0);
 for(let i=0;i<extra;i++) frames[holds[i%holds.length]]++;
-// Android encodes only changed screen frames. Make static intervals explicit
-// before seeking, so each shot begins on the screen the reader actually saw.
-ff(['-i','raw.mp4','-map','0:v:0','-an','-vf','fps=25:start_time=0,setsar=1,tpad=stop_mode=clone:stop=-1',
-  '-frames:v',String(Math.ceil((take.clip.at(-1).end+1)*fps)),'-c:v','libx264','-preset','veryfast','-crf','15','-threads','2','timeline.mp4']);
 const inputs=[],filters=[],cues=[];
 let cursor=0;
 for(const [i,s] of take.clip.entries()){

@@ -56,10 +56,10 @@ async function channel(page) {
     pending.delete(res.id);
     if (res.error) item.reject(new Error(res.error.message)); else item.resolve(res.result);
   });
-  async function evaluate(expression) {
+  async function evaluate(expression, timeout=3500) {
     const id = ++seq;
     const msg = new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {pending.delete(id); reject(new Error('Chrome tab is asleep'));}, 3500);
+      const timer = setTimeout(() => {pending.delete(id); reject(new Error('Chrome tab did not respond'));}, timeout);
       pending.set(id, {
         resolve(value) {clearTimeout(timer); resolve(value);},
         reject(error) {clearTimeout(timer); reject(error);}

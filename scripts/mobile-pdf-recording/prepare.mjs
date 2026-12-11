@@ -57,7 +57,25 @@ for (let i=0; i<7; i++) {
 const page=await connectPage();
 try {
   await until(()=>page.evaluate("document.querySelector('#jpgPdfChoose')?.disabled === false"),'the actual JPG file picker control',35);
-  console.log('Ready',await page.evaluate('location.href'),shell('getprop','ro.build.version.release'));
+  console.log('Ready',await page.evaluate('location.href'),shell('getprop','ro.build.version.release'),await page.evaluate('navigator.userAgent'));
+  // Load the deployed converter's on-demand PDF library once on the fresh
+  // Android network. The take still creates its own PDF in the real interface.
+  const checkLibrary=async()=>{
+    const entry=Array.from(document.scripts,s=>s.src).find(src=>src.includes('/tool-jpg-to-pdf-'));
+    async function asset(url) {
+      const response=await fetch(url);
+      if(!response.ok) throw Error(response.status+' '+url);
+      return response.text();
+    }
+    const match=(text,re)=>{const name=text.match(re)?.[1];if(!name)throw Error('Could not identify the published PDF library');return name;};
+    const worker=new URL(match(await asset(entry),/["'](jpg-pdf-worker-[^"']+\.js)["']/),entry);
+    const lib=new URL(match(await asset(worker),/import\(["'](\.\/index-[^"']+\.js)["']\)/),worker);
+    const bytes=(await asset(lib)).length;
+    const pdf=await import(lib.href);
+    const doc=await pdf.PDFDocument.create();doc.addPage();
+    return {library:lib.pathname,bytes,createdPdfBytes:(await doc.save()).length};
+  };
+  console.log('Published PDF library',await page.evaluate('('+checkLibrary.toString()+')()',45000));
   // A freshly booted emulator can open the picker before its first media sync.
   // Warm it here so the tutorial starts with two photos, as a reader would.
   let ready=false;
