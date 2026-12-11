@@ -23,21 +23,33 @@ function yearHeight(name) {
 }
 const before = yearHeight('check-page'), after = yearHeight('check-zoom');
 assert(after > before * 1.28, 'The date must actually get bigger. OCR heights: '+before+' to '+after);
-const duration = Math.ceil(Math.max(8, Math.min(take.end + 4, 15)) * 30) / 30;
+const duration = Math.ceil(Math.max(8, Math.min(take.end + 4.5, 19)) * 30) / 30;
 const marker = path.join(source, 'focus.png');
 run('convert', ['-size','92x92','xc:none','-fill','none','-stroke','#233022','-strokewidth','7','-draw','circle 46,46 83,46',
   '-stroke','#ffc65a','-strokewidth','4','-draw','circle 46,46 83,46',marker]);
 const x = Math.round(width * take.point.x) - 46, y = Math.round(height * take.point.y) - 46;
 const focusFrom = Math.max(0.4, take.start - 1.35), focusTo = Math.max(focusFrom + 0.5, take.start - 0.02);
+function ring(x, y, from, to) {
+  return 'overlay='+x+':'+y+':enable=\'between(t,'+from+','+to+')\'';
+}
+let graph='[0:v]scale='+width+':'+height+',setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=12[screen];';
+if(take.openPoint) {
+  const fx=Math.round(width*take.openPoint.x)-46, fy=Math.round(height*take.openPoint.y)-46;
+  graph += '[1:v]split=2[a][b];[screen][a]'+ring(fx,fy,take.open-1.1,take.open+.12)+'[opened];[opened][b]';
+} else {
+  graph += '[screen][1:v]';
+}
+graph += ring(x,y,focusFrom,focusTo)+'[v]';
 ff('-i',input,'-i',marker,'-filter_complex',
-  '[0:v]scale='+width+':'+height+',setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=12[screen];[screen][1:v]overlay='+x+':'+y+':enable=\'between(t,'+focusFrom+','+focusTo+')\'[v]',
+  graph,
   '-map','[v]','-t',String(duration),'-an','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',stem+'.mp4');
 ff('-i',path.join(source,'check-zoom.png'),'-vf','scale='+width+':'+height,'-frames:v','1','-q:v','2',stem+'.jpg');
 function time(s) { return '00:00:' + s.toFixed(3).padStart(6,'0'); }
-const cue2 = Math.max(1.45, take.start - 1.35), cue3 = Math.min(take.end + 0.35, duration - 2.3);
+const cue2 = Math.max(1.45, take.start - 1.35), cue3 = Math.min(take.end + 1, duration - 2.4);
 const cues = [
-  [0,cue2,'Start with the whole practice page in view.'],
-  [cue2,cue3,take.gesture === 'pinch' ? 'Spread two fingers near the date to zoom in.' : 'Double-tap near the date to zoom in.'],
+  [0,cue2,take.openPoint ? 'Open the workshop PDF.' : 'Start with the whole practice page in view.'],
+  [cue2,take.pan ? take.pan-0.45 : cue3,take.gesture === 'pinch' ? 'Spread two fingers near the date to zoom in.' : 'Double-tap near the date to zoom in.'],
+  ...(take.pan ? [[take.pan-0.45,cue3,'Drag the page down to see the top edge.']] : []),
   [cue3,duration,'Check that the full date reads 12 March 2027.']
 ];
 fs.writeFileSync(stem+'.vtt','WEBVTT\n\n'+cues.map(([from,to,words])=>time(from)+' --> '+time(to)+'\n'+words).join('\n\n')+'\n');

@@ -53,15 +53,45 @@ if (!elements().some(e => filename.test(e.label))) {
   }
 }
 screenshot('check-file-list');
-assert(tap(filename), 'The practice PDF was missing from Files');
-await wait(1100);
-let lines, date;
-for (let i = 0; i < 12; i++) {
-  if (tap(/^(Continue|Get Started|Start Using Preview)$/i)) await wait(500);
-  lines = ocr(screenshot('check-page'));
-  date = lines.find(l => /12\s*March\s*2027/i.test(l.text));
-  if (date) break;
-  await wait(550);
+const file = elements().find(e => filename.test(e.label));
+assert(file, 'The practice PDF was missing from Files');
+axe('tap', '-x', String(file.x), '-y', String(file.y), '--hold', '0.85');
+await wait(650);
+screenshot('file-actions');
+fs.writeFileSync(path.join(out, 'file-actions.json'), JSON.stringify(elements(), null, 2));
+const quickLook = tap(/^(Quick Look|QuickLook|Preview with Quick Look)$/i);
+let lines = [];
+function readDate(name) {
+  lines = ocr(screenshot(name));
+  return lines.find(l => /12\s*March\s*2027/i.test(l.text));
+}
+async function findDate(attempts) {
+  for (let i = 0; i < attempts; i++) {
+    await wait(500);
+    const d = readDate('check-page');
+    if (d) return d;
+    if (tap(/^(Continue|Get Started|Start Browsing|Start Using Preview)$/i)) await wait(450);
+  }
+}
+let date = quickLook && await findDate(3);
+let viewer = 'Files Quick Look';
+if (!date) {
+  // Safari also opens the public article's PDF link in its native viewer.
+  // Serve identical fixture bytes from the runner while this draft is private.
+  const host = spawn(process.execPath, ['scripts/scan-capture/serve-practice.mjs'], {stdio: 'inherit'});
+  process.on('exit', () => host.kill());
+  host.unref();
+  run('curl', ['-fsS', '--retry', '4', '--retry-connrefused', '-o', '/dev/null', 'http://127.0.0.1:8937/Workshop.pdf']);
+  sim('launch', device, 'com.apple.mobilesafari');
+  const url = 'http://127.0.0.1:8937/Workshop.pdf';
+  sim('openurl', device, url);
+  await wait(1200);
+  date = await findDate(4);
+  if (!date) {
+    sim('openurl', device, url);
+    date = await findDate(5);
+  }
+  viewer = 'Safari PDF viewer';
 }
 fs.writeFileSync(path.join(out, 'check-visible.json'), JSON.stringify(lines, null, 2));
 assert(date, 'The viewer did not display the practice form and its date');
@@ -73,13 +103,19 @@ const proc = spawn('xcrun', ['simctl', 'io', device, 'recordVideo', '--codec=h26
 const closed = once(proc, 'close');
 const begin = performance.now();
 const seconds = () => (performance.now() - begin) / 1000;
-let start, end;
+let start, end, pan;
 try {
   await wait(3500);
   start = seconds();
   axe('gesture', 'pinch', '-x', String(x), '-y', String(y), '--radius', String(radius), '--scale', String(scale), '--duration', '0.85');
   end = seconds();
-  await wait(3800);
+  await wait(780);
+  if (!readDate('zoom-position')) {
+    pan = seconds();
+    axe('swipe', '--start-x', '200', '--start-y', '365', '--end-x', '200', '--end-y', '555', '--duration', '0.75');
+    end = seconds();
+  }
+  await wait(3350);
 } finally {
   proc.kill('SIGINT');
   await closed;
@@ -89,5 +125,5 @@ fs.writeFileSync(path.join(out, 'check-result-visible.json'), JSON.stringify(res
 assert(result.some(l => /12\s*March\s*2027/i.test(l.text)), 'The full date is not visible after zooming');
 fs.writeFileSync(path.join(out, 'check-take.json'), JSON.stringify({
   platform: 'iphone', started, point: {x: x / 402, y: y / 874}, radius: radius / 402, scale, start, end,
-  gesture: 'pinch', source: 'Apple Files/Preview, local practice PDF'
+  pan, gesture: 'pinch', source: viewer
 }, null, 2));

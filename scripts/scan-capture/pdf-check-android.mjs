@@ -64,18 +64,29 @@ for (let i = 0; i < 12; i++) {
 }
 fs.writeFileSync(path.join(out, 'check-viewer.txt'), active());
 assert(target, 'The PDF viewer did not show the practice form and its date');
+shell('am', 'start', '-W', '-a', 'android.intent.action.VIEW_DOWNLOADS');
+await wait(550);
+const pdf = controls().find(n => /^Workshop(?:\.pdf)?$/i.test(n.text));
+assert(pdf, 'The practice PDF must be visible in Downloads for the recording');
 const remote = '/sdcard/Movies/application-pdf-check.mp4';
 const started = new Date().toISOString();
 const proc = spawn('adb', ['shell', 'screenrecord', '--size', '720x1440', '--bit-rate', '5000000', '--time-limit', '40', remote], {stdio:'inherit'});
 const closed = once(proc, 'close');
 const begin = performance.now();
-let start, end;
+const seconds = () => (performance.now()-begin)/1000;
+let open, start, pan, end;
 try {
-  await wait(3300);
-  start = (performance.now()-begin)/1000;
+  await wait(2700);
+  open = seconds();
+  shell('input', 'tap', String(pdf.x), String(pdf.y));
+  await wait(2700);
+  start = seconds();
   shell('input tap '+target.x+' '+target.y+'; input tap '+target.x+' '+target.y);
-  end = (performance.now()-begin)/1000;
-  await wait(4300);
+  await wait(1700);
+  pan = seconds();
+  shell('input', 'swipe', '355', '565', '355', '915', '760');
+  end = seconds();
+  await wait(3450);
 } finally {
   const pid = shell('pidof', 'screenrecord');
   if (pid) shell('kill', '-2', pid);
@@ -85,6 +96,7 @@ adb('pull', remote, path.join(out, 'check-raw.mp4'));
 const zoom = datePosition(screenshot('check-zoom'));
 assert(zoom, 'The full date is not visible in the PDF after the double tap');
 fs.writeFileSync(path.join(out, 'check-take.json'), JSON.stringify({
-  platform: 'android', started, point: {x:target.x/720, y:target.y/1440}, start, end,
+  platform: 'android', started, point: {x:target.x/720, y:target.y/1440}, start, end, open,
+  openPoint: {x:pdf.x/720, y:pdf.y/1440}, pan,
   gesture: 'double-tap', source: active()
 }, null, 2));
