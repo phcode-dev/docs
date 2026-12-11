@@ -35,6 +35,8 @@ jobs:
         run: bash scripts/iphone-pdf-recording/setup.sh
       - name: Capture the Files menu and read device camera support
         run: node scripts/scan-capture/iphone.mjs
+      - name: Open the practice PDF in Files and record a two-finger zoom
+        run: node scripts/scan-capture/pdf-check-iphone.mjs
       - name: Upload the actual simulator screens and capability report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -56,7 +58,7 @@ jobs:
       - name: Prepare the virtual camera document and emulator
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends poppler-utils
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr
           sudo setfacl -m "u:$(id -un):rw" /dev/kvm
           mkdir -p "$RUNNER_TEMP/scan-capture"
           pdftoppm -scale-to 1800 -singlefile -png scripts/scan-capture/workshop-scan-practice.pdf "$RUNNER_TEMP/practice-page"
@@ -70,7 +72,9 @@ jobs:
           profile: pixel_5
           ram-size: 2048M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back virtualscene -camera-front none
-          script: node scripts/scan-capture/android.mjs
+          script: |
+            node scripts/scan-capture/android.mjs
+            node scripts/scan-capture/pdf-check-android.mjs
       - name: Upload the actual emulator screens and account-state report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -79,3 +83,38 @@ jobs:
           path: ${{ runner.temp }}/scan-capture/
           retention-days: 7
           if-no-files-found: error
+
+  finish:
+    name: Verify and export the ${{ matrix.device }} PDF check
+    needs: [iphone, android]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: iphone
+            capture: iphone-files-scan-evidence
+          - device: android
+            capture: android-drive-scan-evidence
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/scan-capture
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ matrix.capture }}
+          path: take
+      - name: Check that the date enlarged and export the video, poster and captions
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg imagemagick tesseract-ocr
+          node scripts/scan-capture/finish.mjs take ready
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.device }}-pdf-check
+          path: ready
+          if-no-files-found: error
+          retention-days: 14
