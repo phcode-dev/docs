@@ -21,8 +21,22 @@ jobs:
           sparse-checkout: |
             scripts/iphone-pdf-recording
             scripts/mobile-pdf-recording/photos
+      - id: helpers
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ${{ runner.temp }}/iphone-labels
+            ${{ runner.temp }}/Workshop.app
+          key: iphone-macos15-arm64-xcode26.2-${{ hashFiles('scripts/iphone-pdf-recording/*.m', 'scripts/iphone-pdf-recording/Info.plist', 'scripts/iphone-pdf-recording/setup.sh') }}
       - name: Set up the simulator, original JPGs, and native touch input
         run: bash scripts/iphone-pdf-recording/setup.sh
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: steps.helpers.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ${{ runner.temp }}/iphone-labels
+            ${{ runner.temp }}/Workshop.app
+          key: ${{ steps.helpers.outputs.cache-primary-key }}
       - name: Record Safari, Files, and the downloaded PDF
         run: node scripts/iphone-pdf-recording/capture.mjs "$RUNNER_TEMP/iphone-take"
       - name: Save native footage and interaction evidence
