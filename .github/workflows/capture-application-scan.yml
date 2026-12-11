@@ -1,4 +1,4 @@
-name: Capture native document scanning
+name: Capture phone screenshots and build the scan guide video
 on:
   workflow_dispatch:
   push:
@@ -12,7 +12,6 @@ permissions:
 jobs:
   iphone:
     name: Check and capture Files on iPhone
-    if: ${{ !contains(github.event.head_commit.message, '[android only]') }}
     runs-on: macos-15
     timeout-minutes: 18
     env:
@@ -36,8 +35,6 @@ jobs:
         run: bash scripts/iphone-pdf-recording/setup.sh
       - name: Capture the Files menu and read device camera support
         run: node scripts/scan-capture/iphone.mjs
-      - name: Open the practice PDF in Files and record a two-finger zoom
-        run: node scripts/scan-capture/pdf-check-iphone.mjs
       - name: Upload the actual simulator screens and capability report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -49,7 +46,6 @@ jobs:
 
   android:
     name: Check and capture Google Drive on Android
-    if: ${{ !contains(github.event.head_commit.message, '[iphone only]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -73,11 +69,10 @@ jobs:
           emulator-build: 14472402
           profile: pixel_5
           ram-size: 2048M
-          disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back virtualscene -camera-front none
           script: |
             node scripts/scan-capture/android.mjs
-            node scripts/scan-capture/pdf-check-android.mjs
+            node scripts/scan-capture/android-pdf.mjs
       - name: Upload the actual emulator screens and account-state report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -87,41 +82,38 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-  finish:
-    name: Verify and export the ${{ matrix.device }} PDF check
+  export:
+    name: Verify and export the crop comparison and iPhone toolbar
     needs: [iphone, android]
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - device: iphone
-            capture: iphone-files-scan-evidence
-          - device: android
-            capture: android-drive-scan-evidence
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        if: ${{ needs[matrix.device].result == 'success' }}
         with:
           persist-credentials: false
-          sparse-checkout: scripts/scan-capture
+          sparse-checkout: |
+            scripts/scan-example
+            scripts/scan-capture
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        if: ${{ needs[matrix.device].result == 'success' }}
         with:
-          name: ${{ matrix.capture }}
-          path: take
-      - name: Check that the date enlarged and export the video, poster and captions
-        if: ${{ needs[matrix.device].result == 'success' }}
+          name: iphone-files-scan-evidence
+          path: inputs/iphone
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: android-drive-scan-evidence
+          path: inputs/android
+      - name: Render both PDF crops beside the Android screenshot and frame the Files button
+        env:
+          SCAN_SOURCE_DIR: ${{ github.workspace }}/inputs
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg imagemagick tesseract-ocr
-          node scripts/scan-capture/finish.mjs take ready
+          sudo apt-get install -y --no-install-recommends poppler-utils python3-pypdf imagemagick tesseract-ocr ffmpeg fonts-dejavu-core
+          cp inputs/iphone/iphone-files-folder.png inputs/iphone/iphone-more.json inputs/
+          cp inputs/android/android-practice-page.png inputs/
+          node scripts/scan-example/capture.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: ${{ needs[matrix.device].result == 'success' }}
         with:
-          name: ${{ matrix.device }}-pdf-check
-          path: ready
+          name: scan-guide-media
+          path: ${{ runner.temp }}/crop-example/publish
           if-no-files-found: error
           retention-days: 14

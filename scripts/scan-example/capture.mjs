@@ -11,15 +11,19 @@ fs.mkdirSync(work, {recursive:true});
 fs.mkdirSync(ready, {recursive:true});
 const run = (exe, args) => execFileSync(exe, args, {cwd:work, encoding:'utf8', stdio:['ignore','pipe','pipe'], maxBuffer:8000000}).trim();
 const source = path.resolve('scripts/scan-capture/workshop-scan-practice.pdf');
-// Unmodified check-page.png from the Android native PDF viewer in docs
-// Actions run 48862980680, artifact android-drive-scan-evidence.
-fs.copyFileSync('scripts/scan-example/android-practice-page.png', path.join(work, 'phone.png'));
-// This is the Files header from the same run's iPhone check-file-list.png.
-// Preserve the real button and its surrounding controls at readable scale.
-const iphone = path.resolve('scripts/scan-example/iphone-files-folder.png');
+// The full workflow supplies fresh native screen grabs. The quick edit job
+// uses the reviewed originals from docs Actions run 48862980680.
+const inputs = path.resolve(process.env.SCAN_SOURCE_DIR || 'scripts/scan-example');
+fs.copyFileSync(path.join(inputs,'android-practice-page.png'), path.join(work, 'phone.png'));
+const iphone = path.join(inputs,'iphone-files-folder.png');
 assert.equal(run('identify',['-format','%wx%h',iphone]),'1206x2622');
-run('convert',[iphone,'-crop','1206x354+0+160','+repage','-fill','none','-stroke','#965518','-strokewidth','6',
-  '-draw','circle 1091,92 1172,92','-resize','804x236','-strip',path.join(ready,'iphone-files-more.png')]);
+const locationFile=path.join(inputs,'iphone-more.json');
+const button=fs.existsSync(locationFile) ? JSON.parse(fs.readFileSync(locationFile,'utf8')) : {x:1091/3,y:252/3,width:402};
+const unit=1206/button.width;
+const bx=Math.round(button.x*unit), top=Math.round(button.y*unit)-92;
+assert(top>=135 && top<230 && bx>960 && bx+81<1206,'The iPhone More button must be in the folder header');
+run('convert',[iphone,'-crop','1206x354+0+'+top,'+repage','-fill','none','-stroke','#965518','-strokewidth','6',
+  '-draw','circle '+bx+',92 '+(bx+81)+',92','-resize','804x236','-strip',path.join(ready,'iphone-files-more.png')]);
 // Preserve the genuine PDF text and alter only the crop box of the second file.
 run('/usr/bin/python3', ['-c', [
   'from pypdf import PdfReader, PdfWriter',

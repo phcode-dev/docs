@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import assert from 'node:assert/strict';
 import path from 'node:path';
 import {execFileSync, spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -57,13 +58,23 @@ report.hardware = JSON.parse(sim('spawn', device, helper));
 const folder = sim('get_app_container', device, 'dev.phcode.qa.workshop', 'data');
 fs.copyFileSync('scripts/scan-capture/workshop-scan-practice.pdf', path.join(folder, 'Documents', 'Workshop scan practice.pdf'));
 sim('launch', device, 'com.apple.DocumentsApp');
-await wait(1800);
-for (let i = 0; i < 3 && await tapLabel(/^(Continue|Start Browsing|Get Started)$/i); i++) {}
-await tapLabel(/^Browse$/i);
-if (!controls().some(c => /^(On My iPhone|Workshop)(?:,|$)/i.test(c.label))) await tapLabel(/^Browse$/i);
-await tapLabel(/^On My iPhone(?:,|$)/i);
-await tapLabel(/^Workshop(?:,|$)/i);
-shot('files-folder');
+await wait(1700);
+let button;
+const file = /^Workshop scan practice(?:,|$)/i;
+for (let attempt = 0; attempt < 16 && !button; attempt++) {
+  const screen = controls();
+  if (screen.some(c => file.test(c.label))) {
+    button = screen.find(c => /^More$/i.test(c.label) && c.x > 290 && c.y < 180);
+    if (button) break;
+  }
+  const next = [/^(Continue|Start Browsing|Get Started)$/i, /^Workshop(?:, folder|$)/i, /^On My iPhone(?:,|$)/i, /^Browse$/i]
+    .find(pattern => screen.some(c => pattern.test(c.label)));
+  if (next) await tapLabel(next);
+  await wait(500);
+}
+assert(button, 'The sample file and upper-right More button must both be visible in Files');
+shot('iphone-files-folder');
+fs.writeFileSync(path.join(out,'iphone-more.json'),JSON.stringify({x:button.x,y:button.y,width:402,height:874}));
 let menu;
 await record('files-menu-observation', async () => {
   report.openedMenu = await tapLabel(/^(More|More Options|More actions|Show more options|DOC\.moreActions)$/i);
