@@ -1,0 +1,81 @@
+name: Capture native document scanning
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/application-scan-recordings]
+    paths:
+      - .github/workflows/capture-application-scan.yml
+      - scripts/scan-capture/**
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    name: Check and capture Files on iPhone
+    runs-on: macos-15
+    timeout-minutes: 18
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/scan-capture
+      - name: Restore the tested Files fixture and simulator input tools
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 17a93a95b0b8c715063d1aee244b482c9ac78277
+          path: capture-base
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/iphone-pdf-recording
+            scripts/mobile-pdf-recording/photos
+      - name: Boot the simulator and create the Workshop folder
+        working-directory: capture-base
+        run: bash scripts/iphone-pdf-recording/setup.sh
+      - name: Capture the Files menu and read device camera support
+        run: node scripts/scan-capture/iphone.mjs
+      - name: Upload the actual simulator screens and capability report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: iphone-files-scan-evidence
+          path: ${{ runner.temp }}/scan-capture/
+          retention-days: 7
+          if-no-files-found: error
+
+  android:
+    name: Check and capture Google Drive on Android
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/scan-capture
+      - name: Prepare the virtual camera document and emulator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          mkdir -p "$RUNNER_TEMP/scan-capture"
+          pdftoppm -scale-to 1800 -singlefile -png scripts/scan-capture/workshop-scan-practice.pdf "$RUNNER_TEMP/practice-page"
+      - name: Launch the official Drive app on a clean Google Play image
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          target: google_apis_playstore
+          arch: x86_64
+          emulator-build: 14472402
+          profile: pixel_5
+          ram-size: 2048M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back virtualscene -camera-front none
+          script: node scripts/scan-capture/android.mjs
+      - name: Upload the actual emulator screens and account-state report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: android-drive-scan-evidence
+          path: ${{ runner.temp }}/scan-capture/
+          retention-days: 7
+          if-no-files-found: error
