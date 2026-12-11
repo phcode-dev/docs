@@ -1,0 +1,48 @@
+name: Edit the captured Android JPG to PDF video
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/android-jpg-pdf-recording]
+    paths:
+      - .github/workflows/review-android-jpg-pdf.yml
+      - scripts/mobile-pdf-review/**
+permissions:
+  contents: read
+  actions: read
+jobs:
+  edit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/mobile-pdf-recording
+            scripts/mobile-pdf-review
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Retrieve the original device recording
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(node -p "require('./scripts/mobile-pdf-review/recording.json').captureRun")
+          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name android-jpg-to-pdf --dir "$RUNNER_TEMP/native"
+      - name: Render the reviewed pointer cues and verify both PDF pages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg imagemagick poppler-utils
+          node scripts/mobile-pdf-review/edit.mjs "$RUNNER_TEMP/native" "$RUNNER_TEMP/reviewed"
+          cp scripts/mobile-pdf-review/recording.json "$RUNNER_TEMP/reviewed/capture-provenance.json"
+      - name: Save the finished video and its evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-jpg-to-pdf-final
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/reviewed/jpg-to-pdf-android.*
+            ${{ runner.temp }}/reviewed/recording.json
+            ${{ runner.temp }}/reviewed/capture-provenance.json
+            ${{ runner.temp }}/reviewed/saved.pdf
