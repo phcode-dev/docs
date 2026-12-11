@@ -18,8 +18,8 @@ fs.copyFileSync('scripts/scan-example/android-practice-page.png', path.join(work
 // Preserve the real button and its surrounding controls at readable scale.
 const iphone = path.resolve('scripts/scan-example/iphone-files-folder.png');
 assert.equal(run('identify',['-format','%wx%h',iphone]),'1206x2622');
-run('convert',[iphone,'-crop','1206x354+0+151','+repage','-fill','none','-stroke','#965518','-strokewidth','6',
-  '-draw','circle 1091,101 1172,101','-resize','804x236','-strip',path.join(ready,'iphone-files-more.png')]);
+run('convert',[iphone,'-crop','1206x354+0+160','+repage','-fill','none','-stroke','#965518','-strokewidth','6',
+  '-draw','circle 1091,92 1172,92','-resize','804x236','-strip',path.join(ready,'iphone-files-more.png')]);
 // Preserve the genuine PDF text and alter only the crop box of the second file.
 run('/usr/bin/python3', ['-c', [
   'from pypdf import PdfReader, PdfWriter',
