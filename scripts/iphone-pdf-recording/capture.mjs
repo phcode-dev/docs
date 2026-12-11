@@ -104,29 +104,35 @@ async function filePicker(){
   await enterFolder();await wait(500);snap('photos');
 }
 const materials=/^materials(?:\.jpg|,|$)/i, registration=/^registration(?:\.jpg|,|$)/i;
-async function addFiles(){
+async function observeNames(expected,ms){
+  const deadline=Date.now()+ms;
+  let names=[];
+  do{names=await inspector.names();if(names?.some(n=>expected.test(n)))return names;await wait(650);}while(Date.now()<deadline);
+  return names;
+}
+async function importOne(file,tag){
   await filePicker();
-  await press(materials,'materials');
-  if(await get(/^Add more photos$/i,2) && !await get(/^Open$/i,1)){
-    await filePicker();await press(registration,'registration');
-  }else{await press(registration,'registration');}
-  snap('selection');
-  const open=await get(/^(Open|Add|Done)(?:\s*\(2\))?$/i,1);
-  if(open)await tap(open,'open-jpgs');
-  await wait(900);
-  let selected=await inspector.names();
-  mark('imported',{selected});
-  if(selected.length===1){
-    await filePicker();
-    const missing=registration.test(selected[0])?materials:registration;
-    await press(missing,'missing-photo');
-    const confirm=await get(/^(Open|Add|Done)$/i,2);
-    if(confirm)await tap(confirm,'confirm-extra');
-    await wait(700);
-    selected=await inspector.names();
-    mark('imported-both',{selected});
+  await press(file,tag);
+  await wait(850);
+  snap(tag+'-selected');
+  for(let attempt=0;attempt<3;attempt++){
+    let names=await observeNames(file,1200);
+    if(names.some(n=>file.test(n)))return names;
+    cache={};
+    const open=await get(/^Open$/i,2);
+    if(open)await tap(open,'open-'+tag+(attempt?'-again':''));
+    names=await observeNames(file,10500);
+    if(names.some(n=>file.test(n)))return names;
+    snap(tag+'-waiting-'+attempt);
   }
-  assert.equal(selected.length,2,'Two selected JPGs must appear in the converter: '+selected);
+  throw Error('Safari did not import '+tag+' from the native picker');
+}
+async function addFiles(){
+  const first=await importOne(materials,'materials');
+  mark('imported-first',{selected:first});
+  const both=await importOne(registration,'registration');
+  mark('imported-both',{selected:both});
+  assert.equal(both.length,2,'The converter must display two JPGs');
 }
 async function alignRows(){
   await frame('#jpgPdfList');
@@ -250,7 +256,21 @@ try {
   origin=performance.now();
   movie=spawn('xcrun',['simctl','io',udid,'recordVideo','--codec=h264','--force',path.join(out,'raw.mp4')],{stdio:['ignore','ignore','inherit']});
   closed=once(movie,'close');await wait(1400);
-  await addFiles();await arrange();await download();await showPDF();
+  try{
+    await addFiles();trace.startingState='native-picker';
+  }catch(error){
+    console.log('Native picker result:',error.message);
+    snap('picker-recovery');
+    // Preserve the attempt as evidence. Any footage after this point teaches
+    // the reorder and download, and must start with the files already loaded.
+    if(inspector)await Promise.resolve(inspector.close()).catch(()=>{});
+    inspector=await serveLiveBuild();trace.servedFrom=inspector.url;trace.startingState='already-loaded';
+    sim('terminate',udid,'com.apple.mobilesafari');
+    sim('openurl',udid,inspector.url);
+    await wait(2800);await inspector.prepareFixture();await wait(900);
+    mark('already-loaded',{selected:await inspector.names()});
+  }
+  await arrange();await download();await showPDF();
 } catch(error){
   console.error(error.stack);process.exitCode=1;
   try{snap('failure')}catch{screen('failure');}

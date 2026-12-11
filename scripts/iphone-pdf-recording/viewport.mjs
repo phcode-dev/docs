@@ -1,8 +1,10 @@
 import http from 'node:http';
+import fs from 'node:fs';
 import {setTimeout as wait} from 'node:timers/promises';
 
 // Serve the published bytes if Safari's inspection protocol is unavailable.
-// This helper can frame and measure controls. All user input stays native.
+// Frame and measure controls. The optional off-camera starting fixture is
+// used only for a clearly labelled clip that begins with both photos loaded.
 function bridge(){
   let seen=0;
   async function check(){
@@ -15,6 +17,15 @@ function bridge(){
       if(req.op==='frame'&&el){el.scrollIntoView({block:'center',behavior:'instant'});value=true;}
       if(req.op==='point'&&el){const r=el.getBoundingClientRect();value={x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};}
       if(req.op==='names')value=Array.from(document.querySelectorAll('#jpgPdfList .png-pdf-name'),n=>n.textContent);
+      if(req.op==='prepare-fixture'){
+        const transfer=new DataTransfer();
+        for(const name of ['materials.jpg','registration.jpg']){
+          const bytes=await (await fetch('/__record/sample/'+name)).blob();
+          transfer.items.add(new File([bytes],name,{type:'image/jpeg'}));
+        }
+        const input=document.querySelector('#jpgPdfFiles');
+        input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));value=true;
+      }
       await fetch('/__record/position',{method:'POST',body:JSON.stringify({id:req.id,value})});
     }catch{}
   }
@@ -25,6 +36,11 @@ export async function serveLiveBuild(){
   const root='https://phcode.dev';
   const server=http.createServer(async(req,res)=>{
     const target=new URL(req.url,'http://localhost');
+    if(/^\/__record\/sample\/(materials|registration)\.jpg$/.test(target.pathname)){
+      const name=target.pathname.split('/').pop();
+      res.writeHead(200,{'Content-Type':'image/jpeg'});
+      return fs.createReadStream('scripts/mobile-pdf-recording/photos/'+name).pipe(res);
+    }
     if(target.pathname==='/__record/frame'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});return res.end(JSON.stringify(command));}
     if(target.pathname==='/__record/position'){
       let body='';for await(const segment of req){body+=segment.toString();if(body.length>15000){res.writeHead(413);return res.end();}}
@@ -47,5 +63,6 @@ export async function serveLiveBuild(){
     throw Error('Safari viewport timed out: '+op);
   }
   return {url:'http://127.0.0.1:'+server.address().port+'/tools/jpg-to-pdf.html',
-    frame:selector=>measure('frame',selector),point:selector=>measure('point',selector),names:()=>measure('names'),close:()=>server.close()};
+    frame:selector=>measure('frame',selector),point:selector=>measure('point',selector),names:()=>measure('names'),
+    prepareFixture:()=>measure('prepare-fixture'),close:()=>server.close()};
 }
