@@ -15,10 +15,10 @@ for attempt in 1 2 3; do
   diagnostics
   if [[ "$attempt" == 3 ]]; then exit 1; fi
   echo "Restarting this take after the Android capture failed (attempt $attempt)."
-  # Give the cold emulator a fresh Chrome task with the same published tool.
-  # Software canvas avoids intermittent host-GPU readbacks on CI's virtual GPU.
+  # Close the active picker before reopening the same published tool.
+  adb shell input keyevent KEYCODE_BACK
+  adb shell input keyevent KEYCODE_HOME
   adb shell am force-stop com.android.chrome
-  adb shell "echo 'chrome --disable-fre --no-first-run --no-default-browser-check --force-renderer-accessibility --disable-accelerated-2d-canvas --disable-accelerated-jpeg-decoding --remote-debugging-socket-name=chrome_devtools_remote' > /data/local/tmp/chrome-command-line"
   adb shell am start -W -f 0x10008000 -a android.intent.action.VIEW -d https://phcode.dev/tools/jpg-to-pdf.html -p com.android.chrome
   sleep 4
 done

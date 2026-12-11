@@ -16,7 +16,7 @@ const evalJs=page.evaluate;
 const clip=[];
 const {url,agent}=await evalJs('({url:location.href,agent:navigator.userAgent})');
 const browserBottom=Math.max(...(await until(()=>ui(),'Chrome accessibility bounds')).filter(n=>n.packageName==='com.android.chrome').map(n=>n.bottom));
-const rows=()=>evalJs("Array.from(document.querySelectorAll('#jpgPdfList li[data-state=ready]'),el=>({id:el.dataset.imageId,meta:el.querySelector('.png-pdf-meta').textContent}))");
+const rows=()=>evalJs("Array.from(document.querySelectorAll('#jpgPdfList li[data-state=ready]'),el=>({id:el.dataset.imageId,name:el.querySelector('.png-pdf-name').textContent}))");
 async function align(selector, y) {
   await evalJs(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();window.scrollTo({top:window.scrollY+r.top-${y},behavior:'instant'});})()`);
   await sleep(250);
@@ -59,22 +59,31 @@ try{
   await until(()=>shell('pidof','screenrecord'),'Android screen recorder');
   await sleep(800);
   await shot('choose','Tap Choose JPG files.',async()=>{await sleep(1050);markTap(choose);await sleep(950);});
-  const selected=await viewNodes(ns=>photoTiles(ns).length===2,'Android photo picker');
-  const photos=photoTiles(selected);
-  assert.equal(photos.length,2,'The chooser should contain exactly the two workshop photos');
-  await shot('select','Select the materials list, then the registration sheet.',async()=>{
-    await sleep(800);markTap(mid(photos[0]));await sleep(930);markTap(mid(photos[1]));await sleep(860);
+  const gallery=await viewNodes(ns=>photoTiles(ns).length===2,'Android photo picker');
+  const more=mid(gallery.find(n=>match(n,/^More options$/i)));
+  await shot('menu','Tap More options (⋮).',async()=>{await sleep(720);markTap(more);await sleep(550);});
+  const menu=await viewNodes(ns=>ns.some(n=>match(n,/^Browse(?: files)?(?:…|\.\.\.)?$/i)),'Browse menu');
+  const browse=mid(menu.find(n=>match(n,/^Browse(?: files)?(?:…|\.\.\.)?$/i)));
+  await shot('browse','Tap Browse to open Files.',async()=>{await sleep(650);markTap(browse);await sleep(780);});
+  const tile=(nodes,name)=>nodes.find(n=>n.description?.startsWith(name+',')) || nodes.find(n=>n.text===name);
+  const files=await viewNodes(ns=>tile(ns,'materials.jpg') && tile(ns,'registration.jpg'),'both original JPEGs in Files');
+  const firstTile=mid(tile(files,'materials.jpg')),secondTile=mid(tile(files,'registration.jpg'));
+  await shot('select','Hold the materials list.\nTap the registration sheet.',async()=>{
+    await sleep(750);const start=now();
+    shell('input','swipe',String(firstTile.x),String(firstTile.y),String(firstTile.x),String(firstTile.y),'700');
+    active.gesture=[{t:start,...firstTile},{t:start+.70,...firstTile}];
+    await sleep(450);markTap(secondTile);await sleep(760);
   });
-  const addNodes=await viewNodes(ns=>ns.some(n=>match(n,/^Add\s*\(2\)$|^Add 2$/i)),'two-photo confirmation');
-  const add=mid(addNodes.find(n=>match(n,/^Add\s*\(2\)$|^Add 2$/i)));
-  await shot('add','Tap Add to bring both photos into the converter.',async()=>{await sleep(640);markTap(add);await sleep(1030);});
+  const selected=await viewNodes(ns=>ns.some(n=>n.text==='2 selected')&&ns.some(n=>n.id==='action_menu_select'),'two selected files');
+  const add=mid(selected.find(n=>n.id==='action_menu_select'));
+  await shot('add','Tap Select.',async()=>{await sleep(620);markTap(add);await sleep(850);});
   const before=await until(async()=>{const rs=await rows();return rs.length===2 && rs;},'two prepared JPGs in the converter');
-  assert(before[0].meta.includes('141.8') && before[1].meta.includes('165.1'),'Unexpected initial order '+JSON.stringify(before));
+  assert.deepEqual(before.map(r=>r.name),['materials.jpg','registration.jpg']);
   await align('#jpgPdfList',66);
   const source=await point('#jpgPdfList li:nth-child(2) canvas'),dest=await point('#jpgPdfList li:first-child canvas',0.25);
   // Observe the actual touch timing for the touch marker added during encoding.
   await evalJs(`(()=>{window.__workshopTouch=[];for(const type of ['touchstart','touchmove','touchend']) addEventListener(type,e=>{const t=e.changedTouches[0];if(t)window.__workshopTouch.push([e.timeStamp,t.clientX,t.clientY]);},{capture:true,passive:true});})()`);
-  await shot('drag','Hold the registration thumbnail. Drag it above the materials list.',async()=>{
+  await shot('drag','Hold the registration photo.\nDrag it to Page 1.',async()=>{
     await sleep(1000);const start=now();
     shell('input','draganddrop',String(source.x),String(source.y),String(dest.x),String(dest.y),'1120');
     const samples=await evalJs('window.__workshopTouch');
@@ -98,7 +107,7 @@ try{
     await sleep(900);
   }
   const download=await point('#jpgPdfDownload');
-  await shot('download','Tap Download PDF to save the file.',async()=>{await sleep(930);markTap(download);await sleep(1010);});
+  await shot('download','Tap Download PDF.',async()=>{await sleep(930);markTap(download);await sleep(850);});
   let ns=await until(()=>ui(),'Android download screen');
   if(!isViewer()){
     const confirmation=ns.find(n=>match(n,/^(Download|Download again|Open)$/i) && n.packageName!=='com.android.systemui');
@@ -120,7 +129,7 @@ try{
   ).sort((a,b)=>a.top-b.top);
   const first=await viewNodes(nodes=>pageBoxes(nodes).length===2,'the two rendered PDF page boxes');
   const firstPageTwo=pageBoxes(first)[1].top;
-  await shot('pages','Swipe up. Check that the materials list is on page two.',async()=>{
+  await shot('pages','Swipe up to page 2.\nLook for “Materials list.”',async()=>{
     await sleep(1530);const start=now();shell('input','swipe','380','1170','380','485','640');
     active.gesture=[{t:start,x:380,y:1170},{t:start+.64,x:380,y:485}];await sleep(2180);
   });
