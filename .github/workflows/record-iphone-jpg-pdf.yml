@@ -11,7 +11,7 @@ permissions:
 jobs:
   record:
     runs-on: macos-15
-    timeout-minutes: 20
+    timeout-minutes: 32
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
     steps:
@@ -21,6 +21,10 @@ jobs:
           sparse-checkout: |
             scripts/iphone-pdf-recording
             scripts/mobile-pdf-recording/photos
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
       - id: helpers
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
@@ -38,7 +42,10 @@ jobs:
             ${{ runner.temp }}/Workshop.app
           key: ${{ steps.helpers.outputs.cache-primary-key }}
       - name: Record Safari, Files, and the downloaded PDF
-        run: node scripts/iphone-pdf-recording/capture.mjs "$RUNNER_TEMP/iphone-take"
+        timeout-minutes: 20
+        run: |
+          npm install --prefix "$RUNNER_TEMP/safari-inspector" --no-fund --no-audit appium-remote-debugger@19.1.44
+          node scripts/iphone-pdf-recording/capture.mjs "$RUNNER_TEMP/iphone-take"
       - name: Save native footage and interaction evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
