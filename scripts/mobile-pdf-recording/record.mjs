@@ -49,6 +49,7 @@ async function stop() {
 try{
   // These two selected files and all gestures go through Android itself.
   await until(()=>evalJs("document.querySelector('#jpgPdfChoose')?.disabled===false"),'the live converter');
+  await evalJs("document.addEventListener('change',e=>{if(e.target.type==='file')window.__capturedPhotos=Array.from(e.target.files);},{capture:true,once:true})");
   await evalJs("window.scrollTo({top:0,behavior:'instant'})");
   await sleep(250);
   const choose=await point('#jpgPdfChoose');
@@ -133,6 +134,11 @@ try{
   adb('pull','/sdcard/Download/'+file,path.join(out,'saved.pdf'));
   fs.writeFileSync(path.join(out,'take.json'),JSON.stringify({url,agent,android:shell('getprop','ro.build.version.release'),recordedAt:new Date().toISOString(),clip},null,2));
 }catch(err){
-  try {screenshot('failure');console.error(labels(ui()).slice(0,30));}catch{}
+  try {
+    screenshot('failure');
+    console.error('Converter messages:',await evalJs("Array.from(document.querySelectorAll('#jpgPdfError,.png-pdf-message'),el=>el.textContent)"));
+    console.error('Selected photo reads:',await evalJs("Promise.all((window.__capturedPhotos||[]).map(async f=>{try{return [f.name,f.size,(await f.arrayBuffer()).byteLength]}catch(e){return [f.name,e.name,e.message]}}))"));
+    console.error(labels(ui()).slice(0,30));
+  }catch{}
   throw err;
 }finally{try{if(recorder)await stop();}finally{page.close();}}
