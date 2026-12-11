@@ -1,0 +1,67 @@
+name: Record Android JPG to PDF
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/android-jpg-pdf-recording]
+    paths:
+      - .github/workflows/record-android-jpg-pdf.yml
+      - scripts/mobile-pdf-recording/**
+permissions:
+  contents: read
+jobs:
+  record:
+    name: Android 15 Chrome emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/mobile-pdf-recording
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Get the published converter and its Android bootstrap
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: phcode-dev/phcode.dev
+          ref: d34c631baa6d8b990716a36d07a47bb3b1377bcd
+          path: converter
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/
+            /test/device/boot-android-chrome.sh
+      - name: Prepare video and PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg imagemagick poppler-utils
+      - name: Start Android and stage the two example photos
+        env:
+          CONVERTER_FALLBACK_URL: http://127.0.0.1:8765/tools/jpg-to-pdf.html
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory converter/docs > "$RUNNER_TEMP/preview.log" 2>&1 &
+          bash converter/test/device/boot-android-chrome.sh
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          node scripts/mobile-pdf-recording/prepare.mjs
+      - name: Record the native picker, reorder gesture and downloaded PDF
+        run: node scripts/mobile-pdf-recording/record.mjs "$RUNNER_TEMP/phone-take"
+      - name: Verify the actual download and edit the portrait clip
+        run: node scripts/mobile-pdf-recording/finish.mjs "$RUNNER_TEMP/phone-take"
+      - name: Keep the recording, source footage and verification evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-jpg-to-pdf
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ${{ runner.temp }}/phone-take/jpg-to-pdf-android.*
+            ${{ runner.temp }}/phone-take/recording.json
+            ${{ runner.temp }}/phone-take/raw.mp4
+            ${{ runner.temp }}/phone-take/take.json
+            ${{ runner.temp }}/phone-take/saved.pdf
+            ${{ runner.temp }}/phone-take/result.png
+            ${{ runner.temp }}/phone-take/order.png
+            ${{ runner.temp }}/phone-take/failure.png
