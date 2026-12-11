@@ -36,9 +36,17 @@ export function mid(box) { return {x: Math.round((box.left + box.right) / 2), y:
 export function tap(point) { shell('input', 'tap', String(point.x), String(point.y)); }
 export function labels(nodes) { return nodes.map(n => n.text || n.description || n.id).filter(Boolean); }
 export function match(node, pattern) { return [node.text, node.description, node.id].some(s => s && pattern.test(s)); }
+export function photoTiles(nodes) {
+  const labelled=nodes.filter(n=>/Photo taken on|Image taken on/i.test(n.description||''));
+  return (labelled.length?labelled:nodes.filter(n=>n.id==='icon_thumbnail')).sort((a,b)=>a.top-b.top||a.left-b.left);
+}
 async function channel(page) {
   const ws = new WebSocket(page.webSocketDebuggerUrl);
-  await new Promise((resolve, reject) => {ws.addEventListener('open', resolve, {once: true}); ws.addEventListener('error', reject, {once: true});});
+  await new Promise((resolve, reject) => {
+    const limit = setTimeout(() => {ws.close(); reject(new Error('Chrome socket timed out'));}, 3500);
+    ws.addEventListener('open', () => {clearTimeout(limit); resolve();}, {once:true});
+    ws.addEventListener('error', () => {clearTimeout(limit); reject(new Error('Chrome socket failed'));}, {once:true});
+  });
   const pending = new Map();
   let seq = 0;
   ws.addEventListener('message', event => {
@@ -50,7 +58,13 @@ async function channel(page) {
   });
   async function evaluate(expression) {
     const id = ++seq;
-    const msg = new Promise((resolve, reject) => pending.set(id, {resolve, reject}));
+    const msg = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {pending.delete(id); reject(new Error('Chrome tab is asleep'));}, 3500);
+      pending.set(id, {
+        resolve(value) {clearTimeout(timer); resolve(value);},
+        reject(error) {clearTimeout(timer); reject(error);}
+      });
+    });
     ws.send(JSON.stringify({id, method: 'Runtime.evaluate', params: {expression, returnByValue: true, awaitPromise: true}}));
     const reply = await msg;
     if (reply.exceptionDetails) throw new Error(reply.exceptionDetails.exception?.description || reply.exceptionDetails.text);
@@ -65,7 +79,8 @@ export async function connectPage() {
       const tabs=await (await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(1800)})).json();
       for(const tab of tabs.filter(t=>t.type==='page' && t.url.includes('/tools/jpg-to-pdf.html'))) {
         const next=await channel(tab);
-        if(await next.evaluate("document.visibilityState==='visible'")) return next;
+        try {if(await next.evaluate("document.visibilityState==='visible'")) return next;}
+        catch { /* Android can freeze the renderer for an older background tab. */ }
         next.close();
       }
     },'the foreground converter in Android Chrome',65);

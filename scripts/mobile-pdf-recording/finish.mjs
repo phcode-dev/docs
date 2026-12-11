@@ -34,7 +34,13 @@ function ring(from,to,start,end,pulse){
 }
 const frames=take.clip.map(s=>Math.round((s.end-s.start)*fps));
 const originalLength=frames.reduce((a,b)=>a+b,0)-fadeFrames*(frames.length-1);
-frames[frames.length-1]+=Math.max(0,Math.ceil(21*fps)-originalLength);
+const extra=Math.max(0,Math.ceil(21*fps)-originalLength);
+const holds=take.clip.map((s,i)=>['select','drag','create','pages'].includes(s.label)?i:-1).filter(i=>i>=0);
+for(let i=0;i<extra;i++) frames[holds[i%holds.length]]++;
+// Android encodes only changed screen frames. Make static intervals explicit
+// before seeking, so each shot begins on the screen the reader actually saw.
+ff(['-i','raw.mp4','-map','0:v:0','-an','-vf','fps=25:start_time=0,setsar=1,tpad=stop_mode=clone:stop=-1',
+  '-frames:v',String(Math.ceil((take.clip.at(-1).end+1)*fps)),'-c:v','libx264','-preset','veryfast','-crf','15','-threads','2','timeline.mp4']);
 const inputs=[],filters=[],cues=[];
 let cursor=0;
 for(const [i,s] of take.clip.entries()){
@@ -51,7 +57,7 @@ for(const [i,s] of take.clip.entries()){
   }
   const file='part-'+i+'.mp4', ass='ring-'+i+'.ass';
   fs.writeFileSync(path.join(out,ass),effects);
-  ff(['-ss',s.start.toFixed(3),'-i','raw.mp4','-an','-vf','fps=25,setsar=1,tpad=stop_mode=clone:stop_duration=4,ass='+ass+',format=yuv420p',
+  ff(['-ss',s.start.toFixed(3),'-i','timeline.mp4','-an','-vf','trim=duration='+(s.end-s.start).toFixed(3)+',tpad=stop_mode=clone:stop=-1,ass='+ass+',format=yuv420p',
     '-frames:v',String(frames[i]),'-c:v','libx264','-preset','veryfast','-crf','17','-threads','2',file]);
   inputs.push('-i',file);
   if(i)filters.push((i===1?'[0:v]':'[mix'+(i-1)+']')+'['+i+':v]xfade=transition=fade:duration='+fade+':offset='+(cursor/fps).toFixed(3)+'[mix'+i+']');

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync, spawn} from 'node:child_process';
 import {performance} from 'node:perf_hooks';
-import {adb, shell, sleep, ui, match, mid, tap, until, connectPage, labels} from './android.mjs';
+import {adb, shell, sleep, ui, match, mid, tap, until, connectPage, labels, photoTiles} from './android.mjs';
 
 const out=path.resolve(process.argv[2]);
 fs.mkdirSync(out,{recursive:true});
@@ -58,8 +58,8 @@ try{
   await until(()=>shell('pidof','screenrecord'),'Android screen recorder');
   await sleep(800);
   await shot('choose','Tap Choose JPG files.',async()=>{await sleep(1050);markTap(choose);await sleep(950);});
-  const selected=await viewNodes(ns=>ns.some(n=>/Photo taken on|Image taken on/.test(n.description||'')),'Android photo picker');
-  const photos=selected.filter(n=>/Photo taken on|Image taken on/.test(n.description||'')).sort((a,b)=>a.top-b.top||a.left-b.left);
+  const selected=await viewNodes(ns=>photoTiles(ns).length===2,'Android photo picker');
+  const photos=photoTiles(selected);
   assert.equal(photos.length,2,'The chooser should contain exactly the two workshop photos');
   await shot('select','Select the materials list, then the registration sheet.',async()=>{
     await sleep(800);markTap(mid(photos[0]));await sleep(930);markTap(mid(photos[1]));await sleep(860);

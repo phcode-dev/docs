@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import {statSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {adb, shell, ui, match, mid, tap, sleep, connectPage, until} from './android.mjs';
+import {adb, shell, ui, match, mid, tap, sleep, connectPage, until, photoTiles} from './android.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const url = 'https://phcode.dev/tools/jpg-to-pdf.html';
@@ -20,17 +21,26 @@ shell('settings','put','global','animator_duration_scale','1');
 shell('cmd','uimode','night','no');
 shell('input','keyevent','KEYCODE_WAKEUP');
 shell('wm','dismiss-keyguard');
-shell('mkdir','-p','/sdcard/Pictures/Workshop');
-for (const [i,name] of ['materials.jpg','registration.jpg'].entries()) {
-  const dest = '/sdcard/Pictures/Workshop/' + name;
-  adb('push',path.join(here,'photos',name),dest);
-  shell('touch','-t',i ? '202601010900' : '202601020900',dest);
-  shell('am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d','file://'+dest);
+const collection='content://media/external_primary/images/media';
+const columns='_id:_display_name:_size:mime_type:relative_path:is_pending:datetaken';
+for (const [i,name] of ['registration.jpg','materials.jpg'].entries()) {
+  const source=path.join(here,'photos',name);
+  const staged='/data/local/tmp/workshop-'+name;
+  adb('push',source,staged);
+  shell('content','insert','--uri',collection,'--bind','_display_name:s:'+name,
+    '--bind','relative_path:s:DCIM/Camera/','--bind','mime_type:s:image/jpeg','--bind','is_pending:i:1');
+  const lines=shell('content','query','--uri',collection+'?includePending=1','--projection',columns).split('\n');
+  const pending=lines.find(l=>l.includes('_display_name='+name+',') && l.includes('is_pending=1'));
+  assert(pending,'Missing draft media row for '+name);
+  const row=collection+'/'+pending.match(/_id=(\d+)/)[1];
+  shell('content write --uri '+row+' < '+staged);
+  const day=86400000;
+  shell('content','update','--uri',row,'--bind','is_pending:i:0','--bind','datetaken:l:'+Math.floor(Date.now()-(2-i)*day));
+  const saved=shell('content','query','--uri',row,'--projection',columns);
+  assert(saved.includes('_size='+statSync(source).size) && saved.includes('mime_type=image/jpeg') && saved.includes('is_pending=0'),saved);
+  console.log(saved);
 }
-await until(() => {
-  const rows=shell('content','query','--uri','content://media/external/images/media','--projection','_display_name');
-  return rows.includes('materials.jpg') && rows.includes('registration.jpg');
-},'both fictional workshop photos to be indexed');
+shell('content','call','--uri','content://media','--method','wait_for_idle');
 shell('am','force-stop','com.android.chrome');
 shell('am','set-debug-app','--persistent','com.android.chrome');
 shell("echo 'chrome --disable-fre --no-first-run --no-default-browser-check --force-renderer-accessibility --remote-debugging-socket-name=chrome_devtools_remote' > /data/local/tmp/chrome-command-line");
@@ -48,4 +58,18 @@ const page=await connectPage();
 try {
   await until(()=>page.evaluate("document.querySelector('#jpgPdfChoose')?.disabled === false"),'the actual JPG file picker control',35);
   console.log('Ready',await page.evaluate('location.href'),shell('getprop','ro.build.version.release'));
+  // A freshly booted emulator can open the picker before its first media sync.
+  // Warm it here so the tutorial starts with two photos, as a reader would.
+  let ready=false;
+  for(let visit=0;visit<3&&!ready;visit++){
+    const choose=await until(()=>ui().find(n=>match(n,/^Choose JPG files$/i)), 'Chrome file-picker button');
+    tap(mid(choose));
+    try {
+      await until(()=>photoTiles(ui()).length===2,'two visible camera photos',12);
+      ready=true;
+    } catch(error) {console.log(error.message);}
+    if(!ready && visit===2) throw new Error('The Android photo picker has no two camera photos');
+    shell('input','keyevent','KEYCODE_BACK');
+    await sleep(600);
+  }
 } finally {page.close();}
