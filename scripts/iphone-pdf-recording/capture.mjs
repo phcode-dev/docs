@@ -1,224 +1,188 @@
 import assert from 'node:assert/strict';
-import {execFileSync, spawn} from 'node:child_process';
-import {once} from 'node:events';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
+import os from 'node:os';
+import {execFileSync,spawn} from 'node:child_process';
+import {once} from 'node:events';
 import {setTimeout as wait} from 'node:timers/promises';
 
-const out = path.resolve(process.argv[2]);
-const udid = process.env.IPHONE_UDID;
-const converter = 'https://phcode.dev/tools/jpg-to-pdf.html';
-const elementKey = 'element-6066-11e4-a52e-4f735466cecf';
-const trace = {url: converter, recordedAt: new Date().toISOString(), events: []};
-let session, movie, movieDone, origin, context, webContext;
-
-function sim(...args) {
-  return execFileSync('xcrun', ['simctl', ...args], {encoding:'utf8', timeout:40000}).trim();
+const out=path.resolve(process.argv[2]), udid=process.env.IPHONE_UDID;
+const url='https://phcode.dev/tools/jpg-to-pdf.html';
+const width=402,height=874; // iPhone 17 Pro in the selected, portrait simulator.
+const trace={url,ios:'26.2',recordedAt:new Date().toISOString(),screen:{width,height},events:[]};
+const sim=(...args)=>execFileSync('xcrun',['simctl',...args],{encoding:'utf8',timeout:45000}).trim();
+const axe=(...args)=>execFileSync(process.env.IPHONE_AXE,[...args,'--udid',udid],{encoding:'utf8',timeout:30000,maxBuffer:10e6}).trim();
+let origin,movie,closed;
+function mark(label,info={}){
+  trace.events.push({label,at:origin?(performance.now()-origin)/1000:0,...info});
+  fs.writeFileSync(path.join(out,'take.json'),JSON.stringify(trace,null,2));
+  console.log(label,JSON.stringify(info));
 }
-const clock = () => origin ? (performance.now() - origin) / 1000 : 0;
-function mark(label, info = {}) {
-  const event = {label, at:clock(), ...info};
-  trace.events.push(event);
-  fs.writeFileSync(path.join(out, 'take.json'), JSON.stringify(trace, null, 2));
-  console.log(label, JSON.stringify(info));
+function screen(name){const file=path.join(out,name+'.png');sim('io',udid,'screenshot',file);return file;}
+function labels(file){
+  const lines=JSON.parse(execFileSync(path.join(process.env.RUNNER_TEMP,'iphone-labels'),[file],{encoding:'utf8'}));
+  return lines.map(l=>({label:l.text,p:{x:Math.round(l.x*width),y:Math.round(l.y*height)},type:'screen text'}));
 }
-async function request(method, route, body, timeout = 50000) {
-  const response = await fetch('http://127.0.0.1:4723' + route, {
-    method, headers:{'Content-Type':'application/json'},
-    body:body === undefined ? undefined : JSON.stringify(body), signal:AbortSignal.timeout(timeout)
-  });
-  const {value} = await response.json();
-  if (!response.ok) throw Error(method + ' ' + route + ': ' + JSON.stringify(value).slice(0,1400));
-  return value;
+function elements(){
+  const tree=JSON.parse(axe('describe-ui')),result=[];
+  const visit=node=>{
+    if(!node||typeof node!=='object')return;
+    const r=node.frame;
+    if(r?.width && r.height){
+      const p={x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};
+      if(p.x>2&&p.x<width-2&&p.y>42&&p.y<height-18){
+        for(const label of new Set([node.AXLabel,node.AXValue,node.AXUniqueId])) {
+          if(typeof label==='string' && label.length<300)result.push({label,p,type:node.type});
+        }
+      }
+    }
+    for(const child of Object.values(node))if(typeof child==='object')visit(child);
+  };visit(tree);return result;
 }
-const call = (method, route, body) => request(method,'/session/'+session+route,body);
-const execute = (script,...args) => call('POST','/execute/sync',{script,args});
-async function switchTo(name) {
-  if (context !== name) { await call('POST','/context',{name}); context = name; }
+function snap(name){
+  const file=screen(name);let tree=[];
+  try{tree=elements()}catch(error){console.log('AX snapshot:',error.message.slice(0,210))}
+  const visible=labels(file);
+  fs.writeFileSync(path.join(out,name+'.json'),JSON.stringify({tree,visible},null,2));
+  mark(name,{visible:visible.map(e=>e.label).join(' | ').slice(0,410)});
 }
-async function web(script,...args) {
-  await switchTo(webContext);
-  return execute(script,...args);
+function match(rx, preferText=false) {
+  let found;
+  if(!preferText){try{found=elements().find(e=>rx.test(e.label))}catch{}}
+  return found??labels(screen('current')).find(e=>rx.test(e.label));
 }
-async function findNative(predicate, timeout = 6000) {
-  await switchTo('NATIVE_APP');
-  const deadline = Date.now() + timeout;
-  do {
-    const elements = await call('POST','/elements',{using:'-ios predicate string',value:predicate});
-    if (elements.length) return elements[0][elementKey];
-    if (!timeout) break;
-    await wait(180);
-  } while (Date.now() < deadline);
+async function get(rx,tries=3) {
+  for(let attempt=0;attempt<tries;attempt++){const result=match(rx);if(result)return result;await wait(400);}
 }
-function labelPredicate(name, begins = false) {
-  const op = begins ? 'BEGINSWITH[c]' : '==[c]';
-  return 'visible == 1 AND (label ' + op + ' ' + JSON.stringify(name) + ' OR name ' + op + ' ' + JSON.stringify(name) + ')';
+async function tap(target,tag){
+  assert(target,'Missing '+tag);
+  const {p}=target;mark(tag,{point:p});
+  axe('tap','-x',String(p.x),'-y',String(p.y));mark(tag+'-after');await wait(440);
 }
-async function named(label, timeout, begins = false) { return findNative(labelPredicate(label,begins),timeout); }
-async function coordinate(element) {
-  const r = await call('GET','/element/'+element+'/rect');
-  return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};
+async function press(rx,tag,tries=3){await tap(await get(rx,tries),tag);}
+async function gesture(a,b,drag=false) {
+  const args=['--start-x',String(a.x),'--start-y',String(a.y),'--end-x',String(b.x),'--end-y',String(b.y)];
+  if(drag)axe('drag',...args,'--hold','0.65','--duration','0.85');
+  else axe('swipe',...args,'--duration','0.50');
+  await wait(420);
 }
-async function action(items) {
-  return call('POST','/actions',{actions:[{type:'pointer',id:'reader',parameters:{pointerType:'touch'},actions:items}]});
-}
-const move = (point, duration=0) => ({type:'pointerMove',origin:'viewport',...point,duration});
-const down = {type:'pointerDown',button:0}, up = {type:'pointerUp',button:0};
-const pause = duration => ({type:'pause',duration});
-async function tap(element, label) {
-  assert(element,'Missing control for '+label);
-  await switchTo('NATIVE_APP');
-  const point = await coordinate(element);
-  mark(label,{point});
-  await action([move(point),down,pause(110),up]);
-  mark(label+'-after');
-}
-async function required(label, event=label, timeout=7000, begins=false) {
-  await tap(await named(label,timeout,begins),event);
-}
-function screenshot(label) {
-  sim('io',udid,'screenshot',path.join(out,label+'.png'));
-}
-async function snapshot(label) {
-  await switchTo('NATIVE_APP');
-  screenshot(label);
-  fs.writeFileSync(path.join(out,label+'.xml'),await call('GET','/source'));
-  mark(label);
-}
-async function position(selector, block='center') {
-  await web('document.querySelector(arguments[0]).scrollIntoView({block:arguments[1],behavior:"instant"})',selector,block);
-  await wait(700);
-}
-async function sceneTap(label, event) {
-  await required(label,event);
-  await wait(550);
-}
-async function pageOrder() {
-  return web('return Array.from(document.querySelectorAll("#jpgPdfList .png-pdf-name"),e=>e.textContent)');
-}
-async function findDownload() {
-  const deviceData = path.join(os.homedir(),'Library/Developer/CoreSimulator/Devices',udid,'data');
-  const deadline=Date.now()+30000;
-  while (Date.now()<deadline) {
-    const found=execFileSync('find',[deviceData,'-iname','images*.pdf','-type','f'],{encoding:'utf8'}).trim().split('\n')
-      .find(file=>file && fs.statSync(file).size>1000 && fs.readFileSync(file).subarray(0,5).toString() === '%PDF-');
-    if(found) { fs.copyFileSync(found,path.join(out,'saved.pdf')); return; }
-    await wait(600);
+async function scroll(delta){const y=525;await gesture({x:width-34,y},{x:width-34,y:y-delta});}
+async function enterFolder(){
+  if(await get(/^(materials|registration)(\.jpg|,|$)/i,1))return;
+  if(!await get(/^Workshop(?:,|$)/i,1)){
+    if(!await get(/^On My iPhone(?:,|$)/i,1)){
+      await press(/^Browse$/i,'browse');
+      if(!await get(/^(On My iPhone|Workshop)(?:,|$)/i,1))await press(/^Browse$/i,'locations');
+    }
+    if(!await get(/^Workshop(?:,|$)/i,1))await press(/^On My iPhone(?:,|$)/i,'on-my-iphone');
   }
-  throw Error('Could not locate the Safari download on this simulator');
+  await press(/^Workshop(?:,|$)/i,'folder');
 }
-
+async function filePicker(){
+  await press(/^(Choose|Add) (JPG files|more photos)$/i,'choose');
+  snap('menu');
+  await press(/^(Choose|Select|Browse) Files?$/i,'choose-files');
+  snap('picker');
+  await enterFolder();await wait(500);snap('photos');
+}
+const materials=/^materials(?:\.jpg|,|$)/i, registration=/^registration(?:\.jpg|,|$)/i;
+async function addFiles(){
+  await filePicker();
+  await press(materials,'materials');
+  if(await get(/^Add more photos$/i,2) && !await get(/^Open$/i,1)){
+    await filePicker();await press(registration,'registration');
+  }else{await press(registration,'registration');}
+  snap('selection');
+  const open=await get(/^(Open|Add|Done)(?:\s*\(2\))?$/i,1);
+  if(open)await tap(open,'open-jpgs');
+  await wait(900);
+}
+async function alignRows(){
+  for(let i=0;i<15;i++){
+    const list=labels(screen('current'));
+    const a=list.find(e=>materials.test(e.label)),b=list.find(e=>registration.test(e.label));
+    if(a&&b&&Math.min(a.p.y,b.p.y)>125&&Math.max(a.p.y,b.p.y)<height-125)return {a,b};
+    // If the page moved too far down, the first card is above the viewport.
+    if ((a&&a.p.y<125)||(b&&b.p.y<125)||(!a&&!b&&list.some(e=>/Frequently asked|How to use|Related tools/.test(e.label)))) await scroll(-120);
+    else await scroll(165);
+  }
+  throw Error('Unable to frame both document names');
+}
+async function arrange(){
+  let {a,b}=await alignRows();
+  const center=p=>({x:Math.round(width*.20),y:p.y+5});
+  if(b.p.y<a.p.y){ // Some pickers return alphabetical order or selection order.
+    await gesture(center(b.p),{x:center(a.p).x,y:center(a.p).y+35},true);
+    ({a,b}=await alignRows());
+  }
+  assert(b.p.y>a.p.y,'Registration needs to start as the second page');
+  const from=center(b.p),to={x:from.x,y:center(a.p).y-24};
+  snap('before-drag');mark('drag',{start:from,end:to});
+  await gesture(from,to,true);mark('drag-after');await wait(550);
+  ({a,b}=await alignRows());assert(b.p.y<a.p.y,'The registration sheet did not move to page 1');
+  snap('after-drag');
+}
+async function findOnPage(rx){
+  for(let i=0;i<12;i++){const found=match(rx,true);if(found&&found.p.y>90&&found.p.y<height-90)return found;await scroll(-140);}
+  throw Error('Control not visible: '+rx);
+}
+async function download(){
+  await tap(await findOnPage(/^Create PDF$/i),'create');
+  await press(/^Download PDF$/i,'download-pdf');await wait(700);
+  snap('download-confirmation');
+  const confirm=await get(/^Download$/i,2);if(confirm)await tap(confirm,'confirm-download');
+  const data=path.join(os.homedir(),'Library/Developer/CoreSimulator/Devices',udid,'data');
+  for(let i=0;i<8;i++){
+    const arr=execFileSync('find',[data,'-type','f','-iname','images*.pdf'],{encoding:'utf8'}).trim().split('\n');
+    const file=arr.find(f=>f&&fs.statSync(f).size>1000&&fs.readFileSync(f).subarray(0,5).toString()==='%PDF-');
+    if(file){fs.copyFileSync(file,path.join(out,'saved.pdf'));mark('file-saved');return;}
+    await wait(550);
+  }
+  throw Error('Safari download missing');
+}
+async function showPDF(){
+  sim('launch',udid,'com.apple.DocumentsApp');await wait(1100);
+  const intro=await get(/^(Continue|Get Started)$/i,1);if(intro)await tap(intro,'files-continue');
+  snap('files-start');
+  const recents=await get(/^Recents$/i,1);if(recents)await tap(recents,'recents');
+  await wait(700);snap('files-recents');
+  const filename=/^images(?:\.pdf|,|$)/i;
+  let pdf=await get(filename,1);
+  if(!pdf){
+    await press(/^Browse$/i,'files-browse');
+    if (!await get(/^Downloads(?:,|$)/i,1)){
+      if(!await get(/^On My iPhone(?:,|$)/i,1))await press(/^Browse$/i,'files-locations');
+      await press(/^On My iPhone(?:,|$)/i,'files-local');
+    }
+    await press(/^Downloads(?:,|$)/i,'downloads-folder');snap('downloads-list');
+    pdf=await get(filename);
+  }
+  await tap(pdf,'open-pdf');await wait(1500);
+  const welcome=await get(/^(Continue|Get Started)$/i,1);if(welcome)await tap(welcome,'preview-continue');
+  await wait(650);snap('pdf-first');
+  const from={x:201,y:640},to={x:201,y:245};mark('swipe',{start:from,end:to});
+  await gesture(from,to);await wait(900);snap('pdf-second');
+  await wait(850);mark('complete');
+}
 try {
-  const caps={platformName:'iOS',browserName:'Safari','appium:automationName':'XCUITest','appium:udid':udid,
-    'appium:deviceName':'iPhone','appium:safariInitialUrl':converter,'appium:noReset':true,
-    'appium:newCommandTimeout':150,'appium:wdaLaunchTimeout':130000,'appium:webviewConnectTimeout':20000};
-  const created=await request('POST','/session',{capabilities:{alwaysMatch:caps,firstMatch:[{}]}},280000);
-  session=created.sessionId;
-  const contexts=await call('GET','/contexts');
-  webContext=contexts.find(c=>c.startsWith('WEBVIEW'));
-  assert(webContext,'Safari web context missing: '+JSON.stringify(contexts));
-  trace.ios=created.capabilities.platformVersion;
-  trace.agent=await web('return navigator.userAgent');
-  assert.equal(await web('return location.origin+location.pathname'),converter);
-  await switchTo('NATIVE_APP');
-  trace.screen=await call('GET','/window/rect');
-  // Keep unrelated first-run dialogs and the scroll to the converter out of the take.
-  await position('#jpgPdfChoose');
-  await snapshot('ready');
+  sim('launch',udid,'com.apple.mobilesafari');
+  sim('openurl',udid,url+'#jpgPdfChoose');
+  await wait(2400);
+  let start;
+  for(let i=0;i<10;i++){
+    start=await get(/^Choose JPG files$/i,1);
+    if(start&&start.p.y>80&&start.p.y<height-70)break;
+    const onboarding=await get(/^(Continue|Start Browsing|Not Now|Done|Use Safari)$/i,1);
+    if(onboarding){await tap(onboarding,'safari-welcome');sim('openurl',udid,url+'#jpgPdfChoose');await wait(650);}
+    else if(start&&start.p.y<82)await scroll(-125);
+    else await scroll(170);
+  }
+  snap('ready');assert(start,'JPG converter is unavailable in Safari');
   origin=performance.now();
   movie=spawn('xcrun',['simctl','io',udid,'recordVideo','--codec=h264','--force',path.join(out,'raw.mp4')],{stdio:['ignore','ignore','inherit']});
-  movieDone=once(movie,'close');
-  await wait(1800);
-  await sceneTap('Choose JPG files','choose');
-  await snapshot('menu');
-  await sceneTap('Choose Files','choose-files');
-  await snapshot('picker');
-  if (!(await named('Workshop',0,true))) {
-    if (!(await named('On My iPhone',0,true))) {
-      await sceneTap('Browse','browse');
-      if (!(await named('On My iPhone',700,true)) && !(await named('Workshop',0,true))) await sceneTap('Browse','locations');
-    }
-    if (!(await named('Workshop',350,true))) await required('On My iPhone','on-my-iphone',4000,true);
-  }
-  await required('Workshop','folder',7000,true);
-  await wait(750);
-  await snapshot('photos');
-  await required('materials','materials',7000,true);
-  await wait(450);
-  await required('registration','registration',5500,true);
-  await wait(450);
-  await snapshot('selection');
-  const open=await named('Open',1000) || await named('Done',500) || await named('Add',500);
-  await tap(open,'open-jpgs');
-  await wait(1200);
-  let names=await pageOrder();
-  assert.deepEqual(names.map(n=>n.toLowerCase()),['materials.jpg','registration.jpg']);
-  await position('#jpgPdfList');
-  // Calibrate against the same visible filename in the DOM and native screen.
-  const geometry=await web('const pts=Array.from(document.querySelectorAll("#jpgPdfList li"),li=>{const rect=s=>{const r=li.querySelector(s).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}};return {name:rect(".png-pdf-name"),thumb:rect(".png-pdf-preview")}}); return {pts,scale:window.visualViewport.scale}');
-  const reference=await named('registration.jpg',5000);
-  assert(reference,'Visible registration filename required to align touch');
-  const actual=await coordinate(reference);
-  const [first,second]=geometry.pts;
-  const scale=geometry.scale;
-  const native=point=>({x:Math.round(actual.x+(point.x-second.name.x)*scale),
-    y:Math.round(actual.y+(point.y-second.name.y)*scale)});
-  // DOM headings may occupy more width than their native text, but their
-  // vertical centres agree. The viewport starts at the screen's left edge.
-  const start=native(second.thumb), end=native(first.thumb);
-  start.x=end.x=Math.round(second.thumb.x*scale);
-  end.y-=12;
-  await snapshot('before-drag');
-  mark('drag',{start,end});
-  await action([move(start),down,pause(580),move(end,850),pause(180),up]);
-  mark('drag-after');
-  await wait(650);
-  assert.deepEqual((await pageOrder()).map(n=>n.toLowerCase()),['registration.jpg','materials.jpg']);
-  await snapshot('after-drag');
-  await position('#jpgPdfBuild');
-  await sceneTap('Create PDF','create');
-  await sceneTap('Download PDF','download-pdf');
-  await snapshot('download-confirmation');
-  const confirm=await named('Download',4200);
-  if(confirm) await tap(confirm,'confirm-download');
-  await findDownload();
-  mark('file-saved');
-  // Files > Recents is an accessible route to the actual Safari download.
-  await execute('mobile: launchApp',{bundleId:'com.apple.DocumentsApp'});
-  const intro=await named('Continue',1200); if(intro) await tap(intro,'files-continue');
-  await snapshot('files-start');
-  await sceneTap('Recents','recents');
-  await wait(950);
-  await snapshot('files-recents');
-  let pdf=await findNative('visible == 1 AND type == "XCUIElementTypeCell" AND label BEGINSWITH[c] "images"',5500);
-  if(!pdf) {
-    await sceneTap('Browse','files-browse');
-    if(!await named('Downloads',500,true)) {
-      if(!await named('On My iPhone',400,true)) await sceneTap('Browse','files-locations');
-      await required('On My iPhone','files-local',5000,true);
-    }
-    await required('Downloads','downloads-folder',4000,true);
-    await snapshot('downloads-list');
-    pdf=await named('images',6000,true);
-  }
-  await tap(pdf,'open-pdf');
-  await wait(2300);
-  await snapshot('pdf-first');
-  const {width,height}=trace.screen;
-  const from={x:Math.round(width*.50),y:Math.round(height*.72)};
-  const to={x:from.x,y:Math.round(height*.26)};
-  mark('swipe',{start:from,end:to});
-  await action([move(from),down,pause(100),move(to,640),up]);
-  await wait(1250);
-  await snapshot('pdf-second');
-  await wait(1000);
-  mark('complete');
-} catch(error) {
-  console.error(error.stack);
-  process.exitCode=1;
-  try{await snapshot('failure')}catch{try{screenshot('failure')}catch{}}
-} finally {
-  if(movie && movie.exitCode===null) { movie.kill('SIGINT'); await movieDone; }
-  if(session) await call('DELETE','').catch(()=>{});
-}
+  closed=once(movie,'close');await wait(1400);
+  await addFiles();await arrange();await download();await showPDF();
+} catch(error){
+  console.error(error.stack);process.exitCode=1;
+  try{snap('failure')}catch{screen('failure');}
+}finally{if(movie&&movie.exitCode===null){movie.kill('SIGINT');await closed;}}
