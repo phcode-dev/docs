@@ -96,7 +96,7 @@ GitHub's [publishing instructions](https://docs.github.com/en/pages/getting-star
 
 For a link, open the published address in a browser where you're signed out of Phoenix Code. Use another device, a Chrome Guest window, or a [separate Chrome session in a browser tab](https://cloudbrowser.tv/browser-in-browser).
 
-If the temporary preview shows **User-Generated Content Warning**, check that the address matches the destination from the publishing dialog before continuing to the website.
+If the temporary preview shows **User-Generated Content Warning**, check that the address matches the destination from the publishing dialog. Then choose **Take Me to User-Generated Content**.
 
 For a ZIP, extract it into a new folder and open its `index.html`.
 
