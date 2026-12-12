@@ -99,7 +99,7 @@ try{
    assert(sw,'Location toggle missing');
    console.log('Toggle',sw);
    if(excluded())break;
-   if(i===2){
+   if(i===0||i===2){
      const ev={tag:'location',at:time(),x:sw.x+16,y:sw.y,to:[sw.x-19,sw.y]};trace.taps.push(ev);
      axe('swipe','--start-x',String(ev.x),'--start-y',String(ev.y),'--end-x',String(ev.to[0]),'--end-y',String(ev.y),'--duration','0.45');ev.after=time();write();await snap('location',1900);
    }else await tap({x:sw.x-(i===1?18:0),y:sw.y},'location',1750);
@@ -124,16 +124,22 @@ try{
  const destinations=[docs,path.join(process.env.HOME,'Library/Developer/CoreSimulator/Devices',d,'data/Media/Downloads')];
  const groups=path.join(process.env.HOME,'Library/Developer/CoreSimulator/Devices',d,'data/Containers/Shared/AppGroup');
  if(fs.existsSync(groups))for(const app of fs.readdirSync(groups))destinations.push(path.join(groups,app,'File Provider Storage'));
+ for(let tick=0;tick<60&&!trace.saved;tick++){
+ if(tick)await wait(2450);
  for(const folder of destinations){
    if(!fs.existsSync(folder))continue;
    const files=fs.readdirSync(folder,{recursive:true,withFileTypes:true,throwIfNoEntry:false})||[];
-   console.log('Files',files.map(o=>o.name).slice(0,20));
+   if(tick%12===0)console.log('Files',files.map(o=>o.name).slice(0,20));
    const copy=files.find(e=>e.isFile()&&/\.(jpg|jpeg|heic)$/i.test(e.name)&&!['registration.jpg','materials.jpg'].includes(e.name));
-   if(copy){fs.copyFileSync(path.join(copy.parentPath,copy.name),path.join(out,'copy'+path.extname(copy.name)));trace.saved=copy.name;break}
+   if(copy&&fs.statSync(path.join(copy.parentPath,copy.name)).size>20000){await wait(1000);fs.copyFileSync(path.join(copy.parentPath,copy.name),path.join(out,'copy'+path.extname(copy.name)));trace.saved=copy.name;break}
  }
+ if(trace.saved)break;
+ if(tick===13||tick===34||tick===59)await snap('saving',550);
+ }
+ await snap('saved',1900);
  if(!trace.saved){
    const data=path.join(process.env.HOME,'Library/Developer/CoreSimulator/Devices',d,'data');
-   for(const base of ['Containers/Shared/AppGroup','Mobile Documents','Library/Mobile Documents']){
+   for(const base of ['Containers/Data/Application','Containers/Shared/AppGroup','Mobile Documents','Library/Mobile Documents']){
     const parent=path.join(data,base);if(!fs.existsSync(parent))continue;
     const match=exec('/usr/bin/find',parent,'-type','f','(','-iname','workshop*.jpg','-o','-ipath','*/Downloads/*.jpg',')').split('\n').find(f=>f&&fs.statSync(f).size>20000);
     if(match){trace.saved=path.basename(match);fs.copyFileSync(match,path.join(out,'copy.jpg'));break}
