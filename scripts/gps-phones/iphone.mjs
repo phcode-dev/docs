@@ -6,7 +6,7 @@ import {setTimeout as wait} from 'node:timers/promises';
 import assert from 'node:assert/strict';
 const temp=process.env.RUNNER_TEMP,d=process.env.IPHONE_UDID,out=path.join(temp,'gps');
 fs.mkdirSync(out,{recursive:true});
-const exec=(p,...args)=>execFileSync(p,args,{encoding:'utf8',timeout:45000,maxBuffer:18000000}).trim();
+const exec=(p,...args)=>execFileSync(p,args,{encoding:'utf8',timeout:95000,maxBuffer:18000000}).trim();
 const sim=(...p)=>exec('xcrun','simctl',...p);
 const axe=(...p)=>exec(process.env.IPHONE_AXE,...p,'--udid',d);
 const docs=path.join(sim('get_app_container',d,'dev.phcode.qa.workshop','data'),'Documents');
@@ -55,47 +55,70 @@ async function swipe(tag){
  const ev={tag,at:time(),x:342,y:707,to:[342,400]};trace.taps.push(ev);
  axe('swipe','--start-x','342','--start-y','707','--end-x','342','--end-y','400','--duration','0.53');ev.after=time();write();await snap(tag);
 }
-await snap('photos');
+await snap('photos',4800);
+if(get(/WhatsNewWelcome|what.s new in photos/i)||!get(/^(Continue|Get Started)$/i))await snap('welcome',1600);
 for(let i=0;i<4;i++){
  const intro=button(/^(continue|get started|start exploring|allow|not now|skip|no thanks|use photos)$/i);
  if(!intro)break;await tap(intro,'intro',1450);
 }
-if(!get(/^Share$/i)){
+const share=()=>button(/^(?:Share(?: Photo| This Photo|…|\.\.\.)?|ShareButton|PhotoShareButton)$/i);
+for(let attempt=0;attempt<6&&!share();attempt++){
+ const intro=button(/^(continue|get started|start exploring|allow|not now|skip|no thanks|use photos)$/i);
+ if(intro){await tap(intro,'intro',2050);continue}
  let tiles=nodes.filter(o=>/photo|image|screenshot|thumbnail/i.test(o.label+' '+o.id+' '+o.type)&&o.w>42&&o.w<202&&o.h>42&&o.h<245&&o.y<780);
  console.log('tiles',JSON.stringify(tiles.slice(-8)).slice(0,1200));
- const pick=tiles.find(o=>/october 22|22 october|oct 22/i.test(o.label))||tiles.at(-1);
- if(pick)await tap(pick,'photo');
+ const pick=tiles.find(o=>/october 22|22 october|oct 22/i.test(o.label));
+ if(pick)await tap(pick,'photo',1800);else await snap('find-photo',1800);
 }
-if(!get(/^Share$/i))await snap('check-photo');
-assert(get(/^Share$/i),'Open sample before recording');
+assert(share(),'Open sample before recording');
+async function ready(fn,name,count=3){
+ for(let i=0;i<count&&!fn();i++) await snap(name+'-loaded',1300);
+ return fn();
+}
 try{
  t0=performance.now();
  movie=spawn('xcrun',['simctl','io',d,'recordVideo','--codec=h264','--force',path.join(out,'raw.mp4')],{stdio:'inherit'});end=once(movie,'close');await wait(1400);await snap('start',60);
- await tap(button(/^Share$/i),'share',1500);
- await tap(button(/^options(?:[,… ].*)?$/i),'options');
- const loc=get(/^Location$/i,p=>/switch/i.test(p.type))||button(/^Location$/i);
+ await tap(share(),'share',2900);
+ const opts=()=>button(/^options(?:[,… >].*)?$/i)||get(/options/i,p=>p.y<620&&p.x>80);
+ await tap(await ready(opts,'sheet'),'options',1500);
+ const loc=await ready(()=>get(/^Location(?:,.*)?$/i,p=>/switch/i.test(p.type))||button(/^Location$/i)||get(/^Include Location/i),'location');
  assert(loc,'Location option missing');
  console.log('Location',loc);
- await tap({...loc,x:loc.x>240?loc.x:347},'location');
- await tap(button(/^(Done|OK|Confirm|Close)$/i),'confirm',1150);
- for(let i=0;i<2&&!get(/^Save to Files/i);i++)await swipe('actions');
- await tap(button(/^Save to Files/i),'files',1550);
- for(let i=0;i<5;i++){
+ const switchAt=nodes.find(p=>/switch/i.test(p.type)&&Math.abs(loc.y-p.y)<21);
+ if(![false,0,'0','Off'].includes(switchAt?.value))await tap({...(switchAt||loc),x:switchAt?.x>250?switchAt.x:loc.x>270?loc.x:344},'location',1300);
+ const done=await ready(()=>button(/^(Done|OK|Confirm|Close|Apply|checkmark)$/i)||nodes.find(p=>/button/i.test(p.type)&&p.y<183&&p.x>320),'options-after',1);
+ if(!opts()||done?.x>300)await tap(done||{x:355,y:97},'confirm',2100);
+ for(let i=0;i<3&&!get(/Save to Files/i);i++)await swipe('actions');
+ await tap(button(/Save to Files/i),'files',2700);
+ await ready(()=>button(/^Save$/i),'picker',4);
+ for(let i=0;i<3;i++){
+   if(get(/^Downloads(?:,.*)?$/i,p=>p.y<162&&p.x<295))break;
    if(get(/^Workshop$/i,p=>p.y<155&&p.x<303))break;
    const folder=get(/^Workshop(?:,|$)/i,p=>p.y>120);
    const local=get(/^On My iPhone(?:,|$)/i,p=>p.y>120);
    const go=folder||local||get(/^(Back|Browse|Locations|On My iPhone)$/i,p=>p.x<115&&p.y<155);
    if(!go)break;await tap(go,'folder');
  }
- await tap(button(/^Save$/i),'save',2200);
+ await tap(button(/^Save$/i),'save',3100);
  const destinations=[docs,path.join(process.env.HOME,'Library/Developer/CoreSimulator/Devices',d,'data/Media/Downloads')];
+ const groups=path.join(process.env.HOME,'Library/Developer/CoreSimulator/Devices',d,'data/Containers/Shared/AppGroup');
+ if(fs.existsSync(groups))for(const app of fs.readdirSync(groups))destinations.push(path.join(groups,app,'File Provider Storage'));
  for(const folder of destinations){
+   if(!fs.existsSync(folder))continue;
    const files=fs.readdirSync(folder,{recursive:true,withFileTypes:true,throwIfNoEntry:false})||[];
    console.log('Files',files.map(o=>o.name).slice(0,20));
    const copy=files.find(e=>e.isFile()&&/\.(jpg|jpeg|heic)$/i.test(e.name)&&!['registration.jpg','materials.jpg'].includes(e.name));
    if(copy){fs.copyFileSync(path.join(copy.parentPath,copy.name),path.join(out,'copy'+path.extname(copy.name)));trace.saved=copy.name;break}
  }
- await wait(600);
+ if(!trace.saved){
+   const data=path.join(process.env.HOME,'Library/Developer/CoreSimulator/Devices',d,'data');
+   for(const base of ['Containers/Shared/AppGroup','Mobile Documents','Library/Mobile Documents']){
+    const parent=path.join(data,base);if(!fs.existsSync(parent))continue;
+    const match=exec('/usr/bin/find',parent,'-type','f','(','-iname','workshop*.jpg','-o','-ipath','*/Downloads/*.jpg',')').split('\n').find(f=>f&&fs.statSync(f).size>20000);
+    if(match){trace.saved=path.basename(match);fs.copyFileSync(match,path.join(out,'copy.jpg'));break}
+   }
+ }
+ await wait(700);
 }finally{
  if(movie){movie.kill('SIGINT');await end}write();
 }
