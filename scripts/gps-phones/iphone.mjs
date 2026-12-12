@@ -84,17 +84,30 @@ try{
  const loc=await ready(()=>get(/^Location(?:,.*)?$/i,p=>/switch/i.test(p.type))||button(/^Location$/i)||get(/^Include Location/i),'location');
  assert(loc,'Location option missing');
  console.log('Location',loc);
- const switchAt=nodes.find(p=>/switch/i.test(p.type)&&Math.abs(loc.y-p.y)<21);
- if(![false,0,'0','Off'].includes(switchAt?.value))await tap({...(switchAt||loc),x:switchAt?.x>250?switchAt.x:loc.x>270?loc.x:344},'location',1300);
+ const toggle=()=>get(/^Location$/i,p=>/switch|checkbox/i.test(p.type)&&p.x>250);
+ const excluded=()=>[false,0,'0','Off'].includes(toggle()?.value);
+ for(let i=0;i<3&&!excluded();i++){
+   const sw=await ready(toggle,'switch',2);
+   assert(sw,'Location toggle missing');
+   console.log('Toggle',sw);
+   if(excluded())break;
+   if(i===2){
+     const ev={tag:'location',at:time(),x:sw.x+16,y:sw.y,to:[sw.x-19,sw.y]};trace.taps.push(ev);
+     axe('swipe','--start-x',String(ev.x),'--start-y',String(ev.y),'--end-x',String(ev.to[0]),'--end-y',String(ev.y),'--duration','0.45');ev.after=time();write();await snap('location',1900);
+   }else await tap({x:sw.x-(i===1?18:0),y:sw.y},'location',1750);
+ }
+ assert(excluded(),'Check the Location switch is off before confirming');
  const done=await ready(()=>button(/^(Done|OK|Confirm|Close|Apply|checkmark)$/i)||nodes.find(p=>/button/i.test(p.type)&&p.y<183&&p.x>320),'options-after',1);
  if(!opts()||done?.x>300)await tap(done||{x:355,y:97},'confirm',2100);
+ assert(!get(/Location Is Included/i),'Photos still reports the location is included');
  for(let i=0;i<3&&!get(/Save to Files/i);i++)await swipe('actions');
  await tap(button(/Save to Files/i),'files',2700);
  await ready(()=>button(/^Save$/i),'picker',4);
  for(let i=0;i<3;i++){
    if(get(/^Downloads(?:,.*)?$/i,p=>p.y<162&&p.x<295))break;
    if(get(/^Workshop$/i,p=>p.y<155&&p.x<303))break;
-   const folder=get(/^Workshop(?:,|$)/i,p=>p.y>120);
+   const folder=get(/^Workshop(?:,|$)/i,p=>p.y>155&&p.y<455);
+   if(!folder&&get(/^On My iPhone$/i,p=>p.y<155&&p.x<250)){await snap('wait-folder',2100);continue}
    const local=get(/^On My iPhone(?:,|$)/i,p=>p.y>120);
    const go=folder||local||get(/^(Back|Browse|Locations|On My iPhone)$/i,p=>p.x<115&&p.y<155);
    if(!go)break;await tap(go,'folder');
