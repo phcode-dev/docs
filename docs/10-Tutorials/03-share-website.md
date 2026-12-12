@@ -94,11 +94,15 @@ GitHub's [publishing instructions](https://docs.github.com/en/pages/getting-star
 
 ## 3. Check what the other person receives
 
-For a link, open it on another device. For a ZIP, extract it into a new folder and open its `index.html`.
+For a link, open the published address in a browser where you're signed out of Phoenix Code. Use another device, a Chrome Guest window, or a [separate Chrome session in a browser tab](https://cloudbrowser.tv/browser-in-browser).
+
+If the temporary preview shows **User-Generated Content Warning**, check that the address matches the destination from the publishing dialog before continuing to the website.
+
+For a ZIP, extract it into a new folder and open its `index.html`.
 
 Check these three things:
 
-- The home page appears.
+- The home page appears with its styles.
 - Every picture loads.
 - The page links open the right pages and let you get back to Home.
 
