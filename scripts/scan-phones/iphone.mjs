@@ -52,7 +52,7 @@ async function action(tag,pt,args,ms,ax=true){
 const tap=(p,tag,ms=1200,hold=0)=>action(tag,{x:p.x,y:p.y,hold},['tap','-x',p.x,'-y',p.y,...(hold?['--hold',hold]:[])],ms);
 const file=(rx)=>get(rx,p=>p.y>146&&p.y<706);
 const first=/^First scan(?:\.pdf)?(?:,|$)/i, second=/^Rescan(?:\.pdf)?(?:,|$)/i;
-const inside=()=>!!(file(first)&&file(second));
+const inside=()=>!!(file(first)&&file(second)&&!get(/^QLOverlay/i)&&!hasPaper()&&!get(/^Quick Look$/i));
 const dismiss=()=>get(/^(Continue|Get Started|Start Browsing|Start Using Preview|Got It|Not Now|Start Exploring)$/i);
 async function folder(){
  sim('launch',d,'com.apple.DocumentsApp');await snap('files',2300);
@@ -72,7 +72,7 @@ async function open(rx,tag){
  await tap(file(rx),tag,1700,1.05);
  const preview=()=>get(/^(Quick Look|QuickLook|Preview with Quick Look|Quick Look Preview|Quick Look Item|Open in Quick Look)$/i);
  if(!preview()&&get(/^Open With/i))await tap(get(/^Open With/i),'openwith',1400);
- if(preview())await tap(preview(),'quicklook',2300);
+ if(preview()){await wait(1900);await tap(preview(),'quicklook',3500)}
  else if(get(/^Share(?:…)?$/i)){
    await tap(get(/^Share(?:…)?$/i),'share',1800);
    if(preview())await tap(preview(),'quicklook',2300);
@@ -87,32 +87,26 @@ async function open(rx,tag){
 }
 async function zoom(){
  const p=date();if(!p)return false;
- const x=Math.min(315,p.x),y=Math.min(640,Math.max(152,p.y));
- const a=23,b=72;
- const gestures=[
-  ['spread',{x,y,radius:a,finish:b},['gesture','pinch','-x',x,'-y',y,'--radius',a,'--scale',b/a,'--delta','3','--duration','0.72']],
-  ['spread2',{x,y,radius:a,finish:b},['gesture','two-finger-swipe','-x',x-a,'-y',y,'--x2',x+a,'--y2',y,'--end-x',x-b,'--end-y',y,'--end-x2',x+b,'--end-y2',y,'--duration','0.7']],
-  ['double',{x:p.x,y:p.y},['gesture','double-tap','-x',p.x,'-y',p.y]],
-  ['spread3',{x:282,y,radius:31,finish:105},['gesture','pinch','-x',282,'-y',y,'--radius',31,'--scale',3.4]]
- ];
- for(const [tag,pt,args] of gestures){
-  if(!await action(tag,pt,args,2300,false))continue;
-  let now=date();
-  if(!now&&!words.some(n=>/PAPER CLUB/i.test(n.label))){
-   await action('pan',{x:174,y:290,to:[101,570]},['swipe','--start-x',174,'--start-y',290,'--end-x',101,'--end-y',570,'--duration','.63'],1900,false);
-   now=date();
-  }
-  if(now&&(!words.some(n=>/PAPER CLUB/i.test(n.label))||Math.abs(now.x-p.x)>25))return true;
+ const x=Math.min(364,p.x),y=Math.min(640,Math.max(160,p.y+10));
+ const pt='tap -x '+x+' -y '+y;
+ await wait(1550);
+ await action('double',{x,y},['batch','--step',pt,'--step','sleep 0.062','--step',pt],2700,false);
+ if(!date()&&!words.some(n=>/PAPER CLUB/i.test(n.label))){
+   await action('pan',{x:256,y:280,to:[85,487]},['swipe','--start-x',256,'--start-y',280,'--end-x',85,'--end-y',487,'--duration','0.73'],2100,false);
  }
- return false;
+ const now=date();
+ await wait(2400);
+ return !!(now&&!words.some(n=>/PAPER CLUB/i.test(n.label)));
 }
 async function close(){
- await snap('return',1000);
+ await snap('return',1400);
  for(let i=0;i<3&&!inside();i++){
-   const back=get(/^(Done|Back|Close|Workshop|BackButton|Close Document|Close Preview|Dismiss)$/i,p=>p.y<148&&(p.x<110||p.x>315));
-   if(back)await tap(back,'back',1900);else if(i===1)await tap({x:366,y:85},'back',1700);else await tap({x:172,y:432},'toolbar',1250);
+   const back=get(/^(close|QLOverlayDoneButtonAccessibilityIdentifier|done)$/i,p=>p.y<148&&p.x>315);
+   if(back)await tap(back,'back',2600);
+   else if(i===1)await tap({x:364,y:84},'back',1950);
+   else await tap({x:172,y:432},'toolbar',1400);
  }
- if(inside()&&!get(/^Quick Look$/i))return true;
+ if(inside())return true;
  try{sim('terminate',d,'com.apple.DocumentsApp')}catch{}
  return folder();
 }
@@ -125,6 +119,7 @@ try{
  await wait(1600);
  if(await close()){
   if(await open(second,'second'))trace.secondZoom=await zoom();
+  else if(get(/^Quick Look$/i))await tap(get(/^Quick Look$/i),'quicklook',2700);
   await snap('result',2700,false);
  }
 }finally{movie.kill('SIGINT');await closed;save()}
