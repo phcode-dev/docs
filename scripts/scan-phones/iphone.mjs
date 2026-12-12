@@ -68,23 +68,27 @@ async function folder(){
 }
 async function open(rx,tag){
  assert(file(rx),'Find '+tag+' in Workshop');
- await tap(file(rx),tag,3200);
- for(let i=0;i<4&&!hasPaper();i++){
+ await wait(1650);
+ await tap(file(rx),tag,1700,1.05);
+ const preview=()=>get(/^(Quick Look|QuickLook|Preview with Quick Look|Quick Look Preview|Quick Look Item|Open in Quick Look)$/i);
+ if(!preview()&&get(/^Open With/i))await tap(get(/^Open With/i),'openwith',1400);
+ if(preview())await tap(preview(),'quicklook',2300);
+ else if(get(/^Share(?:…)?$/i)){
+   await tap(get(/^Share(?:…)?$/i),'share',1800);
+   if(preview())await tap(preview(),'quicklook',2300);
+ }
+ for(let i=0;i<2&&!hasPaper();i++){
   if(dismiss())await tap(dismiss(),'welcome',2400);
-  else if(inside()){
-   await tap(file(rx),'hold',1250,.86);
-   const q=get(/^(Quick Look|QuickLook|Preview with Quick Look)$/i);
-   if(q)await tap(q,'quicklook',2300);
-   else await snap('wait-preview',2000);
-  }else await snap('render',2200);
+  else if(preview())await tap(preview(),'quicklook',1800);
+  else await snap('render',2100);
  }
  if(!date())await snap('document',2100);
  return !!date();
 }
 async function zoom(){
  const p=date();if(!p)return false;
- const x=Math.min(324,p.x),y=Math.min(640,Math.max(152,p.y));
- const a=20,b=65;
+ const x=Math.min(315,p.x),y=Math.min(640,Math.max(152,p.y));
+ const a=23,b=72;
  const gestures=[
   ['spread',{x,y,radius:a,finish:b},['gesture','pinch','-x',x,'-y',y,'--radius',a,'--scale',b/a,'--delta','3','--duration','0.72']],
   ['spread2',{x,y,radius:a,finish:b},['gesture','two-finger-swipe','-x',x-a,'-y',y,'--x2',x+a,'--y2',y,'--end-x',x-b,'--end-y',y,'--end-x2',x+b,'--end-y2',y,'--duration','0.7']],
@@ -106,9 +110,9 @@ async function close(){
  await snap('return',1000);
  for(let i=0;i<3&&!inside();i++){
    const back=get(/^(Done|Back|Close|Workshop|BackButton|Close Document|Close Preview|Dismiss)$/i,p=>p.y<148&&(p.x<110||p.x>315));
-   if(back)await tap(back,'back',1900);else await tap({x:172,y:432},'toolbar',1250);
+   if(back)await tap(back,'back',1900);else if(i===1)await tap({x:366,y:85},'back',1700);else await tap({x:172,y:432},'toolbar',1250);
  }
- if(inside())return true;
+ if(inside()&&!get(/^Quick Look$/i))return true;
  try{sim('terminate',d,'com.apple.DocumentsApp')}catch{}
  return folder();
 }
@@ -117,7 +121,7 @@ t0=performance.now();
 movie=spawn('xcrun',['simctl','io',d,'recordVideo','--codec=h264','--force',path.join(out,'raw.mp4')],{stdio:'inherit'});closed=once(movie,'close');
 try{
  await wait(2200);
- if(await open(first,'first'))trace.firstZoom=await zoom();
+ if(await open(first,'first'))trace.firstZoom=await zoom();else if(!inside())await snap('menu-check',1000);
  await wait(1600);
  if(await close()){
   if(await open(second,'second'))trace.secondZoom=await zoom();
