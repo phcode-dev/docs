@@ -1,0 +1,51 @@
+name: Record a JPEG sharing copy on Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/photo-gps-phones]
+    paths:
+      - .github/workflows/gps-android.yml
+      - scripts/gps-phones/android.mjs
+      - scripts/gps-phones/device.mjs
+      - scripts/gps-phones/prepare.mjs
+      - scripts/gps-phones/workshop.jpg
+permissions:
+  contents: read
+jobs:
+  record:
+    name: Android 15 Chrome emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/gps-phones
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Prepare the emulator
+        run: |
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          mkdir -p "$RUNNER_TEMP/gps"
+      - name: Record the published tool in Android Chrome
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis_playstore
+          arch: x86_64
+          emulator-build: 14472402 # Android Emulator 36.3.10, also checked in the rehearsal.
+          profile: pixel_5
+          ram-size: 2048M
+          disable-animations: false
+          script: |
+            node scripts/gps-phones/prepare.mjs
+            node scripts/gps-phones/android.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: ${{ !cancelled() }}
+        with:
+          name: gps-android
+          retention-days: 7
+          path: ${{ runner.temp }}/gps
+          if-no-files-found: error
