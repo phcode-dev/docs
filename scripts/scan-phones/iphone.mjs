@@ -68,11 +68,11 @@ async function folder(){
 }
 async function open(rx,tag){
  assert(file(rx),'Find '+tag+' in Workshop');
- await wait(1650);
+ await wait(2950);
  await tap(file(rx),tag,1700,1.05);
  const preview=()=>get(/^(Quick Look|QuickLook|Preview with Quick Look|Quick Look Preview|Quick Look Item|Open in Quick Look)$/i);
  if(!preview()&&get(/^Open With/i))await tap(get(/^Open With/i),'openwith',1400);
- if(preview()){await wait(1900);await tap(preview(),'quicklook',3500)}
+ if(preview()){await wait(1900);await tap(preview(),'quicklook',4900)}
  else if(get(/^Share(?:…)?$/i)){
    await tap(get(/^Share(?:…)?$/i),'share',1800);
    if(preview())await tap(preview(),'quicklook',2300);
@@ -115,12 +115,14 @@ t0=performance.now();
 movie=spawn('xcrun',['simctl','io',d,'recordVideo','--codec=h264','--force',path.join(out,'raw.mp4')],{stdio:'inherit'});closed=once(movie,'close');
 try{
  await wait(2200);
- if(await open(first,'first'))trace.firstZoom=await zoom();else if(!inside())await snap('menu-check',1000);
- await wait(1600);
- if(await close()){
-  if(await open(second,'second'))trace.secondZoom=await zoom();
-  else if(get(/^Quick Look$/i))await tap(get(/^Quick Look$/i),'quicklook',2700);
-  await snap('result',2700,false);
+ let opened=await open(second,'second');
+ if(!opened&&await close()){
+  await wait(2500);opened=await open(second,'second');
+ }
+ if(opened){
+  await snap('check-date',4200,false);
+  trace.complete=!!date()&&words.map(p=>p.label).join(' ').includes('2027');
+  await snap('result',3100,false);
  }
 }finally{movie.kill('SIGINT');await closed;save()}
-console.log('Review both results',trace.firstZoom,trace.secondZoom);
+console.log('Review full date',trace.complete);
