@@ -60,20 +60,21 @@ try{
  const visible=await until(()=>ui(),'Android resize controls',42);
  if(keyboard()||visible.some(n=>n.id==='url_bar')&&Math.max(...visible.filter(n=>n.packageName==='com.android.chrome').map(n=>n.bottom))<1100){
    snap('keyboard');
-   await press({x:47,y:1394},'dismiss',1700);
-   if(keyboard())shell('input','keyevent','KEYCODE_BACK');
-   await sleep(1100);
+   await press({x:119,y:1395},'dismiss',2650);
+   await sleep(1500);
  }
- const box=await js("(()=>{const r=document.querySelector('#resizeSubmit').getBoundingClientRect();return {top:r.top,height:window.innerHeight};})()");
- if(box.top>box.height-65||box.top<75){await js("document.querySelector('#resizeSubmit').scrollIntoView({block:'center',behavior:'instant'})");await sleep(1300)}
+ const controls=await until(()=>ui(),'resizer after keyboard',40);
+ if(!controls.some(n=>n.text==='Resize images'&&n.top>140&&n.bottom>n.top&&n.bottom<1380)){
+   await js("document.querySelector('#resizeSubmit').scrollIntoView({block:'center',behavior:'instant'})",15000);await sleep(1800);
+ }
  snap('settings');await sleep(1000);
- await press(await byLabel('Resize images'),'resize',1750);
+ const resizeAt=await byLabel('Resize images');await press(resizeAt,'resize',2700);
  await until(()=>js("!document.querySelector('#resizeDownload').hidden"),'download link',50);await sleep(400);snap('result');
  trace.output=await js("document.querySelector('#resizeList').innerText");
- await press(await byLabel('Download image'),'download',2350);
+ const links=await until(()=>ui(),'download UI',35); const link=links.find(n=>/^Download image/i.test(n.text||n.description)&&n.top>136&&n.bottom>n.top);await press(link?mid(link):resizeAt,'download',2900);
  const find=()=>shell('ls','-1','/sdcard/Download').split('\n').find(x=>/\.jpg$/i.test(x));
  if(!find()){
-  const ok=(await until(()=>ui(),'Chrome download',35)).find(n=>match(n,/^(Download|Download again)$/i));if(ok)await press(mid(ok),'confirm');
+  const ok=(await until(()=>ui(),'Chrome download',35)).find(n=>match(n,/^(Download|Download again|Allow|Continue)$/i));if(ok)await press(mid(ok),'confirm');
  }
  const jpg=await until(find,'saved JPG',42);adb('pull','/sdcard/Download/'+jpg,path.join(out,'copy.jpg'));trace.saved=jpg;
  snap('saved');save();
