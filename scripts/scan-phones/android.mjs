@@ -55,7 +55,7 @@ async function input(tag,p,fn,ms){
 const month=words=>words.find(w=>/^March/i.test(w.t)&&w.y>140);
 const tap=(pt,tag)=>input(tag,pt,()=>shell('input','tap',pt.x,pt.y),1100);
 const downloads=()=>shell('am','start','-W','-a','android.intent.action.VIEW_DOWNLOADS');
-const show=name=>shell('am','start','-W','-a','android.intent.action.VIEW','-d','content://com.android.externalstorage.documents/document/primary%3ADownload%2F'+name,'-t','application/pdf','--grant-read-uri-permission','-p','com.google.android.apps.docs');
+
 const names=['First-scan.pdf','Rescan.pdf'];
 function pick(ns,i){return ns.find(n=>n.name.startsWith(names[i].split('.')[0]))}
 async function list(){
@@ -67,10 +67,12 @@ async function list(){
  }
 }
 async function open(i,ns){
- const tag=i?'second':'first',pos=ns&&pick(ns,i);let words=[];
+ const tag=i?'second':'first',item=ns&&pick(ns,i),pos=item&&{x:item.x,y:item.y-171};let words=[];
  if(pos)words=await tap(pos,tag);
  for(let j=0;j<9&&!month(words);j++){
-  if(j===3||(!pos&&j===0))show(names[i]);
+  if(!/PdfViewerActivity/.test(activity())&&/selected/i.test(words.map(w=>w.t).join(' '))&&pos){
+     shell('input','keyevent','KEYCODE_BACK');await wait(1800);words=await tap({...pos,y:pos.y-85},tag);continue
+   }
   if(j===1&&!/PdfViewerActivity/.test(activity())){
     const choice=nodes().find(p=>/^(Drive PDF Viewer|Just once|Open with Drive)$/i.test(p.name));
     if(choice)await tap(choice,'viewer');
@@ -80,10 +82,14 @@ async function open(i,ns){
  const target=month(words)||{x:580,y:365,h:12};
  if(!/PdfViewerActivity/.test(activity()))return false;
  await wait(1550);
- const x=Math.min(555,target.x),y=Math.max(300,Math.min(545,target.y)),radius=43,finish=147;
+ const x=Math.min(550,target.x),y=Math.max(290,Math.min(545,target.y)),radius=44,finish=153;
  let enlarged=await input('spread',{x,y,radius,finish},()=>shell('am','instrument','-w','-e','x',x,'-e','y',y,'-e','a',radius,'-e','b',finish,'dev.phcode.touch/.Spread'),1950);
- if(!month(enlarged)||month(enlarged).y<218){
-   enlarged=await input('pan',{x:360,y:500,to:[242,847]},()=>shell('input','swipe',360,500,242,847,730),1700);
+ if(month(enlarged)&&month(enlarged).h<target.h*1.2){
+   const point=Math.min(635,target.x);
+   enlarged=await input('double',{x:point,y},()=>shell('am','instrument','-w','-e','x',point,'-e','y',y,'-e','type','double','-e','a',0,'-e','b',0,'dev.phcode.touch/.Spread'),1950);
+ }
+ if(!month(enlarged)||month(enlarged).y<218||month(enlarged).x>620){
+   enlarged=await input('pan',{x:516,y:530,to:[151,824]},()=>shell('input','swipe',516,530,151,824,820),1700);
  }
  if(!month(enlarged))enlarged=await shot('check',1800);
  console.log('Before and after',target,month(enlarged));
@@ -92,6 +98,7 @@ async function open(i,ns){
 }
 shell('input','keyevent','KEYCODE_WAKEUP');shell('wm','dismiss-keyguard');
 shell('settings','put','system','screen_off_timeout','1800000');
+shell('settings','put','secure','long_press_timeout','1600');
 shell('settings','put','system','show_touches','1');
 shell('wm','size','720x1440');shell('wm','density','280');
 adb('install','-t',apk);
@@ -101,7 +108,8 @@ for(let i=0;i<2;i++){
  adb('push',path.join(out,samples[i][0]),target);
  shell('am','broadcast','-a','android.intent.action.MEDIA_SCANNER_SCAN_FILE','-d','file://'+target);
 }
-try{show(names[0]);await wait(3400);await shot('warm');shell('input','keyevent','KEYCODE_BACK')}catch{}
+const before=await list(),entry=before&&pick(before,0);
+if(entry){shell('input','tap',entry.x,entry.y-171);await shot('warm',8500);shell('input','keyevent','KEYCODE_BACK');await wait(2500)}
 const listing=await list();
 await shot('start');
 const file='/sdcard/Movies/application-check.mp4';
@@ -110,7 +118,7 @@ const movie=spawn('adb',['shell','screenrecord','--size','720x1440','--bit-rate'
 try{
  await wait(3600);
  trace.firstZoom=await open(0,listing);
- await input('back',{x:48,y:135},()=>shell('input','tap',48,135),1500);
+ await input('back',{x:48,y:98},()=>shell('input','tap',48,98),1500);
  const after=await list();
  await shot('list');
  trace.secondZoom=await open(1,after);
