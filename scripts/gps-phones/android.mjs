@@ -45,7 +45,10 @@ try{
    const browse=await waitUI(a=>a.find(n=>match(n,/^Browse(?: files)?(?:…|\.\.\.)?$/i)),'Browse');
    await press(mid(browse),'browse',1200);
  }
- const file=await waitUI(tile,'workshop.jpg');
+ // The system Files grid moves down once the provider shortcuts have finished loading.
+ await waitUI(tile,'workshop.jpg');await sleep(8000);
+ const file=await waitUI(a=>tile(a)&&tile(a).top>500&&tile(a),'stable workshop.jpg in Recent');
+ snap('recent');
  await press(mid(file),'photo',1150);
  let selected=await until(()=>ui(),'selected photo',48);
  if(selected.some(n=>n.id==='action_menu_select'))await press(mid(selected.find(n=>n.id==='action_menu_select')),'select',1250);
@@ -68,10 +71,12 @@ try{
    await js("document.querySelector('#resizeSubmit').scrollIntoView({block:'center',behavior:'instant'})",15000);await sleep(1800);
  }
  snap('settings');await sleep(1000);
- const resizeAt=await byLabel('Resize images');await press(resizeAt,'resize',2700);
+ const resizeAt=await byLabel('Resize images').catch(async()=>{console.log('Button bounds',labels(ui()));return point('#resizeSubmit')});await press(resizeAt,'resize',2700);
  await until(()=>js("!document.querySelector('#resizeDownload').hidden"),'download link',50);await sleep(400);snap('result');
  trace.output=await js("document.querySelector('#resizeList').innerText");
- const links=await until(()=>ui(),'download UI',35); const link=links.find(n=>/^Download image/i.test(n.text||n.description)&&n.top>136&&n.bottom>n.top);await press(link?mid(link):resizeAt,'download',2900);
+ const downloadAt=await point('#resizeDownload');
+ if(downloadAt.y>1360||downloadAt.y<236){await js("document.querySelector('#resizeDownload').scrollIntoView({block:'center',behavior:'instant'})");await sleep(1600);snap('link')}
+ const links=await until(()=>ui(),'download UI',35); const link=links.find(n=>/^Download image/i.test(n.text||n.description)&&n.top>136&&n.bottom>n.top);await press(link?mid(link):await point('#resizeDownload'),'download',2900);
  const find=()=>shell('ls','-1','/sdcard/Download').split('\n').find(x=>/\.jpg$/i.test(x));
  if(!find()){
   const ok=(await until(()=>ui(),'Chrome download',35)).find(n=>match(n,/^(Download|Download again|Allow|Continue)$/i));if(ok)await press(mid(ok),'confirm');
