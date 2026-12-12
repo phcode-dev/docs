@@ -6,12 +6,20 @@ import {setTimeout as wait} from 'node:timers/promises';
 import assert from 'node:assert/strict';
 const temp=process.env.RUNNER_TEMP,d=process.env.IPHONE_UDID,out=path.join(temp,'gps');
 fs.mkdirSync(out,{recursive:true});
-const exec=(p,...args)=>execFileSync(p,args,{encoding:'utf8',timeout:95000,maxBuffer:18000000}).trim();
+const exec=(p,...args)=>execFileSync(p,args,{encoding:'utf8',timeout:args.includes('addmedia')?245000:98000,maxBuffer:18000000}).trim();
 const sim=(...p)=>exec('xcrun','simctl',...p);
 const axe=(...p)=>exec(process.env.IPHONE_AXE,...p,'--udid',d);
 const docs=path.join(sim('get_app_container',d,'dev.phcode.qa.workshop','data'),'Documents');
 const sample=path.resolve('scripts/gps-phones/workshop.jpg');
-sim('addmedia',d,sample);
+fs.writeFileSync(path.join(out,'startup.json'),JSON.stringify({file:path.basename(sample),start:new Date().toISOString()}));
+try{sim('addmedia',d,sample)}catch(err){
+ if(err.code!=='ETIMEDOUT')throw err;
+ console.log('Check library after slow initial photo import');
+ await wait(4200);
+ const images=path.join(process.env.HOME,'Library/Developer/CoreSimulator/Devices',d,'data/Media/DCIM');
+ const present=fs.existsSync(images)&&fs.readdirSync(images,{recursive:true}).some(f=>/\.jpg$/i.test(f)&&fs.statSync(path.join(images,f)).size===fs.statSync(sample).size);
+ if(!present)sim('addmedia',d,sample);
+}
 await wait(1700);
 sim('launch',d,'com.apple.mobileslideshow');
 await wait(2300);
