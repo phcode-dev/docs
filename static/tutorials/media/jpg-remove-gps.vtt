@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+Read the coordinates in workshop.jpg.
+
+00:00:07.000 --> 00:00:13.080
+Write sharing.jpg with its EXIF GPS group removed.
+
+00:00:13.080 --> 00:00:21.560
+Check the copy. Only its filename is printed.

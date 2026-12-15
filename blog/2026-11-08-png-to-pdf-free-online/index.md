@@ -19,6 +19,8 @@ This guide walks through choosing images, arranging pages and saving the result.
 
 <!-- truncate -->
 
+If your photos are JPGs, follow the steps to [combine several photos into one PDF](/blog/combine-photos-into-one-pdf) on a phone or computer.
+
 ## Watch a complete conversion
 
 Follow along with **Try an example** in the converter. This walkthrough drags the parrot above the coastal picture, chooses **A4** with **10 mm** margins, and opens the downloaded PDF in Chrome's PDF viewer. Select **Choose PNG files** when you are ready to use your own images.
