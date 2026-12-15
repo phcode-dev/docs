@@ -1,7 +1,8 @@
 ---
-title: Build a page with Bootstrap
+title: How to use Bootstrap in Phoenix Code
+sidebar_label: Use Bootstrap
 slug: /tutorials/bootstrap
-description: Open a Bootstrap starter page, make its button green, and test its layout. A guided exercise for Community and Phoenix Pro users.
+description: Download a Bootstrap 5 starter page, change a button in Phoenix Code and use Live Preview to see two columns stack on a phone screen.
 toc_max_heading_level: 2
 ---
 
@@ -9,21 +10,23 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 
-Build a page with a button that opens and closes a message. You'll then make the button green and check the page at a narrow screen width.
+Use **Phoenix Code** to edit and preview your HTML. **Bootstrap** supplies the styles for the page and the JavaScript that lets a button show or hide a message.
 
-Bootstrap supplies the page's ready-made styles. This exercise works in Community (free) and Phoenix Pro. Keep an internet connection: the starter loads Bootstrap from the web.
+The starter page already links to Bootstrap 5, so you can try it in Phoenix Pro or Community (free) without installing anything extra. Stay online while you preview the page.
 
 ## 1. Open the starter page
 
 1. [Download the Bootstrap starter](/tutorials/bootstrap-starter.zip).
 2. Extract the ZIP.
-3. In Phoenix Code, choose **Open Folder** and open the extracted `bootstrap-starter` folder.
+3. In Phoenix Code, choose **File → Open Folder** and select the extracted `bootstrap-starter` folder.
 4. Click `index.html` in the file list.
 5. Click the <TutorialIcon name="preview" label="lightning bolt" /> to open Live Preview.
 
+If Phoenix Code asks whether you trust this starter project, click **Trust & Execute Preview** to open it.
+
 **You should see** “Hello from Phoenix Code”, two sections called **Build** and **Preview**, and a blue **Show a tip** button.
 
-If Phoenix Code asks whether you trust this starter project, click **Trust & Execute Preview** to open it.
+If you're adding Bootstrap to your own HTML file, look for the stylesheet link in the starter's `<head>` and the script just before `</body>`. Copy both into the same places in your file. The [Bootstrap quick start](https://getbootstrap.com/docs/5.3/getting-started/introduction/#quick-start) shows the two tags together.
 
 ## 2. Try the button
 
@@ -92,6 +95,13 @@ If you have Pro, find the <TutorialIcon name="laptop" label="device-size control
 **You've changed a Bootstrap component and checked its layout.** Next, [add a page link](/docs/tutorials/link-pages) or [share your website](/docs/tutorials/share-website).
 
 ## Need help?
+
+<details>
+<summary>Live Preview says “Preview Unavailable”</summary>
+
+Check the folder name above the file list. If another project is open, choose **File → Open Folder**, select `bootstrap-starter` and open its `index.html` from the file list. Live Preview needs the HTML file to be part of the open project.
+
+</details>
 
 <details>
 <summary>Clicking the button doesn't find its code</summary>
