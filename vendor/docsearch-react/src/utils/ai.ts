@@ -1,4 +1,5 @@
 import { isDataUIPart, isToolUIPart, type TextUIPart } from 'ai';
+import { marked, type Token } from 'marked';
 
 import type { StoredAskAiState } from '../types';
 import type {
@@ -55,67 +56,49 @@ export interface ExtractedLink {
   title?: string;
 }
 
-// utility to extract links (markdown and bare urls) from a string
+// A linked screenshot is one citation. Its alt text belongs to the outer
+// link, and its thumbnail must not become a second source or a video cue.
+function sourceLabel(tokens: Token[], nested: Set<Token>): string {
+  return tokens
+    .map((token) => {
+      if (token.type === 'image' || token.type === 'link') nested.add(token);
+      if ('tokens' in token && token.tokens) {
+        return sourceLabel(token.tokens, nested);
+      }
+      if (token.type === 'br') return ' ';
+      return 'text' in token ? token.text : '';
+    })
+    .join('');
+}
+
 export function extractLinksFromMessage(
   message: AIMessage | null
 ): ExtractedLink[] {
-  const links: ExtractedLink[] = [];
-  // Used to dedupe multiple urls
-  const seen = new Set<string>();
+  const links = new Map<string, ExtractedLink>();
 
-  if (!message) {
-    return [];
+  for (const part of message?.parts ?? []) {
+    if (part.type !== 'text' || !part.text) continue;
+
+    // Lex each part independently, as MemoizedMarkdown does for the answer.
+    // Marked visits parents before children, including in tables and lists.
+    const nested = new Set<Token>();
+    const tokens = marked.lexer(part.text, { gfm: true, breaks: true });
+    marked.walkTokens(tokens, (token) => {
+      if (token.type !== 'link' && token.type !== 'image') return;
+      if (nested.has(token)) return;
+
+      const explicit = token.type === 'image' || token.raw.startsWith('[');
+      if (!explicit && !/^https?:\/\//i.test(token.text)) return;
+
+      const label = sourceLabel(token.tokens ?? [], nested).trim();
+      const url = sanitizeUrl(token.href);
+      if (!url || links.get(url)?.title) return;
+
+      links.set(url, explicit && label ? { url, title: label } : { url });
+    });
   }
 
-  message.parts.forEach((part) => {
-    if (part.type !== 'text') {
-      return;
-    }
-
-    if (part.text.length === 0) {
-      return;
-    }
-
-    const markdownLinkRegex = /\[([^\]]*)\]\(([^)]+)\)/g;
-    const plainLinkRegex = /https?:\/\/[^\s<>"{}|\\^`[\]]+/g;
-
-    // Strip out all code blocks e.g. ```
-    const textWithoutCodeBlocks = part.text.replace(/```[\s\S]*?```/g, '');
-
-    // Strip out all inline code blocks e.g. `
-    const cleanText = textWithoutCodeBlocks.replace(/`[^`]*`/g, '');
-
-    // Get all markdown based links e.g. []()
-    const markdownMatches = cleanText.matchAll(markdownLinkRegex);
-
-    // Parses the title and url from the found links
-    for (const match of markdownMatches) {
-      const title = match[1].trim();
-      const url = sanitizeUrl(match[2]);
-
-      if (url && !seen.has(url)) {
-        seen.add(url);
-        links.push({ url, title: title || undefined });
-      }
-    }
-
-    const textWithoutMarkdownLinks = cleanText.replace(markdownLinkRegex, ' ');
-
-    // Get all "plain" links e.g. https://algolia.com/doc
-    const plainUrls = textWithoutMarkdownLinks.matchAll(plainLinkRegex);
-
-    for (const match of plainUrls) {
-      // Strip any extra punctuation
-      const cleanUrl = sanitizeUrl(match[0].replace(/[.,;:!?]+$/, ''));
-
-      if (cleanUrl && !seen.has(cleanUrl)) {
-        seen.add(cleanUrl);
-        links.push({ url: cleanUrl });
-      }
-    }
-  });
-
-  return links;
+  return Array.from(links.values());
 }
 
 export const buildDummyAskAiHit = (

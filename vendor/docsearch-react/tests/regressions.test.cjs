@@ -12,23 +12,25 @@ const {load} = require('cheerio');
 const root = path.resolve(__dirname, '..');
 
 // Compile the actual source under review, rather than duplicating its logic.
-const compiled = ts.transpileModule(
-  fs.readFileSync(path.join(root, 'src/utils/sanitize.ts'), 'utf8'),
-  {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2017}},
-).outputText;
-const moduleContext = {exports: {}, URL};
-vm.runInNewContext(compiled, moduleContext, {filename: 'sanitize.js'});
-const {sanitizeUrl, sanitizeUserInput, escapeHtml} = moduleContext.exports;
+function compileUtility(file, imports = {}) {
+  const context = {exports: {}, URL, require: name => imports[name] ?? require(name)};
+  const source = fs.readFileSync(path.join(root, 'src/utils', file), 'utf8');
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2017},
+  }).outputText;
+  vm.runInNewContext(compiled, context, {filename: file});
+  return context.exports;
+}
 
-const markdownContext = {
-  exports: {},
-  require: (name) => name === './sanitize' ? moduleContext.exports : require(name),
-};
-vm.runInNewContext(ts.transpileModule(
-  fs.readFileSync(path.join(root, 'src/utils/markdown.ts'), 'utf8'),
-  {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2017}},
-).outputText, markdownContext, {filename: 'markdown.js'});
-require('./markdown-cases.cjs')(markdownContext.exports.parseMarkdownToSafeHtml, 'source Markdown');
+const sanitizer = compileUtility('sanitize.ts');
+const {sanitizeUrl, sanitizeUserInput, escapeHtml} = sanitizer;
+const markdown = compileUtility('markdown.ts', {'./sanitize': sanitizer});
+require('./markdown-cases.cjs')(markdown.parseMarkdownToSafeHtml, 'source Markdown');
+const ai = compileUtility('ai.ts', {
+  './sanitize': sanitizer,
+  './askAiBlockingMatchers': compileUtility('askAiBlockingMatchers.ts'),
+});
+require('./source-links.cjs')(ai.extractLinksFromMessage, 'source citations');
 
 test('preserves safe encoded absolute URLs without changing their meaning', () => {
   const urls = [
@@ -136,6 +138,7 @@ test('vendored production source differs only in the reviewed fixes and version'
     'src/Sidepanel/ConversationScreen.tsx',
     'src/Sidepanel/Sidepanel.tsx',
     'src/Sidepanel/SidepanelHeader.tsx',
+    'src/utils/ai.ts',
     'src/utils/markdown.ts',
     'src/utils/sanitize.ts',
     'src/version.ts',

@@ -1,7 +1,7 @@
 {
   "name": "@docsearch/react",
   "description": "React package for DocSearch, the best search experience for docs.",
-  "version": "5.3.0-phcode.1",
+  "version": "5.3.0-phcode.2",
   "license": "MIT",
   "homepage": "https://docsearch.algolia.com",
   "repository": {
@@ -53,7 +53,7 @@
   "jsdelivr": "dist/umd/index.js",
   "scripts": {
     "build": "DOCSEARCH_RELEASE=true tsdown",
-    "test": "node --test tests/*.test.cjs",
+    "test": "tsc --noEmit && node --test tests/*.test.cjs",
     "package": "npm run build && npm test && npm pack --pack-destination releases --ignore-scripts"
   },
   "dependencies": {
@@ -68,11 +68,12 @@
     "zod": "^4.1.8"
   },
   "devDependencies": {
-    "@types/react": "18.3.12",
-    "@types/react-dom": "18.3.1",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
     "cheerio": "1.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tsdown": "0.23.10",
     "typescript": "5.7.3"
   },
