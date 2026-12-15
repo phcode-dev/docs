@@ -20,6 +20,10 @@ test('all DocSearch integrations share the reviewed package, Core provider and R
   const expected = readJson(path.join(vendorRoot, 'package.json'));
   const installed = readJson(path.join(packageRoot, 'package.json'));
   assert.equal(installed.version, expected.version);
+  assert.equal(require('react').version, require('react-dom').version);
+  for (const name of ['react', 'react-dom']) {
+    assert.equal(application.dependencies[name], expected.devDependencies[name]);
+  }
 
   const packageSpec = application.dependencies['@docsearch/react'];
   assert.ok(packageSpec.startsWith('file:'), 'the reviewed artifact must be used');
@@ -69,6 +73,7 @@ test('the installed artifact contains the reviewed source fixes', () => {
     'src/AnswerContent.tsx',
     'src/AskAiScreen.tsx',
     'src/Sidepanel/ConversationScreen.tsx',
+    'src/utils/ai.ts',
     'src/utils/markdown.ts',
     'src/utils/sanitize.ts',
     'src/Sidepanel/Sidepanel.tsx',
@@ -89,47 +94,33 @@ test('the installed artifact contains the reviewed source fixes', () => {
   assert.deepEqual([...found].sort(), expectedFiles.sort());
 });
 
-function installedSanitizer() {
-  // The sanitizer is intentionally not a public export. Execute its unchanged
-  // compiled section in an isolated test context, without importing internals by
-  // hashed filename, altering installed files, or duplicating the implementation.
-  const marker = '// src/utils/sanitize.ts\n';
+// Exercise the installed bundle without depending on a hashed filename or
+// making the package's internal utilities part of its public API.
+function installedUtility(name, expression, context) {
+  const marker = '// src/utils/' + name + '.ts\n';
   const sections = [];
-  for (const filename of fs.readdirSync(esmDirectory).filter((name) => name.endsWith('.js'))) {
+  for (const filename of fs.readdirSync(esmDirectory).filter(name => name.endsWith('.js'))) {
     const code = fs.readFileSync(path.join(esmDirectory, filename), 'utf8');
     const start = code.indexOf(marker);
     if (start < 0) continue;
     const end = code.indexOf('\n// src/', start + marker.length);
-    assert.ok(end > start, 'the compiled sanitizer section must have a boundary');
+    assert.ok(end > start, 'the compiled ' + name + ' section must have a boundary');
     sections.push(code.slice(start, end));
   }
   assert.equal(sections.length, 1, 'review the new bundle layout when upgrading DocSearch');
-  return vm.runInNewContext(`${sections[0]}\n({sanitizeUrl, escapeHtml})`, {URL},
-    {filename: 'installed-docsearch-sanitizer.js', timeout: 1000});
+  return vm.runInNewContext(sections[0] + '\n' + expression, context,
+    {filename: 'installed-docsearch-' + name + '.js', timeout: 1000});
 }
 
-function installedMarkdown() {
-  const marker = '// src/utils/markdown.ts\n';
-  const sections = [];
-  for (const filename of fs.readdirSync(esmDirectory).filter((name) => name.endsWith('.js'))) {
-    const code = fs.readFileSync(path.join(esmDirectory, filename), 'utf8');
-    const start = code.indexOf(marker);
-    if (start < 0) continue;
-    const end = code.indexOf('\n// src/', start + marker.length);
-    assert.ok(end > start, 'the compiled Markdown section must have a boundary');
-    sections.push(code.slice(start, end));
-  }
-  assert.equal(sections.length, 1, 'review the new bundle layout when upgrading DocSearch');
-  return vm.runInNewContext(`${sections[0]}\nparseMarkdownToSafeHtml`, {
-    ...installedSanitizer(),
-    marked: createRequire(entry)('marked').marked,
-  }, {filename: 'installed-docsearch-markdown.js', timeout: 1000});
-}
-
-require('../vendor/docsearch-react/tests/markdown-cases.cjs')(installedMarkdown(), 'installed Markdown');
+const sanitizer = installedUtility('sanitize', '({sanitizeUrl, escapeHtml})', {URL});
+const marked = createRequire(entry)('marked').marked;
+const parseMarkdown = installedUtility('markdown', 'parseMarkdownToSafeHtml', {...sanitizer, marked});
+const extractLinks = installedUtility('ai', 'extractLinksFromMessage', {...sanitizer, marked});
+require('../vendor/docsearch-react/tests/markdown-cases.cjs')(parseMarkdown, 'installed Markdown');
+require('../vendor/docsearch-react/tests/source-links.cjs')(extractLinks, 'installed citations');
 
 test('installed sanitizer preserves encoded URLs and retains unsafe-scheme blocking', () => {
-  const {sanitizeUrl, escapeHtml} = installedSanitizer();
+  const {sanitizeUrl, escapeHtml} = sanitizer;
   for (const url of [
     'https://docs.phcode.dev/docs/Pro%20Features/styles-bar#text-color',
     'https://example.com/a%2Fb?q=red%26blue&label=two%20words#part%20one',
