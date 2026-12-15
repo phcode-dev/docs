@@ -22,8 +22,8 @@ Use Node.js 24 to match CI. The site supports Node.js 20.19 or later in the
 20.x series and Node.js 22.12 or later. Older runtimes cannot load all of the
 updated CSS parser dependencies. For a clean checkout, install the locked tree.
 
-```
-$ npm ci
+```sh
+npm ci
 ```
 
 When updating dependencies, run `npm audit` at the site root and in
