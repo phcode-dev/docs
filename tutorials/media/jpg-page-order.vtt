@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.160 line:11%,center position:50% align:center size:96%
+Hold the registration sheet by its thumbnail.
+
+00:00:02.160 --> 00:00:04.240 line:11%,center position:50% align:center size:96%
+Drag it above the materials list, then release.
+
+00:00:04.240 --> 00:00:07.160 line:11%,center position:50% align:center size:96%
+Check that registration is page 1 and materials is page 2.
+
+00:00:07.160 --> 00:00:09.040
+Select Create PDF.
+
+00:00:09.040 --> 00:00:11.960
+Select Download PDF to save both pages.
+
+00:00:11.960 --> 00:00:14.080
+Open the downloaded PDF in Firefox.
+
+00:00:14.080 --> 00:00:17.480
+Turn to page 2 and check for the materials list.

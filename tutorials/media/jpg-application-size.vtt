@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.640 line:11%,center position:50% align:center size:96%
+Choose Fit whole image.
+
+00:00:02.640 --> 00:00:05.560 line:11%,center position:50% align:center size:96%
+Set the width to 1,000 pixels. Leave the height on Auto.
+
+00:00:05.560 --> 00:00:09.400 line:11%,center position:50% align:center size:96%
+Select Resize images and download the smaller JPEG.
+
+00:00:09.400 --> 00:00:11.280
+With the smaller JPG selected, choose Create PDF.
+
+00:00:11.280 --> 00:00:14.200
+Download the rebuilt PDF.
+
+00:00:14.200 --> 00:00:18.120
+Compare the saved PDFs in bytes.
+
+00:00:18.120 --> 00:00:20.560
+The size fell from 140,343 to 98,498 bytes.
+
+00:00:20.560 --> 00:00:25.720
+Open the smaller PDF and zoom in to check the text.
