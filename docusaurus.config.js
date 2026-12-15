@@ -9,15 +9,18 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import searchTabHeadings from "./plugins/search-tabs/rehype.js";
 import {readWatchVideos} from "./plugins/tutorial-media/watch-videos.js";
+import {PROJECTS} from "./scripts/package-tutorials.cjs";
 import { appLinks } from "./app-links.js";
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
 	title: "Phoenix Code Docs",
 	tagline: "Build the web",
+	customFields: {practiceArchives: PROJECTS.map(name => `${name}.zip`)},
 	favicon: "img/favicon.ico",
 	themes: ["@docusaurus/theme-live-codeblock", "@docusaurus/theme-mermaid"],
 	clientModules: [
+		"./src/clientModules/analytics.js",
 		"./src/clientModules/docsearch-code-highlighting.js",
 		"./src/clientModules/scroll-to-tab-heading.js",
 	],
@@ -149,11 +152,6 @@ const config = {
 				},
 				theme: {
 					customCss: "./src/css/custom.css"
-				},
-				// Will be passed to @docusaurus/plugin-google-gtag (only enabled when explicitly specified)
-				gtag: {
-					trackingID: "G-XMWSCV9SP1",
-					anonymizeIP: true
 				}
 			})
 		]
@@ -176,10 +174,6 @@ const config = {
 				sidebarPath: "./sidebars.js"
 				// ... other options
 			}
-		],
-		[
-			"@gracefullight/docusaurus-plugin-microsoft-clarity",
-			{ projectId: "nq44d74m1v" }
 		],
 		[
 			"@docusaurus/plugin-client-redirects",

@@ -1,16 +1,24 @@
 ---
-title: Run your first Python program
+title: How to run a Python file in Phoenix Code
+sidebar_label: Run a Python file
 slug: /tutorials/run-python
-description: Install Python 3, create hello.py, and run your first program in Phoenix Code's desktop terminal. Includes Windows, macOS, and Linux steps.
+description: Open a .py file in Phoenix Code and run it in the integrated terminal on Windows, macOS or Linux. Install Python 3 and try a first program if you're new to Python.
 toc_max_heading_level: 2
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Make a small program print **Hello from Phoenix Code!** You'll write it in the editor and run it in the terminal at the bottom of the window.
+Use the [Phoenix Code desktop app](/docs/intro) to run Python in the integrated terminal. Phoenix Pro and Community (free) use the same steps.
 
-**Before you start:** use the [Phoenix Code desktop app](/docs/intro). Community (free) and Pro use the same steps. You'll also need **Python 3**, which you can install below.
+**Already have Python 3 and a saved file?**
+
+1. Choose **File → Open Files** and select your `.py` file.
+2. Right-click its name under **Working Files** and choose **Open In → Integrated Terminal**. The terminal opens in the file's folder.
+3. Type `py hello.py` on Windows or `python3 hello.py` on macOS or Linux. Replace `hello.py` with your filename. Put quotes around names with spaces, as in `python3 "my program.py"`.
+4. Press **Enter**. Any text your program prints appears in the terminal.
+
+**Writing your first program?** Follow the steps below to print **Hello from Phoenix Code!** If Python is already installed, [start with the project folder](#1-open-a-folder-for-your-program).
 
 ## Install Python
 
@@ -71,19 +79,19 @@ If the command is missing, install `python3` using your distribution's package m
 ## 1. Open a folder for your program
 
 1. Create a folder on your computer named `python-practice`.
-2. In Phoenix Code, click **Open Folder** in the Start Project dialog.
+2. In Phoenix Code, choose **File → Open Folder**.
 3. Choose `python-practice`.
 
 ## 2. Create your Python file
 
-1. Choose **File > New**.
+1. Choose **File → New File**.
 2. Type this line in the empty editor:
 
 ```python
 print("Hello from Phoenix Code!")
 ```
 
-3. Choose **File > Save**.
+3. Choose **File → Save File**.
 4. Save it as `hello.py` inside `python-practice`.
 
 **You should see `hello.py` in the file list on the left.** Make sure it ends in `.py`, not `.py.txt`.
