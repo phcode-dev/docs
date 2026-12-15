@@ -1,0 +1,202 @@
+{
+  "order": {
+    "watchPath": "/videos/jpg-page-order",
+    "guidePath": "/blog/combine-photos-into-one-pdf?device=computer#page-order-video",
+    "title": "Drag photos into PDF page order",
+    "context": "The registration sheet and materials list are already selected in reverse order. The video uses Fit to image and ends in the downloaded PDF in Firefox.",
+    "source": "/tutorials/media/jpg-page-order.mp4",
+    "poster": "/tutorials/media/jpg-page-order.jpg",
+    "captions": "/tutorials/media/jpg-page-order.vtt",
+    "width": 1008,
+    "height": 700,
+    "label": "Drag photos into PDF page order",
+    "metadata": {
+      "name": "Drag photos into PDF page order",
+      "description": "The registration sheet and materials list are already selected in reverse order. The video uses Fit to image and ends in the downloaded PDF in Firefox.",
+      "duration": "PT17.48S",
+      "dateCreated": "2026-12-11T05:59:03Z"
+    },
+    "guideLinkText": "Read the steps for combining photos into one PDF",
+    "durationLimitSeconds": 30
+  },
+  "privacy": {
+    "watchPath": "/videos/jpg-private-copy",
+    "guidePath": "/blog/are-online-pdf-converters-safe#make-a-pdf-without-uploading-the-photo",
+    "title": "Try JPG to PDF without choosing a personal photo",
+    "context": "Start on Phoenix Code’s JPG to PDF page. Find the privacy shield above the file buttons, try the two sample photos, and check both pages of the downloaded PDF.",
+    "source": "/tutorials/media/jpg-private-copy.mp4",
+    "poster": "/tutorials/media/jpg-private-copy.jpg",
+    "captions": "/tutorials/media/jpg-private-copy.vtt",
+    "width": 1008,
+    "height": 700,
+    "label": "Try JPG to PDF without choosing a personal photo",
+    "metadata": {
+      "name": "Try JPG to PDF without choosing a personal photo",
+      "description": "Find the on-device privacy notice, select Try an example, and use the two sample photos to make a PDF that you can open and check.",
+      "duration": "PT16.12S",
+      "dateCreated": "2026-12-11T18:59:17Z"
+    },
+    "guideLinkText": "Read how to convert a photo to PDF on your device",
+    "durationLimitSeconds": 30
+  },
+  "gps": {
+    "watchPath": "/videos/jpg-remove-gps",
+    "guidePath": "/blog/remove-location-data-from-photos#verify-the-exact-jpeg-you-will-send",
+    "title": "Remove EXIF GPS coordinates from a JPEG copy",
+    "context": "ExifTool is installed and the terminal is open in the folder with workshop.jpg. The coordinates are fictional. The commands create and inspect a separate sharing copy.",
+    "source": "/tutorials/media/jpg-remove-gps.mp4",
+    "poster": "/tutorials/media/jpg-remove-gps.jpg",
+    "captions": "/tutorials/media/jpg-remove-gps.vtt",
+    "width": 1008,
+    "height": 700,
+    "label": "Remove EXIF GPS coordinates from a JPEG copy",
+    "metadata": {
+      "name": "Remove EXIF GPS coordinates from a JPEG copy",
+      "description": "ExifTool is installed and the terminal is open in the folder with workshop.jpg. The coordinates are fictional. The commands create and inspect a separate sharing copy.",
+      "duration": "PT21.56S",
+      "dateCreated": "2026-12-11T06:10:34Z"
+    },
+    "guideLinkText": "Get the commands and phone instructions for removing photo locations",
+    "durationLimitSeconds": 30
+  },
+  "size": {
+    "watchPath": "/videos/jpg-application-size",
+    "guidePath": "/blog/prepare-documents-for-online-applications#resize-the-original-photos",
+    "title": "Make a smaller PDF for an upload field",
+    "context": "A 1,400-pixel-wide workshop form is already open in Image Resizer. Both PDFs use Fit to image and contain just this form. Firefox opens the resized PDF.",
+    "source": "/tutorials/media/jpg-application-size.mp4",
+    "poster": "/tutorials/media/jpg-application-size.jpg",
+    "captions": "/tutorials/media/jpg-application-size.vtt",
+    "width": 1008,
+    "height": 700,
+    "label": "Make a smaller PDF for an upload field",
+    "metadata": {
+      "name": "Make a smaller PDF for an upload field",
+      "description": "A 1,400-pixel-wide workshop form is already open in Image Resizer. Both PDFs use Fit to image and contain just this form. Firefox opens the resized PDF.",
+      "duration": "PT25.72S",
+      "dateCreated": "2026-12-11T05:59:21Z"
+    },
+    "guideLinkText": "Read the steps for preparing an application upload",
+    "durationLimitSeconds": 30
+  },
+  "android": {
+    "watchPath": "/videos/jpg-to-pdf-android",
+    "guidePath": "/blog/combine-photos-into-one-pdf?device=android#page-order-video",
+    "title": "Combine two photos into a PDF on Android",
+    "context": "Two workshop photos are saved on the device. In Chrome on an Android 15 emulator, Browse opens Files to select the original JPGs. The finished PDF opens in the Android PDF viewer.",
+    "source": "/tutorials/media/jpg-to-pdf-android.mp4",
+    "poster": "/tutorials/media/jpg-to-pdf-android.jpg",
+    "captions": "/tutorials/media/jpg-to-pdf-android.vtt",
+    "width": 720,
+    "height": 1440,
+    "label": "Combine two photos into a PDF on Android",
+    "metadata": {
+      "name": "Combine two photos into a PDF on Android",
+      "description": "Select two JPGs in Android Files, drag the registration sheet to page one in the converter, and swipe through the downloaded PDF.",
+      "duration": "PT21.72S",
+      "dateCreated": "2026-12-11T08:31:12Z"
+    },
+    "guideLinkText": "Read the steps for combining photos on Android",
+    "durationLimitSeconds": 25
+  },
+  "iphone": {
+    "watchPath": "/videos/jpg-to-pdf-iphone",
+    "guidePath": "/blog/combine-photos-into-one-pdf?device=iphone#page-order-video",
+    "title": "Combine two photos into a PDF on iPhone",
+    "context": "The two workshop JPGs are already in Your pages. Safari runs on an iPhone 17 Pro simulator with a local copy of the published converter. The finished PDF is saved to Downloads.",
+    "source": "/tutorials/media/jpg-to-pdf-iphone.mp4",
+    "poster": "/tutorials/media/jpg-to-pdf-iphone.jpg",
+    "captions": "/tutorials/media/jpg-to-pdf-iphone.vtt",
+    "width": 720,
+    "height": 1662,
+    "label": "Combine two photos into a PDF on iPhone",
+    "metadata": {
+      "name": "Combine two photos into a PDF on iPhone",
+      "description": "Drag a photo into page order, check both pages in Safari’s PDF preview, and use Share and Save to Files to keep the PDF on your iPhone.",
+      "duration": "PT20.12S",
+      "dateCreated": "2026-12-11T10:40:52.362Z"
+    },
+    "guideLinkText": "Read the steps for combining photos on iPhone",
+    "durationLimitSeconds": 25
+  },
+  "scanCrop": {
+    "watchPath": "/videos/check-document-scan-crop",
+    "guidePath": "/blog/prepare-documents-for-online-applications?device=iphone#check-your-scan",
+    "title": "Check a scanned PDF in Files on iPhone",
+    "context": "Start with two PDFs saved in Files on an iPhone simulator. Use Quick Look to check the top right of the first scan, then open the second copy to see the missing year.",
+    "source": "/tutorials/media/check-document-scan-crop.mp4",
+    "poster": "/tutorials/media/check-document-scan-crop.jpg",
+    "captions": "/tutorials/media/check-document-scan-crop.vtt",
+    "width": 720,
+    "height": 1204,
+    "label": "Check a scanned PDF in Files on iPhone",
+    "metadata": {
+      "name": "Check a scanned PDF in Files on iPhone",
+      "description": "Open a scanned PDF in Quick Look on iPhone. Compare the date on two saved copies of a workshop form to see how much of the page was captured.",
+      "duration": "PT21.28S",
+      "dateCreated": "2026-12-12T06:56:27.254Z"
+    },
+    "guideLinkText": "Read how to scan and check a document on iPhone or iPad",
+    "durationLimitSeconds": 30
+  },
+  "gpsAndroid": {
+    "watchPath": "/videos/remove-gps-from-photo-android",
+    "guidePath": "/blog/remove-location-data-from-photos?device=android#remove-the-location-from-a-sharing-copy",
+    "title": "Remove GPS from a JPEG copy on Android",
+    "context": "The original workshop photo is 1,400 pixels wide and contains sample GPS coordinates. In Chrome on an Android 15 emulator, Image Resizer creates a smaller copy for sharing.",
+    "source": "/tutorials/media/remove-gps-from-photo-android.mp4",
+    "poster": "/tutorials/media/remove-gps-from-photo-android.jpg",
+    "captions": "/tutorials/media/remove-gps-from-photo-android.vtt",
+    "width": 720,
+    "height": 1678,
+    "label": "Remove GPS from a JPEG copy on Android",
+    "metadata": {
+      "name": "Remove GPS from a JPEG copy on Android",
+      "description": "Select a JPG in Android Files, keep the whole picture and download a smaller JPEG. We checked the saved copy for GPS coordinates with ExifTool.",
+      "duration": "PT28.48S",
+      "dateCreated": "2026-12-12T03:02:36.015Z"
+    },
+    "guideLinkText": "Read how to make a copy without GPS on Android",
+    "durationLimitSeconds": 30
+  },
+  "gpsIphone": {
+    "watchPath": "/videos/share-photo-without-location-iphone",
+    "guidePath": "/blog/remove-location-data-from-photos?device=iphone#remove-the-location-from-a-sharing-copy",
+    "title": "Share a photo without its location on iPhone",
+    "context": "A workshop photo with sample GPS coordinates is open in Photos on an iPhone 17 Pro simulator. The video shows how to turn off Location for one share and save a copy to Files.",
+    "source": "/tutorials/media/share-photo-without-location-iphone.mp4",
+    "poster": "/tutorials/media/share-photo-without-location-iphone.jpg",
+    "captions": "/tutorials/media/share-photo-without-location-iphone.vtt",
+    "width": 720,
+    "height": 1790,
+    "label": "Share a photo without its location on iPhone",
+    "metadata": {
+      "name": "Share a photo without its location on iPhone",
+      "description": "Open the iPhone share sheet, switch off Location and save a separate copy to Files. The original stays in Photos.",
+      "duration": "PT28.48S",
+      "dateCreated": "2026-12-12T03:27:35.347Z"
+    },
+    "guideLinkText": "Read the iPhone steps for sharing a photo without its location",
+    "durationLimitSeconds": 30
+  },
+  "scanAndroid": {
+    "watchPath": "/videos/check-document-scan-android",
+    "guidePath": "/blog/prepare-documents-for-online-applications?device=android#check-your-scan",
+    "title": "Check a scanned PDF on Android",
+    "context": "The two PDFs are already in Downloads on an Android emulator. Follow the taps in Drive PDF Viewer and compare the top right of each page. The first scan cuts off the year.",
+    "source": "/tutorials/media/check-document-scan-android.mp4",
+    "poster": "/tutorials/media/check-document-scan-android.jpg",
+    "captions": "/tutorials/media/check-document-scan-android.vtt",
+    "width": 720,
+    "height": 1124,
+    "label": "Check a scanned PDF on Android",
+    "metadata": {
+      "name": "Check a scanned PDF on Android",
+      "description": "Open a PDF in Downloads on Android, double-tap to zoom in and drag to the page edge. Check the second scan for the complete date before uploading.",
+      "duration": "PT21.12S",
+      "dateCreated": "2026-12-12T06:39:34.558Z"
+    },
+    "guideLinkText": "Read how to scan and check a document on Android",
+    "durationLimitSeconds": 30
+  }
+}
