@@ -25,6 +25,8 @@ function verifySearchBuild(buildDirectory = path.resolve(__dirname, '../build'))
     ['docs/tutorials/add-html-table.html', 'community-add-row', 'community'],
     ['docs/tutorials/link-to-section.html', 'pro-set-link', 'pro'],
     ['docs/tutorials/link-to-section.html', 'community-set-id', 'community'],
+    ['docs/tutorials/center-text-and-buttons.html', 'pro-center-buttons', 'pro'],
+    ['docs/tutorials/center-text-and-buttons.html', 'community-center', 'community'],
   ];
   for (const [file, anchor, edition] of sections) {
     const $ = readPage(file);

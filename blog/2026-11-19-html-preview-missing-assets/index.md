@@ -32,13 +32,13 @@ are in both Phoenix Pro and the free Community edition.
 
 ## Identify what is missing
 
-| What you see | First check | Next step |
-|---|---|---|
-| [Hosted CSS is not loading](#distinguish-hosted-addresses-from-relative-paths) | Is external access enabled? | For trusted content, turn on **Allow external resources**. Then [try the hosted example](#distinguish-hosted-addresses-from-relative-paths). |
-| [A local `styles.css` file is not loading](#open-the-complete-project-in-phoenix-code) | Did you open only the HTML file? | [Open the full project folder](#open-the-complete-project-in-phoenix-code) in Phoenix Code. |
-| [An image is not showing](#keep-local-files-in-the-expected-folders) | Is its address a hosted URL or a local path? | [Check the path and filename](#keep-local-files-in-the-expected-folders). |
-| [A hosted file still does not load](#check-a-failed-resource) | What URL did the browser request? | [Check the failed request](#check-a-failed-resource). |
-| [A button does nothing](#check-a-small-javascript-interaction) | Is JavaScript allowed? | [Test a small inline script](#check-a-small-javascript-interaction) before you debug a bigger one. |
+| What you see | What to check first |
+|---|---|
+| [Hosted CSS is not loading](#distinguish-hosted-addresses-from-relative-paths) | For pages you trust, enable **Allow external resources**. |
+| [A local `styles.css` file is not loading](#open-the-complete-project-in-phoenix-code) | [Open the whole project folder](#open-the-complete-project-in-phoenix-code) in Phoenix Code. |
+| [An image is not showing](#keep-local-files-in-the-expected-folders) | [Is the image on a website or in your project?](#distinguish-hosted-addresses-from-relative-paths) |
+| [A hosted file still does not load](#check-a-failed-resource) | [Check the URL the browser requested](#check-a-failed-resource). |
+| [A button does nothing](#check-a-small-javascript-interaction) | [Test a small script](#check-a-small-javascript-interaction) to see if JavaScript can run. |
 
 If the stylesheet loads but the page still looks wrong, check whether the CSS
 rule targets the right element or another rule overrides it. For a heading that
@@ -150,9 +150,10 @@ If the missing image is the small icon in the browser tab, follow [Add a favicon
 
 ## Check hosted URLs and relative paths {#distinguish-hosted-addresses-from-relative-paths}
 
-A full URL such as `https://example.com/images/logo.png` points to a file on a
-website. This is an example URL; replace it with your own image URL when testing.
-Hosted images, stylesheets, and fonts need **Allow external resources** in the Viewer.
+For a missing image, find the `<img>` tag in your HTML and read its `src` value.
+
+- **Web address** such as `https://example.com/images/logo.png` — open your own image URL in a browser tab. If the picture loads and you trust the page, enable **Allow external resources** in the Viewer. This setting also applies to hosted stylesheets and fonts.
+- **Relative path** such as `images/logo.png` — when you open a local HTML file, the Viewer can't read the folder beside it. [Check the folder and filename](#keep-local-files-in-the-expected-folders), then [open the whole project in Phoenix Code](#open-the-complete-project-in-phoenix-code).
 
 An image address that starts with `data:image/` carries the image inside the HTML. If that image is missing, [test the complete data URL with a working Base64 image](/blog/decode-base64-text-and-images#see-an-image-copied-from-html).
 

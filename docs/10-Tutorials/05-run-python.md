@@ -85,16 +85,16 @@ If the command is missing, install `python3` using your distribution's package m
 ## 2. Create your Python file
 
 1. Choose **File → New File**.
-2. Type this line in the empty editor.
+2. In the file list on the left, type `hello.py` and press **Enter**.
+3. Click in the empty editor and type this line.
 
    ```python
    print("Hello from Phoenix Code!")
    ```
 
-3. Choose **File → Save File**.
-4. Save it as `hello.py` inside `python-practice`.
+4. Choose **File → Save File**.
 
-**You should see `hello.py` in the file list on the left.** Make sure it ends in `.py`, not `.py.txt`.
+**Check the file list.** You should see `hello.py` under `python-practice`. If the name ends in `.py.txt`, rename the file to `hello.py`.
 
 ## 3. Open the terminal
 
@@ -179,6 +179,13 @@ If the version command isn't found, use the first help item below before continu
 **You should see your new message.** Python runs the saved file, so remember to save each change before running it.
 
 ## Need help?
+
+<details>
+<summary>Python reports TabError or inconsistent use of tabs and spaces</summary>
+
+Follow [Use four spaces for Python](/docs/editing-text#toggle-between-auto-mode--fixed-mode). Re-indent the affected lines, save the file, and run it again. The editor setting only affects new indentation.
+
+</details>
 
 <details>
 <summary>My computer says py or python3 was not found</summary>

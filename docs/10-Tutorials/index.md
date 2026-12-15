@@ -21,6 +21,7 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 
 ## Try something else
 
+- **[Center text and buttons](/docs/tutorials/center-text-and-buttons).** Center a heading and move two buttons to the middle of a box with the Styles Bar or CSS.
 - **[Link to a section on the same page](/docs/tutorials/link-to-section).** Make the Opening hours link on a café menu jump down to its weekday and weekend hours.
 - **[Add a table to an HTML page](/docs/tutorials/add-html-table).** Insert a table in [Phoenix Pro's Design Mode](/docs/tutorials/add-html-table?edition=pro#pro-insert-table) or [edit the HTML in Community](/docs/tutorials/add-html-table?edition=community#community-insert-table), then add a second trail.
 - **[Upload your website with SFTP](/docs/tutorials/upload-website-sftp).** Put the practice site on your own web host with FileZilla, then change one heading and check it online.

@@ -17,7 +17,7 @@ In this guide, you'll change a heading to **“Plan your next walk.”**, set it
 
 To style just part of a sentence, you can [change the color of one word](#change-the-color-of-one-word-in-html) or [make one word bold](/blog/how-to-bold-text-in-html).
 
-Want to change the font of the **code editor itself**? Use [View → Themes → Font Family](/docs/customizing-editor#font-family) instead. That setting does not change your website.
+To change the **code editor itself**, open [View → Themes…](/docs/customizing-editor#font), change **Font Size** or **Font Family**, then click **Done**.
 
 ## 1. Open the practice website
 
