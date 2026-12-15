@@ -1,12 +1,13 @@
 ---
 title: Customizing the Editor
 slug: "/customizing-editor"
+description: Change the editor font and font size in Phoenix Code, zoom the interface, switch themes, and adjust line height and indent guides.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
 
-This section provides an overview of the editor appearance and display settings in **Phoenix Code**.
+To make your code easier to read in **Phoenix Pro** or **Community (free)**, open **View → Themes…**. You can [change the editor font and size](#font) without changing the appearance of your website.
 
 ## Themes
 
@@ -19,7 +20,7 @@ You can install more themes, create your own, or remove themes you have installe
 
 ### Switching the Theme
 
-Open `View > Themes...` and pick a theme from the **Current Theme** dropdown. The change applies immediately.
+Open **View → Themes…** and pick a theme from **Current Theme**. You'll see a preview immediately. Click **Done** to keep it or **Cancel** to go back.
 
 ![Current Theme and Use Theme Scrollbars in the Themes Settings dialog](../images/editingText/themes-settings-theme.png "View > Themes...: pick a theme and toggle theme scrollbars")
 
@@ -32,15 +33,21 @@ The **Use Theme Scrollbars** checkbox controls scrollbar styling.
 - **On** (default): scrollbars use colors from the active theme.
 - **Off**: scrollbars use your operating system's default style.
 
-## Font
+## Change the editor font and font size {#font}
 
-Phoenix Code uses **SourceCodePro** as the default editor font. Change the size and family from `View > Themes...`.
+1. Open a file so you can check how the code looks.
+2. Choose **View → Themes…** in the menu above the editor.
+3. To make the code larger, replace the value in **Font Size** with `16px`. Include the `px`.
+4. To change the typeface, enter an installed font in **Font Family**, for example `'Fira Code', monospace`. Leave this field alone if you only want larger text.
+5. Click **Done** at the bottom right. Check the text in your open file.
 
-![Font Size and Font Family in the Themes Settings dialog](../images/editingText/themes-settings-font.png "Font Size and Font Family fields in View > Themes...")
+[![Themes Settings with Font Size set to 16px, Font Family set to Fira Code with a monospace fallback, and Done at the bottom right](../images/editingText/editor-font-done.png)](../images/editingText/editor-font-done.png)
+
+If you want visitors to see a different font on your page, follow [Edit text and change fonts on a website](/docs/tutorials/edit-text-fonts).
 
 ### Font Size
 
-Type a value into the **Font Size** field. Accepted units: `px` (1 to 72) or `em` (0.1 to 7.2). Decimals work, e.g. `12.5px`. The default is `12px`.
+The default size is `12px`. In **View → Themes…**, use `1px` to `72px` or `0.1em` to `7.2em` and click **Done**. Decimals such as `12.5px` also work.
 
 Keyboard shortcuts to resize the editor text:
 
@@ -63,14 +70,13 @@ The current zoom level is shown next to **Zoom In** under `View > Zoom UI and Fo
 
 ### Font Family
 
-Type a CSS `font-family` string into the **Font Family** field. The first available font in the list is used:
+In **View → Themes…**, enter one font name or a comma-separated list in **Font Family**, then click **Done**. Put single quotes around a name with spaces. Phoenix Code uses the first available font in the list.
 
 ```
 'Fira Code', 'JetBrains Mono', monospace
 ```
 
-Wrap names containing spaces in single quotes. 
-> The font must be installed on your system. Phoenix Code only bundles `SourceCodePro` (the default).
+**Still seeing the same font?** Check that the name matches the font installed on your computer. In the example, if neither Fira Code nor JetBrains Mono is installed, you'll see your system's default monospace font.
 
 ## Line Height
 
@@ -110,6 +116,8 @@ The new value applies immediately.
 Set the `mouseWheelScrollSensitivity` property in the preferences file. Accepts any number from `0.1` to `10`. [Click Here](./editing-text#editing-preferences) to read on how to edit the preferences.
 
 ## Indent Guide Lines
+
+To change what the **Tab** key inserts, see [Tabs and spaces](/docs/editing-text#auto-space-detection). The guide lines below are a visual aid.
 
 ![Indent Guide Lines Image](../images/editingText/indent-display.png "The vertical lines are Indent Guide Lines")
 **Indent Guide Lines** are vertical lines that help visually align code blocks and indicate indentation levels. They assist in understanding code hierarchy and nested structures, improving overall readability.

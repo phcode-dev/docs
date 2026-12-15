@@ -1,12 +1,13 @@
 ---
 title: Editing Text
 slug: "/editing-text"
+description: Choose spaces or tab characters, set the indent width, and change editing preferences in Phoenix Code. Learn how to use multiple cursors and switch off overwrite mode.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
 
-This section provides an overview of the core text and code editing features in **Phoenix Code**.
+To change what the **Tab** key inserts, go to [Tabs and spaces](#auto-space-detection). To type in several places at once, use [multiple cursors](#multi-cursor).
 
 ## Multi Cursor
 Using **Multi-Cursor**, you can place multiple cursors in different locations, allowing you to edit text simultaneously. This feature is especially useful for making quick, consistent changes across multiple lines or sections of a file.
@@ -95,29 +96,38 @@ Click on the `INS(OVR)` button on the status bar to toggle between Insert Mode a
 #### **Using Keyboard**
 Press the `Ins` or the Insert key to toggle between Insert Mode and Overwrite Mode.
 
-## Auto Space Detection
-The **Auto Space Detection** feature in Phoenix Code Editor is designed to automatically detect and adapt to the indentation style used in your files, whether it’s tabs or spaces.
+## Tabs and spaces {#auto-space-detection}
 
-### Automatic and Fixed Modes
-* **Auto mode**: Automatically detects and applies the indentation style (tabs or spaces) based on the existing code in the file.
-* **Fixed mode**: Locks the editor to use a specific indentation style, regardless of the existing formatting in the file.
+In **Phoenix Pro** and **Community (free)**, open a file and look at the bottom right of the code editor. The status bar tells you what pressing **Tab** will insert at the start of a line.
 
-### Toggle between Auto Mode & Fixed Mode
+### Use four spaces for Python {#toggle-between-auto-mode--fixed-mode}
 
-When you open a new file, by default it is set to `Auto` mode, but you can easily switch to `Fixed` mode.
+1. Open your `.py` file. If the status bar says **Auto**, click it once to switch to **Fixed**. If it already says **Fixed**, leave it there.
+2. Look at the label beside the number. If it says **Tab Size**, click the words **Tab Size** once. The label changes to **Spaces**.
+3. Click the **number** beside **Spaces**, type `4`, and press **Enter**.
+4. Check for **Spaces: 4 Fixed**. Put the cursor at the start of an empty line and press **Tab** once to insert four spaces.
 
-In the editor's status bar, you’ll find the `Auto` button. When clicked, it toggles between `Auto` and `Fixed` modes.
+[![The editor status bar reads Python and Spaces: 4 Fixed](/tutorials/media/python-indent-spaces.png)](pathname:///tutorials/media/python-indent-spaces.png)
 
-You can toggle between spaces and tab size by clicking the `Tab Size` or `Spaces` button in the status bar.
+[Python's style guide](https://peps.python.org/pep-0008/#indentation) recommends four spaces per level. Changing this setting leaves existing lines untouched. If Python reports `TabError`, remove the leading whitespace on the affected lines and indent them again with spaces. Keep lines in the same block aligned.
 
-You can adjust the tab size width or number of spaces by clicking the value in the status bar and modifying it as needed.
+### Insert a tab character instead {#tab-characters}
 
-![Auto Space Detection Image](../images/editingText/auto-spacing.png "Auto mode automatically detects and adapts to the indentation style")
+If your project uses tabs, switch to **Fixed**, then click **Spaces** so it reads **Tab Size**. Click the number, enter the width you want, and press **Enter**.
 
-### Quick Tips
-* If you need to recompute the tab spacing configuration for a file, toggle the `Auto` button twice (switch to Fixed mode and back to Auto). This will refresh the spacing settings for the current file.
-* Switching to `Fixed` mode will apply a fixed spacing across the system.
-* You can use the `Beautify Code` feature to reformat the file according to the new tab size or spacing settings after making changes(use `Ctrl-B` in Windows/Linux, `Cmd-B` in macOS or `right-click` and select `Beautify Code`).
+[![The editor status bar reads Python and Tab Size: 4 Fixed](/tutorials/media/python-indent-tabs.png)](pathname:///tutorials/media/python-indent-tabs.png)
+
+With **Tab Size: 4**, pressing **Tab** at the start of a line inserts one tab character. The number controls how wide it looks.
+
+### Follow each file's indentation {#automatic-and-fixed-modes}
+
+Click **Fixed** to return to **Auto**. Phoenix Code checks the indentation in the current file. Use **Auto** when switching between projects that use different styles. **Fixed** keeps your chosen settings across files, so switch back when you're finished.
+
+In the German interface, the indentation (*Einzug*) controls are **Leerzeichen** (spaces), **Tab-Schrittweite** (tab size), and **Fest** (fixed).
+
+### Reformat existing lines {#quick-tips}
+
+For a supported file such as HTML or CSS, right-click in the editor and choose [Beautify Code](/docs/Features/beautify-code#modifying-indentation-with-beautify-code). Review the changes before saving, since formatting can also change line breaks and spacing elsewhere in the file.
 
 <VideoPlayer 
   src="https://docs-images.phcode.dev/videos/editing-text/beautify_format.mp4"

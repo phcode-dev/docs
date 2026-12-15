@@ -1,0 +1,36 @@
+body {
+  margin: 24px;
+  color: #253d38;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+.actions {
+  min-height: 180px;
+  padding: 16px;
+  background: #e1f3eb;
+  border-radius: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 24px;
+  background: #176353;
+  color: white;
+  font: 600 16px system-ui, sans-serif;
+}
+
+button + button {
+  background: #814522;
+}
+
+/* Add your centering rules below. */

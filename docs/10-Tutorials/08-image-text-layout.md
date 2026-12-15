@@ -136,6 +136,8 @@ In Pro, turn off the <TutorialIcon name="pen" label="pen button" /> to see the f
 
 ## Use the layout on your own page
 
+To move a whole row to the middle of a box, try [Center text and buttons](/docs/tutorials/center-text-and-buttons).
+
 On your own page, put the image and a text `<div>` inside the same `<section>` or `<div>`. Apply **Flex** to the outer element using the steps for your edition above. Keep the heading and paragraphs inside the text element so they move together.
 
 To use the CSS below, give the outer element `class="feature"` and the text element `class="feature-text"`, as in the HTML example. Add these settings to your stylesheet below the `.feature` rule so the image and text fit both wide and narrow screens:
