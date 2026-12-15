@@ -31,17 +31,17 @@ Choose your operating system. If you already have Python 3, skip the installatio
 2. On its release page, click **Download Installer (MSIX)**.
 3. Open the downloaded file, click **Install**, and finish the setup.
 4. Open the Windows **Start** menu, search for **PowerShell**, and open it.
-5. Type this command and press **Enter** to install Python 3:
+5. Type the following command and press **Enter** to install Python 3.
 
-```shell
-py install 3
-```
+   ```shell
+   py install 3
+   ```
 
-6. Wait for the installation to finish. Then check the version:
+6. Wait for the installation to finish, then check the version.
 
-```shell
-py --version
-```
+   ```shell
+   py --version
+   ```
 
 For setup problems, see [Python's Windows installation guide](https://docs.python.org/3/using/windows.html#installation).
 
@@ -85,11 +85,11 @@ If the command is missing, install `python3` using your distribution's package m
 ## 2. Create your Python file
 
 1. Choose **File → New File**.
-2. Type this line in the empty editor:
+2. Type this line in the empty editor.
 
-```python
-print("Hello from Phoenix Code!")
-```
+   ```python
+   print("Hello from Phoenix Code!")
+   ```
 
 3. Choose **File → Save File**.
 4. Save it as `hello.py` inside `python-practice`.
@@ -99,7 +99,7 @@ print("Hello from Phoenix Code!")
 ## 3. Open the terminal
 
 1. Right-click `hello.py` in the file list.
-2. Choose **Open In > Integrated Terminal**.
+2. Choose **Open In → Integrated Terminal**.
 
 ![The Open In menu with Integrated Terminal selected](../images/terminal/integrated-terminal-context-menu.png)
 
@@ -167,11 +167,11 @@ If the version command isn't found, use the first help item below before continu
 
 ## 5. Make it say something else
 
-1. Change the message between the quotes in `hello.py`:
+1. In `hello.py`, replace the first line with the following code.
 
-```python
-print("I ran my first Python program!")
-```
+   ```python
+   print("I ran my first Python program!")
+   ```
 
 2. Save the file.
 3. Click in the terminal and run the same command again.
