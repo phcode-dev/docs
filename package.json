@@ -26,9 +26,9 @@
     "serveStatic": "http-server build -p 8001 -c-1"
   },
   "dependencies": {
-    "@docsearch/css": "5.2.0",
-    "@docsearch/docusaurus-adapter": "5.2.0",
-    "@docsearch/react": "file:vendor/docsearch-react/releases/docsearch-react-5.2.0-phcode.3.tgz",
+    "@docsearch/css": "5.3.0",
+    "@docsearch/docusaurus-adapter": "5.3.0",
+    "@docsearch/react": "file:vendor/docsearch-react/releases/docsearch-react-5.3.0-phcode.1.tgz",
     "@docusaurus/core": "3.10.2",
     "@docusaurus/plugin-client-redirects": "3.10.2",
     "@docusaurus/plugin-google-gtag": "3.10.2",
@@ -46,17 +46,28 @@
     "remark-math": "6.0.0"
   },
   "overrides": {
-    "@docsearch/react": "$@docsearch/react"
+    "@docsearch/react": "$@docsearch/react",
+    "css-what@^6": "8.1.0",
+    "katex@^0.16": "0.18.4",
+    "serialize-javascript@^6": "7.1.5",
+    "sockjs": {
+      "uuid": "11.1.1",
+      "websocket-driver": "0.8.3"
+    },
+    "sucrase": {
+      "glob": "15.0.5"
+    },
+    "tinypool@^1": "2.2.0"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/types": "3.10.2",
-    "acorn": "8.19.0",
-    "baseline-browser-mapping": "^2.10.10",
-    "cheerio": "1.0.0-rc.12",
-    "fflate": "0.8.2",
+    "acorn": "8.19.2",
+    "baseline-browser-mapping": "^2.11.44",
+    "cheerio": "1.2.0",
+    "fflate": "0.8.4",
     "http-server": "14.1.1",
-    "robots-parser": "3.0.1",
+    "robots-parser": "3.1.2",
     "shx": "0.4.0"
   },
   "browserslist": {
@@ -72,6 +83,6 @@
     ]
   },
   "engines": {
-    "node": ">=20.0"
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

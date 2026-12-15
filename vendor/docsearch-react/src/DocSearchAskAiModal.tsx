@@ -1,4 +1,3 @@
-import { createAutocomplete } from '@algolia/autocomplete-core';
 import type { InitialAskAiMessage, OnAskAiToggle } from '@docsearch/core';
 import type { ChatRequestOptions } from 'ai';
 import React, { type JSX } from 'react';
@@ -53,6 +52,7 @@ import {
   buildAskAiActionSources,
   buildRecentConversationSources,
 } from './utils/createAskAiSources';
+import { createAutocomplete } from './utils/createAutocomplete';
 import {
   buildNoQuerySources,
   buildQuerySources,
@@ -591,6 +591,9 @@ export function DocSearchAskAiModal({
       dropdownRef={dropdownRef}
       getRootProps={getRootProps}
       showDropdown={showDocsearchDropdown}
+      // Ask AI screens (conversation, history, new conversation) keep the default
+      // mouse behavior so answers stay selectable.
+      keepInputFocus={!(isAskAiActive && canHandleAskAi)}
       searchBox={
         <AskAiSearchBox
           {...autocomplete}

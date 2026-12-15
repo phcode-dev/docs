@@ -4,6 +4,18 @@ const {load} = require('cheerio');
 
 // Run the same behavior cases against source and the installed compiled package.
 module.exports = function testMarkdownRenderer(parse, prefix) {
+  test(`${prefix}: HTML examples remain text in prose, linked labels and code blocks`, () => {
+    const sample = '<img src="photo.jpg" alt="Hill">';
+    const $ = load(parse([
+      'Example <pre> ' + sample + ' </pre>',
+      '[Example <script> ' + sample + ' </script>](/example)',
+      '```html\n' + sample + '\n```',
+    ].join('\n\n')));
+    assert.equal($('img, script').length, 0);
+    assert.equal($('a').text(), 'Example <script> ' + sample + ' </script>');
+    assert.equal($('pre code').text(), sample);
+  });
+
   test(`${prefix}: standalone and linked screenshots retain encoded URLs and descriptions`, () => {
     const image = 'https://docs.phcode.dev/images/Photo%20One.png?size=2&edition=pro';
     const fullSize = 'https://docs.phcode.dev/files/Photo%20One.png';

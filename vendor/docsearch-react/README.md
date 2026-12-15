@@ -1,16 +1,16 @@
 # Phoenix Code DocSearch source dependency
 
-This is a narrowly maintained source fork of `@docsearch/react` **5.2.0**, released
-locally as **5.2.0-phcode.3**. The application consumes the package in `releases/`;
+This is a narrowly maintained source fork of `@docsearch/react` **5.3.0**, released
+locally as **5.3.0-phcode.1**. The application consumes the package in `releases/`;
 it does not rewrite installed dependencies or modify DocSearch's DOM at runtime.
 
 ## Upstream provenance
 
 - Repository: <https://github.com/algolia/docsearch>
-- Revision: `db3337978a2c9be6ec9187e73105a94dc0b1bbf3`
-- Original package: <https://www.npmjs.com/package/@docsearch/react/v/5.2.0>
+- Revision: `03e7aad3892479a260aad5794255d5945b9f9fb9`
+- Original package: <https://www.npmjs.com/package/@docsearch/react/v/5.3.0>
 - Original package integrity:
-  `sha512-ZJrYePS2+UK7M3X5xWmKsm8VJ0GuslnAk8jcIcjPfd20GoCEjce9e+3X/8UH0lAtWokesAm2ERUJzlwr/9YCpg==`
+  `sha512-4BWFddcGUM1oD59WxfsId+xoxROOfAQUSDS5hQQAH0yqT4fF0JhxeYBFpO2LHxPxxUfL3mdDzyu0g5EOilT0vw==`
 - License: [MIT](LICENSE), preserved from upstream.
 
 `src/` and `style/` contain the package's production source. Unrelated upstream
@@ -38,7 +38,7 @@ The reviewed source differences are recorded in [upstream.patch](upstream.patch)
    answer’s existing citations and question to an optional React component.
    The site provides it through `@docsearch/react/answerContent`. Both views
    use the same React context. Video selection and playback live in the site.
-5. **Identify the maintained build.** `src/version.ts` reports `5.2.0-phcode.3`.
+5. **Identify the maintained build.** `src/version.ts` reports `5.3.0-phcode.1`.
 
 The build configuration only relocates upstream's shared configuration into this
 directory. It preserves the public exports, ESM and UMD outputs, CSS entry points,
@@ -69,9 +69,11 @@ Commit source changes and the rebuilt tarball together. Update the application
 lockfile so its integrity covers the new package. Do not run `npm publish` for this
 private package. Do not edit `dist/`, the tarball, or installed `node_modules`.
 
-The application's root dependency and npm override must both resolve to this same
-artifact; check `npm ls @docsearch/react` to ensure that the Docusaurus adapter,
-modal, and sidepanel integrations share the corrected package.
+Update the root CSS and Docusaurus adapter dependencies together with the fork.
+Run `npm ls @docsearch/react @docsearch/core @docsearch/css` at the site root.
+All integrations must resolve one copy of React's DocSearch package and one copy
+of DocSearch Core. Each Core instance has its own context. Mixing versions can
+break static rendering even when the React package is shared.
 
 ## Retiring this fork
 
@@ -82,18 +84,20 @@ and keyboard close/focus behavior. Also check whether both reply views offer an
 equivalent React slot and migrate the site’s video component to it. Once an official release passes, replace the
 file dependency with that release, remove the override, and remove this directory.
 
-Checked on **4 December 2026**. The live npm registry lists DocSearch **5.2.0**
-and Docusaurus **3.10.2** as stable. The [DocSearch changelog](https://github.com/algolia/docsearch/blob/db3337978a2c9be6ec9187e73105a94dc0b1bbf3/packages/docsearch-react/CHANGELOG.md)
-and [Docusaurus release](https://github.com/facebook/docusaurus/releases/tag/v3.10.2)
-match the installed upstream versions. DocSearch 5.2.0 renders answer text and
-source links directly in each chat view. Retain the existing fixes and the
-optional slot while these versions are in use.
+Checked on **15 December 2026**. The live registry and the
+[DocSearch changelog](https://github.com/algolia/docsearch/blob/03e7aad3892479a260aad5794255d5945b9f9fb9/packages/docsearch-react/CHANGELOG.md)
+show **5.3.0** as the stable release. The site now uses **5.3.0-phcode.1**,
+upgraded from **5.2.0-phcode.3**. [Docusaurus 3.10.2](https://github.com/meta/docusaurus/releases/tag/v3.10.2)
+remains current. The official DocSearch build still changes encoded URLs,
+loses linked images, and fails the translated dialog heading check. Neither
+chat view offers a completed-answer component. Keep the four changes above
+alongside the upstream improvements to snippet and Markdown escaping.
 
 Relevant upstream implementation and documentation:
 
-- [URL sanitizer](https://github.com/algolia/docsearch/blob/db3337978a2c9be6ec9187e73105a94dc0b1bbf3/packages/docsearch-react/src/utils/sanitize.ts)
+- [URL sanitizer](https://github.com/algolia/docsearch/blob/03e7aad3892479a260aad5794255d5945b9f9fb9/packages/docsearch-react/src/utils/sanitize.ts)
 - [Security change that introduced scheme checking](https://github.com/algolia/docsearch/pull/2929)
-- [Sidepanel source](https://github.com/algolia/docsearch/blob/db3337978a2c9be6ec9187e73105a94dc0b1bbf3/packages/docsearch-react/src/Sidepanel/Sidepanel.tsx)
+- [Sidepanel source](https://github.com/algolia/docsearch/blob/03e7aad3892479a260aad5794255d5945b9f9fb9/packages/docsearch-react/src/Sidepanel/Sidepanel.tsx)
 - [Supported Sidepanel API](https://docsearch.algolia.com/docs/packages/sidepanel/api/)
-- [Upstream Markdown renderer](https://github.com/algolia/docsearch/blob/db3337978a2c9be6ec9187e73105a94dc0b1bbf3/packages/docsearch-react/src/utils/markdown.ts)
+- [Upstream Markdown renderer](https://github.com/algolia/docsearch/blob/03e7aad3892479a260aad5794255d5945b9f9fb9/packages/docsearch-react/src/utils/markdown.ts)
 - [Marked renderer API](https://marked.js.org/using_pro#renderer)
