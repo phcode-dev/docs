@@ -1,5 +1,72 @@
+diff --git a/src/AnswerContent.tsx b/src/AnswerContent.tsx
+new file mode 100644
+index 0000000..92c81a6
+--- /dev/null
++++ b/src/AnswerContent.tsx
+@@ -0,0 +1,17 @@
++import React from 'react';
++
++import type { ExtractedLink } from './utils/ai';
++
++export interface AnswerContentProps {
++  links: ExtractedLink[];
++  question: string;
++}
++
++/** Optional site content below a completed, cited answer in either chat UI. */
++export const AnswerContentContext =
++  React.createContext<React.ComponentType<AnswerContentProps> | null>(null);
++
++export function AnswerContent(props: AnswerContentProps): React.JSX.Element | null {
++  const Component = React.useContext(AnswerContentContext);
++  return Component && props.links.length > 0 ? <Component {...props} /> : null;
++}
+diff --git a/src/AskAiScreen.tsx b/src/AskAiScreen.tsx
+index 3e3bda2..bef7b0d 100644
+--- a/src/AskAiScreen.tsx
++++ b/src/AskAiScreen.tsx
+@@ -2,6 +2,7 @@ import type { UseChatHelpers } from '@ai-sdk/react';
+ import React, { type JSX, useMemo } from 'react';
+
+ import { AggregatedSearchBlock } from './AggregatedSearchBlock';
++import { AnswerContent } from './AnswerContent';
+ import type { AskAiScreenStateProps } from './AskAiScreenState';
+ import { ConversationPromptSuggestions } from './components/ConversationPromptSuggestions';
+ import { FeedbackActions } from './components/FeedbackActions';
+@@ -355,6 +356,9 @@ function AskAiExchangeCard({
+             })}
+           </div>
+
++          {showActions && (
++            <AnswerContent links={urlsToDisplay} question={userContent} />
++          )}
+           {wasStopped && (
+             <p className="DocSearch-AskAiScreen-MessageContent-Stopped">
+               {stoppedStreamingText}
+diff --git a/src/Sidepanel/ConversationScreen.tsx b/src/Sidepanel/ConversationScreen.tsx
+index 82fbb13..7282b04 100644
+--- a/src/Sidepanel/ConversationScreen.tsx
++++ b/src/Sidepanel/ConversationScreen.tsx
+@@ -4,6 +4,7 @@ import React, { memo, useMemo } from 'react';
+
+ import { type Exchange } from '../AskAiScreen';
+ import { ConversationPromptSuggestions } from '../components/ConversationPromptSuggestions';
++import { AnswerContent } from '../AnswerContent';
+ import { FeedbackActions } from '../components/FeedbackActions';
+ import { SourcesPanel } from '../components/SourcesPanel';
+ import { ToolCall, type ToolCallTranslations } from '../components/ToolCall';
+@@ -277,6 +278,9 @@ const ConversationExchange = React.forwardRef<
+               )}
+             </div>
+
++            {showActions && (
++              <AnswerContent links={urlsToDisplay} question={userContent} />
++            )}
+             {wasStopped && (
+               <p className="DocSearch-AskAiScreen-MessageContent-Stopped">
+                 {stoppedStreamingText}
 diff --git a/src/Sidepanel/Sidepanel.tsx b/src/Sidepanel/Sidepanel.tsx
-index 4e5da21a..c62126ab 100644
+index 4e5da21..c62126a 100644
 --- a/src/Sidepanel/Sidepanel.tsx
 +++ b/src/Sidepanel/Sidepanel.tsx
 @@ -164,6 +164,7 @@ function SidepanelInner(
@@ -28,7 +95,7 @@ index 4e5da21a..c62126ab 100644
            exchanges={exchanges}
            setSidepanelState={setSidepanelState}
 diff --git a/src/Sidepanel/SidepanelHeader.tsx b/src/Sidepanel/SidepanelHeader.tsx
-index a398d866..6c845c46 100644
+index a398d86..6c845c4 100644
 --- a/src/Sidepanel/SidepanelHeader.tsx
 +++ b/src/Sidepanel/SidepanelHeader.tsx
 @@ -54,6 +54,7 @@ export type HeaderTranslations = Partial<{
@@ -57,10 +124,10 @@ index a398d866..6c845c46 100644
          <div className="DocSearch-Sidepanel-Header--right">
            {sidepanelState !== 'conversation-history' &&
 diff --git a/src/utils/markdown.ts b/src/utils/markdown.ts
-index 5bc25966..15052f03 100644
+index fe0280c..9ae296d 100644
 --- a/src/utils/markdown.ts
 +++ b/src/utils/markdown.ts
-@@ -22,16 +22,18 @@ renderer.code = ({ text, lang = '', escaped }: Tokens.Code): string => {
+@@ -22,16 +22,18 @@ renderer.code = ({ text, lang = '' }: Tokens.Code): string => {
    `;
  };
 
@@ -84,7 +151,7 @@ index 5bc25966..15052f03 100644
 
  renderer.image = ({ href, title, text }: Tokens.Image): string => {
 diff --git a/src/utils/sanitize.ts b/src/utils/sanitize.ts
-index 7213793e..445d2a2b 100644
+index 7213793..445d2a2 100644
 --- a/src/utils/sanitize.ts
 +++ b/src/utils/sanitize.ts
 @@ -77,7 +77,10 @@ export function sanitizeUrl(url: string | null | undefined): string {
@@ -100,76 +167,9 @@ index 7213793e..445d2a2b 100644
    } catch {
      return '';
 diff --git a/src/version.ts b/src/version.ts
-index 6f577f97..e92e8d8f 100644
+index 8a075f0..439705b 100644
 --- a/src/version.ts
 +++ b/src/version.ts
 @@ -1 +1 @@
--export const version = '5.2.0';
-+export const version = '5.2.0-phcode.3';
-diff --git a/src/AskAiScreen.tsx b/src/AskAiScreen.tsx
-index 3e3bda2a..bef7b0d3 100644
---- a/src/AskAiScreen.tsx
-+++ b/src/AskAiScreen.tsx
-@@ -2,6 +2,7 @@ import type { UseChatHelpers } from '@ai-sdk/react';
- import React, { type JSX, useMemo } from 'react';
-
- import { AggregatedSearchBlock } from './AggregatedSearchBlock';
-+import { AnswerContent } from './AnswerContent';
- import type { AskAiScreenStateProps } from './AskAiScreenState';
- import { ConversationPromptSuggestions } from './components/ConversationPromptSuggestions';
- import { FeedbackActions } from './components/FeedbackActions';
-@@ -355,6 +356,9 @@ function AskAiExchangeCard({
-             })}
-           </div>
-
-+          {showActions && (
-+            <AnswerContent links={urlsToDisplay} question={userContent} />
-+          )}
-           {wasStopped && (
-             <p className="DocSearch-AskAiScreen-MessageContent-Stopped">
-               {stoppedStreamingText}
-diff --git a/src/Sidepanel/ConversationScreen.tsx b/src/Sidepanel/ConversationScreen.tsx
-index 82fbb130..7282b048 100644
---- a/src/Sidepanel/ConversationScreen.tsx
-+++ b/src/Sidepanel/ConversationScreen.tsx
-@@ -4,6 +4,7 @@ import React, { memo, useMemo } from 'react';
-
- import { type Exchange } from '../AskAiScreen';
- import { ConversationPromptSuggestions } from '../components/ConversationPromptSuggestions';
-+import { AnswerContent } from '../AnswerContent';
- import { FeedbackActions } from '../components/FeedbackActions';
- import { SourcesPanel } from '../components/SourcesPanel';
- import { ToolCall, type ToolCallTranslations } from '../components/ToolCall';
-@@ -277,6 +278,9 @@ const ConversationExchange = React.forwardRef<
-               )}
-             </div>
-
-+            {showActions && (
-+              <AnswerContent links={urlsToDisplay} question={userContent} />
-+            )}
-             {wasStopped && (
-               <p className="DocSearch-AskAiScreen-MessageContent-Stopped">
-                 {stoppedStreamingText}
-diff --git a/src/AnswerContent.tsx b/src/AnswerContent.tsx
-new file mode 100644
-index 00000000..92c81a6a
---- /dev/null
-+++ b/src/AnswerContent.tsx
-@@ -0,0 +1,17 @@
-+import React from 'react';
-+
-+import type { ExtractedLink } from './utils/ai';
-+
-+export interface AnswerContentProps {
-+  links: ExtractedLink[];
-+  question: string;
-+}
-+
-+/** Optional site content below a completed, cited answer in either chat UI. */
-+export const AnswerContentContext =
-+  React.createContext<React.ComponentType<AnswerContentProps> | null>(null);
-+
-+export function AnswerContent(props: AnswerContentProps): React.JSX.Element | null {
-+  const Component = React.useContext(AnswerContentContext);
-+  return Component && props.links.length > 0 ? <Component {...props} /> : null;
-+}
+-export const version = '5.3.0';
++export const version = '5.3.0-phcode.1';

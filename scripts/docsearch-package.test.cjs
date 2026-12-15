@@ -15,7 +15,7 @@ const esmDirectory = path.dirname(entry);
 const packageRoot = path.resolve(esmDirectory, '../..');
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 
-test('all DocSearch integrations use the integrity-locked package and the same React', () => {
+test('all DocSearch integrations share the reviewed package, Core provider and React', () => {
   const application = readJson(path.join(root, 'package.json'));
   const expected = readJson(path.join(vendorRoot, 'package.json'));
   const installed = readJson(path.join(packageRoot, 'package.json'));
@@ -28,6 +28,9 @@ test('all DocSearch integrations use the integrity-locked package and the same R
   const lock = readJson(path.join(root, 'package-lock.json'));
   assert.equal(lock.packages['node_modules/@docsearch/react'].integrity, integrity);
 
+  // A second Core creates a separate context even if React itself is shared.
+  const core = createRequire(entry).resolve('@docsearch/core');
+  assert.equal(createRequire(entry).resolve('@docsearch/css'), require.resolve('@docsearch/css'));
   for (const integration of [
     '@docsearch/docusaurus-adapter',
     '@docsearch/modal',
@@ -36,6 +39,7 @@ test('all DocSearch integrations use the integrity-locked package and the same R
   ]) {
     const resolveFromIntegration = createRequire(require.resolve(integration));
     assert.equal(resolveFromIntegration.resolve('@docsearch/react'), entry, integration);
+    assert.equal(resolveFromIntegration.resolve('@docsearch/core'), core, integration);
     assert.equal(resolveFromIntegration.resolve('react'), require.resolve('react'), integration);
   }
   assert.equal(createRequire(entry).resolve('react'), require.resolve('react'));
