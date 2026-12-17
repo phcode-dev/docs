@@ -21,6 +21,7 @@ Links below open the complete documentation pages, including screenshots, videos
 - [Upload your website with SFTP](https://docs.phcode.dev/docs/tutorials/upload-website-sftp): Use FileZilla Client to upload a Phoenix Code website to your web host, open it in a browser, and publish one small edit. Follow along on Windows, macOS, or Linux.
 - [Add a table to an HTML page](https://docs.phcode.dev/docs/tutorials/add-html-table): Build an illustrated trail-distance table in Phoenix Pro or Community (free). Add a caption, style the table, and compare two walks in Live Preview.
 - [Link to a section on the same page in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-to-section): Make the Opening hours link jump to the café hours. Ask AI in plain English, use Phoenix Pro’s visual tools, or edit the HTML in Community.
+- [Center text and buttons in a div in Phoenix Code](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons): Center a heading and place two buttons side by side in the middle of a div. Use Phoenix Pro’s visual controls or copy the CSS in Community.
 
 ## Getting Started
 
@@ -59,7 +60,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Editing & Code
 
-- [Editing Text](https://docs.phcode.dev/docs/editing-text): This section provides an overview of the core text and code editing features in Phoenix Code.
+- [Editing Text](https://docs.phcode.dev/docs/editing-text): Choose spaces or tab characters, set the indent width, and change editing preferences in Phoenix Code. Learn how to use multiple cursors and switch off overwrite mode.
 - [Editing Colors](https://docs.phcode.dev/docs/editing-colors): This section provides an overview of the core color editing features in Phoenix Code.
 - [Quick Edit](https://docs.phcode.dev/docs/Features/quick-edit): The Quick Edit feature in Phoenix Code allows you to edit CSS files directly within HTML files. This integration helps you focus on one file at a time, reducing distractions. Using Quick Edit with the Live Preview function provides…
 - [Syntax Highlighting](https://docs.phcode.dev/docs/Features/syntax-highlighting): Syntax highlighting improves code readability by coloring different syntax elements in your code. This feature helps you quickly identify keywords, variables, and other code components, aiding in error detection and code comprehension.
@@ -72,7 +73,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 - [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management): Show your open files in the Working Files sidebar, switch between tabs, browse project folders, and recover unsaved work in Phoenix Code.
 - [Find In Files](https://docs.phcode.dev/docs/Features/find-in-files): Use the magnifying glass in Phoenix Code to find words across your project, preview matching lines, and open the file you need. Includes folder and file-type filters.
-- [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor): This section provides an overview of the editor appearance and display settings in Phoenix Code.
+- [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor): Change the editor font and font size in Phoenix Code, zoom the interface, switch themes, and adjust line height and indent guides.
 - [Keyboard Shortcuts](https://docs.phcode.dev/docs/Features/keyboard-shortcuts): Now you can make your own shortcuts for any menu, so you don't have to memorize a bunch of different ones for every app. It's like customizing your game controls to play your way!
 - [Terminal](https://docs.phcode.dev/docs/Features/terminal): Phoenix Code has a built-in terminal so you can run commands without leaving the editor.
 - [Git](https://docs.phcode.dev/docs/Features/git): Getting Started with Git in Phoenix Code
