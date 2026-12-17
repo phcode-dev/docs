@@ -91,6 +91,8 @@ You can also discard all changes made to all files at once by clicking the three
 
 ## Compare two CSS or text files {#compare-two-files}
 
+To put two files side by side without running a command, use [View → Vertical Split](/docs/file-management#compare-two-files). To see which lines were added or removed, use the steps below.
+
 Suppose you have two copies of a stylesheet and want to see which line changed. You can compare them even if the folder has no Git history. Use **Phoenix Code Desktop** on Windows, macOS, or Linux with [Git installed](https://git-scm.com/downloads).
 
 Click or tap either screenshot to see it full size.

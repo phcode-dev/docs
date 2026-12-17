@@ -21,6 +21,7 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 
 ## Try something else
 
+- **[Link CSS to HTML](/docs/tutorials/link-css-to-html).** Turn a plain page into a Plant swap invitation using a separate stylesheet.
 - **[Center text and buttons](/docs/tutorials/center-text-and-buttons).** Center a heading and move two buttons to the middle of a box with the Styles Bar or CSS.
 - **[Link to a section on the same page](/docs/tutorials/link-to-section).** Make the Opening hours link on a café menu jump down to its weekday and weekend hours.
 - **[Add a table to an HTML page](/docs/tutorials/add-html-table).** Insert a table in [Phoenix Pro's Design Mode](/docs/tutorials/add-html-table?edition=pro#pro-insert-table) or [edit the HTML in Community](/docs/tutorials/add-html-table?edition=community#community-insert-table), then add a second trail.
@@ -31,7 +32,7 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 
 ## Work with text
 
-- **[Compare two CSS files](/docs/Features/git#compare-two-files).** Open two practice files and see which line changed in the desktop terminal.
+- **[Compare two files](/docs/file-management#compare-two-files).** Open two stylesheets side by side or use Git to find the exact lines that changed.
 - **[Edit text and change fonts](/docs/tutorials/edit-text-fonts):** change a heading, choose its font, and adjust its size using Pro's visual controls or Community's HTML and CSS steps.
 - **[Find in Files](/docs/Features/find-in-files):** search across your project and open a matching line.
 - **[Find and replace text in one file](/docs/tutorials/find-and-replace):** change a word or phrase in the file you have open.
@@ -39,6 +40,8 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 
 ## Get help with the editor
 
+- [Change the editor font and size](/docs/customizing-editor#font)
+- [Enable autosave when you switch apps](/docs/popular-extensions#autosave-files-on-window-blur)
 - [Open or create a project](/docs/quick-start-project)
 - [Install extensions and themes](/docs/extensions)
 - [Why won't my extension install?](/docs/extensions#extension-wont-install)

@@ -3,7 +3,7 @@ const path = require('node:path');
 const {zipSync} = require('fflate');
 
 const TUTORIALS = path.join(__dirname, '../static/tutorials');
-const PROJECTS = ['first-website', 'bootstrap-starter', 'image-text-layout', 'pdf-menu-preview', 'compare-css', 'cafe-hours', 'center-buttons'];
+const PROJECTS = ['first-website', 'bootstrap-starter', 'image-text-layout', 'pdf-menu-preview', 'compare-css', 'cafe-hours', 'center-buttons', 'link-css'];
 
 function projectFiles(folder, relative = '') {
   const files = {};

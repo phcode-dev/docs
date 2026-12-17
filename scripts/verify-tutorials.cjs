@@ -18,7 +18,8 @@ const GUIDES = ['intro', 'startup-crash', 'tutorials', 'tutorials/add-images', '
   'tutorials/share-website', 'tutorials/bootstrap', 'tutorials/run-python',
   'tutorials/find-and-replace', 'tutorials/replace-in-files', 'Features/find-in-files',
   'tutorials/image-text-layout', 'tutorials/edit-text-fonts', 'tutorials/upload-website-sftp',
-  'tutorials/add-html-table', 'tutorials/link-to-section', 'tutorials/center-text-and-buttons'];
+  'tutorials/add-html-table', 'tutorials/link-to-section', 'tutorials/center-text-and-buttons',
+  'tutorials/link-css-to-html'];
 const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-pdf-without-losing-quality',
   'html-preview-missing-css-images-javascript', 'how-to-add-a-favicon-in-html', 'compare-two-json-files',
   'convert-markdown-to-pdf-with-page-breaks', 'open-an-html-file-in-chrome',
@@ -134,6 +135,17 @@ function verify(build, release = false) {
 
   const imagePage = page(target('/docs/tutorials/add-images'));
   assert.equal(imagePage('article details').length, 5, 'Expected five image FAQs');
+
+  const linkGuide = page(target('/docs/tutorials/link-css-to-html'));
+  const linkExample = load(linkGuide('article pre code').first().text());
+  const stylesheet = linkExample('head link[rel="stylesheet"]').attr('href');
+  const practiceHtml = '/tutorials/link-css/index.html';
+  const practice = page(target(practiceHtml));
+  assert.equal(practice('link[rel="stylesheet"]').length, 0, 'The learner should add the stylesheet link');
+  assert.equal(stylesheet, 'styles.css', 'The guide must link the practice stylesheet');
+  assert.equal(practice('h1').text(), 'Plant swap');
+  assert.match(fs.readFileSync(target(stylesheet, practiceHtml), 'utf8'), /h1\s*\{\s*color:\s*teal;/);
+
   const anchorGuide = page(target('/docs/tutorials/link-to-section'));
   const desktopAIPlayer = anchorGuide(`article video source[src="${anchorVideos.desktopAI.source}"]`);
   assert(desktopAIPlayer.length === 1 && !desktopAIPlayer.closest('[role="tabpanel"]').length,
@@ -166,7 +178,9 @@ function verify(build, release = false) {
     const document = page(target(route));
     const schemas = document('script[type="application/ld+json"]').toArray()
       .map(element => JSON.parse(document(element).text())).filter(schema => schema['@type'] === 'VideoObject');
-    assert.equal(schemas.length, document('article video').length, `Video metadata missing: ${route}`);
+    // Some feature guides also embed older clips from the external media host.
+    const recordings = document('article video').not(':has(source[src^="https://docs-images.phcode.dev/videos/"])');
+    assert.equal(schemas.length, recordings.length, `Video metadata missing: ${route}`);
     return schemas.map(schema => ({schema, document, route}));
   });
   assert.equal(videos.length, WATCH_VIDEOS.length, 'Every recorded video must have a player and metadata');
