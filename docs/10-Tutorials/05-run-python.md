@@ -2,14 +2,16 @@
 title: How to run a Python file in Phoenix Code
 sidebar_label: Run a Python file
 slug: /tutorials/run-python
-description: Open a .py file in Phoenix Code and run it in the integrated terminal on Windows, macOS or Linux. Install Python 3 and try a first program if you're new to Python.
+description: Install Python 3 and run a Python file in Phoenix Code on Windows, macOS or Linux. Learn to read a traceback, find the failing line and fix a NameError.
 toc_max_heading_level: 2
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import TutorialIcon from '@site/src/components/TutorialIcon';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import runPython from '@site/src/data/run-python-video.json';
+import pythonTraceback from '@site/src/data/python-traceback-video.json';
 
 Use the [Phoenix Code desktop app](/docs/intro) to run Python in the integrated terminal. Phoenix Pro and Community (free) use the same steps.
 
@@ -19,6 +21,8 @@ Use the [Phoenix Code desktop app](/docs/intro) to run Python in the integrated 
 2. Right-click its name under **Working Files** and choose **Open In → Integrated Terminal**. The terminal opens in the file's folder.
 3. Type `py hello.py` on Windows or `python3 hello.py` on macOS or Linux. Replace `hello.py` with your filename. Put quotes around names with spaces, as in `python3 "my program.py"`.
 4. Press **Enter**. Any text your program prints appears in the terminal.
+
+**Did Python stop with an error?** [Read the traceback and find the line to check](#debug-a-python-traceback).
 
 **Writing your first program?** Follow the steps below to print **Hello from Phoenix Code!** If Python is already installed, [start with the project folder](#1-open-a-folder-for-your-program).
 
@@ -169,7 +173,7 @@ python3 hello.py
 Hello from Phoenix Code!
 ```
 
-If the version command isn't found, use the first help item below before continuing.
+If your terminal can't find the version command, [check your Python installation](#install-python).
 
 ## 5. Make it say something else
 
@@ -183,6 +187,42 @@ If the version command isn't found, use the first help item below before continu
 3. Click in the terminal and run the same command again.
 
 **You should see your new message.** Python runs the saved file, so remember to save each change before running it.
+
+## Debug a Python error using the traceback {#debug-a-python-traceback}
+
+When Python stops with a **traceback**, read the last line first. It tells you what went wrong. Read upward until you find a `File` line that points to your own code. It shows which file to open in Phoenix Code and which line to check.
+
+### Try a NameError in hello.py
+
+Use the practice file from this guide. Replace its contents with these two lines and choose **File → Save File**. The different names are intentional.
+
+```python
+name = "Sam"
+print("Hello", student)
+```
+
+The video starts with `hello.py` saved and the [integrated terminal open](#3-open-the-terminal) on Linux. The steps work in Phoenix Pro and Community (free).
+
+<RecordedVideo video={pythonTraceback} showWatchLink />
+
+1. Click in the terminal. Type `py hello.py` on Windows or `python3 hello.py` on macOS or Linux. Press **Enter**.
+
+   Your file path may differ. Look for the filename, line number and error message.
+
+   ```text
+   Traceback (most recent call last):
+     File "/tmp/python-practice/hello.py", line 2, in <module>
+       print("Hello", student)
+                      ^^^^^^^
+   NameError: name 'student' is not defined
+   ```
+
+2. Read the last line. **NameError** means Python couldn't find a name you used. Line 1 stores `"Sam"` in `name`. Line 2 asks for `student`, which you haven't defined.
+3. Look for `hello.py` and `line 2` in the traceback. With `hello.py` open, choose **Navigate → Go to Line**. Type `2` after the colon so the field reads `:2`, then press **Enter**.
+4. On line 2, double-click `student` and type `name`. The line should now read `print("Hello", name)`. Click <TutorialIcon name="save" label="Save File" /> beside the file list.
+5. Click in the terminal and run the same command again. Look just below the new command for `Hello Sam`. The earlier error stays in the terminal history.
+
+**Still seeing a NameError?** Compare the spelling and capital letters where you define the variable and where you use it. Python treats `Name` and `name` as different names. Check that you saved the file named in the traceback.
 
 ## Need help?
 
