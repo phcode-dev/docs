@@ -123,7 +123,7 @@ With **Tab Size: 4**, pressing **Tab** at the start of a line inserts one tab ch
 
 If Python reports **inconsistent use of tabs and spaces in indentation**, two lines can look aligned but start with different characters.
 
-1. Check which style the rest of the block uses. Set the editor to [four spaces](#toggle-between-auto-mode--fixed-mode) or, if the project uses tabs, [tab characters](#tab-characters).
+1. Check how the rest of the block is indented. In the bottom-right status bar, [set **Spaces: 4 Fixed**](/docs/editing-text#toggle-between-auto-mode--fixed-mode) or, if the project uses tabs, [switch to **Tab Size**](/docs/editing-text#tab-characters).
 2. Go to the line in the error message. Delete just the spaces and tabs before the first character. Press **Tab** once for each level of indentation. Repeat for any other lines in the block that mix the two styles.
 3. Save the file and [run it again](/docs/tutorials/run-python#4-run-your-program). Check that the error is gone and that the statements run in the intended block.
 
