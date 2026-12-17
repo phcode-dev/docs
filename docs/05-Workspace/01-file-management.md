@@ -2,12 +2,13 @@
 title: File management with Working Files and tabs
 sidebar_label: File Management
 slug: "/file-management"
-description: Show open files, compare two files side by side, switch between tabs, browse folders and recover unsaved work in Phoenix Code.
+description: Show and sort open files, arrange folders in the file tree, compare files side by side, switch tabs and recover unsaved work in Phoenix Code.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import sortFiles from '@site/src/data/sort-files-video.json';
 import compareFiles from '@site/src/data/compare-files-video.json';
 
 ## Show open files in the sidebar (Working Files) {#showing-or-hiding-working-files}
@@ -47,22 +48,45 @@ You can also assign or update keyboard shortcuts for any File Tree action throug
 
 See the [Keyboard Shortcuts Guide](./Features/keyboard-shortcuts) for complete details.
 
-### Sorting Files and Folders
+### Sort open files and project folders {#sorting-files-and-folders}
 
-By default, the File Tree sorts folders first (in ascending order *a-z*), followed by files.
+The sidebar has two lists. **Working Files** shows the files you have open. The **File Tree** below it shows the contents of your project. You can sort them separately in Phoenix Pro and Community (free). If the upper list is hidden, [show Working Files](#showing-or-hiding-working-files) first.
 
-To sort folders and files together:
-1. Click the **double-arrow** at the top-right of the sidebar.
-2. In the dropdown, uncheck **Sort Folders First**.
+**Looking for the newest file on disk?** [Check the creation date in your file manager](#sort-by-creation-date). **Sort by Added** puts the file you most recently added to Working Files first.
 
-![File Tree folders sort](../images/fileManagement/file-tree-sort-folders-option.png "File Tree folders sort")
+To follow the video, [download the practice website](/tutorials/first-website.zip), unzip it and open `first-website` with **File → Open Folder**. Double-click `contact.html`, then `about.html`, then `styles.css` so all three stay open.
 
-Alternatively, you can control this behavior by updating the `sortDirectoriesFirst` property in the preferences file.
-See [Editing Preferences](./editing-text#editing-preferences) for details.
+<RecordedVideo video={sortFiles} showWatchLink />
 
-Now, files and folders are sorted together in one ascending list.
-![File tree sorted](../images/fileManagement/file-tree-sorted.png "File Tree sorted")
-> Notice how the `images` folder now appears in alphabetical order with other items.
+1. Click **Configure Working Files** (two small arrows at the top right of the sidebar). If the arrows are missing, drag the right edge of the sidebar to make it wider.
+2. Choose **Sort by Name**. In Working Files, `about.html` comes first. The File Tree stays in the same order.
+3. Open the same menu and choose **Sort by Added**. Now `styles.css` comes first because you opened it last. You can also choose **Sort by Type** to group files by extension.
+4. To list folders and files together, open the menu again and uncheck **Sort Folders First**. In the File Tree, `images` now appears between `contact.html` and `index.html`. Check the option again to put folders back at the top.
+
+<details>
+<summary>Compare the sidebar before and after turning off Sort Folders First</summary>
+
+With **Sort Folders First** checked, the `images` folder appears above the files.
+
+![Configure Working Files menu with Sort Folders First checked and images above about.html](../images/fileManagement/file-tree-sort-folders-option.png)
+
+With the option off, only the lower list changes.
+
+![The file tree lists images between contact.html and index.html while styles.css remains first in Working Files](../images/fileManagement/file-tree-sorted.png)
+
+You can also set `sortDirectoriesFirst` to `false` in [Preferences](/docs/editing-text#editing-preferences) to mix files and folders, or `true` to show folders first.
+
+</details>
+
+### Can I sort files by creation date? {#sort-by-creation-date}
+
+Phoenix Code's File Tree sorts by name. To find the most recently created file, open your project folder in your computer's file manager.
+
+- **Windows.** In File Explorer, use **Details** view. Right-click a column heading and select **Date created**. If it is missing, choose **More**, check **Date created** and click **OK**. Click the date heading to sort.
+- **macOS.** In Finder, switch to list view. Control-click a column heading, select **Date Created** and click it to sort.
+- **Linux.** In your file manager's list view, look for a **Created** column. Its availability depends on the file manager and file system.
+
+If the oldest file is first, click the date heading again. **Date modified** tells you when the contents last changed. To reopen a file you used recently, see [Recent Files](#recent-files).
 
 ### Collapse All Folders
 
