@@ -75,7 +75,7 @@ Links below open the complete documentation pages, including screenshots, videos
 - [Find In Files](https://docs.phcode.dev/docs/Features/find-in-files): Use the magnifying glass in Phoenix Code to find words across your project, preview matching lines, and open the file you need. Includes folder and file-type filters.
 - [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor): Change the editor font and font size in Phoenix Code, zoom the interface, switch themes, and adjust line height and indent guides.
 - [Keyboard Shortcuts](https://docs.phcode.dev/docs/Features/keyboard-shortcuts): Now you can make your own shortcuts for any menu, so you don't have to memorize a bunch of different ones for every app. It's like customizing your game controls to play your way!
-- [Terminal](https://docs.phcode.dev/docs/Features/terminal): Phoenix Code has a built-in terminal so you can run commands without leaving the editor.
+- [Terminal](https://docs.phcode.dev/docs/Features/terminal): Open a terminal in your project folder, switch shells and tabs, and check Arabic and English output in the Phoenix Code desktop app.
 - [Git](https://docs.phcode.dev/docs/Features/git): Getting Started with Git in Phoenix Code
 - [Video & Audio Preview](https://docs.phcode.dev/docs/Features/video-audio-preview): Phoenix Code plays video and audio files right in the editor. Click a media file in the file tree and it opens with playback controls, no setup needed.
 
