@@ -149,12 +149,9 @@ When you open the preferences, two files will appear:
 
 ## Modifying Indentation with Beautify Code
 
-To adjust the indentation style or size in your code, use the Spaces/Tabs button in the status bar.
+**For HTML and CSS**, [set the indentation style and size](/docs/editing-text#auto-space-detection). Click in the editor with no text selected, right-click and choose **Beautify Code**. Review the changes before saving.
 
-* **Toggle between spaces and tabs**: Click on the button to switch between `spaces` or `tabs` for indentation.
-* **Adjust the number of spaces or tabs**: Click on the value in the status bar beside `spaces`/`tabs` and modify it as required to select your desired indentation size.
-
-After you change the indentation style or size, use **Beautify Code** to reformat the entire file.
+**For Python**, the desktop app uses [Ruff](/docs/Features/python-code-intelligence#formatting-with-ruff) once Python support finishes installing. Ruff uses its own settings. If Python reports `TabError`, [repair the mixed indentation](/docs/editing-text#python-tab-error) first.
 
 ## Visual Demonstration
 

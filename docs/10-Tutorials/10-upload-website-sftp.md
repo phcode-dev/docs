@@ -8,7 +8,9 @@ toc_max_heading_level: 2
 
 Put a small website on your own web host. You'll send its files from your computer, open the site in a browser, then change one heading and see the update online. The practice site goes in its own folder so your current home page stays in place.
 
-You'll use **Phoenix Code** to edit and **FileZilla Client** to upload. SFTP is a way to transfer files securely. The steps are the same in Phoenix Code Community and Pro on Windows, macOS, and Linux.
+You'll use **Phoenix Code** to edit files on your computer and **FileZilla Client** to upload them. The steps are the same in Phoenix Pro and Community (free) on Windows, macOS, and Linux.
+
+**Check your host’s connection details first.** This guide uses **SFTP** (SSH File Transfer Protocol). FTP, FTPS and SFTP are different protocols. If your host lists only FTP or FTPS, ask whether it offers SFTP before following these steps.
 
 Click or tap any screenshot to see it full size.
 

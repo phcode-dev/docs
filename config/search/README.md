@@ -138,6 +138,15 @@ wording in a new conversation. A fresh paraphrase can use the corrected
 index while the original wording still returns an older answer. After
 publishing a relevant agent configuration change, retest both wordings.
 See [how Agent Studio caches opening messages](https://www.algolia.com/blog/product/guardrails-agent-studio).
+
+Open both the screenshot and its full-size link from each answer. Check that
+they load and show the requested selection. If a guide replaces a bundled
+image, keep the published URLs available for saved answers. For a retired
+image that has no remaining imports, move the original bytes to the matching
+path under `static/` using the exact filename from the published URL.
+Check the old and new URLs after deployment. Never overwrite a hashed URL
+with a different image.
+
 Recognize the intended task, not the presence of the words "how to". Short
 requests and obvious misspellings should receive the same useful walkthrough;
 ask for clarification only when the intended task is genuinely unclear.
@@ -167,6 +176,11 @@ source guides so future documentation changes do not require prompt recipes.
 | `I cannot find Auto Update in Help` | Never infer a menu from `HELP_AUTO_UPDATE`. Once the updated Managing App Updates guide is deployed and crawled, explain the desktop `autoUpdate` preference in `phcode.json`, valid JSON, saving, and its limits. Until that evidence is retrieved, state the documentation gap without guessing a setting or substituting an update-server setup. |
 | A request for an undocumented scheduled sync control | Search the docs, distinguish missing evidence from an impossible feature, and avoid invented menus, intervals, or configuration keys. Ask for the visible label if needed; do not turn related Git or publishing features into the requested control. |
 | Can the PNG to PDF converter do OCR? | Cite the documented limitation. A recording of the conversion process adds no evidence about OCR. |
+| A setting with a confirmation button | Ask in two ways. Check that both answers name the confirmation action and show the correct control. |
+| A formatting command and an indentation error | Distinguish typing, repairing existing lines and formatting. Check the formatter for the requested language and platform. |
+| A layout question with a specific alignment | Check both the steps and the selected position in the screenshot. Omit a conflicting screenshot. |
+| A terminal display problem in another language | Keep control labels recognizable, reply in the reader’s language and distinguish file encoding from terminal output. |
+| A topic without a goal, followed by a specific task | Ask one focused question. After the reply, use the goal and constraints to retrieve the matching procedure. |
 | Six 10-megapixel PNGs are only 1 MB each. Can I convert them together? | Explain that 60 megapixels exceeds the 48-megapixel batch limit. Smaller batches can meet that limit. The image count and input sizes alone do not establish the finished PDF size. |
 
 Retain modes, dialogs, locations, and saving when shortening prose. A documentation
