@@ -31,6 +31,59 @@ test('accepts clean URLs, encoded paths, relative downloads, queries and redirec
   assert.match(verify(build), /^PASS: 3 HTML files/);
 });
 
+test('resolves section links across pages, including named API anchors and text fragments', t => {
+  const build = fixture(t, {
+    'index.html': '<a href="/topic/#caf%C3%A9%20menu:~:text=Coffee">Menu</a>' +
+      '<a href="topic/#Thing+run">Method</a><a href="#TOP">Top</a>' +
+      '<a href="#:~:text=Menu">Text</a><a href="/manual.pdf#page=2">Page 2</a>' +
+      '<a href="https://external.invalid/#other">External</a><h2 id="contents">Contents</h2>',
+    'topic/index.html': '<h2 id="café menu">Menu</h2><a name="Thing+run"></a>' +
+      '<a href="/#contents">Back</a>',
+    'manual.pdf': 'fixture',
+  });
+  assert.match(verify(build), /^PASS:/);
+});
+
+test('reports stale headings even when the page exists and another page has that heading', t => {
+  const build = fixture(t, {
+    'index.html': '<h2 id="old">Old</h2><a href="https://docs.phcode.dev/guide?mode=one#old">Old</a>' +
+      '<area href="#missing"><a href="#missing">Again</a><a href="#bad%ZZ">Malformed</a>',
+    'guide.html': '<h2 id="new">New</h2>',
+  });
+  assert.throws(() => verify(build), error => {
+    assert.match(error.message, /Found 3 broken local reference/);
+    for (const link of ['https://docs.phcode.dev/guide?mode=one#old', '#missing', '#bad%ZZ']) {
+      assert.ok(error.message.includes('index.html -> ' + link));
+    }
+    return true;
+  });
+});
+
+test('warns only for missing sections linked within the same imported API page', t => {
+  const file = 'api/API-Reference/Module.html';
+  const build = fixture(t, {
+    'index.html': '<a href="/api/API-Reference/Module#public">Module</a>',
+    [file]: '<a name="public"></a><a href="#private">Internal</a>',
+  });
+  assert.match(verify(build), /WARN.*\n  api\/API-Reference\/Module\.html -> #private/);
+  fs.appendFileSync(path.join(build, 'index.html'), '<a href="/api/API-Reference/Module#private">Private</a>');
+  fs.appendFileSync(path.join(build, file), '<a href="/#wrong">Home</a>');
+  assert.throws(() => verify(build), error =>
+    error.message.includes('index.html -> /api/API-Reference/Module#private') &&
+    error.message.includes(file + ' -> /#wrong'));
+});
+
+test('requires a direct target for a section instead of a page-only redirect', t => {
+  const build = fixture(t, {
+    'index.html': '<a href="/old/#steps">Steps</a><a href="/old/">Old page</a>',
+    'old/index.html': '<meta http-equiv="refresh" content="0; url=/guide">',
+    'guide.html': '<h2 id="steps">Steps</h2>',
+  });
+  assert.throws(() => verify(build), error =>
+    error.message.includes('Found 1 broken local reference') &&
+    error.message.includes('index.html -> /old/#steps (missing section)'));
+});
+
 test('catches the absolute Editor Rulers URL in a rendered blog post', t => {
   const build = fixture(t, {
     'index.html': '<a href="/blog/release-3.6">Release</a>',

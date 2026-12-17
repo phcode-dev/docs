@@ -58,8 +58,13 @@ destinations. It includes full `https://docs.phcode.dev/...` URLs and prints the
 source HTML file and broken link before failing the build. Both CI workflows
 run it through the build command, so a failure stops deployment.
 
-The check uses the build files without contacting the live site. It checks
-destination paths; Docusaurus and the tutorial checks handle section anchors.
+The check uses the build files without contacting the live site. For links to
+sections, it looks for a matching HTML ID or named anchor on the destination
+page. Link directly to the page that contains the section. Missing sections
+linked from within the same generated API reference page produce a warning
+because those pages come from the Phoenix repository. Links from a guide to
+a missing API section still fail the build.
+
 External site availability and temporary server errors still need live monitoring.
 Run `npm run test:links` to test the checker. After a direct
 `npm run docusaurus -- build`, run `npm run verify:links` separately.

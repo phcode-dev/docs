@@ -31,9 +31,11 @@ function verify(buildDir, siteUrl = SITE_URL) {
   const htmlFiles = [...files].filter(file => file.endsWith('.html')).sort();
   const missing = new Set();
   const targets = new Map();
+  const anchors = new Map();
+  const sectionLinks = [];
   let checked = 0;
 
-  function check(href, base, source) {
+  function check(href, base, source, navigation = false) {
     if (!href?.trim()) return;
     let url;
     try {
@@ -45,7 +47,7 @@ function verify(buildDir, siteUrl = SITE_URL) {
     if (!['http:', 'https:'].includes(url.protocol) || url.host !== origin.host) return;
     checked++;
     if (!targets.has(url.pathname)) {
-      let exists = false;
+      let target;
       try {
         const name = decodeURIComponent(url.pathname).slice(1);
         // GitHub Pages serves clean URLs from .html files, or directory indexes.
@@ -53,17 +55,31 @@ function verify(buildDir, siteUrl = SITE_URL) {
         const candidates = name === '' ? ['index.html'] : name.endsWith('/')
           ? [name + 'index.html']
           : [name, name + '.html', name + '/index.html'];
-        exists = candidates.some(candidate => files.has(candidate));
+        target = candidates.find(candidate => files.has(candidate));
       } catch {
         // Malformed percent escapes must fail instead of skipping validation.
       }
-      targets.set(url.pathname, exists);
+      targets.set(url.pathname, target);
     }
-    if (!targets.get(url.pathname)) missing.add(source + ' -> ' + href);
+    const target = targets.get(url.pathname);
+    if (!target) {
+      missing.add(source + ' -> ' + href);
+    } else if (navigation && url.hash && target.endsWith('.html')) {
+      // A text directive can follow an ordinary section, or stand on its own.
+      const fragment = url.hash.slice(1).split(':~:')[0];
+      if (fragment) sectionLinks.push({source, href, target, fragment});
+    }
   }
 
   for (const file of htmlFiles) {
     const document = load(fs.readFileSync(path.join(build, file), 'utf8'));
+    const names = new Set();
+    document('[id], a[name]').each((_, element) => {
+      const {id, name} = element.attribs;
+      if (id) names.add(id);
+      if (element.name === 'a' && name) names.add(name);
+    });
+    anchors.set(file, names);
     const pageUrl = new URL('/' + file.split('/').map(encodeURIComponent).join('/'), origin);
     const baseHref = document('base[href]').first().attr('href');
     let base = pageUrl;
@@ -75,7 +91,10 @@ function verify(buildDir, siteUrl = SITE_URL) {
       }
     }
     for (const [selector, attribute] of REFERENCES) {
-      document(selector).each((_, element) => check(document(element).attr(attribute), base, file));
+      document(selector).each((_, element) => {
+        const navigation = element.name === 'a' || element.name === 'area';
+        check(document(element).attr(attribute), base, file, navigation);
+      });
     }
     // Client redirects also need a real destination, even without an <a> tag.
     document('meta[http-equiv]').each((_, element) => {
@@ -86,12 +105,31 @@ function verify(buildDir, siteUrl = SITE_URL) {
     });
   }
 
+  // Resolve forward links after visiting every page, without retaining the DOMs.
+  const warnings = new Set();
+  for (const {source, href, target, fragment} of sectionLinks) {
+    const names = anchors.get(target);
+    if (names.has(fragment)) continue;
+    try {
+      const decoded = decodeURIComponent(fragment);
+      if (names.has(decoded) || decoded.toLowerCase() === 'top') continue;
+    } catch {
+      // Report the original link together with the other missing sections.
+    }
+    // Self-links in generated API pages are maintained in the Phoenix repository.
+    const imported = source === target && source.startsWith('api/API-Reference/');
+    const issues = imported ? warnings : missing;
+    issues.add(source + ' -> ' + href + ' (missing section)');
+  }
+
   if (missing.size) {
     throw new Error('Found ' + missing.size + ' broken local reference(s):\n' +
       [...missing].sort().map(item => '  ' + item).join('\n') +
-      '\nFix the source link or add a redirect to an existing page, then rebuild.');
+      '\nFix the link or restore its destination, then rebuild.');
   }
-  return 'PASS: ' + htmlFiles.length + ' HTML files and ' + checked + ' local references; all destinations exist.';
+  const summary = 'PASS: ' + htmlFiles.length + ' HTML files and ' + checked + ' local references checked.';
+  return warnings.size ? summary + '\nWARN: Missing sections within imported API pages:\n  ' +
+    [...warnings].sort().join('\n  ') : summary;
 }
 
 if (require.main === module) {
