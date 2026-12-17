@@ -170,7 +170,7 @@ function verify(build, release = false) {
   const preview = tableGuide('article iframe[src="/tutorials/trail-table.html"][title]');
   assert.equal(preview.length, 1, 'Missing live trail table example');
   const example = page(target(preview.attr('src')));
-  const snippets = tableGuide('article pre code').map((_, node) => tableGuide(node).text()).get();
+  const snippets = tableGuide('article pre.language-html code').map((_, node) => tableGuide(node).text()).get();
   assert.equal(snippets.length, 2, 'Expected the starting table and the row to add');
   const walked = load(snippets[0]);
   walked('tbody td').last().text('3 km');

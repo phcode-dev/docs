@@ -1,7 +1,7 @@
 ---
 title: Add a table to an HTML page
 slug: /tutorials/add-html-table
-description: Build an illustrated trail-distance table in Phoenix Pro or Community (free). Add a caption, style the table, and compare two walks in Live Preview.
+description: Add an HTML table in Phoenix Pro or Community (free), edit rows, and center the table with CSS. Check your changes in Live Preview.
 image: /tutorials/media/html-table-saved-result.png
 toc_max_heading_level: 2
 ---
@@ -21,6 +21,8 @@ Build this trail guide on the About page of the Trail Notes practice website. In
 />
 
 [Open the finished table on its own.](pathname:///tutorials/trail-table.html)
+
+Already have a table? [Center it with CSS](#center-an-html-table).
 
 Click or tap any screenshot to open it full size.
 
@@ -157,3 +159,28 @@ Check the two rows in Live Preview. The first should read **Pine Loop — 3 km**
 [![The saved About page shows an illustrated Trail distances banner, Pine Loop at 3 km and Lake Walk at 4 km. The distances are aligned above the Contact link.](/tutorials/media/html-table-saved-result.png)](pathname:///tutorials/media/html-table-saved-result.png)
 
 If you're editing a `README.md` file, follow [Make a Markdown table with aligned columns](/blog/make-a-markdown-table).
+
+## Center an HTML table with CSS {#center-an-html-table}
+
+To center the whole table, set its left and right margins to `auto`. The browser divides the spare space equally between the two sides. The CSS property `text-align` controls the text inside each cell.
+
+**Phoenix Pro and Community (free)** use the same steps. The video starts with the Trail Notes table in Live Preview and **styles.css** open.
+
+<RecordedVideo video={tableVideos.center} showWatchLink />
+
+1. Open **about.html** in Live Preview. If the preview fills the window, click the <TutorialIcon name="restore" label="restore icon" /> to see the editor beside it.
+2. Click **styles.css** in the file list. Find the first `.trail-table` rule under `/* Trail table */`.
+3. In `margin: 1.5rem 0;`, replace just the `0` with `auto`. Keep `1.5rem` for the space above and below the table. Click <TutorialIcon name="save" label="Save File" />.
+4. Look at the **Trail distances** banner. The gaps on the left and right should match. The distances should still line up on the right.
+
+**Using your own table?** Add the rule below to your page's stylesheet and save. Use your table's class in place of `.trail-table`. For example, use `.prices` for `<table class="prices">`. If your table has no class, change its opening tag from `<table>` to `<table class="trail-table">` and save the HTML too.
+
+```css
+.trail-table {
+  width: 100%;
+  max-width: 40rem;
+  margin: 1.5rem auto;
+}
+```
+
+**The table hasn't moved?** Drag the divider to make Live Preview wider. On a narrow screen the table fills the available width. Once there's more than `40rem` of space, the table stops growing and the side margins become visible.
