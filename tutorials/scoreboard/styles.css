@@ -1,0 +1,42 @@
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: #f9f5e9;
+  color: #fffbea;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 20rem;
+  margin: 0 auto;
+  background: #114f42;
+  border: 4px solid #103931;
+  border-radius: 1.25rem;
+  box-shadow: 0 6px #103931;
+  overflow: hidden;
+}
+
+h1 {
+  margin: 0;
+  padding: 0.75rem;
+  background: #ffc559;
+  border-bottom: 4px solid #103931;
+  color: #103931;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+output {
+  display: block;
+  padding-top: 1rem;
+  font-size: min(7rem, 27vw);
+  font-weight: 800;
+  line-height: 1;
+}
+
+p {
+  margin: 0.25rem 0 1.5rem;
+  font-size: 1.25rem;
+}

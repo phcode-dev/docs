@@ -23,6 +23,7 @@ Links below open the complete documentation pages, including screenshots, videos
 - [Link to a section on the same page in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-to-section): Make the Opening hours link jump to the café hours. Ask AI in plain English, use Phoenix Pro’s visual tools, or edit the HTML in Community.
 - [Center text and buttons in a div in Phoenix Code](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons): Center a heading and place two buttons side by side in the middle of a div. Use Phoenix Pro’s visual controls or copy the CSS in Community.
 - [How to link CSS to HTML in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-css-to-html): Connect styles.css to index.html with a link tag, check the result in Live Preview and fix paths when your HTML and CSS are in different folders.
+- [How to pass arguments to a JavaScript function](https://docs.phcode.dev/docs/tutorials/javascript-functions): Learn the difference between JavaScript function parameters and arguments. Add two numbers, change a value and check the score in Phoenix Code’s Live Preview.
 
 ## Getting Started
 
@@ -96,7 +97,7 @@ Links below open the complete documentation pages, including screenshots, videos
 ## Extensions & Themes
 
 - [Extensions](https://docs.phcode.dev/docs/extensions): Phoenix Pro and Community (free) use the same Extension Manager to add features, themes, and language support.
-- [Popular Extensions](https://docs.phcode.dev/docs/popular-extensions): Enable autosave when you switch apps, add a minimap or remove comments with community extensions in Phoenix Code.
+- [Popular Extensions](https://docs.phcode.dev/docs/popular-extensions): Save files automatically when you switch apps, add a minimap or remove comments with community extensions in Phoenix Code.
 
 ## Schools & Workplaces
 
