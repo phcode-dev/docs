@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.140 line:26%
+Right-click hello.py.
+
+00:00:03.140 --> 00:00:06.410 line:26%
+Choose Open In, then Integrated Terminal.
+
+00:00:06.410 --> 00:00:08.720 line:26%
+Click inside the terminal.
+
+00:00:08.720 --> 00:00:11.040 line:26%
+Type python3 --version and press Enter.
+
+00:00:11.040 --> 00:00:12.850 line:26%
+Type python3 hello.py and press Enter.
+
+00:00:12.850 --> 00:00:14.633 line:26%
+Check for “Hello from Phoenix Code!”

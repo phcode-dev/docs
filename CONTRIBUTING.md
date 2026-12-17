@@ -168,9 +168,11 @@ screenshots, and recordings in agreement.
 ## Keep recordings consistent with the article
 
 Read the [video contributor notes](#adding-or-updating-tutorial-videos) before
-changing any recording, player, metadata, or watch page. Use a recording when
-motion helps explain a documentation task. Every new blog post must include a
-video. For a how-to, show the action and its result using the article's example.
+changing any recording, player, metadata, or watch page. Include a video with
+every new tutorial, how-to procedure and blog post, including procedures added
+to an existing guide. When editions use different controls, show the matching
+recording in each edition tab. For shared steps, use one video for both editions.
+For a how-to, show the action and its result using the article's example.
 For a comparison or release, show the difference or feature the post describes.
 Embed it beside the relevant passage and check that it plays there. Aim for
 under 30 seconds for a new short task clip,

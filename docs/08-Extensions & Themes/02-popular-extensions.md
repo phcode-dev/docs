@@ -1,10 +1,13 @@
 ---
 title: Popular Extensions
 slug: "/popular-extensions"
+description: Enable autosave when you switch apps, add a minimap or remove comments with community extensions in Phoenix Code.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import autosave from '@site/src/data/enable-autosave-video.json';
 
 A curated list of community extensions worth checking out. Install any of them from the [Extension Manager](./extensions).
 
@@ -56,14 +59,18 @@ For more details, visit the [GitHub repository](https://github.com/devvaannsh/Re
 
 <VideoPlayer src="https://docs-images.phcode.dev/videos/popular-extensions/Remove-Comments.mp4" />
 
-## Autosave Files on Window Blur
+## How to enable autosave when you switch apps {#autosave-files-on-window-blur}
 
-Created by: [Marty Penner](https://github.com/martypenner)
+In **Phoenix Pro** and **Community (free)**, install **Autosave Files on Window Blur** to save changes to open files when you leave the Phoenix Code window. The extension saves when you switch to another app. Switching editor tabs or pausing while you type leaves your changes unsaved.
 
-This extension automatically saves all unsaved files whenever Phoenix Code loses focus (for example, when you switch to another application).
+1. Choose **File → Extension Manager…**. In **Available**, search for `autosave`.
+2. Find [Autosave Files on Window Blur by Marty Penner](https://github.com/martypenner/brackets-autosave-files-on-window-blur). Click **Install** on that row. **Autosave every edit!** is a different extension.
+3. When you see **Installation successful!**, click **Close**, then **Done**. Autosave starts automatically.
 
-For more details, visit the [GitHub repository](https://github.com/martypenner/brackets-autosave-files-on-window-blur) of the extension.
+**Try it on a practice file.** Give the file a name and save it once. Edit a word and look for the dot on the tab. Switch to another app, then come back. The dot should disappear. In the video, the dark window shows the saved copy of `new.css` so you can see exactly when the color changes.
 
-`Autosave Files on Window Blur` in action :-
+<RecordedVideo video={autosave} showWatchLink />
 
-<VideoPlayer src="https://docs-images.phcode.dev/videos/popular-extensions/autosave.mp4" />
+**To turn autosave off or back on**, choose **Edit → Enable Autosave On Window Blur** near the bottom of the menu. Repeat the test after changing it. With autosave off, the dot stays until you save.
+
+If the dot stays when you expect a save, choose **File → Save File** to keep your work. Check that the extension appears under [Installed](/docs/extensions) and that you can save the file manually.

@@ -1,0 +1,20 @@
+{
+  "watchPath": "/videos/compare-two-files",
+  "guidePath": "/docs/file-management#compare-two-files",
+  "title": "Compare two files side by side in Phoenix Code",
+  "context": "The compare-css folder is open with old.css in the editor. Phoenix Pro and Community (free) both support split panes.",
+  "source": "/tutorials/media/compare-files.mp4",
+  "poster": "/tutorials/media/compare-files.png",
+  "captions": "/tutorials/media/compare-files.vtt",
+  "width": 1250,
+  "height": 778,
+  "label": "Watch how to open old.css and new.css in separate panes and compare line 2",
+  "metadata": {
+    "name": "Compare two files side by side in Phoenix Code",
+    "description": "Choose Vertical Split from the View menu, click in the right pane and open new.css. Compare the two color values on line 2.",
+    "duration": "PT14.467S",
+    "dateCreated": "2026-12-17"
+  },
+  "guideLinkText": "Get the practice files and compare them",
+  "durationLimitSeconds": 30
+}

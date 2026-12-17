@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.460 line:68%
+Open Extension Manager from File.
+
+00:00:05.460 --> 00:00:08.870 line:68%
+In Available, search for autosave.
+
+00:00:08.870 --> 00:00:12.900 line:68%
+Install Autosave Files on Window Blur.
+
+00:00:12.900 --> 00:00:17.000 line:68%
+Click Close, then Done.
+
+00:00:17.000 --> 00:00:18.820 line:37%
+The dark window shows the saved file.
+
+00:00:18.820 --> 00:00:21.450 line:37%
+Change teal to navy in the editor.
+
+00:00:21.450 --> 00:00:23.510 line:37%
+Switch to the other window.
+
+00:00:23.510 --> 00:00:26.433 line:37%
+The dot disappears. Both views say navy.

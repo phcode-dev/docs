@@ -8,6 +8,8 @@ toc_max_heading_level: 2
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import runPython from '@site/src/data/run-python-video.json';
 
 Use the [Phoenix Code desktop app](/docs/intro) to run Python in the integrated terminal. Phoenix Pro and Community (free) use the same steps.
 
@@ -97,6 +99,10 @@ If the command is missing, install `python3` using your distribution's package m
 **Check the file list.** You should see `hello.py` under `python-practice`. If the name ends in `.py.txt`, rename the file to `hello.py`.
 
 ## 3. Open the terminal
+
+This example runs the saved `hello.py` on Linux. On macOS, use the same commands. On Windows, use `py` in place of `python3`.
+
+<RecordedVideo video={runPython} showWatchLink />
 
 1. Right-click `hello.py` in the file list.
 2. Choose **Open In → Integrated Terminal**.

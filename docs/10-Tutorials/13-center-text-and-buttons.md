@@ -10,6 +10,8 @@ toc_max_heading_level: 2
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import TutorialIcon from '@site/src/components/TutorialIcon';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import videos from '@site/src/data/center-buttons-videos.json';
 
 To center **text**, select the heading or paragraph and change its text alignment. To center **two buttons together**, select the box around both buttons and change its layout.
 
@@ -36,6 +38,10 @@ Pick the edition you're using. If you want to try both, start each with a fresh 
 
 ### Center the heading in Design Mode {#pro-center-text}
 
+The clip starts in Design Mode with the orange pen on. Watch which part of the page gets selected each time.
+
+<RecordedVideo video={videos.pro} showWatchLink />
+
 1. In the Live Preview toolbar, click the <TutorialIcon name="expand" label="maximize icon" /> to enter **Design Mode**. If the code editor is already hidden, you're there.
 2. If the <TutorialIcon name="pen" label="pen" /> is gray, click it. An <TutorialIcon name="pen" active label="orange pen" /> means **Edit Mode** is on.
 3. Click **Choose a drink** in the preview. The floating toolbar should say **h1**. Leave **Save changes to** set to **Inline** in the Styles Bar.
@@ -54,6 +60,7 @@ Only the heading should move. The two buttons are inside a different element.
 3. Under **Display**, change **Block** to **Flex**. Leave **Direction** on **Row**, the arrow pointing right.
 4. Under **Placement**, click the **middle dot** in the grid of nine dots. Its tooltip says **Center**.
 5. Set **Gap** to `12`, keep **px**, and press **Enter**. Close the panel and save with `Ctrl+S` on Windows or Linux, or `Cmd+S` on macOS.
+6. Click the orange pen to turn off Edit Mode. The selection toolbar disappears so you can see the whole heading.
 
 <a href="/tutorials/media/center-buttons-layout.png">
   <img src="/tutorials/media/center-buttons-layout.png" width="412" height="462" alt="The Layout panel shows Flex, Row, the middle Placement dot selected, and a 12 px gap" />
@@ -91,7 +98,9 @@ If the outline surrounds just **Tea** or **Coffee**, click an empty part of the 
    }
    ```
 
-3. Save `styles.css` with `Ctrl+S` on Windows or Linux, or `Cmd+S` on macOS. Open `index.html` again to check Live Preview.
+3. Click the <TutorialIcon name="save" label="Save File icon" /> to save `styles.css`. You can also press `Ctrl+S` on Windows or Linux, or `Cmd+S` on macOS. Open `index.html` again to check Live Preview.
+
+<RecordedVideo video={videos.community} showWatchLink />
 
 `text-align` centers the words in the heading. The dot in `.actions` selects the box by its class name. With the buttons in a row, `justify-content` moves them horizontally and `align-items` moves them vertically. The `gap` keeps them apart.
 

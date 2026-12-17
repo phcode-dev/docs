@@ -5,7 +5,8 @@ description: Change the editor font and font size in Phoenix Code, zoom the inte
 ---
 
 import React from 'react';
-import VideoPlayer from '@site/src/components/Video/player';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import editorFont from '@site/src/data/editor-font-video.json';
 
 To make your code easier to read in **Phoenix Pro** or **Community (free)**, open **View → Themes…**. You can [change the editor font and size](#font) without changing the appearance of your website.
 
@@ -40,6 +41,8 @@ The **Use Theme Scrollbars** checkbox controls scrollbar styling.
 3. To make the code larger, replace the value in **Font Size** with `16px`. Include the `px`.
 4. To change the typeface, enter an installed font in **Font Family**, for example `'Fira Code', monospace`. Leave this field alone if you only want larger text.
 5. Click **Done** at the bottom right. Check the text in your open file.
+
+<RecordedVideo video={editorFont} showWatchLink />
 
 [![Themes Settings with Font Size set to 16px, Font Family set to Fira Code with a monospace fallback, and Done at the bottom right](../images/editingText/editor-font-done.png)](../images/editingText/editor-font-done.png)
 
@@ -144,7 +147,7 @@ default, a single ruler is set at the 120-character position.
 
 Toggle the visibility of rulers through the `View > Rulers` menu option.
 
-![Screenshot from 2024-04-27 12-42-50](https://github.com/phcode-dev/phoenix/assets/5336369/bb68fafa-395c-4da6-8aa2-a617918286ce)
+<img src="https://github.com/phcode-dev/phoenix/assets/5336369/bb68fafa-395c-4da6-8aa2-a617918286ce" width="377" height="399" loading="lazy" alt="Rulers checked in the View menu" />
 
 ### Adding Multiple Rulers
 
@@ -155,15 +158,14 @@ Add the following entries to the JSON configuration:
 ```js
 {
     // existing json items
-    "editor.rulers": [40, 80],
+    "editor.rulers": [20, 40],
     "editor.rulerColors": ["green", "#f34d5a"],
 }
 ```
 
-These settings introduce two rulers at the 40th and 80th character positions,
-colored green and red respectively.
+The green ruler marks column 20 and the red ruler marks column 40.
 
-![image](https://github.com/phcode-dev/phoenix/assets/5336369/71b8b04c-d2ca-47b8-84bb-53cd0fb4593c)
+<img src="https://github.com/phcode-dev/phoenix/assets/5336369/71b8b04c-d2ca-47b8-84bb-53cd0fb4593c" width="483" height="140" loading="lazy" alt="Green and red rulers at columns 20 and 40 in the preferences file" />
 
 #### Configuration Options
 

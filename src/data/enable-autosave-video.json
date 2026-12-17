@@ -1,0 +1,20 @@
+{
+  "watchPath": "/videos/enable-autosave",
+  "guidePath": "/docs/popular-extensions#autosave-files-on-window-blur",
+  "title": "Enable autosave when you switch apps in Phoenix Code",
+  "context": "The desktop editor has a saved file called new.css. A separate window reads the copy on disk so you can see when it changes. Any other app will work for the test.",
+  "source": "/tutorials/media/enable-autosave.mp4",
+  "poster": "/tutorials/media/enable-autosave.png",
+  "captions": "/tutorials/media/enable-autosave.vtt",
+  "width": 800,
+  "height": 872,
+  "label": "Watch the file on disk update when you switch away from Phoenix Code",
+  "metadata": {
+    "name": "Enable autosave when you switch apps in Phoenix Code",
+    "description": "Find Autosave Files on Window Blur in the Extension Manager, install it and change teal to navy. Switch windows to see the edit save automatically.",
+    "duration": "PT26.433S",
+    "dateCreated": "2026-12-17"
+  },
+  "guideLinkText": "Read the autosave steps and learn how to turn it off",
+  "durationLimitSeconds": 30
+}

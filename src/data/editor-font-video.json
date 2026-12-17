@@ -1,0 +1,20 @@
+{
+  "watchPath": "/videos/change-editor-font",
+  "guidePath": "/docs/customizing-editor#font",
+  "title": "Change the editor font and text size in Phoenix Code",
+  "context": "A file is open in Phoenix Code. Fira Code is installed on this computer. You can use another installed font in Phoenix Pro or Community (free).",
+  "source": "/tutorials/media/editor-font.mp4",
+  "poster": "/tutorials/media/editor-font.png",
+  "captions": "/tutorials/media/editor-font.vtt",
+  "width": 790,
+  "height": 872,
+  "label": "Watch how to set the editor to 16px and use an installed font",
+  "metadata": {
+    "name": "Change the editor font and text size in Phoenix Code",
+    "description": "Open Themes from the View menu, set Font Size to 16px, enter Fira Code with a monospace fallback and click Done to see the larger code.",
+    "duration": "PT17.5S",
+    "dateCreated": "2026-12-17"
+  },
+  "guideLinkText": "See the editor font settings",
+  "durationLimitSeconds": 30
+}

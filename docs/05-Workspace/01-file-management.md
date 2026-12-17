@@ -2,11 +2,13 @@
 title: File management with Working Files and tabs
 sidebar_label: File Management
 slug: "/file-management"
-description: Show your open files in the Working Files sidebar, switch between tabs, browse project folders, and recover unsaved work in Phoenix Code.
+description: Show open files, compare two files side by side, switch between tabs, browse folders and recover unsaved work in Phoenix Code.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import compareFiles from '@site/src/data/compare-files-video.json';
 
 ## Show open files in the sidebar (Working Files) {#showing-or-hiding-working-files}
 
@@ -88,7 +90,7 @@ To switch between tabs, simply click the tab you want to view.
 To close a tab, click the `×` button beside its name.
 For inactive tabs, this button appears only when you hover over them.
 
-**Phoenix Code** shows a small `•` icon on tabs that have unsaved changes.
+The dot **•** on a tab means the file has unsaved changes. Choose **File → Save File** to save now, or [enable autosave when you switch apps](/docs/popular-extensions#autosave-files-on-window-blur).
 
 If you try to close a tab with unsaved changes, **Phoenix Code** displays a confirmation dialog with three options:
 * **Don't Save**: Closes the tab without saving changes. All unsaved changes will be lost.
@@ -121,6 +123,19 @@ A preview tab becomes a permanent tab and is added to your Working Set when you:
 Only one preview tab can exist per pane. Opening another file replaces the current preview tab, unless it has already been converted to a permanent tab.
 
 > Double-clicking a file skips the preview and opens it as a permanent tab immediately.
+
+### Compare two files side by side {#compare-two-files}
+
+In **Phoenix Pro** and **Community (free)**, choose **View → Vertical Split** to see two files at once. This works without Git. To have Git mark every line that changed, [compare the files in the terminal](/docs/Features/git#compare-two-files).
+
+1. Open a project with two files. To try the example, [download the two CSS files](pathname:///tutorials/compare-css.zip), extract the ZIP and choose **File → Open Folder…**. Open the `compare-css` folder.
+2. Double-click `old.css` in the file list. Choose **View → Vertical Split**.
+3. Click inside the empty pane on the right, then double-click `new.css` in the file list. If both files open on the left, click on the right and open `new.css` again.
+4. Compare line 2. The color changed from `navy` to `teal`. Both files still underline the link.
+
+<RecordedVideo video={compareFiles} showWatchLink />
+
+Choose **View → No Split** to return to a single editor.
 
 ### Tab Bar in Split Panes
 When multiple panes are open, each pane has its own Tab Bar and maintains its own list of open tabs.
