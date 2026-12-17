@@ -72,6 +72,37 @@ test('nested article results group by their containing section without merging e
   assert.notEqual(api[0].section_url, api[1].section_url);
 });
 
+test('blog and watch hits group by page while keeping anchors and tab variants navigable', () => {
+  for (const path of ['/blog/example', '/videos/example']) {
+    const url = 'https://docs.phcode.dev' + path;
+    const html = '<main><h2 id="one">One</h2><h2 id="two">Two</h2><h3 id="tab" data-search-params="device=phone">On a phone</h3></main>';
+    const results = extractDocSearchRecords(fixture(url, html,
+      ['one', 'two', 'tab'].map(anchor => ({url: url + '#' + anchor}))));
+    assert.deepEqual(results.map(r => r.section_url), [url, url, url + '?device=phone']);
+    assert.deepEqual(results.map(r => r.url), [url + '#one', url + '#two', url + '?device=phone#tab']);
+  }
+});
+
+test('standalone code adds only qualified calls to the keyword text and restores the page', () => {
+  const context = fixture('https://docs.phcode.dev/docs/example', `<main><article>
+    <h2 id="sample">Example</h2><pre><code><span>store</span>.read("first")
+    store.read("next")
+    view.labels.clear ()
+    </code></pre><pre><code>plain text</code></pre>
+    <ul><li><pre><code>list.call()</code></pre></li></ul>
+  </article></main><footer><pre><code>other.call()</code></pre></footer>`);
+  const original = context.$.html();
+  context.helpers.docsearch = () => {
+    assert.deepEqual(context.$('p').map((_, el) => context.$(el).text()).get(), ['store.read view.labels.clear']);
+    return [];
+  };
+  extractDocSearchRecords(context);
+  assert.equal(context.$.html(), original);
+  context.helpers.docsearch = () => { throw new Error('Extraction failed'); };
+  assert.throws(() => extractDocSearchRecords(context), /Extraction failed/);
+  assert.equal(context.$.html(), original);
+});
+
 test('API evidence context survives every AI chunk without changing ordinary guide text', () => {
   const api = fixture('https://docs.phcode.dev/api/API-Reference/command/Commands', '<main><h1>Commands</h1><p>HELP_AUTO_UPDATE toggles auto update.</p></main>');
   api.helpers.splitTextIntoRecords = ({baseRecord}) => [

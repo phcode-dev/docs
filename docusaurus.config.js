@@ -213,6 +213,9 @@ const config = {
 					searchParameters: {
 						// Match the task in questions such as "How do I run Python?".
 						removeStopWords: ["en"],
+						// Share the same match markers in the popup and on the results page.
+						highlightPreTag: "<mark>",
+						highlightPostTag: "</mark>",
 						// Keep "Find in Files" competitive with joined API names.
 						minProximity: 2,
 						// Rank all matched words, so an H1's partial match cannot dominate an exact section match.

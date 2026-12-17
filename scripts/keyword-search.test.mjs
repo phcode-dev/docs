@@ -1,0 +1,97 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createCatalog, groupResults, modalItem} from '../src/components/KeywordSearch/results.mjs';
+
+const origin = 'https://example.org';
+const hit = (url, title, ...parents) => ({url, title, breadcrumbs: ['Guide', ...parents]});
+const mark = text => `<mark>${text}</mark>`;
+const page = '/docs/example';
+const task = mark('Make') + ' a ' + mark('shape');
+const variants = ['studio', 'basic'].map(edition => ({
+  watchPath: '/videos/' + edition, guidePath: page + '?edition=' + edition + '#steps',
+}));
+const catalog = createCatalog(variants, origin);
+const results = (items, query = 'make shape', size) => groupResults(items, query, catalog, size);
+
+test('uses only highlighted query terms, keeps repeated tokens and gives equal results their server order', () => {
+  const long = hit('/docs/a', task + ' spin around');
+  const short = hit('/docs/b', task);
+  const tied = hit('/docs/c', task);
+  assert.deepEqual(results([long, short, tied], 'how do I make a shape').map(r => r.item), [short, tied, long]);
+  const older = hit('/blog/old', mark('6') + '.2');
+  const latest = hit('/blog/new', 'Release ' + mark('6') + '.' + mark('6'));
+  assert.equal(results([older, latest], '6.6')[0].item, latest);
+  assert.deepEqual(results([], ''), []);
+  assert.equal(results([long, short], '')[0].item, long);
+});
+
+test('a matching section beats an inherited title, with the original hit preserved on both surfaces', () => {
+  const raw = {objectID: 'record', url: origin + page + '#shape',
+    _highlightResult: {hierarchy: {lvl0: {value: 'Guide'}, lvl1: {value: 'Basics'}, lvl2: {value: task}}}};
+  const inherited = hit('/docs/a#about', 'FAQ', task);
+  const winner = results([inherited, modalItem(raw)])[0].item;
+  assert.equal(winner.hit, raw);
+  assert.equal(winner.title, task);
+});
+
+test('edition defaults follow catalog order within the same task and keep both videos reachable', () => {
+  const root = hit(page, task);
+  const alternative = hit(variants[1].guidePath, task);
+  const recording = hit(variants[1].watchPath, task);
+  const other = hit('/docs/other', task);
+  const list = results([other, recording, alternative, root]);
+  assert.deepEqual(list.map(r => r.item), [other, root]);
+  assert.deepEqual(list[1].links.map(link => link.url), variants.map(v => v.watchPath));
+  assert.equal(list[1].links[0].item, undefined);
+  assert.equal(list[1].links[1].item, recording);
+  const reversed = createCatalog([...variants].reverse(), origin);
+  assert.equal(groupResults([root], 'make shape', reversed)[0].links[0].url, variants[1].watchPath);
+});
+
+test('explicit edition and method matches override the default without a phrase list', () => {
+  const root = hit(page, task);
+  const basic = hit(variants[1].guidePath, task + ' with ' + mark('polygons') + ' (' + mark('Basic') + ')', task);
+  for (const query of ['make shape basic', 'make shape polygons']) {
+    const [first] = results([root, basic], query);
+    assert.equal(first.item, basic);
+    assert.deepEqual(first.links.map(link => link.url), [variants[1].watchPath]);
+  }
+});
+
+test('a requested recording stays first with a direct guide link, otherwise expose the exact written steps', () => {
+  const guide = hit(variants[0].guidePath, 'Steps', task);
+  const watch = hit(variants[0].watchPath + '#title', task);
+  const [row] = results([watch, guide]);
+  assert.equal(row.item, guide);
+  assert.equal(row.links[0].item, watch);
+  const video = {...watch, breadcrumbs: [mark('Recordings')]};
+  const [first] = results([guide, video], 'recording make shape');
+  assert.equal(first.item, video);
+  assert.equal(first.links[0].url, variants[0].guidePath);
+  assert.equal(first.links[0].item, guide);
+});
+
+test('group blog fragments and video chapters without losing independent sections, API symbols or tabs', () => {
+  const urls = ['/blog/p#intro', '/blog/p#steps', '/blog/p?device=phone#steps',
+    '/api/a#one', '/api/a#two', page + '#one', page + '#two',
+    '/videos/studio', '/videos/studio#chapter', '/videos/basic'];
+  const rows = results(urls.map(url => hit(url, 'Example')));
+  assert.deepEqual(rows.map(r => r.item.url), urls.filter(u => u !== '/blog/p#steps' && u !== '/videos/studio#chapter'));
+});
+
+test('never pair unrelated sections, ambiguous devices or lookalike external links', () => {
+  const devices = createCatalog(['tablet', 'phone'].map(device => ({
+    guidePath: page + '?device=' + device + '#demo', watchPath: '/videos/' + device,
+  })), origin);
+  const items = [page, page + '#other', page + '?device=tablet#other',
+    'https://elsewhere.example/videos/phone'].map(url => hit(url, task));
+  assert.ok(groupResults(items, 'make shape', devices).every(row => !row.links.length));
+  const [device] = groupResults([hit(page + '?device=phone#demo', task)], 'make shape', devices);
+  assert.equal(device.links[0].url, '/videos/phone');
+});
+
+test('loading more preserves the first page and suppresses duplicates across page boundaries', () => {
+  const items = [hit('/blog/example#intro', task + ' online'), hit('/api/a', 'Other')];
+  const more = [hit('/blog/example#steps', task), hit('/docs/a', task)];
+  assert.deepEqual(results([...items, ...more], 'make shape', 2).map(r => r.item), [...items, more[1]]);
+});

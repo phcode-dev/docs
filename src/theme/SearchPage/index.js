@@ -21,7 +21,7 @@ import { PoweredByAlgolia } from '@theme-original/SearchPage/components/PoweredB
 import { SearchEmptyState } from '@theme-original/SearchPage/components/SearchEmptyState';
 import { SearchFacets } from '@theme-original/SearchPage/components/SearchFacets';
 import { SearchInput } from '@theme-original/SearchPage/components/SearchInput';
-import { SearchResults } from '@theme-original/SearchPage/components/SearchResults';
+import { SearchResults } from './SearchResults';
 import { SearchResultsSkeleton } from '@theme-original/SearchPage/components/SearchResultsSkeleton';
 import { TOP_SECTIONS_FACET } from '@theme-original/SearchPage/constants';
 import { useRecentSearches } from '@theme-original/SearchPage/hooks/useRecentSearches';
@@ -41,7 +41,7 @@ function useDocumentsFoundPlural() {
           id: 'theme.SearchPage.documentsFound.plurals',
           description:
             'Pluralized label for "{count} documents found". Use as much plural forms (separated by "|") as your language support (see https://www.unicode.org/cldr/cldr-aux/charts/34/supplemental/language_plural_rules.html)',
-          message: 'One document found|{count} documents found',
+          message: 'One match found|{count} matches found',
         },
         { count }
       )
@@ -108,7 +108,8 @@ function SearchPageContent() {
     item,
     position
   ) => {
-    sendResultClick(item, position);
+    // A catalog-only shortcut has no matching hit in this search.
+    if (item) sendResultClick(item, position);
     if (searchQuery) {
       addRecentSearch(searchQuery);
     }
@@ -150,7 +151,7 @@ function SearchPageContent() {
     if (items.length > 0) {
       return (
         <>
-          <SearchResults items={items} onSelect={handleSelectResult} />
+          <SearchResults items={items} query={searchQuery} onSelect={handleSelectResult} />
           {hasMore && (
             <div className={styles.loadMoreWrapper}>
               <button
