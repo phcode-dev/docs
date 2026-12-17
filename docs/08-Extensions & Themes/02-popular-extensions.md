@@ -67,7 +67,12 @@ In **Phoenix Pro** and **Community (free)**, install **Autosave Files on Window 
 2. Find [Autosave Files on Window Blur by Marty Penner](https://github.com/martypenner/brackets-autosave-files-on-window-blur). Click **Install** on that row. **Autosave every edit!** is a different extension.
 3. When you see **Installation successful!**, click **Close**, then **Done**. Autosave starts automatically.
 
-**Try it on a practice file.** Give the file a name and save it once. Edit a word and look for the dot on the tab. Switch to another app, then come back. The dot should disappear. In the video, the dark window shows the saved copy of `new.css` so you can see exactly when the color changes.
+**Check that autosave works**
+
+1. Open a saved practice file and change a word. In the video, we change `teal` to `navy` in `new.css`.
+2. Look for a small dot (**●**) to the left of the filename on the tab. It means you have unsaved changes.
+3. Without saving, switch to any other open app. Press **Alt+Tab** on Windows or Linux, or **Cmd+Tab** on macOS.
+4. Press the same shortcut again to return to Phoenix Code. Your edit should still be there and the dot should be gone.
 
 <RecordedVideo video={autosave} showWatchLink />
 
