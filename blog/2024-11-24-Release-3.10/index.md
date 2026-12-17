@@ -16,14 +16,14 @@ developers.
 ## Indent Guide Lines
 
 Phoenix Code now supports indent guidelines to help you better visualize code structure. This feature can
-be toggled via `View > Indent Guide Lines`. [Read more...](https://docs.phcode.dev/docs/editing-text#indent-guide-lines)
+be toggled via `View > Indent Guide Lines`. [Customize indent guides](/docs/customizing-editor#indent-guide-lines).
 
 ![image](https://github.com/user-attachments/assets/3d9d0c55-3c9e-4ab3-bbc0-53b563d19e39)
 
 ## Customizable Editor Line Height
 
 Theme Settings (`View > Themes...`) now has a new `Line Height` slider. Adjust the editor line height between 1x and 3x to find your
-perfect balance of readability and screen real estate. [Read more...](https://docs.phcode.dev/docs/editing-text#line-height)
+perfect balance of readability and screen real estate. [Adjust line height](/docs/customizing-editor#line-height).
 
 Also added a `Get More...` button to the Themes dialog, linking directly to the themes section in Extension Manager.
 

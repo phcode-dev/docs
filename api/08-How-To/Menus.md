@@ -113,7 +113,7 @@ To add the menu item, use `menu.addMenuItem()`. For instance, if you wish to add
 
 You can also add menu items to any custom menus you create.
 
-> For a detailed description, refer to [this link](https://docs.phcode.dev/api/API-Reference/command/Menus#addMenuItem).
+See the [`addMenuItem()` parameters and return value](/api/API-Reference/command/Menus#menuaddmenuitemcommand-keybindings-position-relativeid-options--menuitem).
 
 Full Code Example :-
 
@@ -320,7 +320,7 @@ subMenu.addMenuItem(SUB_COMMAND_2);
 
 > For visual separation between menu items, you can add a divider using `addMenuDivider()`.
 
-→ For a detailed description, refer to [this link](https://docs.phcode.dev/api/API-Reference/command/Menus#addSubMenu).
+See the [`addSubMenu()` parameters and return value](/api/API-Reference/command/Menus#menuaddsubmenuname-id-position-relativeid--menu).
 
 Full Code Example:
 

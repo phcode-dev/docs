@@ -8,7 +8,11 @@ tags: [Live Preview Edit, AI, Claude Code, Git, Phoenix Pro, Windows, Linux, Mac
 
 Phoenix Code 5.5.11 is now available at [phcode.dev](https://phcode.dev).
 
-See and edit your HTML with the new [Layers panel](#explore-your-page-with-layers), [try AI design ideas on your page](#try-the-options-on-your-page), [explore interactive replies in chat](#interactive-replies-in-chat), and [bring your existing CLI agents into Phoenix Code](#bring-your-existing-cli-agents-into-phoenix-code). There’s also [simpler AI setup](#simpler-ai-setup), [AI demos](#ai-demos), [usage graphs](#ai-usage-graphs), [thinking effort](#choose-how-much-ai-thinks), and [photo search](#find-the-right-photo-with-ai).
+Phoenix Pro’s [Layers panel](#explore-and-edit-your-page-with-layers) lets you select and move HTML elements on your page. In the desktop app, you can also [ask AI to change a selection in Live Preview](#ask-ai-in-live-preview).
+
+- [Try interactive designs in chat](#intelligent-ui-in-ai-chat) or [find stock photos for your page](#discover-stock-photos-with-ai).
+- [Connect Claude Code or Codex CLI](#bring-your-claude-code--codex-cli-to-phoenix-code), [switch between sessions](#easier-ai-setup--quick-access) or [watch a demo](#ai-demos).
+- [Check your AI usage](#track-your-ai-usage) or [adjust thinking effort](#adjust-ai-thinking-effort) for supported models.
 
 ## [Explore and Edit Your Page with Layers](https://docs.phcode.dev/app-links/layers-panel)
 

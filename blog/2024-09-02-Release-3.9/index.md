@@ -21,14 +21,14 @@ The ChromeOS app is a highly requested feature and is specially made for educati
 
 ## Auto rename start and end of HTML/XML/SVG tags
 
-Automatically rename paired HTML/XML/SVG tags as you type at the start or end of the tag. [Read more...](https://docs.phcode.dev/docs/editing-text/#auto-rename-tag)
+Automatically rename paired HTML/XML/SVG tags as you type at the start or end of the tag. [Turn Auto Rename Tag on or off](/docs/editing-text#auto-rename-tag).
 
 ![tag sync](https://github.com/user-attachments/assets/ad82db8c-df1c-4c83-a5db-145caab539ec)
 
 ## Auto Tab and Spacing detection
 
 Phoenix Code can now automatically detect and apply the indentation style (tabs or spaces) based on the existing code in the file.
-[Read more...](https://docs.phcode.dev/docs/editing-text/#auto-space-detection)
+[Choose automatic or fixed indentation](/docs/editing-text#automatic-and-fixed-modes).
 
 ![image](https://github.com/user-attachments/assets/0adc47c5-a561-4002-bffb-d7bcde999b9d)
 
