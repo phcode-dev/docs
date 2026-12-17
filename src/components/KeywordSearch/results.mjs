@@ -186,3 +186,18 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
   }
   return results;
 }
+
+// Keep any other response types, query IDs and counts returned by the client.
+export function groupModalResponse(response, catalog) {
+  const results = response.results.map(result => {
+    if (!result.query || !result.hits?.every(hit => hit.hierarchy && hit.url)) return result;
+    const groups = groupResults(result.hits.map(modalItem), result.query, catalog);
+    const hits = groups.map(({item, links}) => {
+      if (!links.length) return item.hit;
+      const format = links[0].guide ? 'With guide' : 'With video';
+      return {...item.hit, format};
+    });
+    return {...result, hits};
+  });
+  return {...response, results};
+}

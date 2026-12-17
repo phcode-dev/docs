@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createCatalog, groupResults, modalItem} from '../src/components/KeywordSearch/results.mjs';
+import {createCatalog, groupModalResponse, groupResults, modalItem} from '../src/components/KeywordSearch/results.mjs';
 
 const origin = 'https://example.org';
 const hit = (url, title, ...parents) => ({url, title, breadcrumbs: ['Guide', ...parents]});
@@ -94,4 +94,16 @@ test('loading more preserves the first page and suppresses duplicates across pag
   const items = [hit('/blog/example#intro', task + ' online'), hit('/api/a', 'Other')];
   const more = [hit('/blog/example#steps', task), hit('/docs/a', task)];
   assert.deepEqual(results([...items, ...more], 'make shape', 2).map(r => r.item), [...items, more[1]]);
+});
+
+test('popup grouping retains Insights metadata, other searches and the original cached response', () => {
+  const hit = {url: origin + page, objectID: 'page', hierarchy: {lvl1: 'Example'}};
+  const other = {query: 'other', facetHits: []};
+  const query = {query: 'example', hits: [hit, hit], nbHits: 2, queryID: 'example-query'};
+  const response = {results: [query, other]};
+  const grouped = groupModalResponse(response, catalog);
+  assert.deepEqual(grouped.results[0], {...query, hits: [{...hit, format: 'With video'}]});
+  assert.equal(grouped.results[1], other);
+  assert.equal(response.results[0].hits.length, 2);
+  assert.equal(hit.format, undefined);
 });
