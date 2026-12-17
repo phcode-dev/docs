@@ -67,7 +67,7 @@ In **Phoenix Pro** and **Community (free)**, install **Autosave Files on Window 
 2. Find [Autosave Files on Window Blur by Marty Penner](https://github.com/martypenner/brackets-autosave-files-on-window-blur). Click **Install** on that row. **Autosave every edit!** is a different extension.
 3. When you see **Installation successful!**, click **Close**, then **Done**. Autosave starts automatically.
 
-**Check that autosave works**
+### Check that autosave works
 
 1. Open a saved practice file and change a word. In the video, we change `teal` to `navy` in `new.css`.
 2. Look for a small dot (**●**) to the left of the filename on the tab. It means you have unsaved changes.
