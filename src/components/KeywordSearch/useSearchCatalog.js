@@ -4,6 +4,6 @@ import videos from '@generated/phoenix-tutorial-media/default/search-videos.json
 import {createCatalog} from './results.mjs';
 
 export function useSearchCatalog() {
-  const {siteConfig: {url}} = useDocusaurusContext();
+  const url = useDocusaurusContext().siteConfig.url;
   return useMemo(() => createCatalog(videos, new URL(url).origin), [url]);
 }
