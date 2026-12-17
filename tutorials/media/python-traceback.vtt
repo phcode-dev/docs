@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.200 line:39%
+Run python3 hello.py in Terminal.
+
+00:00:04.200 --> 00:00:06.200 line:39%
+NameError: student is undefined.
+
+00:00:06.200 --> 00:00:08.270 line:39%
+Find hello.py, line 2.
+
+00:00:08.270 --> 00:00:11.450 line:39%
+In Navigate, choose Go to Line.
+
+00:00:11.450 --> 00:00:13.890 line:39%
+Type 2 after the colon. Press Enter.
+
+00:00:13.890 --> 00:00:16.950 line:39%
+Replace student with name.
+
+00:00:16.950 --> 00:00:19.100 line:39%
+Click Save File.
+
+00:00:19.100 --> 00:00:22.630 line:39%
+Run python3 hello.py again.
+
+00:00:22.630 --> 00:00:25.000 line:39%
+Check the output for Hello Sam.
