@@ -55,7 +55,7 @@ or old Brackets extensions, please follow the steps below:
 1. Create a GitHub repository for your extension if it is not present.
 2. Create a file `.github/workflows/publishToPhcode.yml` in your repo with the following contents: https://github.com/phcode-dev/theme-template/blob/main/.github/workflows/publishToPhcode.yml
 
-That's all, you can now follow the above [Publishing to the extension/theme store](#publishing-to-the-extensiontheme-store) section.
+Now follow the [steps to publish your extension or theme](#publishing-extensionsthemes).
 
 ## FAQ
 ### Why is my extension not being published?

@@ -55,7 +55,7 @@ To create a plugin panel, follow these steps:
     );
     ```
 
-> For a detailed description, refer to [this link](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#createPluginPanel).
+See the [`createPluginPanel()` parameters and return value](/api/API-Reference/view/WorkspaceManager#viewworkspacemanagercreatepluginpanelid-panel-minsize-toolbaricon-initialsize--panel).
 
 
 Full Code Example:
@@ -173,7 +173,7 @@ Bottom panels are created similarly to plugin panels but use different methods:
 
 > The `minSize` parameter (third argument) is deprecated and no longer used. Pass `undefined` for this parameter.
 
-> For a detailed description, refer to [this link](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#createBottomPanel).
+See the [`createBottomPanel()` parameters and return value](/api/API-Reference/view/WorkspaceManager#viewworkspacemanagercreatebottompanelid-panel-minsize-title-options--panel).
 
 Full Code Example for Bottom Panel:
 
