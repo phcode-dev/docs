@@ -22,6 +22,7 @@ Links below open the complete documentation pages, including screenshots, videos
 - [Add a table to an HTML page](https://docs.phcode.dev/docs/tutorials/add-html-table): Build an illustrated trail-distance table in Phoenix Pro or Community (free). Add a caption, style the table, and compare two walks in Live Preview.
 - [Link to a section on the same page in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-to-section): Make the Opening hours link jump to the café hours. Ask AI in plain English, use Phoenix Pro’s visual tools, or edit the HTML in Community.
 - [Center text and buttons in a div in Phoenix Code](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons): Center a heading and place two buttons side by side in the middle of a div. Use Phoenix Pro’s visual controls or copy the CSS in Community.
+- [How to link CSS to HTML in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-css-to-html): Connect styles.css to index.html with a link tag, check the result in Live Preview and fix paths when your HTML and CSS are in different folders.
 
 ## Getting Started
 
@@ -71,7 +72,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Workspace
 
-- [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management): Show your open files in the Working Files sidebar, switch between tabs, browse project folders, and recover unsaved work in Phoenix Code.
+- [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management): Show open files, compare two files side by side, switch between tabs, browse folders and recover unsaved work in Phoenix Code.
 - [Find In Files](https://docs.phcode.dev/docs/Features/find-in-files): Use the magnifying glass in Phoenix Code to find words across your project, preview matching lines, and open the file you need. Includes folder and file-type filters.
 - [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor): Change the editor font and font size in Phoenix Code, zoom the interface, switch themes, and adjust line height and indent guides.
 - [Keyboard Shortcuts](https://docs.phcode.dev/docs/Features/keyboard-shortcuts): Now you can make your own shortcuts for any menu, so you don't have to memorize a bunch of different ones for every app. It's like customizing your game controls to play your way!
@@ -95,7 +96,7 @@ Links below open the complete documentation pages, including screenshots, videos
 ## Extensions & Themes
 
 - [Extensions](https://docs.phcode.dev/docs/extensions): Phoenix Pro and Community (free) use the same Extension Manager to add features, themes, and language support.
-- [Popular Extensions](https://docs.phcode.dev/docs/popular-extensions): A curated list of community extensions worth checking out. Install any of them from the Extension Manager.
+- [Popular Extensions](https://docs.phcode.dev/docs/popular-extensions): Enable autosave when you switch apps, add a minimap or remove comments with community extensions in Phoenix Code.
 
 ## Schools & Workplaces
 

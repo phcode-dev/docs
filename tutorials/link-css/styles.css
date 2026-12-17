@@ -1,0 +1,33 @@
+h1 {
+  color: teal;
+  font-size: 2.5rem;
+  margin: 0 0 1rem;
+}
+
+body {
+  background: #d7eee5;
+  color: #173f34;
+  font: 1.1rem/1.4 system-ui, sans-serif;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+main {
+  max-width: 21rem;
+  margin: auto;
+  padding: 1.5rem;
+  background: #fffdf4;
+  border-top: 0.5rem solid #eead49;
+  border-radius: 1rem;
+}
+
+p {
+  margin: 0.3rem 0;
+}
+
+p:first-child {
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
