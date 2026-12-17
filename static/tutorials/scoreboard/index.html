@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team score</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Team score</h1>
+    <output id="score">–</output>
+    <p>points</p>
+  </main>
+
+  <script>
+    function add(a, b) {
+      return a + b;
+    }
+
+    const total = add(2, 3);
+    document.getElementById("score").textContent = total;
+  </script>
+</body>
+</html>
