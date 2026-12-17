@@ -164,6 +164,15 @@ index while the original wording still returns an older answer. After
 publishing a relevant agent configuration change, retest both wordings.
 See [how Agent Studio caches opening messages](https://www.algolia.com/blog/product/guardrails-agent-studio).
 
+Check the search tool calls in Agent Studio separately from the public search
+page. Try an ambiguous request and follow up with the intended outcome. Repeat
+with a different outcome and with a complete request that needs no question.
+Check that the agent carries the clarification forward, tries a shorter search
+when the first misses, and cites a passage that actually explains the requested
+change. A related page can help locate the guide without supporting the answer.
+Record search results and answer quality separately. A manual search confirms
+what can be retrieved, but only a conversation tests which query the agent uses.
+
 Open both the screenshot and its full-size link from each answer. Check that
 they load and show the requested selection. If a guide replaces a bundled
 image, keep the published URLs available for saved answers. For a retired
