@@ -1,0 +1,20 @@
+{
+  "watchPath": "/videos/change-keyboard-shortcut",
+  "guidePath": "/docs/Features/keyboard-shortcuts",
+  "title": "Change a keyboard shortcut in Phoenix Code",
+  "context": "A three-line file is open in Phoenix Code on Linux. Line numbers are visible and the Line Numbers command has no shortcut yet.",
+  "source": "/tutorials/media/change-keyboard-shortcut.mp4",
+  "poster": "/tutorials/media/change-keyboard-shortcut.jpg",
+  "captions": "/tutorials/media/change-keyboard-shortcut.vtt",
+  "width": 1296,
+  "height": 1216,
+  "label": "Watch how to assign Ctrl+Alt+9 to Line Numbers, then hide and show the numbers beside the text",
+  "metadata": {
+    "name": "Change a keyboard shortcut in Phoenix Code",
+    "description": "Open the keyboard icon beside Line Numbers in the View menu. Set Ctrl+Alt+9 and use it twice to hide the numbers and bring them back.",
+    "duration": "PT21S",
+    "dateCreated": "2026-12-18"
+  },
+  "guideLinkText": "Change, remove or reset keyboard shortcuts",
+  "durationLimitSeconds": 30
+}
