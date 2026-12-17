@@ -4,9 +4,28 @@ const fs = require('node:fs');
 const path = require('node:path');
 const cheerio = require('cheerio');
 const {addTabQueryToRecordUrl} = require('../plugins/search-tabs/record-url');
+const {readWatchVideos} = require('../plugins/tutorial-media/watch-videos');
+
+function verifyEditionOrder(readPage) {
+  const groups = new Map();
+  for (const video of readWatchVideos(path.resolve(__dirname, '..'))) {
+    const guide = new URL(video.guidePath, 'https://docs.phcode.dev');
+    if (!guide.searchParams.has('edition') || guide.searchParams.size !== 1) continue;
+    if (!groups.has(guide.pathname)) groups.set(guide.pathname, []);
+    groups.get(guide.pathname).push(video);
+  }
+  for (const [page, videos] of groups) {
+    if (videos.length < 2) continue;
+    const $ = readPage(decodeURIComponent(page.slice(1)) + '.html');
+    const first = $('source[src="' + videos[0].source + '"]').closest('[role="tabpanel"]');
+    assert.equal(first.length, 1, page + ' must place its first edition recording inside its tab');
+    assert.ok(!first.is('[hidden]'), page + ' must list the default edition first in its video metadata');
+  }
+}
 
 function verifySearchBuild(buildDirectory = path.resolve(__dirname, '../build')) {
   const readPage = (relative) => cheerio.load(fs.readFileSync(path.join(buildDirectory, relative), 'utf8'));
+  verifyEditionOrder(readPage);
   const search = readPage('search.html');
   const robots = search('meta[name="robots"]').attr('content') || '';
   assert.ok(robots.split(/[,\s]+/).includes('noindex'), 'Search results must emit a valid robots noindex tag in initial HTML');

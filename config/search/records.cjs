@@ -85,7 +85,19 @@ function extractSearchRecords({$, url, helpers}, format, resolveTabUrl) {
   const baseMetadata = {category, edition, editions, lang: language};
 
   if (format === 'docsearch') {
-    const records = helpers.docsearch({
+    // Standalone code blocks aren't paragraphs. Index only qualified calls
+    // from examples, near their own heading, without copying whole snippets.
+    const added = [];
+    contentRoot.find('pre > code').each((_, element) => {
+      const block = $(element).parent();
+      if (block.parents('li, p').length) return;
+      const calls = $(element).text().match(/\b[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)+(?=\s*\()/g);
+      if (!calls) return;
+      const identifiers = $('<p></p>').text(Array.from(new Set(calls)).join(' '));
+      block.after(identifiers);
+      added.push(identifiers);
+    });
+    const options = {
       recordProps: {
         lvl0: {selectors: '', defaultValue: category},
         lvl1: ['article h1', 'main h1', 'header h1', 'h1', 'head > title'],
@@ -98,7 +110,13 @@ function extractSearchRecords({$, url, helpers}, format, resolveTabUrl) {
       },
       aggregateContent: true,
       recordVersion: 'v3',
-    });
+    };
+    let records;
+    try {
+      records = helpers.docsearch(options);
+    } finally {
+      for (const node of added) node.remove();
+    }
     return records.map(record => {
       const recordUrl = resolveTabUrl(record.url, parametersByAnchor);
       const target = new URL(recordUrl, pageUrl);
@@ -109,7 +127,8 @@ function extractSearchRecords({$, url, helpers}, format, resolveTabUrl) {
       // Keep the best matching nested heading for each article section. All
       // records remain searchable, and different edition queries stay separate.
       // API entries are independent interfaces, even under a shared heading.
-      if (category !== 'API' && sectionsByAnchor[anchor]) section.hash = sectionsByAnchor[anchor];
+      if (category === 'Blog' || category === 'Videos') section.hash = '';
+      else if (category !== 'API' && sectionsByAnchor[anchor]) section.hash = sectionsByAnchor[anchor];
       target.hash = '';
       return {
         ...record,

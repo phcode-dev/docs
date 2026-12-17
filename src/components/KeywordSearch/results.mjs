@@ -1,0 +1,188 @@
+// Both DocSearch surfaces receive the same highlights. Use the matches Algolia
+// actually made instead of maintaining a second dictionary of search terms.
+const words = text => text.normalize('NFKC').toLowerCase().match(/[\p{L}\p{M}\p{N}_]+/gu) ?? [];
+
+function highlighted(text) {
+  return Array.from((text || '').matchAll(/<mark>(.*?)<\/mark>/gs), match => words(match[1])).flat();
+}
+
+function matchedTerms(items, query) {
+  const matched = new Set();
+  for (const item of items) {
+    for (const field of [...item.breadcrumbs, item.title, item.summary]) {
+      for (const word of highlighted(field)) matched.add(word);
+    }
+  }
+  // Preserve multiplicity, including repeated digits in version numbers.
+  const categories = items.flatMap(item => highlighted(item.breadcrumbs[0]));
+  return words(query).filter(word => matched.has(word) || categories.some(name => name.startsWith(word)));
+}
+
+function pageTitle(item) {
+  return (item.breadcrumbs[1] ?? item.title).split(' | ')[0];
+}
+
+function coverage(text, terms) {
+  if (!terms.length) return 0;
+  const remaining = words(text.replace(/<\/?mark>/g, '').replace(/&\w+;/g, ' '));
+  const length = remaining.length;
+  for (const word of terms) {
+    const index = remaining.indexOf(word);
+    if (index < 0) return 0;
+    remaining.splice(index, 1);
+  }
+  return terms.length / length;
+}
+
+function headingScore(item, terms) {
+  const section = item.breadcrumbs.length > 1 ? item.title : '';
+  // Don't reward a short, unrelated subheading for inheriting a page title.
+  if (section && !highlighted(section).length) return 0;
+  return Math.max(coverage(section, terms), coverage(pageTitle(item) + ' ' + section, terms));
+}
+
+// The two adapters expose the hierarchy differently. Keep the original hit
+// (and objectID) intact for keyboard navigation, highlights and Insights.
+export function modalItem(hit) {
+  const fields = Object.values(hit._highlightResult?.hierarchy ?? {}).filter(Boolean).map(field => field.value);
+  return {hit, url: hit.url, title: fields.pop() ?? '', breadcrumbs: fields,
+    summary: hit._snippetResult?.content?.value};
+}
+
+// Work only with published catalog links. The order of the recordings in a
+// guide's metadata is the order of its edition tabs.
+export function createCatalog(videos, origin) {
+  const watch = new Map();
+  const guides = new Map();
+  for (const video of videos) {
+    const guide = new URL(video.guidePath, origin);
+    const edition = guide.searchParams.get('edition');
+    const entry = {...video, guide, edition};
+    watch.set(video.watchPath, entry);
+    if (!guides.has(guide.pathname)) guides.set(guide.pathname, []);
+    guides.get(guide.pathname).push(entry);
+  }
+  return {watch, guides, origin};
+}
+
+function describe(item, catalog) {
+  let url;
+  try {
+    url = new URL(item.url, catalog.origin);
+  } catch {
+    return {item, key: item.url};
+  }
+  if (url.origin !== catalog.origin || url.username || url.password) return {item, key: url.href};
+  const page = url.pathname + url.search;
+  const video = catalog.watch.get(page);
+  const guide = video?.guide ?? url;
+  const recordings = catalog.guides.get(guide.pathname) ?? [];
+  const edition = guide.searchParams.get('edition');
+  const variants = recordings.filter(v => v.edition && v.guide.searchParams.size === 1);
+  const choices = variants.length > 1 && new Set(variants.map(v => v.edition)).size === variants.length
+    ? variants : [];
+  // Never infer a device, tab, or section when several recordings share a page.
+  const exact = recordings.filter(v => v.guide.href === guide.href);
+  let related = exact.length === 1 ? exact : [];
+  if (!video && !url.search && !url.hash && !exact.length) {
+    if (choices.length) related = choices;
+    else if (recordings.length === 1 && !recordings[0].guide.search) related = recordings;
+  }
+  if (!video && edition && !exact.length) {
+    related = choices.filter(v => !v.guide.hash && v.guide.search === url.search);
+  }
+  return {
+    item, video, guide, edition, choices, related,
+    key: video || url.pathname.startsWith('/blog/') ? page : page + url.hash,
+  };
+}
+
+function rankBatch(batch, query) {
+  const terms = matchedTerms(batch.map(row => row.item), query);
+  const pages = new Map();
+  const written = new Map();
+  for (const row of batch) {
+    if (!row.guide || row.video) continue;
+    pages.set(row.guide.pathname, pageTitle(row.item));
+    written.set(row.guide.href, row);
+  }
+  for (const row of batch) {
+    const {item, video, guide, choices, edition} = row;
+    const title = pages.get(guide?.pathname);
+    row.score = headingScore(item, terms);
+    if (!title) continue;
+    // A recording can use different wording than the guide. Combine the
+    // guide title and requested format only across verified relationships.
+    const format = video ? highlighted(item.breadcrumbs[0]) : [];
+    if (video && !format.length) row.written = written.get(guide.href);
+    const qualifiers = terms.filter(word => edition === word || format.some(name => name.startsWith(word)));
+    if (qualifiers.length) {
+      row.score = Math.max(row.score, coverage(title + ' ' + qualifiers.join(' '), terms));
+    }
+    if (!choices?.length) continue;
+    const requested = choices.filter(v => terms.includes(v.edition));
+    if (requested.length === 1) {
+      row.preferred = edition === requested[0].edition;
+    } else if (!requested.length && coverage(title, terms.filter(word => !format.some(f => f.startsWith(word))))) {
+      // The shared guide opens at the default tab. A matched format can
+      // instead make a recording the best destination.
+      row.preferred = format.length ? video === choices[0] : !video && !guide.hash && !guide.search;
+    }
+  }
+  batch.sort((a, b) => b.score - a.score);
+  // Reorder siblings in their own slots only. Edition preference can never
+  // promote a different guide above a more relevant task.
+  const families = new Map();
+  for (const row of batch) {
+    if (!row.choices?.length) continue;
+    const key = row.guide.pathname;
+    if (!families.has(key)) families.set(key, []);
+    families.get(key).push(row);
+  }
+  for (const siblings of families.values()) {
+    siblings.sort((a, b) => Number(!!b.preferred) - Number(!!a.preferred));
+  }
+  return batch.map(row => {
+    const best = row.choices?.length ? families.get(row.guide.pathname).shift() : row;
+    return best.written ?? best;
+  });
+}
+
+export function groupResults(items, query, catalog, pageSize = items.length) {
+  if (!items.length) return [];
+  const ordered = [];
+  const hits = new Map();
+  // A new page of results must never reorder the reader's previous page.
+  for (let start = 0; start < items.length; start += pageSize) {
+    const batch = items.slice(start, start + pageSize).map(item => describe(item, catalog));
+    for (const row of batch) {
+      if (row.guide) {
+        const destination = row.video?.watchPath ?? row.guide.pathname + row.guide.search + row.guide.hash;
+        if (!hits.has(destination)) hits.set(destination, row.item);
+      }
+    }
+    ordered.push(...rankBatch(batch, query));
+  }
+  const results = [];
+  const seen = new Set();
+  const paired = new Set();
+  for (const {item, key, video, related = []} of ordered) {
+    if (seen.has(key) || (video && paired.has(video.watchPath))) continue;
+    seen.add(key);
+    const links = [];
+    if (video) {
+      links.push({url: video.guidePath, item: hits.get(video.guidePath), video, guide: true});
+      paired.add(video.watchPath);
+    } else {
+      for (const partner of related) {
+        if (!paired.has(partner.watchPath)) {
+          links.push({url: partner.watchPath, item: hits.get(partner.watchPath), video: partner});
+        }
+        paired.add(partner.watchPath);
+      }
+      if (related.length && !links.length && related.some(v => v.guidePath === key)) continue;
+    }
+    results.push({item, links});
+  }
+  return results;
+}

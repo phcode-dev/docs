@@ -11,19 +11,20 @@ this directory.
    Also complete the [tutorial release checks](../../README.md#tutorial-release-checks).
 2. Deploy the website before crawling when content or tab metadata has changed.
 3. Run `node scripts/search-crawler.cjs --actions` from the repository root.
-   Replace the Crawler's two `actions` with this output. Preserve the application's
+   Replace the changed actions with the generated versions. For a keyword-only
+   change, update just the `phcode` action. Preserve the application's
    managed credentials, crawl scope, schedule, and safety checks.
 4. Test a feature page, a mixed-edition tutorial, an individual blog article, and
    a blog tag archive in Algolia's URL Tester. The archive should produce no
    records; the other pages must remain searchable. Review and publish the configuration.
-5. Run `node scripts/search-crawler.cjs --settings` and apply those deltas to
+5. If settings changed, run `node scripts/search-crawler.cjs --settings` and apply those deltas to
    the existing indices through Algolia's settings UI or `setSettings` API.
    Preserve settings not listed in the deltas. Put the same values in the
    Crawler's `initialIndexSettings` for future new indices: those initial settings
    do **not** update an existing index. When introducing a grouping field such
    as `section_url`, finish the crawl in step 7 and verify the field is present
    before enabling that field on the existing index.
-6. Copy [agent-instructions.md](agent-instructions.md) into this application's
+6. If prompts changed, copy [agent-instructions.md](agent-instructions.md) into this application's
    Agent Studio agent prompt and [system-instructions.md](system-instructions.md)
    into its System prompt editor. Apply the system prompt for testing, test both
    a mixed-edition question and an explicit Community question, then use the
@@ -51,6 +52,27 @@ Crawler’s **URL inspector**. If the last fetch returned a 5xx error, verify
 that the public page loads, choose **Recrawl URL**, and check the reader’s
 query in both indices after the records update.
 
+## How keyword results work
+
+The search popup and full page share [the same matching code](../../src/components/KeywordSearch/results.mjs).
+It uses Algolia's highlighted terms to favor headings that cover the search.
+It preserves the order of equally good matches and ranks each batch separately
+so loading more never moves earlier results. Keep the highlight markers in the
+DocSearch configuration in sync with both views.
+
+Link a recording to the exact guide, tab and section through its existing
+`guidePath`. For paired editions, list the recordings in the same order as the
+guide's tabs, with Phoenix Pro first. The build checks the first recording
+against the visible tab. A general search can show both choices. A matching
+edition or more specific heading can take readers directly to those steps.
+Keep device parameters and anchors intact. Avoid query lists, per-page boosts
+and manual video mappings.
+
+Test the popup and full results separately. Check the first destination,
+companion links, keyboard selection, and the order after loading more. Try
+an unrelated topic, an explicit edition and a request for a video. Include
+the developer reference and blog results in the checks.
+
 ## Why these settings and records matter
 
 - `attributeCriteriaComputedBy: "sum"` ranks all query words together. It prevents
@@ -62,12 +84,15 @@ query in both indices after the records update.
 - Both indices omit blog listings, tag archives, and the site's search page.
   Individual articles and API documentation remain included and receive their
   own category labels. No client-side result filtering hides these sources.
-- Keyword records carry `section_url`, the nearest containing level-two heading
-  with the record's edition and other query parameters preserved. Native Algolia
-  distinct grouping returns the best matching subsection within each section;
-  its actual result URL still points to that subsection. All source records stay
-  searchable. API entries and unknown anchors keep their individual URLs so
-  independent interfaces are not collapsed into an article section.
+- Keyword records use `section_url` for native Algolia grouping. Guides group
+  under the nearest level-two heading, API entries keep their own anchors,
+  and each blog article or watch page groups its sections together. The best
+  match retains its precise destination, including tab parameters.
+- The keyword extractor temporarily adds qualified calls such as `object.method`
+  from standalone code blocks beside their original examples. In the URL
+  Tester, check that the method appears in the correct section and that the
+  full code block is still available to Ask AI. Crawler changes require a
+  fresh crawl before they affect hosted results.
 - Every API chunk in the AI index identifies itself as developer reference
   material. Command names and preference keys alone do not establish visible
   controls. An end-user guide must supply the access path; configuration advice

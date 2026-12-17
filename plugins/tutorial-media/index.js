@@ -41,6 +41,10 @@ module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
         seconds: Math.round(Number(metadata.duration.slice(2, -1))),
       }));
       await actions.createData('ask-ai-videos.json', JSON.stringify(answerVideos));
+      // Search loads only the links. Keep transcripts and players out of the navbar.
+      await actions.createData('search-videos.json', JSON.stringify(
+        answerVideos.map(({watchPath, guidePath, title, seconds}) => ({watchPath, guidePath, title, seconds})),
+      ));
       await Promise.all(content.videos.map(async video => {
         const data = await actions.createData(`${path.basename(video.watchPath)}.json`, JSON.stringify(video));
         actions.addRoute({
