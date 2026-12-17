@@ -1,6 +1,7 @@
 ---
 title: AI Control For School And Work
 slug: "/control-ai"
+description: Disable the Phoenix Code AI panel on school or work computers, allow selected users and check which desktop accounts have access.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -8,17 +9,13 @@ import TabItem from '@theme/TabItem';
 
 # AI Control For School And Work
 
-🔐 Disable or manage AI features in Phoenix Code for educational and enterprise environments.
+Use **AI Control** to turn off the AI panel in the Phoenix Code desktop app for everyone on a computer or to make exceptions for specific users. The [browser editor](#browser-version-status-check) currently has no AI panel.
 
 ## Overview
 
-Phoenix Code AI Control provides system administrators with tools to manage AI functionality in educational and enterprise settings. This feature helps schools and organizations to:
-
-- Disable AI features system-wide
-- Enable AI selectively for specific users
-- Configure administrative contacts for AI management
-- Verify AI control status on end-user devices
-
+- To set up a computer, [choose the installation script for its operating system](#installing-configuration-scripts).
+- To give only certain accounts access, [set up an allowlist](#enabling-ai-for-specific-users-only).
+- To check a computer you've already configured, [verify the status of the signed-in user](#verifying-ai-control-status).
 
 ## Installation
 
@@ -26,11 +23,11 @@ Phoenix Code AI Control provides system administrators with tools to manage AI f
 
 - Windows 10/11, macOS 10.15+, or Ubuntu/Debian-based Linux
 - Administrative access for system-wide installation
-- Phoenix Code Desktop or Browser version
+- Phoenix Code desktop app
 
 ### Installing Configuration Scripts
 
-Download the appropriate script for your platform from [this link](https://github.com/phcode-dev/phoenix-code-ai-control/releases/latest/).
+Download the script for your operating system from the [latest Phoenix Code AI Control release](https://github.com/phcode-dev/phoenix-code-ai-control/releases/latest/).
 
 <Tabs
   defaultValue="windows"
@@ -247,66 +244,48 @@ Always enclose the list of users in quotes to prevent parsing errors
 
 ## Verifying AI Control Status
 
-The Phoenix Code AI Control extension provides a visual interface to verify the current status of AI controls on end-user machines.
+Check the account that will use the computer. If you give teachers access and block students, testing only your administrator account can miss a mistake.
 
 ### Installing the Extension
 
-1. Open Phoenix Code
-2. Navigate to File → Extension Manager
-3. Search for "Phoenix Code AI Control"
-4. Click the Install button
-5. Restart Phoenix Code when prompted
+1. Open the Phoenix Code desktop app and choose **File → Extension Manager**.
+2. In **Available**, search for **Phoenix Code AI Control**.
+3. Click **Install** beside the extension. Restart Phoenix Code if prompted.
+
+![The Available tab lists Phoenix Code AI Control with an Install button at the right of its row](https://github.com/user-attachments/assets/ff282d9d-19dc-4fa2-9d39-a81eb2c59a62)
 
 ### Checking Status
 
-<Tabs
-  defaultValue="desktop"
-  values={[
-    { label: 'Desktop App', value: 'desktop' },
-    { label: 'Browser Version', value: 'browser' },
-  ]}>
-
-<TabItem value="desktop">
-
 #### Desktop App Status Check
 
-1. Open Phoenix Code
-2. Install the extension (File → Extension Manager → "Phoenix Code AI Control")
-   - ![Image](https://github.com/user-attachments/assets/ff282d9d-19dc-4fa2-9d39-a81eb2c59a62)
-2. Navigate to View → AI Control Status.
-   - ![Image](https://github.com/user-attachments/assets/afa63f23-adc1-4f07-bdeb-70883c3abbd9)
-3. A dialog will appear showing your current configuration:
-   - AI Status (Enabled/Disabled)
-   - Platform information
-   - Current user
-   - Managed by (administrative contact)
-   - List of allowed users (if configured)
+1. Sign in to the computer as a user you want to check and open Phoenix Code.
+2. Choose **View → AI Control Status**. If the command is missing, check that the [extension is installed](#installing-the-extension) for this user.
+3. Read **AI Status** and the message below it. If the configuration lists **Allowed Users**, check whether **Current User** is on that list.
+4. If you allow exceptions, repeat the check with one account on the list and one off it.
 
-##### Example: When AI is disabled
-![AI Disabled](https://github.com/user-attachments/assets/6a066f62-a079-4ec9-bb93-9165fbf9bc99)
+![AI Control Status at the bottom of the View menu](https://github.com/user-attachments/assets/afa63f23-adc1-4f07-bdeb-70883c3abbd9)
 
-##### Example: AI enabled for selected users only
-![AI Selective Access](https://github.com/user-attachments/assets/5f230107-854a-437f-952c-2712188f8ef2)
+##### An account with AI disabled {#example-when-ai-is-disabled}
 
-</TabItem>
+**Disabled** means the policy blocks the AI panel for this user.
 
-<TabItem value="browser">
+![The status dialog shows Disabled and lists the current user separately from the allowed accounts](https://github.com/user-attachments/assets/6a066f62-a079-4ec9-bb93-9165fbf9bc99)
+
+##### An account with an exception {#example-ai-enabled-for-selected-users-only}
+
+**Enabled** can mean the current user has an exception. Read the message to see whether access is limited to selected accounts or open to everyone.
+
+![The status dialog shows Enabled for the current user, whose name appears in Allowed Users](https://github.com/user-attachments/assets/5f230107-854a-437f-952c-2712188f8ef2)
+
+If the message says **No control configuration found**, check the [configuration file location](#desktop-applications-recommended-method) for that operating system. If the dialog reports a configuration error, resolve the error and check again before relying on the status.
 
 #### Browser Version Status Check
 
-1. Open https://web.phcode.dev in your web browser
-2. Install the extension (File → Extension Manager → "Phoenix Code AI Control")
-   - ![Image](https://github.com/user-attachments/assets/ff282d9d-19dc-4fa2-9d39-a81eb2c59a62)
-3. Navigate to View → AI Control Status
-   - ![Image](https://github.com/user-attachments/assets/afa63f23-adc1-4f07-bdeb-70883c3abbd9)
-4. The browser will check if `ai.phcode.dev` is accessible:
-   - First shows "Checking if AI is disabled..."
-   - Then displays whether AI is available or blocked
-##### Example: AI enabled/not firewalled
-  ![Image](https://github.com/user-attachments/assets/2aeae802-ca91-48e1-96ac-7506fa13e47e)
+The [browser editor](https://web.phcode.dev) currently has no AI panel. You can skip the desktop setup on a device that only uses the browser editor.
 
-</TabItem>
-</Tabs>
+##### What does “Not available” mean? {#example-ai-enablednot-firewalled}
+
+In the browser, [AI Control 1.0.2](https://github.com/phcode-dev/phoenix-code-ai-control#checking-status-in-browser-version) shows **Not available** because the editor lacks this feature. To check the desktop app on the same computer, [open the status dialog in that app](#desktop-app-status-check).
 
 ## Configuration Options
 
@@ -334,53 +313,43 @@ The scripts write a `config.json` file that you can also deploy with your device
 }
 ```
 
-### Network Blocking (For Browser Version)
+### Can AI Control check a firewall rule? {#network-blocking-for-browser-version}
 
-AI is currently available only in the Phoenix Code desktop apps. The browser version at https://web.phcode.dev has no AI features today. When AI comes to the browser version, it will be served through `ai.phcode.dev`.
-
-For schools using the browser version, block the domain now so AI stays off when it becomes available:
-
-1. Block access to: `ai.phcode.dev`
-2. Add this domain to your firewall or content filtering system
-
-The Phoenix Code AI Control extension reports whether the domain is reachable. See [Verifying AI Control Status](#verifying-ai-control-status).
+No. The [browser message](#browser-version-status-check) appears without testing a connection to `ai.phcode.dev`. If your organization filters that domain, ask your network administrator to verify the rule with your network's own tools.
 
 ## FAQ
 
-**Q: When will AI be enabled in Phoenix Code?**
+**Which versions have the AI panel?**
 
-AI is available in Phoenix Code 5.1 and later. Educational institutions should configure AI controls campus-wide before deploying Phoenix Code.
+The AI panel is available in the Phoenix Code desktop app from version 5.1. [Learn about the AI panel](/docs/Pro%20Features/ai-chat).
 
-**Q: How do I know if AI control is working?**
+**How do I know if AI Control is working?**
 
-In both the desktop and browser versions, install "Phoenix Code AI Control" extension.
-Then, go to View → AI Control Status to see a detailed report.
+Open **View → AI Control Status** on the desktop as the user you want to check. [Compare the result with the status examples](#desktop-app-status-check).
 
-**Q: Can I disable AI for some users but enable it for others?**
+**Can I disable AI for some users but enable it for others?**
 
-Yes, use the `--disableAI` flag to disable AI globally, then use the `--allowedUsers` parameter to specify which users should still have access. Example:
+Yes. In this Linux example, `--disableAI` turns off the panel by default. The two local usernames in `--allowedUsers` keep access.
 
 ```bash
 sudo ./setup_phoenix_ai_control_linux.sh --disableAI --allowedUsers "teacher1,admin2"
 ```
 
-**Q: Is AI control mandatory?**
+**Do I have to install AI Control?**
 
-No, AI control is optional and meant for educational institutions or enterprises that need to regulate AI usage. By default, all users have access to AI features.
+No. Without a configuration file, AI Control leaves the desktop panel enabled for all users. Set a policy if your school or workplace needs to restrict access.
 
-**Q: Will blocking AI affect other Phoenix Code features?**
+**What does disabling AI change?**
 
-No, all other features of Phoenix Code will continue to work normally. With AI disabled, the AI tab shows an *AI Disabled* message instead of the chat, and the Claude Code CLI and Codex CLI cannot be started from the AI panel.
+The AI tab shows **AI Disabled**. Users can't start Claude Code CLI or Codex CLI from the panel. Separately installed tools can still run in a terminal or another app.
 
-**Q: How can I update the AI control configuration?**
+**How can I update the configuration?**
 
-Simply run the installation script again with the new parameters. The script will overwrite the existing configuration file with your new settings.
+Run the installation script again with all the settings you want to keep. It replaces the existing configuration file.
 
-**Q: How do I re-enable AI after it has been disabled?**
+**How do I re-enable AI for everyone on a computer?**
 
-To re-enable AI that was previously disabled:
-
-1. Run the installation script again without the `--disableAI` flag:
+Run the script again without `--disableAI`. Replace the sample address with your administrative contact.
 
 <Tabs
   defaultValue="windows"
@@ -415,24 +384,11 @@ sudo ./setup_phoenix_ai_control_linux.sh --managedByEmail school.admin@example.e
 </TabItem>
 </Tabs>
 
-2. For browser version, remove any firewall rules blocking `ai.phcode.dev`
+[Check the desktop status](#desktop-app-status-check) again using an account that was previously blocked.
 
-**Q: What's the difference between browser and desktop control?**
-- **Browser Version**: Only supports network-level blocking of `ai.phcode.dev` through your firewall
-- **Desktop Version**: Provides comprehensive control with user-specific permissions
+**Does the administrative email track AI usage?**
 
-**Q: Does this completely prevent AI usage?**
-- **Desktop Version**: It turns off the AI panel, which is where all of Phoenix Code's AI features live. It does not stop a user from running a separately installed AI tool, such as Claude Code, in the built-in Terminal or elsewhere on the computer
-- **Browser Version**: Only if you implement network-level blocking of the `ai.phcode.dev` domain
-
-**Q: How can I verify that the firewall is properly blocking AI access?**
-
-In the browser app at https://web.phcode.dev, install the `Phoenix Code AI Control`extension. Use the `View → AI Control Status` option. It will report whether AI is accessible or blocked.
-
-**Q: Is there a way to monitor AI usage in my organization?**
-
-When you set the `--managedByEmail` parameter, this information is used for administration purposes. Future versions will provide a dashboard for administrators to monitor and manage AI usage across their organization.
-However, this is currently not implemented.
+No. The `--managedByEmail` option identifies the contact shown under **Managed By**. It does not provide a usage report.
 
 ## Additional Resources
 
