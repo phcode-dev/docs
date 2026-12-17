@@ -90,7 +90,7 @@ To switch between tabs, simply click the tab you want to view.
 To close a tab, click the `×` button beside its name.
 For inactive tabs, this button appears only when you hover over them.
 
-The dot **•** on a tab means the file has unsaved changes. Choose **File → Save File** to save now, or [enable autosave when you switch apps](/docs/popular-extensions#autosave-files-on-window-blur).
+The dot **•** on a tab means the file has unsaved changes. Choose **File → Save File** to save now. To [save automatically when you switch apps](/docs/popular-extensions#autosave-files-on-window-blur), install **Autosave Files on Window Blur**. Switching between tabs in Phoenix Code won’t trigger a save.
 
 If you try to close a tab with unsaved changes, **Phoenix Code** displays a confirmation dialog with three options:
 * **Don't Save**: Closes the tab without saving changes. All unsaved changes will be lost.

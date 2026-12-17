@@ -1,7 +1,7 @@
 ---
 title: Popular Extensions
 slug: "/popular-extensions"
-description: Enable autosave when you switch apps, add a minimap or remove comments with community extensions in Phoenix Code.
+description: Save files automatically when you switch apps, add a minimap or remove comments with community extensions in Phoenix Code.
 ---
 
 import React from 'react';
@@ -59,15 +59,15 @@ For more details, visit the [GitHub repository](https://github.com/devvaannsh/Re
 
 <VideoPlayer src="https://docs-images.phcode.dev/videos/popular-extensions/Remove-Comments.mp4" />
 
-## How to enable autosave when you switch apps {#autosave-files-on-window-blur}
+## How to save automatically when you switch apps {#autosave-files-on-window-blur}
 
-In **Phoenix Pro** and **Community (free)**, install **Autosave Files on Window Blur** to save changes to open files when you leave the Phoenix Code window. The extension saves when you switch to another app. Switching editor tabs or pausing while you type leaves your changes unsaved.
+To automatically save files in **Phoenix Pro** or **Community (free)**, install **Autosave Files on Window Blur**. “Window blur” means Phoenix Code loses focus, for example when you switch to your browser. Switching tabs inside Phoenix Code or pausing while you type leaves your changes unsaved.
 
 1. Choose **File → Extension Manager…**. In **Available**, search for `autosave`.
 2. Find [Autosave Files on Window Blur by Marty Penner](https://github.com/martypenner/brackets-autosave-files-on-window-blur). Click **Install** on that row. **Autosave every edit!** is a different extension.
 3. When you see **Installation successful!**, click **Close**, then **Done**. Autosave starts automatically.
 
-### Check that autosave works
+### Did the automatic save work? {#check-that-autosave-works}
 
 1. Open a saved practice file and change a word. In the video, we change `teal` to `navy` in `new.css`.
 2. Look for a small dot (**●**) to the left of the filename on the tab. It means you have unsaved changes.

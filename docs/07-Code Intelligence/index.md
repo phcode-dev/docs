@@ -36,6 +36,8 @@ When you type inside a function call, right after `(` or `,`, a popup shows the 
 
 Press `Ctrl + Shift + Space` to show it any time, or use `Edit > Show Parameter Hint`.
 
+To see how each argument matches a parameter, [pass two numbers to a JavaScript function](/docs/tutorials/javascript-functions).
+
 ![Parameter hints](../images/codeIntelligence/parameter-hints.png "Parameter hints highlight the argument you are on")
 
 ## Hover Info

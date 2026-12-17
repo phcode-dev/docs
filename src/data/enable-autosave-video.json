@@ -2,7 +2,7 @@
   "watchPath": "/videos/enable-autosave",
   "guidePath": "/docs/popular-extensions#autosave-files-on-window-blur",
   "title": "Enable autosave when you switch apps in Phoenix Code",
-  "context": "Watch the dot beside new.css on the editor tab. This Linux example switches to Calculator with Alt+Tab. Any other open app works. On macOS, use Cmd+Tab.",
+  "context": "See how to save automatically when you switch apps. Watch the dot beside new.css on the editor tab. This Linux example switches to Calculator with Alt+Tab. Any other open app works. On macOS, use Cmd+Tab.",
   "source": "/tutorials/media/enable-autosave.mp4",
   "poster": "/tutorials/media/enable-autosave.png",
   "captions": "/tutorials/media/enable-autosave.vtt",

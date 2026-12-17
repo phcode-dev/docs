@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.320 line:27% position:33%,center size:62%
+add(2, 3) gives 5 points.
+
+00:00:02.320 --> 00:00:04.690 line:27% position:33%,center size:62%
+a gets 2 and b gets 3.
+
+00:00:04.690 --> 00:00:06.800 line:27% position:33%,center size:62%
+Double-click the 2 on line 21.
+
+00:00:06.800 --> 00:00:09.270 line:27% position:33%,center size:62%
+Type 7 to replace the 2.
+
+00:00:09.270 --> 00:00:11.830 line:27% position:33%,center size:62%
+Click Save File.
+
+00:00:11.830 --> 00:00:14.600 line:27% position:33%,center size:62%
+Click Reload Page in Live Preview.
+
+00:00:14.600 --> 00:00:17.533 line:27% position:33%,center size:62%
+7 + 3 gives 10 points.
