@@ -12,7 +12,7 @@ linter for javascript files.
 
 > On desktop, JavaScript is also checked by the [TypeScript language server](/docs/Features/js-ts-code-intelligence), and JSHint turns off automatically.
 
-![image](https://github.com/phcode-dev/phoenix/assets/5336369/eb00691a-a0b4-4c1a-9209-d78fc7db764d)
+![The Problems panel lists 92 ESLint problems, eight of them fixable. Fix applies to one issue and Fix All applies to the file.](https://github.com/phcode-dev/phoenix/assets/5336369/eb00691a-a0b4-4c1a-9209-d78fc7db764d)
 
 ## Basic Usage
 
