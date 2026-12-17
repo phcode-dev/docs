@@ -73,7 +73,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Workspace
 
-- [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management): Show open files, compare two files side by side, switch between tabs, browse folders and recover unsaved work in Phoenix Code.
+- [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management): Show and sort open files, arrange folders in the file tree, compare files side by side, switch tabs and recover unsaved work in Phoenix Code.
 - [Find In Files](https://docs.phcode.dev/docs/Features/find-in-files): Use the magnifying glass in Phoenix Code to find words across your project, preview matching lines, and open the file you need. Includes folder and file-type filters.
 - [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor): Change the editor font and font size in Phoenix Code, zoom the interface, switch themes, and adjust line height and indent guides.
 - [Keyboard Shortcuts](https://docs.phcode.dev/docs/Features/keyboard-shortcuts): Now you can make your own shortcuts for any menu, so you don't have to memorize a bunch of different ones for every app. It's like customizing your game controls to play your way!
