@@ -23,6 +23,8 @@ To turn Python code intelligence off, set the `codeIntelligence.python` [prefere
 
 ## Formatting with Ruff
 
-The download also includes [Ruff](https://docs.astral.sh/ruff/), a Python formatter. The [Beautify Code](/docs/Features/beautify-code) command uses it to format your Python files.
+In the Phoenix Pro and Community (free) desktop app, open your `.py` file and wait for [Python setup](#automatic-setup) to finish. Right-click in the editor and choose [Beautify Code](/docs/Features/beautify-code). Review the result before saving.
 
-If your project has its own Ruff config (`pyproject.toml` or `ruff.toml`), it is respected, so formatting matches what you get on the command line.
+**Why did my tabs turn into spaces?** The status bar controls what the **Tab** key inserts. [Ruff](https://docs.astral.sh/ruff/formatter/) formats Python with four spaces per level by default, even when the editor shows **Tab Size**. If your project has a `pyproject.toml` or `ruff.toml` with Ruff settings, the formatter follows those settings.
+
+If formatting stops with a syntax error, check the line Python reports. For a `TabError`, [fix the mixed tabs and spaces](/docs/editing-text#python-tab-error) before trying again.

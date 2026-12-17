@@ -1,6 +1,7 @@
 ---
 title: Terminal
 slug: "/Features/terminal"
+description: Open a terminal in your project folder, switch shells and tabs, and check Arabic and English output in the Phoenix Code desktop app.
 ---
 
 import React from 'react';
@@ -101,3 +102,24 @@ To keep your sessions and open a terminal in the new project, click **+ Terminal
 | Open terminal / cycle to next tab (when more than one is open) | `F4` |
 | Switch focus between editor and terminal | `Shift + Escape` |
 | Clear terminal buffer | `Ctrl/Cmd + K` |
+
+## Read Arabic and English in the terminal {#arabic-and-english}
+
+If you clicked **utf8** below the editor, press **Esc** to close the list. That menu controls the [open file’s encoding](/docs/file-management#file-encoding). It has no effect on the terminal’s text direction.
+
+Try this check in the **Phoenix Pro** or **Community (free)** desktop app.
+
+1. Right-click a file in your project and choose **Open In → Integrated Terminal**.
+2. Copy this line. Right-click inside the terminal, choose **Paste**, and press **Enter**.
+
+   ```shell
+   echo Hello مرحبا
+   ```
+
+3. Look at the output below the command. You should see **Hello** and **مرحبا**. Compare the shape and order of the Arabic letters with the example above.
+
+If the letters look disconnected or appear in the wrong order, drag across the output, right-click the selection and choose **Copy**. Paste it into a blank document in a text editor that displays Arabic correctly.
+
+If the pasted text looks right, you can read it there without changing the original file. To compare terminals, right-click the same project file, choose **Open In → Terminal** and run the test in your computer’s terminal app.
+
+If both terminals still show boxes, question marks or garbled text, include your operating system, the shell name shown on the terminal tab and the output of this example when asking for help.

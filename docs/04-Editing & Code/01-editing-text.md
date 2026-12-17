@@ -109,7 +109,7 @@ In **Phoenix Pro** and **Community (free)**, open a file and look at the bottom 
 
 [![The editor status bar reads Python and Spaces: 4 Fixed](/tutorials/media/python-indent-spaces.png)](pathname:///tutorials/media/python-indent-spaces.png)
 
-[Python's style guide](https://peps.python.org/pep-0008/#indentation) recommends four spaces per level. Changing this setting leaves existing lines untouched. If Python reports `TabError`, remove the leading whitespace on the affected lines and indent them again with spaces. Keep lines in the same block aligned.
+[Python's style guide](https://peps.python.org/pep-0008/#indentation) recommends four spaces per level. Changing this setting leaves existing lines untouched. If Python reports `TabError`, [fix the indentation on the affected lines](#python-tab-error).
 
 ### Insert a tab character instead {#tab-characters}
 
@@ -118,6 +118,16 @@ If your project uses tabs, switch to **Fixed**, then click **Spaces** so it read
 [![The editor status bar reads Python and Tab Size: 4 Fixed](/tutorials/media/python-indent-tabs.png)](pathname:///tutorials/media/python-indent-tabs.png)
 
 With **Tab Size: 4**, pressing **Tab** at the start of a line inserts one tab character. The number controls how wide it looks.
+
+### Fix a Python TabError {#python-tab-error}
+
+If Python reports **inconsistent use of tabs and spaces in indentation**, two lines can look aligned but start with different characters.
+
+1. Check which style the rest of the block uses. Set the editor to [four spaces](#toggle-between-auto-mode--fixed-mode) or, if the project uses tabs, [tab characters](#tab-characters).
+2. Go to the line in the error message. Delete just the spaces and tabs before the first character. Press **Tab** once for each level of indentation. Repeat for any other lines in the block that mix the two styles.
+3. Save the file and [run it again](/docs/tutorials/run-python#4-run-your-program). Check that the error is gone and that the statements run in the intended block.
+
+Fix the indentation before using **Beautify Code**. The [Python formatter](/docs/Features/python-code-intelligence#formatting-with-ruff) can stop at a syntax error, and its default settings can turn tabs back into spaces.
 
 ### Follow each file's indentation {#automatic-and-fixed-modes}
 
