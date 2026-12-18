@@ -85,16 +85,16 @@ The left side of the toolbar groups three controls:
 
   ![Live Preview mode dropdown](../images/livePreview/lp-mode.png "Live Preview mode dropdown")
 
-  - In **Edit Mode** (Phoenix Pro), [edit text, insert elements or swap images](../Pro%20Features/live-preview-edit) directly on the page. Phoenix Code updates the source.
-  - In **Preview Mode**, test links, hover effects and buttons. If a link opens a different page in the preview, select that page's file in **Files** to edit it.
-  - In **Highlight Mode**, click an element to see its padding and margins and locate its HTML in the editor.
+  * In **Edit Mode** (Phoenix Pro), [edit text, insert elements or swap images](../Pro%20Features/live-preview-edit) directly on the page. Phoenix Code updates the source.
+  * In **Preview Mode**, test links, hover effects and buttons. If a link opens a different page in the preview, select that page's file in **Files** to edit it.
+  * In **Highlight Mode**, click an element to see its padding and margins and locate its HTML in the editor.
 
   Preview Mode and Highlight Mode are available in both editions.
 
   When Edit Mode is active, two extra options appear in the same dropdown:
 
-  - **Inspect Element on Hover**: Highlights elements as you hover, instead of only on click. This option is enabled by default. [Learn more](../Pro%20Features/live-preview-edit#inspect-element-on-hover).
-  - **Show Measurements**: Displays ruler lines from the edges of the selected element to the edges of the Live Preview, with labels showing the exact pixel positions. This option is disabled by default. [Learn more](../Pro%20Features/measurements).
+  * **Inspect Element on Hover**: Highlights elements as you hover, instead of only on click. This option is enabled by default. [Learn more](../Pro%20Features/live-preview-edit#inspect-element-on-hover).
+  * **Show Measurements**: Displays ruler lines from the edges of the selected element to the edges of the Live Preview, with labels showing the exact pixel positions. This option is disabled by default. [Learn more](../Pro%20Features/measurements).
 
   In the desktop app, the dropdown also has **Show Ask AI**, which shows or hides the Ask AI buttons in the preview. [Learn more](../Pro%20Features/ai-ask).
 
