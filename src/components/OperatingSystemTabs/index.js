@@ -1,4 +1,5 @@
-import React, {useEffect, useState} from 'react';
+import React, {useState} from 'react';
+import useIsomorphicLayoutEffect from '@docusaurus/useIsomorphicLayoutEffect';
 import Tabs from '@theme/Tabs';
 
 /**
@@ -9,7 +10,10 @@ import Tabs from '@theme/Tabs';
 export default function OperatingSystemTabs({children, ...props}) {
     const [platform, setPlatform] = useState('windows');
 
-    useEffect(() => {
+    useIsomorphicLayoutEffect(() => {
+        // A phone or tablet can't tell us which desktop the reader is using.
+        if (navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+            || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return;
         const detected = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent;
         if (/mac/i.test(detected)) {
             setPlatform('macos');

@@ -96,7 +96,7 @@ In Phoenix Pro, the [Measurements tool](/docs/Pro%20Features/measurements) shows
 
 **Your website files.** In Phoenix Pro and Community (free), [open the project folder](/docs/quick-start-project#open-folder) that holds your HTML, stylesheets, and images. You can use the original files without converting them.
 
-[Watch how to open a folder and save an edit](/videos/open-project). The example uses a practice site so you can try the steps before changing your own files.
+[Watch how to open a folder and save an edit on your computer](/docs/quick-start-project#open-folder). The example uses a practice site so you can try the steps before changing your own files.
 
 **Your first check.** Open your home page, often `index.html`, and [check it in Live Preview](/docs/Features/Live%20Preview#showing-or-hiding-live-preview). If the text appears but the styling or pictures are missing, [check the file paths](/blog/html-preview-missing-css-images-javascript#keep-local-files-in-the-expected-folders).
 
