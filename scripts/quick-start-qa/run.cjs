@@ -25,7 +25,8 @@ if(linux){
  process.env.GTK_USE_PORTAL='0';process.env.GDK_BACKEND='x11';process.env.XDG_CURRENT_DESKTOP='Openbox';
  spawn('openbox',['--sm-disable'],{stdio:'ignore'}).unref();
  run('sleep',['1']);
- spawn(path.resolve(archive),['--appimage-extract-and-run','--disable-gpu','--ozone-platform=x11'],{cwd:bin,stdio:'ignore'}).unref();
+ const log=fs.openSync(path.join(out,'desktop.log'),'w');
+ spawn(path.resolve(archive),['--disable-gpu','--ozone-platform=x11'],{cwd:bin,stdio:['ignore',log,log]}).unref();
 }else{
 exec('tar',[mac?'-xzf':'-xf',archive,'-C',bin]);
 const apps=fs.readdirSync(bin,{recursive:true}).filter(f=>mac?/^[^/]+\.app$/.test(f):/^(phoenix[ -]?code[^\\]*)\.exe$/i.test(path.basename(f)));
