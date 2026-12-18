@@ -1,0 +1,20 @@
+{
+  "watchPath": "/videos/open-project",
+  "guidePath": "/docs/quick-start-project#open-folder",
+  "title": "Open a website folder and save an HTML edit in Phoenix Code",
+  "context": "The Trail Notes practice website has been extracted to Documents on Linux. Phoenix Pro and Community (free) use the same steps in the code editor.",
+  "source": "/tutorials/media/open-project.mp4",
+  "poster": "/tutorials/media/open-project.jpg",
+  "captions": "/tutorials/media/open-project.vtt",
+  "width": 1280,
+  "height": 948,
+  "label": "Watch the first-website folder open, the heading change in Live Preview and the unsaved dot disappear after saving index.html",
+  "metadata": {
+    "name": "Open a website folder and save an HTML edit in Phoenix Code",
+    "description": "Choose Open Folder, select index.html and edit a heading in the HTML. Check the result in Live Preview and use Save File to keep the change on disk.",
+    "duration": "PT26.5S",
+    "dateCreated": "2026-12-18"
+  },
+  "guideLinkText": "Download the practice website and follow the steps",
+  "durationLimitSeconds": 30
+}

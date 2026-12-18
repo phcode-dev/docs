@@ -7,17 +7,16 @@ import React from 'react';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 import VideoPlayer from '@site/src/components/Video/player';
 
-The **Live Preview** feature in **Phoenix Code** provides instant feedback on changes made to **HTML** and **CSS** files, letting you see your edits in real-time.
+**Live Preview** shows your page as you edit its HTML and CSS in Phoenix Pro and Community (free). [Open your website folder](/docs/quick-start-project#open-folder) and select an HTML file. The preview normally opens automatically.
 
-> For HTML files, Live Preview is enabled by default. For other file types, you might need to do some manual setup.
+The preview can change before the file on your computer does. Choose **File → Save File** to keep your edit.
 
 
 ## Showing or Hiding Live Preview
 
-To show or hide Live Preview, click the **Lightning Bolt** icon at the top of the right toolbar.
+To show or hide Live Preview, click the <TutorialIcon name="preview" label="lightning bolt" /> at the top of the right toolbar.
 
 ![Live Preview Toggle](../images/livePreview/lp-bolt.png "Live Preview toggle button")
-> This button toggles the visibility of the Live Preview panel.
 
 Alternatively, toggle from `File > Live Preview` or use the keyboard shortcut (default: `Ctrl + Alt + L` on Windows/Linux, `Cmd + Alt + L` on macOS).
 
@@ -86,9 +85,11 @@ The left side of the toolbar groups three controls:
 
   ![Live Preview mode dropdown](../images/livePreview/lp-mode.png "Live Preview mode dropdown")
 
-  - **Preview Mode**: View-only. The page behaves like a normal browser but still updates as you edit code. All interactions with the page (clicks, hovers, etc.) are disabled.
-  - **Highlight Mode**: Click any element to see its paddings and margins. Phoenix Code also jumps to that element in your source code so you can start editing right away.
-  - **Edit Mode**: Edit elements directly in the preview. Insert elements, change text, drag elements, swap images, and more. Phoenix Code updates your source code automatically. [Learn more](../Pro%20Features/live-preview-edit).
+  - In **Edit Mode** (Phoenix Pro), [edit text, insert elements or swap images](../Pro%20Features/live-preview-edit) directly on the page. Phoenix Code updates the source.
+  - In **Preview Mode**, test links, hover effects and buttons. If a link opens a different page in the preview, select that page's file in **Files** to edit it.
+  - In **Highlight Mode**, click an element to see its padding and margins and locate its HTML in the editor.
+
+  Preview Mode and Highlight Mode are available in both editions.
 
   When Edit Mode is active, two extra options appear in the same dropdown:
 
@@ -100,11 +101,6 @@ The left side of the toolbar groups three controls:
   <VideoPlayer
     src="https://docs-images.phcode.dev/website/videos/lp-edit-pro-dialog.mp4"
   />
-
-  :::note
-  Edit Mode is a Phoenix Pro feature.
-  :::
-
 
 ![Live Preview center toolbar](../images/livePreview/lp-central.png "Live Preview pin, file name, and pop out")
 
