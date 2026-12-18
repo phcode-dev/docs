@@ -30,9 +30,9 @@ The **File Tree** in the sidebar shows the files and folders in your project, in
 
 ![File Tree](../images/fileManagement/file-tree.png "File Tree")
 
-### Copy an existing file into your project {#copy-file-to-project}
+### Copy an existing file into your project folder {#copy-file-to-project}
 
-In **Phoenix Pro** and **Community (free)**, use your computer's file manager to copy a file into a [local folder you've opened in Phoenix Code](/docs/quick-start-project#open-folder). You can keep a photo there for later without changing your HTML.
+You can add a photo to a [local project](/docs/quick-start-project#open-folder) without changing your HTML. For the practice website, use your computer's file manager to put a copy of the image in `first-website/images`. The steps are the same in **Phoenix Pro** and **Community (free)**.
 
 To try it, [download the practice website](pathname:///tutorials/first-website.zip) and extract it. In Phoenix Code, choose **Open Folder…** and select `first-website`. Save <a href="/tutorials/photo.jpg" download="photo.jpg">photo.jpg</a> in **Downloads**.
 
