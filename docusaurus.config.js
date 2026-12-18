@@ -7,6 +7,7 @@
 import { themes as prismThemes } from "prism-react-renderer";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import apiAnchors from "./plugins/api-anchors.js";
 import searchTabHeadings from "./plugins/search-tabs/rehype.js";
 import {readWatchVideos} from "./plugins/tutorial-media/watch-videos.js";
 import {PROJECTS} from "./scripts/package-tutorials.cjs";
@@ -170,7 +171,7 @@ const config = {
 				id: "api",
 				path: "api",
 				routeBasePath: "api",
-				rehypePlugins: [searchTabHeadings],
+				rehypePlugins: [searchTabHeadings, apiAnchors],
 				sidebarPath: "./sidebars.js"
 				// ... other options
 			}

@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {spawnSync} = require('node:child_process');
 const {verify} = require('./verify-links.cjs');
+const apiAnchors = require('../plugins/api-anchors.js');
 
 function fixture(t, files) {
   const build = fs.mkdtempSync(path.join(os.tmpdir(), 'phcode-links-'));
@@ -144,4 +145,39 @@ test('CLI fails the build for broken references or an incomplete build directory
   assert.match(result.stderr, /index\.html -> \/missing/);
   fs.unlinkSync(path.join(build, 'index.html'));
   assert.throws(() => verify(build), /build the website first/);
+});
+
+function mdxAnchor(name, children = []) {
+  return {
+    type: 'mdxJsxFlowElement', name: 'a', children,
+    attributes: [{type: 'mdxJsxAttribute', name: 'name', value: name}],
+  };
+}
+
+test('registers empty generated targets once and respects IDs anywhere on the page', () => {
+  const duplicate = mdxAnchor('Module+method');
+  const existing = mdxAnchor('example');
+  const tree = {type: 'root', children: [
+    {type: 'element', tagName: 'p', children: [mdxAnchor('Module+method')]},
+    duplicate, existing, {type: 'element', tagName: 'h2', properties: {id: 'example'}, children: []},
+  ]};
+  apiAnchors()(tree);
+  const target = tree.children[0].children[0];
+  assert.equal(target.type, 'element');
+  assert.equal(target.tagName, 'a');
+  assert.deepEqual(target.properties, {name: 'Module+method', id: 'Module+method'});
+  assert.equal(tree.children[1], duplicate);
+  assert.equal(tree.children[2], existing);
+});
+
+test('preserves links, dynamic attributes and existing content in API pages', () => {
+  const link = mdxAnchor('page');
+  link.attributes.push({type: 'mdxJsxAttribute', name: 'href', value: '/docs'});
+  const tree = {type: 'root', children: [
+    link, mdxAnchor({type: 'mdxJsxAttributeValueExpression', value: 'name'}),
+    mdxAnchor('title', [{type: 'text', value: 'Title'}]),
+  ]};
+  const original = structuredClone(tree);
+  apiAnchors()(tree);
+  assert.deepEqual(tree, original);
 });

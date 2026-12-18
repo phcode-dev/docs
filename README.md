@@ -60,10 +60,14 @@ run it through the build command, so a failure stops deployment.
 
 The check uses the build files without contacting the live site. For links to
 sections, it looks for a matching HTML ID or named anchor on the destination
-page. Link directly to the page that contains the section. Missing sections
-linked from within the same generated API reference page produce a warning
-because those pages come from the Phoenix repository. Links from a guide to
-a missing API section still fail the build.
+page. Link directly to the page that contains the section. The [API anchor
+plugin](plugins/api-anchors.js) keeps generated anchor names and registers
+them with Docusaurus so existing links scroll below the navbar.
+
+A link to a missing section on the same generated API page produces a warning.
+Fix the JSDoc or generator in the [Phoenix repository](https://github.com/phcode-dev/phoenix)
+and regenerate the reference there. A guide that links to a missing API
+section still fails the build.
 
 External site availability and temporary server errors still need live monitoring.
 Run `npm run test:links` to test the checker. After a direct
