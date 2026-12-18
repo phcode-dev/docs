@@ -70,7 +70,7 @@ class Desktop {
     }
     public static void main(String[] args) throws Exception{
         r=new Robot();camera=new Robot();
-        rect=System.getProperty("os.name").startsWith("Mac") ? new Rectangle(206,92,354,277) : new Rectangle(292,172,267,216);
+        rect=new Rectangle(Toolkit.getDefaultToolkit().getScreenSize());
         System.out.println(rect);out.mkdirs();
         ImageIO.setUseCache(false);
         log=new PrintWriter(new File(out,"motion.txt"));t0=System.currentTimeMillis();
