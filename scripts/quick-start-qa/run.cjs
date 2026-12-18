@@ -38,8 +38,19 @@ const actions=linux?require('./linux.cjs')({docs,project}):require('./sequence.c
 fs.writeFileSync('actions.txt',actions.map(s=>typeof s==='number'?'wait '+s:s).join('\n'));
 exec('java',['-Dapple.awt.UIElement=true','-cp','.','Desktop']);
 if(actions.includes('start')){
+ // Preserve each frame and its capture time. Identical PNGs can share a file.
+ const frames=path.join(out,'frames.txt'),seen=new Map();
+ const lines=fs.readFileSync(frames,'utf8').trim().split(/\r?\n/).map(line=>{
+  const [idx,ts]=line.split(' '),file=path.join(out,'frames',idx+'.png');
+  const k=createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  if(!seen.has(k)){seen.set(k,idx);return line}
+  fs.unlinkSync(file);
+  return seen.get(k)+' '+ts;
+ });
+ fs.writeFileSync(frames,lines.join('\n')+'\n');
  const saved=fs.readFileSync(page,'utf8').replaceAll('\r\n','\n');
  const expected=original.replaceAll('\r\n','\n').replace('A little time outside.</h1>','A little time away.</h1>');
+ fs.copyFileSync(page,path.join(out,'actual.html'));
  assert.equal(saved,expected);
  fs.copyFileSync(page,path.join(out,'saved.html'));
  console.log('Confirmed the saved practice heading in index.html');
