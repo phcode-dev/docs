@@ -138,6 +138,15 @@ video a separate watch URL and link back to its tab, such as
 `/docs/quick-start-project?os=macos#open-folder`. Check automatic selection,
 a manual switch and a direct link on a different OS.
 
+If both the edition and OS change the walkthrough, put an
+[`EditionVideos` pair](src/components/Video/EditionVideos.js) in each OS tab.
+Record the Pro action itself, such as editing a heading in Design Mode.
+A Pro badge on a code editor recording only demonstrates the shared code workflow.
+Keep the written steps in the same `tutorial-edition` group and include both
+choices in each watch page's return link, such as
+`?os=macos&edition=pro#open-folder`. Verify that the selected recording and
+steps agree after switching either tab.
+
 For Pro visual-editing tasks, show Design Mode when its larger preview helps.
 Explain how to enter it and enable Edit Mode when needed. Community code-editing
 tasks should show the editor beside Live Preview and explain Highlight Mode
