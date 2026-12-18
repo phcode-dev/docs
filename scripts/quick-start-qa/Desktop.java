@@ -82,6 +82,8 @@ class Desktop {
                 case "start":active=true;rec.start();break;
                 case "tour":advanceTour();break;
                 case "stop":active=false;rec.join();break;
+                case "press":r.mousePress(InputEvent.BUTTON1_DOWN_MASK);break;
+                case "release":r.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);break;
                 case "key":key(f[1]);break;
                 case "set": Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(s.substring(4)),null);break;
                 case "write":for(char c:f[1].toUpperCase().toCharArray()){key(""+c);hold(115);}break;
