@@ -20,7 +20,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Phoenix Code","url":"https://phcode.dev","logo":"https://docs.phcode.dev/img/logo.svg","sameAs":["https://x.com/phcodedev","https://github.com/phcode-dev/","https://discord.gg/rBpTBPttca","https://www.youtube.com/channel/UCNK2a8DKqPQQe3GlfTk-RHg"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Phoenix Code Documentation","url":"https://docs.phcode.dev"}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.7830ce04.css">
-<script src="/assets/js/runtime~main.1c9b87b4.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.5a90cd55.js" defer="defer"></script>
 <script src="/assets/js/main.af017545.js" defer="defer"></script>
 </head>
 <body>
@@ -145,11 +145,11 @@
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>prefix</td><td><code>string</code></td><td>Prefix string to use for block comments (e.g. &quot;&lt; !--&quot;)</td></tr><tr><td>suffix</td><td><code>string</code></td><td>Suffix string to use for block comments (e.g. &quot;--&gt;&quot;)</td></tr></tbody></table>
 <a name="Language+getLanguageForMode" id="Language+getLanguageForMode" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="languagegetlanguageformodemode--language">language.getLanguageForMode(mode) ⇒ <a href="#Language" class=""><code>Language</code></a><a href="#languagegetlanguageformodemode--language" class="hash-link" aria-label="Direct link to languagegetlanguageformodemode--language" title="Direct link to languagegetlanguageformodemode--language" translate="no">​</a></h3>
-<p>Returns either a language associated with the mode or the fallback language.
-Used to disambiguate modes used by multiple languages.</p>
+<p>Resolves a CodeMirror mode when several languages share it.</p>
 <p><strong>Kind</strong>: instance method of <a href="#Language" class=""><code>Language</code></a><br>
-<strong>Returns</strong>: <a href="#Language" class=""><code>Language</code></a> - This language if it uses the mode, or whatever <a href="#_getLanguageForMode" class="">#_getLanguageForMode</a> returns</p>
-<table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>mode</td><td><code>string</code></td><td>The mode to associate the language with</td></tr></tbody></table>
+<strong>Returns</strong>: <a href="#Language" class=""><code>Language</code></a> - This language if its mode matches. Otherwise, the first match
+in the local or global mode map, or the fallback language if neither has a match.</p>
+<table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>mode</td><td><code>string</code></td><td>CodeMirror mode to look up.</td></tr></tbody></table>
 <a name="Language+isFallbackLanguage" id="Language+isFallbackLanguage" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="languageisfallbacklanguage--boolean">language.isFallbackLanguage() ⇒ <code>boolean</code><a href="#languageisfallbacklanguage--boolean" class="hash-link" aria-label="Direct link to languageisfallbacklanguage--boolean" title="Direct link to languageisfallbacklanguage--boolean" translate="no">​</a></h3>
 <p>Determines whether this is the fallback language or not</p>
