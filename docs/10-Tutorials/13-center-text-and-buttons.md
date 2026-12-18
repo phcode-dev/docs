@@ -2,7 +2,7 @@
 title: Center text and buttons in a div in Phoenix Code
 sidebar_label: Center text and buttons
 slug: /tutorials/center-text-and-buttons
-description: Center text and buttons in a div with Phoenix Pro or Community, then use CSS to center the whole container horizontally and vertically on the page.
+description: Center text and buttons in a div with Phoenix Pro or Community, then move the whole group to the middle of the page in Design Mode or with CSS.
 image: /tutorials/media/center-buttons-result.png
 toc_max_heading_level: 2
 ---
@@ -42,7 +42,7 @@ Pick the edition you're using. If you want to try both, start each with a fresh 
 
 The clip starts in Design Mode with the orange pen on. Watch which part of the page gets selected each time.
 
-<RecordedVideo video={videos.pro} showWatchLink />
+<RecordedVideo video={videos.pro} preload="none" showWatchLink />
 
 1. In the Live Preview toolbar, click the <TutorialIcon name="expand" label="maximize icon" /> to enter **Design Mode**. If the code editor is already hidden, you're there.
 2. If the <TutorialIcon name="pen" label="pen" /> is gray, click it. An <TutorialIcon name="pen" active label="orange pen" /> means **Edit Mode** is on.
@@ -102,7 +102,7 @@ If the outline surrounds just **Tea** or **Coffee**, click an empty part of the 
 
 3. Click the <TutorialIcon name="save" label="Save File icon" /> to save `styles.css`. You can also press `Ctrl+S` on Windows or Linux, or `Cmd+S` on macOS. Open `index.html` again to check Live Preview.
 
-<RecordedVideo video={videos.community} showWatchLink />
+<RecordedVideo video={videos.community} preload="none" showWatchLink />
 
 `text-align` centers the words in the heading. The dot in `.actions` selects the box by its class name. With the buttons in a row, `justify-content` moves them horizontally and `align-items` moves them vertically. The `gap` keeps them apart.
 
@@ -115,9 +115,32 @@ The heading should be centered over the box. **Tea** and **Coffee** should sit t
 
 ## Center the whole container on the page {#center-container-on-page}
 
-The buttons are now centered inside the green box, but the box is still near the top of the page. To move the heading and box together, center the `<main>` element that holds them both.
+To move **Choose a drink** and the green box together, select the space around the whole group. The outer container needs to be taller than the group so there's room to move it down.
 
-**Phoenix Pro** and **Community (free)** use the same CSS here. Keep Live Preview beside the editor. If you're in Design Mode, click the <TutorialIcon name="restore" label="restore icon" /> in the preview toolbar to bring the editor back.
+<Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
+<TabItem value="pro" label="Phoenix Pro">
+
+### Center the group in Design Mode {#pro-center-container}
+
+Open `page.html` in the [Tea and Coffee project](pathname:///tutorials/center-buttons.zip). This second practice page starts with the heading and buttons together at the top left. A white box called `.page` fills the preview.
+
+In Live Preview, click the <TutorialIcon name="expand" label="maximize icon" /> to enter **Design Mode**. If the pen is gray, click it to turn on **Edit Mode**. The video starts with the <TutorialIcon name="pen" active label="orange pen" /> on.
+
+1. Click the **white space below the green box**. Check that the blue toolbar says **div** and **.page**. If it says **.actions**, you selected the green box.
+2. Click <TutorialIcon name="layout" label="Layout" /> in the bottom bar. Under **Display**, click **Block** and choose **Flex**.
+3. Under **Placement**, click the **middle dot** in the grid of nine dots. The heading and green box move together.
+4. Close the panel with **×** and save with **Ctrl+S** or **Command+S** on Mac. Click the orange pen to hide the editing controls.
+
+<RecordedVideo video={videos.pagePro} preload="none" showWatchLink />
+
+On your own page, select the parent that surrounds the entire group. The practice page gives that parent a minimum height of `100dvh`, the height of the visible browser window.
+
+</TabItem>
+<TabItem value="community" label="Community (free)">
+
+### Center the group with CSS {#community-center-container}
+
+Continue in `index.html` from step 2 with Live Preview beside the editor. The `<main>` element holds the heading and the green box.
 
 1. In `index.html`, click the opening `<main>` tag above **Choose a drink**. In Highlight Mode, the outline in Live Preview surrounds the heading and the green box.
 2. Open `styles.css`. Keep the earlier rules and paste this CSS on a new line after the last `}`.
@@ -140,11 +163,14 @@ The buttons are now centered inside the green box, but the box is still near the
 
 3. Click <TutorialIcon name="save" label="Save File" /> to the left of the editor. Drag the divider between the editor and Live Preview to the right. The heading and box should stay in the middle, with equal space above and below the group.
 
-<RecordedVideo video={videos.page} showWatchLink />
+<RecordedVideo video={videos.page} preload="none" showWatchLink />
 
 `min-height: 100dvh` makes the page at least as tall as the visible browser window. With `display: flex` on the parent, `margin: auto` centers `main` in both directions. The box can shrink on narrow screens.
 
 On this practice page, `main` is the only element inside `body`. If your page also has a header or footer, apply the flex layout to the section that should hold the centered content. Give that section enough height for the content to move.
+
+</TabItem>
+</Tabs>
 
 ## Use the same steps on your own page
 

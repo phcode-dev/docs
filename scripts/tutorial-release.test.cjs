@@ -5,6 +5,7 @@ const path = require('node:path');
 const os = require('node:os');
 const {execFileSync} = require('node:child_process');
 const {restorePublications} = require('./prepare-tutorial-publications.cjs');
+const {TUTORIALS, projectFiles} = require('./package-tutorials.cjs');
 const {PUBLICATIONS_PATH, addPublicationDates, validatePublications} = require('../plugins/tutorial-media/publications');
 const tutorialMedia = require('../plugins/tutorial-media');
 const llmsTxt = require('../plugins/llms-txt');
@@ -13,6 +14,16 @@ const pro = '/tutorials/media/pro-add-image-complete.mp4';
 const community = '/tutorials/media/community-add-image.mp4';
 const firstDate = '2026-11-10T10:00:00.000Z';
 const laterDate = '2026-12-10T10:00:00.000Z';
+
+test('the copy exercise starts with the sample photo beside an unchanged practice website', async () => {
+  const files = projectFiles('Practice');
+  assert.deepEqual(files['photo.jpg'], await fs.readFile(path.join(TUTORIALS, 'photo.jpg')));
+  assert.ok(files['first-website/images/trail.svg']);
+  assert.equal(files['first-website/images/photo.jpg'], undefined);
+  for (const [name, contents] of Object.entries(projectFiles('first-website'))) {
+    assert.deepEqual(files[`first-website/${name}`], contents);
+  }
+});
 
 function git(cwd, ...args) {
   return execFileSync('git', args, {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});

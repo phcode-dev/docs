@@ -39,9 +39,29 @@
     "guideLinkText": "Copy the centering CSS",
     "durationLimitSeconds": 30
   },
+  "pagePro": {
+    "watchPath": "/videos/center-container-on-page-pro",
+    "guidePath": "/docs/tutorials/center-text-and-buttons?edition=pro#center-container-on-page",
+    "title": "Center a group on the page in Phoenix Pro Design Mode",
+    "context": "The Tea and Coffee project is open to page.html in Design Mode. The orange pen shows that Edit Mode is on. The heading and buttons are inside a full-height div called .page.",
+    "source": "/tutorials/media/center-container-on-page-pro.mp4",
+    "poster": "/tutorials/media/center-container-on-page-pro.jpg",
+    "captions": "/tutorials/media/center-container-on-page-pro.vtt",
+    "width": 1092,
+    "height": 1464,
+    "label": "Watch the white area around the group get selected, then use the middle Placement dot to center the heading and buttons together",
+    "metadata": {
+      "name": "Center a group on the page in Phoenix Pro Design Mode",
+      "description": "Select the outer div in Phoenix Pro, switch Layout to Flex and click the center Placement dot. Save the page and turn off Edit Mode to check the result.",
+      "duration": "PT26.6S",
+      "dateCreated": "2026-12-19"
+    },
+    "guideLinkText": "Open the practice page and follow the Design Mode steps",
+    "durationLimitSeconds": 30
+  },
   "page": {
     "watchPath": "/videos/center-container-on-page",
-    "guidePath": "/docs/tutorials/center-text-and-buttons#center-container-on-page",
+    "guidePath": "/docs/tutorials/center-text-and-buttons?edition=community#center-container-on-page",
     "title": "Center a container horizontally and vertically with CSS",
     "context": "The Tea and Coffee buttons are already centered inside the green box. The video starts with index.html and styles.css open in Phoenix Code and the CSS from the guide ready to paste.",
     "source": "/tutorials/media/center-container-on-page.mp4",
