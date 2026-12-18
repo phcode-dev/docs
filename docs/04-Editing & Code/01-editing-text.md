@@ -1,13 +1,32 @@
 ---
 title: Editing Text
 slug: "/editing-text"
-description: Choose spaces or tab characters, set the indent width, and change editing preferences in Phoenix Code. Learn how to use multiple cursors and switch off overwrite mode.
+description: Jump to a line and column in Phoenix Code, edit with multiple cursors, switch off overwrite mode and choose tabs or spaces for indentation.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import goToLine from '@site/src/data/go-to-line-video.json';
 
-To change what the **Tab** key inserts, go to [Tabs and spaces](#auto-space-detection). To type in several places at once, use [multiple cursors](#multi-cursor).
+Use [Go to Line](#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](#multi-cursor). To change what the **Tab** key inserts, see [Tabs and spaces](#auto-space-detection).
+
+## Go to a line number or column {#go-to-line}
+
+If an error points to `index.html:20:9`, open **index.html** and jump to **line 20, column 9**. **Go to Line** works in the current file in both Phoenix Pro and Community (free).
+
+1. Click the filename in the sidebar. Check the name on the active editor tab.
+2. Choose **Navigate → Go to Line**. A field opens above the code with a colon already in it.
+3. Type `20` after the colon. When the field reads `:20`, the editor highlights line 20.
+4. If you also have a column number, add `:9` so the field reads `:20:9`. Press **Enter** to put the cursor there. With just `:20`, the cursor goes to the start of the line.
+
+**Try it with the video.** [Download the practice website](/tutorials/first-website.zip), extract the ZIP and use [Open Folder](/docs/quick-start-project#open-folder) to open `first-website`. In `index.html`, `:20:9` puts the cursor just before the **A** in **A little time outside.**
+
+<RecordedVideo video={goToLine} showWatchLink />
+
+**Keyboard shortcut.** In the desktop app, press `Ctrl+G` on Windows or Linux, or `Cmd+L` on macOS. If your shortcut differs, check the keys beside **Go to Line** in the **Navigate** menu.
+
+To cancel a jump, press **Esc** while the field is open. If you can't see the numbers beside your code, turn on **View → Line Numbers**.
 
 ## Multi Cursor
 Using **Multi-Cursor**, you can place multiple cursors in different locations, allowing you to edit text simultaneously. This feature is especially useful for making quick, consistent changes across multiple lines or sections of a file.

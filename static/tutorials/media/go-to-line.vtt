@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.140 line:44%
+In index.html, open Navigate.
+
+00:00:02.140 --> 00:00:04.290 line:44%
+Choose Go to Line.
+
+00:00:04.290 --> 00:00:06.050 line:44%
+Type 20 after the colon.
+
+00:00:06.050 --> 00:00:07.920 line:44%
+Check that line 20 is highlighted.
+
+00:00:07.920 --> 00:00:10.010 line:44%
+For column 9, add :9 to get :20:9.
+
+00:00:10.010 --> 00:00:11.550 line:44%
+Press Enter to jump there.
+
+00:00:11.550 --> 00:00:14.000 line:44%
+The cursor is just before the A.
