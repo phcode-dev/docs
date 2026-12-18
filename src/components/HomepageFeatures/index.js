@@ -9,9 +9,9 @@ const FeatureList = [
     Svg: require('@site/static/img/meetPhoenixG1.svg').default,
     description: (
       <>
-        <Link to="/blog/how-to-create-an-html-file">Write your first HTML file</Link> or{' '}
-        <Link to="/docs/tutorials">try a practice website</Link> to change text,
-        add a photo and link pages.
+        <Link to="/docs/quick-start-project#open-folder">Edit a practice page in Phoenix Code</Link>{' '}
+        and see your changes in Live Preview. Or{' '}
+        <Link to="/docs/quick-start-project#create-a-html-project">start a new HTML project</Link>.
       </>
     ),
   },

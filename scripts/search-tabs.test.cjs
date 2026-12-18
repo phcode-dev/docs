@@ -213,6 +213,39 @@ test('scrolls to the visible edition heading even when hydration replaces the or
   assert.equal(notifyMutation, undefined);
 });
 
+test('realigns a cross-page anchor only when restoring tabs moves it', (t) => {
+  let frame;
+  let scrolls = 0;
+  const heading = {
+    dataset: {}, isConnected: true, offsetTop: 900,
+    closest: () => ({querySelector: () => ({})}),
+    getClientRects: () => [{}],
+    scrollIntoView: () => { scrolls++; },
+  };
+  globalThis.document = {getElementById: () => heading};
+  globalThis.requestAnimationFrame = (fn) => { frame = fn; return 1; };
+  globalThis.cancelAnimationFrame = () => { frame = undefined; };
+  t.after(() => {
+    delete globalThis.document;
+    delete globalThis.requestAnimationFrame;
+    delete globalThis.cancelAnimationFrame;
+  });
+  const location = {pathname: '/guide', hash: '#start', search: ''};
+  const previousLocation = {pathname: '/'};
+  onRouteDidUpdate({location, previousLocation});
+  heading.offsetTop = 800;
+  frame();
+  assert.equal(scrolls, 1);
+  onRouteDidUpdate({location, previousLocation});
+  frame();
+  assert.equal(scrolls, 1);
+  onRouteDidUpdate({location, previousLocation});
+  onRouteDidUpdate({location: {...location, search: '?edition=community'}, previousLocation: location});
+  assert.equal(frame, undefined);
+  onRouteDidUpdate({location});
+  assert.equal(frame, undefined);
+});
+
 test('preserves unrelated query parameters, encoded paths, and nested tab choices', () => {
   assert.equal(
     addTabQueryToRecordUrl('https://docs.phcode.dev/docs/Pro%20Features/example?ref=search&edition=pro#copy', {

@@ -16,9 +16,11 @@ import firstHtmlVideo from '@site/src/data/create-first-html-file-video.json';
 
 You can make a web page with one file on your computer. You’ll create `index.html`, write a notice for a Saturday book swap, and open it in Chrome. You can try it before you have a website or a hosting account.
 
-These steps work in both Phoenix Pro and Community (free). Follow along with desktop Chrome and the [Phoenix Code desktop app](https://phcode.dev/).
+Use the [Phoenix Code desktop app](/docs/intro) to write and save the file. The steps work in both Phoenix Pro and Community (free).
 
 <!-- truncate -->
+
+Want to see your changes as you work? [Try a practice page in Phoenix Code’s Live Preview](/docs/quick-start-project#open-folder).
 
 ## Create a file named index.html
 
@@ -51,6 +53,8 @@ Click inside the `index.html` editor. Select all its starter code with **Ctrl+A*
 ```
 
 Choose **File → Save File**, or press **Ctrl+S** on Windows or Linux and **Command+S** on Mac. The file you just saved is inside `first-page`.
+
+You can check the page right in Phoenix Code. If **Live Preview** is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right. You should see **Saturday book swap** above the library notice.
 
 ## Open the saved file in Chrome
 
