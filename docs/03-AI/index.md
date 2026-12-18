@@ -1,49 +1,43 @@
 ---
-title: AI
+title: Getting started with AI
+sidebar_label: AI
 slug: "/Pro Features/ai-chat"
-description: Ask about your code, review AI changes and use Claude Code or Codex in Phoenix Code. Compare the AI options in Phoenix Pro and Community.
+description: Choose Visual AI with Claude Code or Codex in the Phoenix Code desktop app. Compare the Pro and Community options and try your first request.
 ---
 
-import React from 'react';
+import Head from '@docusaurus/Head';
 import VideoPlayer from '@site/src/components/Video/player';
+import TutorialIcon from '@site/src/components/TutorialIcon';
 
-In the Phoenix Code **desktop app**, the **AI** panel can explain code or help you find a bug. Select a function and ask “What does this function do? Show me an example without editing my files.”
+<Head>
+  <meta name="docsearch:edition" content="pro,community" />
+</Head>
 
-Already use **Claude Code** or **Codex**? You can use your existing sign-in. Choose [Visual AI with Claude Code](./01-ai-setup.md) for built-in chat or [run Claude Code or Codex from the command line](./06-ai-cli.md).
+[Open a project](/docs/quick-start-project#open-folder) in the [Phoenix Code desktop app](/docs/intro). At the top left, click the <TutorialIcon name="askAI" label="AI tab" /> beside **Files**. You only need to set up one assistant.
 
-**[Phoenix Pro](https://phcode.dev/pricing)** lets you run both command-line tools inside the AI panel and removes Phoenix Code’s chat limits. In **Community (free)**, you can run the tools separately in the Terminal and use Visual AI with [daily and monthly chat limits](./08-ai-usage.md#free-account-limits). Your AI provider’s usage limits and charges still apply.
+## Which assistant should I choose? {#three-ways-to-work}
+
+- **Want to change a page and see the result?** [Set up Claude Code](./01-ai-setup.md) for **Visual AI**. This built-in chat lets you review and undo edits in the panel.
+- **Already use ChatGPT?** [Set up Codex](./01-codex-setup.md) to ask about your project or edit files from a terminal. You can sign in with your ChatGPT account.
+- **Already use a command line?** [Open Claude Code CLI or Codex CLI](./06-ai-cli.md#opening-a-cli). Each tool has its own prompts and permissions. You can switch sessions in the panel header.
+
+**[Phoenix Pro](https://phcode.dev/pricing)** connects both command-line tools to the editor and removes Phoenix Code’s Visual AI chat limits. **Community (free)** includes Visual AI with [daily and monthly limits](./08-ai-usage.md#free-account-limits). You can run either command-line tool separately in the bottom Terminal. Your provider’s limits and charges still apply.
+
+## Try a first request {#what-you-can-do}
+
+Open a file and type a question in [Visual AI chat](./02-ai-chatting.md#sending-messages). For example, try **What does this file do? Explain it without editing any files.**
+
+When you’re ready to make a change, [try editing a heading or a CSS rule](./05-ai-ask.md#asking-about-an-element). In the video, Visual AI adds a section for guest reviews to a restaurant website.
 
 <VideoPlayer
   src="https://docs-images.phcode.dev/videos/ai/ai-hero.mp4"
 />
 
-## Three Ways to Work
+## Where to go next {#in-this-section}
 
-Pick an assistant on the start screen or switch with the dropdown in the panel header.
-
-- **Visual AI with Claude Code** shows edits as cards in the chat. Use [Plan Mode](./03-ai-permission-modes.md#plan-mode) to review a proposed fix before allowing edits.
-- **Claude Code CLI** and **Codex CLI** use their own sign-ins by default. If you select a custom provider in [AI Settings](./09-ai-models-providers.md#settings), the corresponding tool uses that provider instead. The Claude Code setting also applies to Visual AI.
-
-## What You Can Do
-
-- **[Chat about your project](./02-ai-chatting.md)**: The AI knows which file you are in, what you have selected, and what the Live Preview shows. Attach files, folders, and screenshots for more context.
-- **[Ask about an element](./05-ai-ask.md)**: Click **Ask AI** on a selected element, a Markdown selection, or a code selection. A screenshot and the source location go along with your question.
-- **[See options, not just text](./02-ai-chatting.md#interactive-replies)**: The AI can reply with mockups, buttons, and controls you can try right in the chat.
-- **[Decide how much it can do](./03-ai-permission-modes.md)**: Four permission modes, from a plan you approve first to full autonomy.
-- **[Review changes](./04-ai-reviewing-changes.md)** on Visual AI’s edit cards and use **Undo** on the summary card. Changes made by terminal commands or CLI sessions have no Phoenix Code restore point.
-- **[Find photos](./07-ai-images.md)**: Ask for pictures and the AI searches Unsplash, shows the results in the chat, and adds the one you pick to the page.
-- **[Watch usage and cost](./08-ai-usage.md)**: Tokens and cost for the current chat, plus a usage calendar on the start screen.
-- **[Pick a model or provider](./09-ai-models-providers.md)**: Switch models mid-chat, set how hard the model thinks, or bring your own API key and endpoint.
-
-## In This Section
-
-- [Set up Visual AI](./01-ai-setup.md) with your Claude account or a compatible provider’s API key.
-- [Chatting](./02-ai-chatting.md): The start screen, sending messages, context, attachments, and session history.
-- [Permission Modes](./03-ai-permission-modes.md): Plan Mode, AI Edit Mode, Auto, and Allow Everything.
-- [Reviewing and Undoing Changes](./04-ai-reviewing-changes.md): Diffs, restore points, and undo.
-- [Live Preview and Editor](./05-ai-ask.md): Ask about elements, Markdown, and code, and answer questions the AI asks in the preview.
-- [Claude Code CLI and Codex CLI](./06-ai-cli.md): Run the command-line tools inside the panel.
-- [Image Search](./07-ai-images.md): Find and use photos from Unsplash.
-- [Usage and Cost](./08-ai-usage.md): Tokens, cost, and the usage calendar.
-- [Models and Providers](./09-ai-models-providers.md): Choose a model or add a custom provider.
-- [Turning AI Off](./10-ai-disable.md): Remove AI from the editor completely.
+- [Chat about a project](./02-ai-chatting.md), attach a file or [compare design options in chat](./02-ai-chatting.md#interactive-replies).
+- [Choose a permission mode](./03-ai-permission-modes.md) or [review and undo a Visual AI edit](./04-ai-reviewing-changes.md).
+- [Find photos for your page](./07-ai-images.md).
+- [Manage command-line sessions](./06-ai-cli.md) and check which project is connected.
+- [Check usage and cost](./08-ai-usage.md) or [change your model or provider](./09-ai-models-providers.md).
+- [Turn AI off or back on](./10-ai-disable.md).

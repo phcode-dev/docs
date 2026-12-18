@@ -31,9 +31,10 @@ const FeatureList = [
     Svg: require('@site/static/img/rocket.svg').default,
     description: (
       <>
-        <Link to="/docs/Features/Live%20Preview">See your edits in Live Preview</Link>,
-        {' '}<Link to="/docs/Pro%20Features/ai-setup">set up Claude Code or Codex</Link> or{' '}
-        <Link to="/docs/what-is-phoenix-code#free-vs-pro">compare Pro and Community</Link>.
+        <Link to="/docs/Features/Live%20Preview">See your edits in Live Preview</Link>.
+        {' '}Set up <Link to="/docs/Pro%20Features/ai-setup">Claude Code</Link> or{' '}
+        <Link to="/docs/Pro%20Features/set-up-codex">Codex</Link>.{' '}
+        <Link to="/docs/what-is-phoenix-code#free-vs-pro">Compare Pro and Community</Link>.
       </>
     ),
   },

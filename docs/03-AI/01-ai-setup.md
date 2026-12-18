@@ -1,57 +1,81 @@
 ---
-title: Setup
+title: Set up Claude Code in Phoenix Code
+sidebar_label: Set up Claude Code
 slug: "/Pro Features/ai-setup"
-description: Sign in to Visual AI with an existing Claude Code account or an API key. Find the separate setup for Codex in the Phoenix Code desktop app.
+description: Sign in to Visual AI with your Claude account or an API key. Try a change on a practice website and check the result in Live Preview.
+image: /tutorials/media/set-up-claude-code.jpg
+toc_max_heading_level: 2
 ---
 
-**Visual AI** is the built-in chat in the Phoenix Code desktop app. It comes with [Claude Code](https://code.claude.com/docs/en/overview). In Phoenix Pro and Community (free), sign in to Phoenix Code, then use your existing Claude account if it includes Claude Code. You can also [use an API key](#with-an-api-key).
+import Head from '@docusaurus/Head';
+import OpenAIPanel from './_open-ai-panel.mdx';
+import TutorialIcon from '@site/src/components/TutorialIcon';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import videos from '@site/src/data/ai-setup-videos.json';
 
-**Already use Codex or prefer the command line?** Follow the [Claude Code CLI and Codex CLI guide](./06-ai-cli.md#opening-a-cli). Codex uses its own sign-in or [configured provider](./09-ai-models-providers.md#settings). You can skip the Claude setup below.
+<Head>
+  <meta name="docsearch:edition" content="pro,community" />
+</Head>
 
-[Phoenix Pro](https://phcode.dev/pricing) removes the [daily and monthly Visual AI chat limits](./08-ai-usage.md#free-account-limits) in Community. Your AI provider’s usage limits and charges still apply.
+The Phoenix Code desktop app includes **Claude Code**. To use it in **Visual AI**, the built-in chat, you’ll need a [Claude account that includes Claude Code](https://claude.com/pricing) or an [API key](#with-an-api-key). The steps are the same in **Phoenix Pro** and **Community (free)**.
 
-## Step 1: Sign in to Phoenix Code
+<span id="set-up-codex-cli">Using ChatGPT instead?</span> [Set up Codex](./01-codex-setup.md).
 
-Click the **AI** tab *(sparkle icon)* in the sidebar. If you are not signed in, the panel asks you to sign in to your Phoenix Code account. Click **Sign In**. Phoenix Code shows a verification code and opens the sign in page in your browser. Use the code there to finish. The panel updates on its own once you are signed in.
+<RecordedVideo video={videos.claude} preload="none" showWatchLink />
 
-![AI sign in screen](../images/pro/ai-signin.png "The sign in screen, with a See a demo button next to Sign In")
+## 1. Sign in to Phoenix Code {#step-1-sign-in-to-phoenix-code}
 
-> You can watch a demo before signing in. Click **See a demo** to see a recorded build play in the panel.
+<OpenAIPanel />
 
-## Step 2: Set up Claude Code
+## 2. Connect Claude Code to Visual AI {#step-2-set-up-claude-code}
 
-If **Visual AI with Claude Code** already accepts messages, you can [start chatting](./02-ai-chatting.md#sending-messages). If you have an API key, skip to [With an API key](#with-an-api-key).
-
-If Claude Code needs you to sign in, the **Visual AI with Claude Code** row shows a **Set up** button.
-
-![Set up button](../images/pro/ai-setup-button.png "The Set up button on the Visual AI row")
+If you can already send messages in Visual AI, [try your first edit](#first-request). Otherwise, choose one of the sign-in options below.
 
 ### With a Claude subscription
 
-Use an account with [access to Claude Code](https://claude.com/pricing).
+Under **Work with**, find **Visual AI with Claude Code**. Click **Set up** at the right end of that row. If you prefer to type commands in a terminal, [open Claude Code CLI](./06-ai-cli.md#opening-a-cli).
 
-Click **Set up**. Phoenix Code opens its built-in terminal and the sign-in page in your browser. Sign in there, then return to the AI panel. If it still shows **Set up**, click it again. No restart is needed.
+![Set up at the right of the Visual AI with Claude Code row](../images/pro/ai-setup-button.png)
+
+1. If the terminal asks you to choose a text style, use the arrow keys and press **Enter**.
+2. Select **Claude account with subscription** and press **Enter**. Finish signing in through your browser.
+3. Return to the **AI** tab. If **Set up** is still there, click it again. Choose **Visual AI with Claude Code** and look for the message box at the bottom.
 
 ### With an API key
 
-Use an API key from [Anthropic](https://platform.claude.com) or an [Anthropic-compatible provider](./09-ai-models-providers.md#compatible-providers). In [AI Settings](./09-ai-models-providers.md#adding-a-provider), add and select the provider on the **Claude Code** tab. Visual AI then uses that key and skips Claude sign-in. The **Codex** tab applies only to Codex CLI.
+Open **AI Settings** at the bottom of the start screen and choose **Claude Code**. [Add your provider](./09-ai-models-providers.md#adding-a-provider), select it under **Active Provider** and click **Done**. Visual AI will use that key and skip Claude sign-in.
 
-## Using Your Own Claude Code
+Use a key from [Anthropic](https://platform.claude.com) or an [Anthropic-compatible provider](./09-ai-models-providers.md#compatible-providers). Keep the key in the provider settings and out of your chat.
 
-If you already have Claude Code installed, Phoenix Code uses it unless it is older than the bundled copy. The bundled copy is updated with Phoenix Code itself. To use a specific copy, enter its path in [AI Settings](./09-ai-models-providers.md#settings) under **Path to the Claude Code executable**. Leave the field blank to let Phoenix Code pick.
+## 3. Try your first edit {#first-request}
 
-The **Codex CLI** is not bundled. Phoenix Code offers to install it the first time you pick it. See [Claude Code CLI and Codex CLI](./06-ai-cli.md#setting-up-a-cli).
+The video shows a pizzeria. You can try the same request on the practice café menu from step 1. Work on a copy if you want to keep your original files.
 
-## If Claude Code Is Not Found
+1. Open **index.html**. Click the <TutorialIcon name="preview" label="lightning bolt" /> on the right to open **Live Preview**.
+2. In the Visual AI message box, type the request below and press **Enter**. Review any requests for permission before you approve them.
 
-In rare cases the bundled Claude Code cannot run on your machine. The panel then shows **Getting started with Claude Code** with an **Install Claude Code** button. Click it: Phoenix Code opens the built-in terminal, runs the official installer from Anthropic, and starts Claude Code so you can log in. The panel continues on its own when the install finishes. If it does not pick it up, restart Phoenix Code.
+> Add a testimonials section after the menu with three short guest quotes, matching the existing style.
 
-If you prefer to install the CLI yourself, follow [Anthropic's setup guide](https://code.claude.com/docs/en/setup#install-claude-code), then open the AI tab again.
+Look just below the menu in Live Preview. You should see three sample quotes. In the video, the new heading is **From our guests**. Use real quotes with permission before publishing a site.
 
-If you entered a path in AI Settings and it no longer works, clear or correct it under **Path to the Claude Code executable**.
+If you see a plan instead of a change, check [Plan Mode](./03-ai-permission-modes.md#plan-mode). You can [review and undo the edit](./04-ai-reviewing-changes.md) or [ask about a specific heading or CSS rule](./05-ai-ask.md#asking-about-an-element).
 
-## If Your Login Expires
+## Troubleshooting
 
-If your Claude login expires later, the chat shows a **Claude Code is signed out or your login has expired** notice with a **Sign in to Claude** button. Click it, finish signing in on the page that opens in your browser, then send your message again.
+### Claude Code is missing {#if-claude-code-is-not-found}
 
-![Expired login notice](../images/pro/ai-login-expired.png "The expired login notice in the chat")
+If the bundled copy can’t run, click **Install Claude Code** under **Getting started with Claude Code**. The built-in terminal runs Anthropic’s installer. Finish signing in. If the panel still can’t find Claude Code, restart Phoenix Code or follow [Anthropic’s installation steps](https://code.claude.com/docs/en/setup#install-claude-code).
+
+### Choose an installed copy {#using-your-own-claude-code}
+
+Phoenix Code uses your installed copy unless the bundled version is newer. To choose a specific copy, set **Path to the Claude Code executable** in [AI Settings](./09-ai-models-providers.md#settings). Clear the field to restore automatic detection.
+
+### Your Claude sign-in expired {#if-your-login-expires}
+
+Click **Sign in to Claude** in the chat, finish signing in through your browser and send the message again.
+
+![Sign in to Claude button in the expired login notice](../images/pro/ai-login-expired.png)
+
+### You reached a chat limit
+
+[Phoenix Pro](https://phcode.dev/pricing) removes the [daily and monthly Visual AI chat limits](./08-ai-usage.md#free-account-limits) in Community. Your provider’s limits and charges still apply in both editions.
