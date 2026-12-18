@@ -1,14 +1,14 @@
 ---
 title: Setup
 slug: "/Pro Features/ai-setup"
+description: Sign in to Visual AI with an existing Claude Code account or an API key. Find the separate setup for Codex in the Phoenix Code desktop app.
 ---
 
-AI in Phoenix Code is powered by [Claude Code](https://code.claude.com/docs/en/overview), the coding agent from Anthropic. Claude Code ships inside the desktop app, so there is nothing to install. To start chatting you need two things:
+**Visual AI** is the built-in chat in the Phoenix Code desktop app. It comes with [Claude Code](https://code.claude.com/docs/en/overview). In Phoenix Pro and Community (free), sign in to Phoenix Code, then use your existing Claude account if it includes Claude Code. You can also [use an API key](#with-an-api-key).
 
-1. A **Phoenix Code account**, signed in to the editor.
-2. A **Claude account** that pays for the AI: either a Claude subscription or an API key.
+**Already use Codex or prefer the command line?** Follow the [Claude Code CLI and Codex CLI guide](./06-ai-cli.md#opening-a-cli). Codex uses its own sign-in or [configured provider](./09-ai-models-providers.md#settings). You can skip the Claude setup below.
 
-Chats are billed to the Claude account you connect, not to Phoenix Code. A free Phoenix Code account gets a limited number of chats each day and month. [Phoenix Code Pro](https://phcode.dev/pricing) removes the limits. See [Free Account Limits](./08-ai-usage.md#free-account-limits).
+[Phoenix Pro](https://phcode.dev/pricing) removes the [daily and monthly Visual AI chat limits](./08-ai-usage.md#free-account-limits) in Community. Your AI provider’s usage limits and charges still apply.
 
 ## Step 1: Sign in to Phoenix Code
 
@@ -20,30 +20,21 @@ Click the **AI** tab *(sparkle icon)* in the sidebar. If you are not signed in, 
 
 ## Step 2: Set up Claude Code
 
-Once you are signed in, the panel shows the start screen. If Claude Code is not signed in to a Claude account yet, the **Visual AI with Claude Code** row shows a **Set up** button, and the message box reads *Set up Claude Code to start chatting*.
+If **Visual AI with Claude Code** already accepts messages, you can [start chatting](./02-ai-chatting.md#sending-messages). If you have an API key, skip to [With an API key](#with-an-api-key).
+
+If Claude Code needs you to sign in, the **Visual AI with Claude Code** row shows a **Set up** button.
 
 ![Set up button](../images/pro/ai-setup-button.png "The Set up button on the Visual AI row")
 
-Click **Set up**. Phoenix Code opens its built-in terminal, starts the Claude sign-in, and opens the sign-in page in your browser. Finish signing in there. The panel picks up the login on its own when you come back to it. If it has not, click **Set up** again, or just send a message. No restart is needed.
-
-You have two ways to pay for Claude:
-
 ### With a Claude subscription
 
-Claude Code is included in Claude's paid plans (Pro and above). The free claude.ai plan does not include Claude Code.
+Use an account with [access to Claude Code](https://claude.com/pricing).
 
-1. Create a Claude account at [claude.ai](https://claude.ai) if you don't have one.
-2. Get a plan that includes Claude Code at [claude.com/pricing](https://claude.com/pricing).
-3. Click **Set up** and sign in with that account in your browser.
+Click **Set up**. Phoenix Code opens its built-in terminal and the sign-in page in your browser. Sign in there, then return to the AI panel. If it still shows **Set up**, click it again. No restart is needed.
 
 ### With an API key
 
-If you don't want a subscription, you can pay per use with an API key instead:
-
-1. Create an API key at [platform.claude.com](https://platform.claude.com).
-2. Add the key as a provider in [AI Settings](./09-ai-models-providers.md#settings). With a provider active, the Claude sign-in is skipped.
-
-You can also use any other provider with an Anthropic-compatible API. See [Models and Providers](./09-ai-models-providers.md#compatible-providers).
+Use an API key from [Anthropic](https://platform.claude.com) or an [Anthropic-compatible provider](./09-ai-models-providers.md#compatible-providers). In [AI Settings](./09-ai-models-providers.md#adding-a-provider), add and select the provider on the **Claude Code** tab. Visual AI then uses that key and skips Claude sign-in. The **Codex** tab applies only to Codex CLI.
 
 ## Using Your Own Claude Code
 

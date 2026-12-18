@@ -5,6 +5,7 @@
 
 .heroBanner {
   padding: 4rem 0;
+  color: #191919;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -12,7 +13,7 @@
 
 @media screen and (max-width: 996px) {
   .heroBanner {
-    padding: 2rem;
+    padding: 2rem 0;
   }
 }
 

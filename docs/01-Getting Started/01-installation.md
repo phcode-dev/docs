@@ -9,7 +9,7 @@ You can install Phoenix Code on Windows, macOS, or Linux, or [use it in your bro
 
 ## Download
 
-Visit the official website — [phcode.dev](https://phcode.dev) — and click the **Download** button to grab the installer for your operating system.
+Visit [phcode.dev](https://phcode.dev) and click **Download** for your operating system.
 
 ![Download Phoenix Code from the website](../images/Website/download.png)
 
@@ -36,7 +36,7 @@ If you already installed Phoenix Code and it closes before you can use it, follo
 
 ### Windows & macOS
 
-Run the downloaded installer and follow the on-screen instructions. Once it finishes, launch Phoenix Code and you're ready to start building.
+Run the installer and follow the on-screen instructions. Launch Phoenix Code, then [open your website folder](/docs/quick-start-project#open-folder).
 
 ### Linux {#linux}
 
@@ -56,9 +56,17 @@ Phoenix Pro and Community (free) use the same Linux **AppImage**, a single file 
 
 If the installer reports a missing library or an older system, see [Linux requirements](#dependencies). If you downloaded a single `.AppImage` file yourself, follow the [standalone AppImage steps](#manual-installation).
 
+## After installation {#after-installation}
+
+Choose **Open Folder…** in **Start Project** to work on an existing website. If a sample project opens instead, choose **File → Open Folder…**. [Open a website and save your first edit](/docs/quick-start-project#open-folder) includes a practice folder and a video.
+
+Students and teachers can [check whether their school qualifies for free Phoenix Pro](/docs/phoenix-pro-school#who-is-eligible).
+
 ## Use it in the browser
 
-Prefer not to install anything? Run the full editor right in your browser at [web.phcode.dev](https://web.phcode.dev) — perfect for Chromebooks, tablets, or just trying things out. Everything runs locally in the browser, with nothing to download.
+Open [web.phcode.dev](https://web.phcode.dev/) to edit HTML and CSS in your browser. To [open a folder from your computer](/docs/quick-start-project#open-folder), use Chrome or Edge. If the project is [stored in your browser](/docs/quick-start-project#default-project), download a ZIP copy before switching computers.
+
+Use the desktop app if you need the built-in [Terminal](/docs/Features/terminal) or [AI panel](/docs/Pro%20Features/ai-setup).
 
 If you used the browser app at phcode.dev before, your projects, settings, and extensions are copied over the first time you open web.phcode.dev. To run the copy again, choose **Help > Migrate My Data From phcode.dev…**. This transfer is not available in Safari or on iOS.
 

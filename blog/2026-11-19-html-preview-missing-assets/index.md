@@ -276,39 +276,25 @@ Fix the first error from your script, then test again.
 
 ## Open the complete project in Phoenix Code
 
-For a complete editing workspace, use [Phoenix Code](https://phcode.dev/).
-Work on your HTML, CSS and JavaScript files together, with Live Preview alongside
-your code.
+The Viewer opens one local HTML file. To preview it with the CSS, images, and
+scripts on your computer, open the folder that contains the whole website.
 
-For HTML that links to local CSS, images, or scripts, use
-[Phoenix Code's project workflow](/docs/quick-start-project#open-folder).
-Follow the extracted practice project above. Open its original
-`index.html`, which uses local paths. The hosted example above was only for
-testing resource permissions.
-
-For your own project:
-
-1. If you edited the document in the Viewer, use **Download .html** to save it.
-   This downloads the HTML source; it does not collect referenced images or
-   stylesheets.
-2. Keep that HTML file with its CSS, JavaScript, and images in the folders its
-   paths point to.
-3. Open [Phoenix Code](https://phcode.dev/) on desktop, or use [its browser app](https://web.phcode.dev)
-   in Chrome or Edge for local-folder access.
-4. In the **Start Project Dialog**, choose **Open Folder** and select the folder
-   containing the HTML file. If the dialog is closed, click the folder icon at
-   the top left to open it again. The project files should appear in the file list.
-5. Click your HTML file in the file list. If the preview is hidden, click the
+1. If you edited the page in the Viewer, choose **Download .html**. This saves
+   only the HTML. Put it back in your project folder, keeping the
+   [same paths to the other files](#keep-local-files-in-the-expected-folders).
+2. Use the [Phoenix Code desktop app](https://phcode.dev/downloads.html) or
+   [open the web editor](https://web.phcode.dev/) in Chrome or Edge.
+   [Open your project folder](/docs/quick-start-project#open-folder) in Phoenix Pro or Community (free).
+   For the example above, choose the extracted `image-text-layout` folder.
+3. Open your HTML file. For the practice project, use the original `index.html`,
+   which links to local files. If the preview is hidden, click the
    <TutorialIcon name="preview" label="lightning bolt" /> at the top of the right
-   toolbar to show [Live Preview](/docs/Features/Live%20Preview).
-6. If Phoenix Code asks whether you trust the project, choose **Trust & Execute
+   toolbar to show [Live Preview](/docs/Features/Live%20Preview#showing-or-hiding-live-preview).
+4. If Phoenix Code asks whether you trust the project, choose **Trust & Execute
    Preview** only for a project you trust.
-7. Fix any incorrect paths in the HTML and use **File > Save File**. In Live
-   Preview, check that the stylesheet changes the page and the
-   image loads.
-
-The Viewer link does not transfer your project. Save your edited HTML in its
-project folder, then open that folder in Phoenix Code.
+5. If the page still looks plain, [check the stylesheet path in `href`](/docs/tutorials/link-css-to-html#which-path-goes-in-href).
+   For a missing photo, [check its `src` path](#keep-local-files-in-the-expected-folders).
+   Save any corrections with **File > Save File** and check the preview again.
 
 In the practice project, opening `index.html` should show **Plan a woodland walk**,
 the forest photo, and **Take the scenic route**. To arrange that photo beside its

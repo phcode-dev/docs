@@ -9,3 +9,17 @@
   height: 200px;
   width: 200px;
 }
+
+.features a {
+  color: var(--ifm-color-primary-darkest);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+[data-theme='dark'] .features a {
+  color: var(--ifm-color-primary);
+}
+
+[data-theme='dark'] .featureSvg {
+  filter: invert(1) hue-rotate(180deg);
+}

@@ -1,12 +1,15 @@
 ---
 title: Design Mode
 slug: "/design-mode"
+description: Expand Live Preview in Phoenix Code, bring the code editor back and learn when to use Edit Mode to change the page.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
 
-**Design Mode** is a layout that hides the code editor and gives that entire space to your **Live Preview**. It is built for visual-first work: chatting with the AI while you watch changes land in the preview, editing your page directly in Live Preview Edit Mode, or testing how your design looks at different device sizes.
+**Design Mode** hides the code editor to give Live Preview more space. You can switch it on and off in **Phoenix Pro** and **Community (free)**. If you see a full-width page and want your code back, click the **expand** icon beside **Reload** in Live Preview.
+
+To change text directly on the page, use [Edit Mode](/docs/Pro%20Features/live-preview-edit) in Phoenix Pro. To change the HTML in either edition, leave Design Mode and edit the code beside the preview.
 
 <VideoPlayer
   src="https://docs-images.phcode.dev/videos/design-mode/design-mode.mp4"
@@ -14,9 +17,9 @@ import VideoPlayer from '@site/src/components/Video/player';
 
 ## Why use Design Mode
 
-- **Pair with the AI panel.** Ask the AI to make a change and see it applied instantly in the preview as the code updates without the need to open the editor. [Read More about AI](./Pro%20Features/ai-chat).
-- **Edit visually with Live Preview Edit Mode.** Click elements, drag them, change text, swap images, and much more, directly in the preview. [Read More about Live Preview Edit Mode](./Pro%20Features/live-preview-edit).
-- **Test responsive designs.** With Device Preview, check how your page looks on phone, tablet, and desktop sizes with just a click. [Read More about Device Preview](./Pro%20Features/device-preview).
+- **Check the page layout.** See how headings, images and navigation fit when the preview has more space.
+- **Try different screen sizes.** In Phoenix Pro, [Device Preview](/docs/Pro%20Features/device-preview) shows the page at phone, tablet and desktop widths.
+- **Review a change.** In the desktop app, keep the [AI panel](/docs/Pro%20Features/ai-chat) open beside the page while you check an edit.
 
 ## Switching to Design Mode
 
@@ -32,7 +35,7 @@ All three toggle the same mode. Use any of them again to switch back to the code
 
 ## The Design Mode layout
 
-When Design Mode is on, the sidebar stays visible alongside the maximized Live Preview. The recommended setup is to keep the **AI** tab open in the sidebar so you can ask for changes and watch them appear in the preview as the AI works. If the Live Preview is not already open, Phoenix Code opens it for you.
+The sidebar stays visible alongside the expanded preview. Select **Files** to switch between pages. If Live Preview was closed, Phoenix Code opens it for you.
 
 ![Design Mode layout](../images/designMode/design-mode-layout.png "Design Mode layout")
 

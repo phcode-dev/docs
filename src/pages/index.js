@@ -15,12 +15,12 @@ function HomepageHeader() {
         <Heading as="h1" className="hero__title">
           {siteConfig.title}
         </Heading>
-        <p className="hero__subtitle">{siteConfig.tagline}</p>
+        <p className="hero__subtitle">Edit a website and see your changes in Live Preview.</p>
         <div className={styles.buttons}>
           <Link
             className="button button--secondary button--lg"
-            to="/docs/what-is-phoenix-code">
-            Getting Started - 2min ⏱️
+            to="/docs/quick-start-project">
+            Open your first project
           </Link>
         </div>
       </div>

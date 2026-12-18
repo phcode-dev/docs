@@ -9,7 +9,7 @@ Pick something you want to do and follow the steps. Each guide gives you a small
 
 ## Start with a small website
 
-[Download the practice website](/tutorials/first-website.zip). It contains a home page, an About page, a Contact page, and a sample picture.
+[Download the practice website](/tutorials/first-website.zip). It contains a home page, an About page, a Contact page, and a sample picture. New to Phoenix Code? [Open the folder and save your first edit](/docs/quick-start-project#open-folder).
 
 1. **[Add your own photo](/docs/tutorials/add-images).** Open the website and replace the sample picture with one from your computer.
 2. **[Link to another page](/docs/tutorials/link-pages).** Make a “Contact me” link that opens the Contact page.
