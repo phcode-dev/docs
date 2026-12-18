@@ -13,6 +13,14 @@ module.exports=()=>{const mac=false;
  ...act(974,737),725,'snap project',
  ...act(63,168),1650,'snap page',
  ...act(662,35),240,'snap design',
-  ...tap(733,448),"snap outside",...tap(198,74),"snap layers"
+ 'cursor 732 236 540',400,'start',720,
+ ...act(724,430),'snap outer',1190,
+ ...act(803,743),'snap panel',920,
+ ...act(866,639),'snap display',750,
+ ...act(871,511),'snap flex',1400,
+ ...act(902,504),'snap centered',1140,
+ ...act(960,363),'snap closedPanel',930,
+ 'key CONTROL+S',1350,'snap saved',
+ 'cursor 345 35 1260',225,'click',440,'cursor 876 177 1090',1910,'snap final','stop'
  ];
 };
