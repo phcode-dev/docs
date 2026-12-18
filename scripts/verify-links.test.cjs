@@ -60,16 +60,19 @@ test('reports stale headings even when the page exists and another page has that
   });
 });
 
-test('warns only for missing sections linked within the same imported API page', t => {
+test('requires valid named anchors inside imported API pages and in guides linking to them', t => {
   const file = 'api/API-Reference/Module.html';
   const build = fixture(t, {
     'index.html': '<a href="/api/API-Reference/Module#public">Module</a>',
-    [file]: '<a name="public"></a><a href="#private">Internal</a>',
+    [file]: '<a name="public"></a><a href="#public">Method</a>',
   });
-  assert.match(verify(build), /WARN.*\n  api\/API-Reference\/Module\.html -> #private/);
+  assert.match(verify(build), /^PASS:/);
+  fs.appendFileSync(path.join(build, file), '<a href="#private">Internal</a>');
+  assert.throws(() => verify(build), error => error.message.includes(file + ' -> #private (missing section)'));
   fs.appendFileSync(path.join(build, 'index.html'), '<a href="/api/API-Reference/Module#private">Private</a>');
   fs.appendFileSync(path.join(build, file), '<a href="/#wrong">Home</a>');
   assert.throws(() => verify(build), error =>
+    error.message.includes('Found 3 broken local reference') &&
     error.message.includes('index.html -> /api/API-Reference/Module#private') &&
     error.message.includes(file + ' -> /#wrong'));
 });

@@ -64,10 +64,10 @@ page. Link directly to the page that contains the section. The [API anchor
 plugin](plugins/api-anchors.js) keeps generated anchor names and registers
 them with Docusaurus so existing links scroll below the navbar.
 
-A link to a missing section on the same generated API page produces a warning.
-Fix the JSDoc or generator in the [Phoenix repository](https://github.com/phcode-dev/phoenix)
-and regenerate the reference there. A guide that links to a missing API
-section still fails the build.
+A missing section fails the build, even within one generated page. To fix
+an imported link, update the JSDoc or generator in
+[Phoenix](https://github.com/phcode-dev/phoenix), regenerate the reference there
+and merge the fix before rebuilding this site.
 
 External site availability and temporary server errors still need live monitoring.
 Run `npm run test:links` to test the checker. After a direct

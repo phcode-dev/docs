@@ -106,7 +106,6 @@ function verify(buildDir, siteUrl = SITE_URL) {
   }
 
   // Resolve forward links after visiting every page, without retaining the DOMs.
-  const warnings = new Set();
   for (const {source, href, target, fragment} of sectionLinks) {
     const names = anchors.get(target);
     if (names.has(fragment)) continue;
@@ -116,10 +115,7 @@ function verify(buildDir, siteUrl = SITE_URL) {
     } catch {
       // Report the original link together with the other missing sections.
     }
-    // Self-links in generated API pages are maintained in the Phoenix repository.
-    const imported = source === target && source.startsWith('api/API-Reference/');
-    const issues = imported ? warnings : missing;
-    issues.add(source + ' -> ' + href + ' (missing section)');
+    missing.add(source + ' -> ' + href + ' (missing section)');
   }
 
   if (missing.size) {
@@ -127,9 +123,7 @@ function verify(buildDir, siteUrl = SITE_URL) {
       [...missing].sort().map(item => '  ' + item).join('\n') +
       '\nFix the link or restore its destination, then rebuild.');
   }
-  const summary = 'PASS: ' + htmlFiles.length + ' HTML files and ' + checked + ' local references checked.';
-  return warnings.size ? summary + '\nWARN: Missing sections within imported API pages:\n  ' +
-    [...warnings].sort().join('\n  ') : summary;
+  return 'PASS: ' + htmlFiles.length + ' HTML files and ' + checked + ' local references checked.';
 }
 
 if (require.main === module) {
