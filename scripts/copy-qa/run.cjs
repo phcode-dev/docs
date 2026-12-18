@@ -13,7 +13,7 @@ fs.cpSync('static/tutorials/first-website',project,{recursive:true});
 fs.copyFileSync('static/tutorials/photo.jpg',src);
 run('javac',['-d','.',path.join(__dirname,'Desktop.java')],{stdio:'inherit'});
 spawn('openbox',['--sm-disable'],{stdio:'ignore'}).unref();run('sleep',['1']);run('gsettings',['set','org.gnome.nautilus.preferences','default-folder-viewer','list-view']);run('gsettings',['set','org.gnome.desktop.interface','enable-animations','false']);spawn('nautilus',['--new-window',dir],{stdio:'ignore'}).unref();
-const actions=[4700,'snap ready','key CONTROL+2',1100,'snap list',...require('./steps.cjs')(mac)];
+const actions=[4700,'snap ready','key CONTROL+1',1100,'snap list',...require('./steps.cjs')(mac)];
 fs.writeFileSync('actions.txt',actions.map(t=>typeof t==='number'?'wait '+t:t).join('\n'));
 run('java',['-Dapple.awt.UIElement=true','-cp','.','Desktop'],{stdio:'inherit',timeout:50000});
 if(actions.includes('start')){
