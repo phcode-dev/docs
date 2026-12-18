@@ -17,10 +17,12 @@ function onRouteDidUpdate({location, previousLocation}) {
   const target = document.getElementById(id);
   const tabParams = target?.dataset.searchParams;
   if (!tabParams) {
-    // On client navigation, Docusaurus scrolls before tabs restore saved choices.
-    // A shorter panel above the heading can hide the first step under the navbar.
-    if (previousLocation && previousLocation.pathname !== pathname &&
-        target?.closest('article')?.querySelector('[role="tablist"]')) {
+    // Both the browser and Docusaurus can follow an anchor before tabs restore
+    // saved choices. Leave reloads and browser history restoration alone.
+    const enteringPage = previousLocation
+      ? previousLocation.pathname !== pathname
+      : performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+    if (enteringPage && target?.closest('article')?.querySelector('[role="tablist"]')) {
       const top = target.offsetTop;
       const frame = requestAnimationFrame(() => {
         pendingScroll = undefined;

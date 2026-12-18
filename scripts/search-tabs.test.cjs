@@ -242,8 +242,17 @@ test('realigns a cross-page anchor only when restoring tabs moves it', (t) => {
   onRouteDidUpdate({location, previousLocation});
   onRouteDidUpdate({location: {...location, search: '?edition=community'}, previousLocation: location});
   assert.equal(frame, undefined);
+  let type = 'navigate';
+  t.mock.method(performance, 'getEntriesByType', () => [{type}]);
   onRouteDidUpdate({location});
-  assert.equal(frame, undefined);
+  heading.offsetTop = 650;
+  frame();
+  assert.equal(scrolls, 2);
+  for (type of ['reload', 'back_forward']) {
+    frame = undefined;
+    onRouteDidUpdate({location});
+    assert.equal(frame, undefined);
+  }
 });
 
 test('preserves unrelated query parameters, encoded paths, and nested tab choices', () => {
