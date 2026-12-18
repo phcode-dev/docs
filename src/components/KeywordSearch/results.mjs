@@ -97,6 +97,31 @@ function describe(item, catalog) {
   };
 }
 
+// An unrelated section can rank first by inheriting a matching page title.
+// Break that tie only if the introduction itself accounts for all matched
+// words. Swap two positions on the same page, leaving other pages in place.
+function preferMatchingIntro(batch, terms) {
+  const inherited = new Map();
+  for (const [index, row] of batch.entries()) {
+    const {item, guide, video, score} = row;
+    if (!guide || video || score || guide.search) continue;
+    const key = guide.pathname;
+    // The popup's short snippet can omit a match in the same paragraph.
+    const content = item.hit?._highlightResult?.content?.value ?? item.summary ?? '';
+    if (guide.hash) {
+      const headings = [...item.breadcrumbs.slice(2), item.title];
+      if (headings.some(heading => highlighted(heading).length) || coverage(content, terms)) continue;
+      if (!inherited.has(key)) inherited.set(key, index);
+      continue;
+    }
+    const earlier = inherited.get(key);
+    if (earlier === undefined || !highlighted(item.title).length) continue;
+    if (!coverage(item.title + ' ' + highlighted(content).join(' '), terms)) continue;
+    [batch[earlier], batch[index]] = [row, batch[earlier]];
+    inherited.delete(key);
+  }
+}
+
 function rankBatch(batch, query) {
   const terms = matchedTerms(batch.map(row => row.item), query);
   const pages = new Map();
@@ -130,6 +155,7 @@ function rankBatch(batch, query) {
     }
   }
   batch.sort((a, b) => b.score - a.score);
+  preferMatchingIntro(batch, terms);
   // Reorder siblings in their own slots only. Edition preference can never
   // promote a different guide above a more relevant task.
   const families = new Map();

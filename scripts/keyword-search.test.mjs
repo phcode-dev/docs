@@ -34,6 +34,40 @@ test('a matching section beats an inherited title, with the original hit preserv
   assert.equal(winner.title, task);
 });
 
+test('a matching introduction beats an inherited title only within the same page', () => {
+  const section = {...hit('/guide#limits', 'Limits', task), summary: mark('Basic')};
+  const other = hit('/other', 'Example');
+  const intro = {...hit('/guide', task), summary: 'Available in ' + mark('Basic')};
+  const items = [section, other, intro];
+  assert.deepEqual(results(items, 'make shape basic').map(r => r.item), [intro, other, section]);
+  assert.equal(results(items, 'make shape basic', 2)[0].item, section);
+  assert.equal(results([section, other, hit('/guide', task)], 'make shape basic')[0].item, section);
+});
+
+test('keep a section with its own match and preserve tab and device links', () => {
+  const intro = {...hit('/guide', task), summary: mark('Basic')};
+  for (const section of [
+    hit('/guide#steps', 'Steps', task, mark('Basic')),
+    {...hit('/guide#steps', 'Steps', task), summary: task + ' in ' + mark('Basic')},
+    hit('/guide?edition=basic#steps', 'Steps', task),
+    hit('/guide?device=tablet#steps', 'Steps', task),
+    hit('/another#steps', 'Steps', task),
+  ]) {
+    assert.equal(results([section, intro], 'make shape basic')[0].item, section);
+  }
+});
+
+test('popup ranking can use a match beyond the snippet without changing the displayed text', () => {
+  const raw = {url: origin + '/guide', objectID: 'opening', hierarchy: {lvl1: 'Make a shape'},
+    _highlightResult: {hierarchy: {lvl0: {value: 'Guide'}, lvl1: {value: task}},
+      content: {value: 'Start here. Available in ' + mark('Basic')}},
+    _snippetResult: {content: {value: 'Start here…'}}};
+  const section = {...hit('/guide#limits', 'Limits', task), summary: mark('Basic')};
+  const [row] = results([section, modalItem(raw)], 'make shape basic');
+  assert.equal(row.item.hit, raw);
+  assert.equal(row.item.summary, 'Start here…');
+});
+
 test('edition defaults follow catalog order within the same task and keep both videos reachable', () => {
   const root = hit(page, task);
   const alternative = hit(variants[1].guidePath, task);
