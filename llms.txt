@@ -29,7 +29,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 - [What is Phoenix Code?](https://docs.phcode.dev/docs/what-is-phoenix-code): Edit HTML, CSS and JavaScript and see your changes in Live Preview. Open an existing website, try a sample page or compare Phoenix Pro and Community.
 - [Phoenix Code Installation Guide](https://docs.phcode.dev/docs/intro): Install or uninstall the Phoenix Code desktop app on Windows, macOS, or Linux. Learn how to remove the app and keep your saved projects and settings.
-- [Open a website folder and save your first edit](https://docs.phcode.dev/docs/quick-start-project): Open your HTML, CSS and images together in Phoenix Code. Preview a change, save it to your computer and find your project again. Includes a practice website.
+- [Open a website folder and save your first edit](https://docs.phcode.dev/docs/quick-start-project): Open a website folder on Windows, macOS or Linux. Edit a heading on the page in Phoenix Pro or in HTML in Community, then save your work.
 - [Phoenix Code won’t open or crashes on startup](https://docs.phcode.dev/docs/startup-crash): Get the Phoenix Code desktop editor running again on Windows, macOS, or Linux. Copy a startup error, repair the app, and reopen your saved project.
 
 ## Live Preview

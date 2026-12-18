@@ -552,40 +552,6 @@
         <category label="JSON" term="JSON"/>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Build a responsive CSS Grid sidebar that stacks on phones]]></title>
-        <id>https://docs.phcode.dev/blog/responsive-css-grid-sidebar</id>
-        <link href="https://docs.phcode.dev/blog/responsive-css-grid-sidebar"/>
-        <updated>2026-11-20T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Make a header, sidebar, and content area in Phoenix’s CSS Grid Generator. Check the layout at two widths and open the finished HTML file in your browser.]]></summary>
-        <content type="html"><![CDATA[<p>A walking guide needs room for a list of walks beside the route description. On a phone, people should be able to read the description without scrolling sideways. You can build both layouts in Phoenix’s free CSS Grid Generator and download a single HTML file that switches between them.</p>
-<p>You’ll make three blocks called <strong>Trail notes</strong>, <strong>Walks</strong>, and <strong>Route details</strong>. All you need is a browser.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="set-up-the-sidebar">Set up the sidebar<a href="https://docs.phcode.dev/blog/responsive-css-grid-sidebar#set-up-the-sidebar" class="hash-link" aria-label="Direct link to Set up the sidebar" title="Direct link to Set up the sidebar" translate="no">​</a></h2>
-<ol>
-<li class="">Open the <a href="https://phcode.dev/tools/css-grid-generator.html" target="_blank" rel="noopener noreferrer" class="">CSS Grid Generator</a>. At the top of the builder, choose <strong>Sidebar</strong>. The first block stretches across the top. The two below it share a row.</li>
-<li class="">Under <strong>Selected item</strong>, choose <strong>Item 1</strong>. Change <strong>Label</strong> to <code>Trail notes</code> and press <strong>Tab</strong>. Repeat with <strong>Item 2</strong> for <code>Walks</code> and <strong>Item 3</strong> for <code>Route details</code>. On a phone, open <strong>Layout controls</strong> to see these fields.</li>
-<li class="">Under <strong>Layout</strong>, keep <strong>Stack on small screens</strong> checked. Beside <strong>Live preview</strong>, open the width menu and choose <strong>Desktop · 960px</strong>. On a phone, tap <strong>Preview &amp; code</strong> first.</li>
-</ol>
-<p>The preset uses four equal columns. The heading spans all four. Below it, <strong>Walks</strong> takes the first column and <strong>Route details</strong> takes the other three.</p>
-<a href="https://docs.phcode.dev/tutorials/media/grid-sidebar-960.png"><img src="https://docs.phcode.dev/tutorials/media/grid-sidebar-960.png" width="908" height="565" style="height:auto" loading="lazy" alt="The 960-pixel grid preview shows Trail notes across the top, Walks in the narrow left column, and Route details beside it."></a>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="check-what-happens-on-a-phone">Check what happens on a phone<a href="https://docs.phcode.dev/blog/responsive-css-grid-sidebar#check-what-happens-on-a-phone" class="hash-link" aria-label="Direct link to Check what happens on a phone" title="Direct link to Check what happens on a phone" translate="no">​</a></h2>
-<p>Choose <strong>Mobile · 375px</strong> from the same menu. <strong>Stacked layout</strong> appears under the preview. Read from the top down and you should see <strong>Trail notes</strong>, <strong>Walks</strong>, then <strong>Route details</strong>. Each takes the full width available inside the page margins.</p>
-<a href="https://docs.phcode.dev/tutorials/media/grid-sidebar-375.png"><img src="https://docs.phcode.dev/tutorials/media/grid-sidebar-375.png" width="908" height="590" style="height:auto" loading="lazy" alt="The 375-pixel preview shows the three labeled blocks in one column with Route details below Walks."></a>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="save-and-try-the-finished-page">Save and try the finished page<a href="https://docs.phcode.dev/blog/responsive-css-grid-sidebar#save-and-try-the-finished-page" class="hash-link" aria-label="Direct link to Save and try the finished page" title="Direct link to Save and try the finished page" translate="no">​</a></h2>
-<ol>
-<li class="">Click <strong>Download HTML</strong> below the code. Open the downloaded <code>phoenix-grid.html</code> in your browser.</li>
-<li class="">Make the window narrow, then wide again. The exported CSS uses <code>@media (max-width: 640px)</code>. At 640 CSS pixels and below you get one column. Above that width the sidebar and content sit side by side.</li>
-<li class="">To use the layout for your own page, open the downloaded file in your editor and find <code>Route details</code> inside <code>&lt;body&gt;</code>. Replace that label with a route description, save, and reload the browser. Keep the three blocks in the order you want people to read them on a phone. The small-screen layout follows their order in the HTML.</li>
-</ol>
-<p>If your own content sticks out past the right edge after the columns stack, check whether an item inside the grid has a fixed width. <a class="" href="https://docs.phcode.dev/blog/test-website-on-different-screen-sizes">Test a page at different screen sizes</a>.</p>]]></content>
-        <author>
-            <name>Charly Abraham</name>
-            <uri>https://github.com/charlypa</uri>
-        </author>
-        <category label="Tools" term="Tools"/>
-        <category label="CSS" term="CSS"/>
-        <category label="HTML" term="HTML"/>
-    </entry>
-    <entry>
         <title type="html"><![CDATA[How to Decode Base64 Text and Preview an Encoded Image]]></title>
         <id>https://docs.phcode.dev/blog/decode-base64-text-and-images</id>
         <link href="https://docs.phcode.dev/blog/decode-base64-text-and-images"/>
@@ -688,6 +654,40 @@
         </author>
         <category label="Tools" term="Tools"/>
         <category label="CSS" term="CSS"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Build a responsive CSS Grid sidebar that stacks on phones]]></title>
+        <id>https://docs.phcode.dev/blog/responsive-css-grid-sidebar</id>
+        <link href="https://docs.phcode.dev/blog/responsive-css-grid-sidebar"/>
+        <updated>2026-11-20T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Make a header, sidebar, and content area in Phoenix’s CSS Grid Generator. Check the layout at two widths and open the finished HTML file in your browser.]]></summary>
+        <content type="html"><![CDATA[<p>A walking guide needs room for a list of walks beside the route description. On a phone, people should be able to read the description without scrolling sideways. You can build both layouts in Phoenix’s free CSS Grid Generator and download a single HTML file that switches between them.</p>
+<p>You’ll make three blocks called <strong>Trail notes</strong>, <strong>Walks</strong>, and <strong>Route details</strong>. All you need is a browser.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="set-up-the-sidebar">Set up the sidebar<a href="https://docs.phcode.dev/blog/responsive-css-grid-sidebar#set-up-the-sidebar" class="hash-link" aria-label="Direct link to Set up the sidebar" title="Direct link to Set up the sidebar" translate="no">​</a></h2>
+<ol>
+<li class="">Open the <a href="https://phcode.dev/tools/css-grid-generator.html" target="_blank" rel="noopener noreferrer" class="">CSS Grid Generator</a>. At the top of the builder, choose <strong>Sidebar</strong>. The first block stretches across the top. The two below it share a row.</li>
+<li class="">Under <strong>Selected item</strong>, choose <strong>Item 1</strong>. Change <strong>Label</strong> to <code>Trail notes</code> and press <strong>Tab</strong>. Repeat with <strong>Item 2</strong> for <code>Walks</code> and <strong>Item 3</strong> for <code>Route details</code>. On a phone, open <strong>Layout controls</strong> to see these fields.</li>
+<li class="">Under <strong>Layout</strong>, keep <strong>Stack on small screens</strong> checked. Beside <strong>Live preview</strong>, open the width menu and choose <strong>Desktop · 960px</strong>. On a phone, tap <strong>Preview &amp; code</strong> first.</li>
+</ol>
+<p>The preset uses four equal columns. The heading spans all four. Below it, <strong>Walks</strong> takes the first column and <strong>Route details</strong> takes the other three.</p>
+<a href="https://docs.phcode.dev/tutorials/media/grid-sidebar-960.png"><img src="https://docs.phcode.dev/tutorials/media/grid-sidebar-960.png" width="908" height="565" style="height:auto" loading="lazy" alt="The 960-pixel grid preview shows Trail notes across the top, Walks in the narrow left column, and Route details beside it."></a>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="check-what-happens-on-a-phone">Check what happens on a phone<a href="https://docs.phcode.dev/blog/responsive-css-grid-sidebar#check-what-happens-on-a-phone" class="hash-link" aria-label="Direct link to Check what happens on a phone" title="Direct link to Check what happens on a phone" translate="no">​</a></h2>
+<p>Choose <strong>Mobile · 375px</strong> from the same menu. <strong>Stacked layout</strong> appears under the preview. Read from the top down and you should see <strong>Trail notes</strong>, <strong>Walks</strong>, then <strong>Route details</strong>. Each takes the full width available inside the page margins.</p>
+<a href="https://docs.phcode.dev/tutorials/media/grid-sidebar-375.png"><img src="https://docs.phcode.dev/tutorials/media/grid-sidebar-375.png" width="908" height="590" style="height:auto" loading="lazy" alt="The 375-pixel preview shows the three labeled blocks in one column with Route details below Walks."></a>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="save-and-try-the-finished-page">Save and try the finished page<a href="https://docs.phcode.dev/blog/responsive-css-grid-sidebar#save-and-try-the-finished-page" class="hash-link" aria-label="Direct link to Save and try the finished page" title="Direct link to Save and try the finished page" translate="no">​</a></h2>
+<ol>
+<li class="">Click <strong>Download HTML</strong> below the code. Open the downloaded <code>phoenix-grid.html</code> in your browser.</li>
+<li class="">Make the window narrow, then wide again. The exported CSS uses <code>@media (max-width: 640px)</code>. At 640 CSS pixels and below you get one column. Above that width the sidebar and content sit side by side.</li>
+<li class="">To use the layout for your own page, open the downloaded file in your editor and find <code>Route details</code> inside <code>&lt;body&gt;</code>. Replace that label with a route description, save, and reload the browser. Keep the three blocks in the order you want people to read them on a phone. The small-screen layout follows their order in the HTML.</li>
+</ol>
+<p>If your own content sticks out past the right edge after the columns stack, check whether an item inside the grid has a fixed width. <a class="" href="https://docs.phcode.dev/blog/test-website-on-different-screen-sizes">Test a page at different screen sizes</a>.</p>]]></content>
+        <author>
+            <name>Charly Abraham</name>
+            <uri>https://github.com/charlypa</uri>
+        </author>
+        <category label="Tools" term="Tools"/>
+        <category label="CSS" term="CSS"/>
+        <category label="HTML" term="HTML"/>
     </entry>
     <entry>
         <title type="html"><![CDATA[Find and fix a trailing comma in JSON]]></title>
