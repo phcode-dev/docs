@@ -25,7 +25,8 @@ if(linux){
  process.env.GTK_USE_PORTAL='0';process.env.GDK_BACKEND='x11';process.env.XDG_CURRENT_DESKTOP='Openbox';
  spawn('openbox',['--sm-disable'],{stdio:'ignore'}).unref();
  run('sleep',['1']);
- const log=fs.openSync(path.join(out,'desktop.log'),'w');
+ run('gnome-keyring-daemon',['--unlock','--components=secrets'],{input:require('node:crypto').randomBytes(24).toString('hex'),stdio:['pipe','ignore','ignore'], timeout:4000});
+ const log=fs.openSync('desktop.log','w');
  spawn(path.resolve(archive),['--disable-gpu','--ozone-platform=x11'],{cwd:bin,stdio:['ignore',log,log]}).unref();
 }else{
 exec('tar',[mac?'-xzf':'-xf',archive,'-C',bin]);
