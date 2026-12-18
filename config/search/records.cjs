@@ -22,7 +22,11 @@ function extractSearchRecords({$, url, helpers}, format, resolveTabUrl) {
     .split(',').map(value => value.trim()).filter(value => ['pro', 'community'].includes(value));
   let introductoryProNotice = false;
   let reachedSection = false;
-  const contentRoot = $('main article').length ? $('main article').first() : $('main').first();
+  // Docusaurus puts navigation beside the article. Including the table of
+  // contents makes its links look like text in the last section of the page.
+  const contentSelector = $('main article .theme-doc-markdown').length ? 'main article .theme-doc-markdown' :
+    $('main article').length ? 'main article' : 'main';
+  const contentRoot = $(contentSelector).first();
   let sectionAnchor = '';
   contentRoot.find('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]').each((_, element) => {
     const heading = $(element);
@@ -106,7 +110,7 @@ function extractSearchRecords({$, url, helpers}, format, resolveTabUrl) {
         lvl4: ['article h4', 'main h4', 'h4'],
         lvl5: ['article h5', 'main h5', 'h5'],
         lvl6: ['article h6', 'main h6', 'h6'],
-        content: ['article p, article li', 'main p, main li'],
+        content: contentSelector + ' p, ' + contentSelector + ' li',
       },
       aggregateContent: true,
       recordVersion: 'v3',
@@ -230,7 +234,7 @@ function extractSearchRecords({$, url, helpers}, format, resolveTabUrl) {
       heading.after(source);
       annotations.push(source);
     }
-    text = helpers.markdown('main');
+    text = helpers.markdown(contentSelector);
   } finally {
     annotations.forEach(element => element.remove());
     restoreMedia.reverse().forEach(restore => restore());

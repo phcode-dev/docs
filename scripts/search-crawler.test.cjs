@@ -40,6 +40,26 @@ test('skips duplicate blog listings in both indices but retains articles', () =>
   }
 });
 
+test('keyword and AI extraction keep the article without navigation or the next guide', () => {
+  const body = '<h1>Setup</h1><ol><li>Sign in</li></ol><h2 id="limits">Limits</h2><p>Check usage</p>';
+  const article = '<article><nav><ul><li>Breadcrumb</li></ul></nav>' +
+    '<div class="theme-doc-markdown">' + body + '</div><footer>Edit this page</footer></article>';
+  for (const content of [article, '<article>' + body + '</article>', body]) {
+    const outside = content === body ? '' : '<nav>Next guide</nav><aside><ul><li>Contents</li></ul></aside>';
+    const context = fixture('https://docs.phcode.dev/docs/example', '<main>' + content + outside + '</main>');
+    const original = context.$.html();
+    context.helpers.docsearch = ({recordProps}) => {
+      const selected = context.$(recordProps.content);
+      assert.deepEqual(selected.map((_, node) => context.$(node).text()).get(), ['Sign in', 'Check usage']);
+      return [];
+    };
+    extractDocSearchRecords(context);
+    const [record] = extractMarkdownRecords(context);
+    assert.equal(record.text.trim(), 'SetupSign inLimitsCheck usage');
+    assert.equal(context.$.html(), original);
+  }
+});
+
 test('section links select the edition without losing encoded paths, unrelated query parameters or fragments', () => {
   const url = 'https://docs.phcode.dev/docs/A%20Guide?lang=en#copy-your-picture';
   const context = fixture('https://docs.phcode.dev/docs/A%20Guide', '<main><h3 id="copy-your-picture" data-search-params="edition=community">Copy your picture</h3></main>', [
