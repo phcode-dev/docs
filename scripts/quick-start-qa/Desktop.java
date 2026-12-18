@@ -39,6 +39,22 @@ class Desktop {
         }
         for(int i=keys.length-1;i>=0;i--){r.keyRelease(a[i]);hold(25);}
     }
+    static void advanceTour() throws Exception {
+        java.awt.image.BufferedImage img=r.createScreenCapture(rect);
+        int last=-1,right=0;
+        for(int y=30;y<360;y++){
+            int run=0;
+            for(int x=0;x<img.getWidth();x++){
+                Color col=new Color(img.getRGB(x,y));
+                if(col.getRed()<88 && col.getGreen()>70 && col.getGreen()<167 && col.getBlue()>194){
+                    if(++run>153){last=y;right=x;}
+                }else run=0;
+            }
+        }
+        if(last<0)return;
+        move(right-38,last-23,215);hold(230);
+        r.mousePress(InputEvent.BUTTON1_DOWN_MASK);hold(70);r.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
+    }
     static void grab() {
         File folder=new File(out,"frames");folder.mkdir();
         try (PrintWriter times=new PrintWriter(new File(out,"frames.txt"))){
@@ -64,6 +80,7 @@ class Desktop {
             trace(s);
             switch(f[0]){
                 case "start":active=true;rec.start();break;
+                case "tour":advanceTour();break;
                 case "stop":active=false;rec.join();break;
                 case "key":key(f[1]);break;
                 case "set": Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(s.substring(4)),null);break;
