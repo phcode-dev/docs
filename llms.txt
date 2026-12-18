@@ -62,7 +62,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Editing & Code
 
-- [Editing Text](https://docs.phcode.dev/docs/editing-text): Choose spaces or tab characters, set the indent width, and change editing preferences in Phoenix Code. Learn how to use multiple cursors and switch off overwrite mode.
+- [Editing Text](https://docs.phcode.dev/docs/editing-text): Jump to a line and column in Phoenix Code, edit with multiple cursors, switch off overwrite mode and choose tabs or spaces for indentation.
 - [Editing Colors](https://docs.phcode.dev/docs/editing-colors): This section provides an overview of the core color editing features in Phoenix Code.
 - [Quick Edit](https://docs.phcode.dev/docs/Features/quick-edit): The Quick Edit feature in Phoenix Code allows you to edit CSS files directly within HTML files. This integration helps you focus on one file at a time, reducing distractions. Using Quick Edit with the Live Preview function provides…
 - [Syntax Highlighting](https://docs.phcode.dev/docs/Features/syntax-highlighting): Syntax highlighting improves code readability by coloring different syntax elements in your code. This feature helps you quickly identify keywords, variables, and other code components, aiding in error detection and code comprehension.
