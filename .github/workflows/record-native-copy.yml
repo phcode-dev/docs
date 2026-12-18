@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04]
+        os: [macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 6
     steps:
@@ -25,11 +25,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: |
-          sudo apt-get update -q
-          sudo apt-get install -qy --no-install-recommends nautilus openbox xvfb xauth dbus-x11 xdg-user-dirs
-          xdg-user-dirs-update
-          xvfb-run -a -s "-screen 0 1100x780x24 -nolisten tcp" dbus-run-session -- node scripts/copy-qa/run.cjs
+      - run: node scripts/copy-qa/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
