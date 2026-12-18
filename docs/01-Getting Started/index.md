@@ -7,10 +7,10 @@ description: Edit HTML, CSS and JavaScript and see your changes in Live Preview.
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
 
-**Phoenix Code** is a code editor for building websites. Type a new heading in your HTML and watch it change beside your code in **Live Preview**. In **Phoenix Pro**, you can also edit the heading directly on the page.
+**Phoenix Code** is a code editor for building websites. In **Phoenix Pro**, you can edit a heading directly on the page in **Live Preview**. In both Pro and **Community (free)**, you can change the HTML and see the result beside your code.
 
 - **Have a website?** [Open the folder that contains your HTML, CSS and images](/docs/quick-start-project#open-folder). This works for [sites you built in Brackets](/blog/brackets-editor-phoenix-code#how-to-switch-from-brackets) too.
-- **Starting with a blank page?** [Create your first HTML file](/blog/how-to-create-an-html-file) or [try the practice website](/docs/tutorials#start-with-a-small-website).
+- **Starting from scratch?** [Create an HTML project in Phoenix Code](/docs/quick-start-project#create-a-html-project) or [try the practice website](/docs/tutorials#start-with-a-small-website).
 - **Using Phoenix Code at school?** [Check if you qualify for free Phoenix Pro](/docs/phoenix-pro-school#who-is-eligible).
 
 <VideoPlayer src="https://docs-images.phcode.dev/videos/phcode.io-site/landing-page-final.mp4" />

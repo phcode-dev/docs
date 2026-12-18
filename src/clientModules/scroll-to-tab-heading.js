@@ -4,7 +4,7 @@ function onRouteDidUpdate({location, previousLocation}) {
   pendingScroll?.disconnect();
   pendingScroll = undefined;
   const {pathname, hash, search} = location;
-  if (!hash || !search || (pathname === previousLocation?.pathname && hash === previousLocation.hash)) {
+  if (!hash || (pathname === previousLocation?.pathname && hash === previousLocation.hash)) {
     return;
   }
 
@@ -14,10 +14,25 @@ function onRouteDidUpdate({location, previousLocation}) {
   } catch {
     return;
   }
-  const tabParams = document.getElementById(id)?.dataset.searchParams;
+  const target = document.getElementById(id);
+  const tabParams = target?.dataset.searchParams;
   if (!tabParams) {
+    // On client navigation, Docusaurus scrolls before tabs restore saved choices.
+    // A shorter panel above the heading can hide the first step under the navbar.
+    if (previousLocation && previousLocation.pathname !== pathname &&
+        target?.closest('article')?.querySelector('[role="tablist"]')) {
+      const top = target.offsetTop;
+      const frame = requestAnimationFrame(() => {
+        pendingScroll = undefined;
+        if (target.isConnected && target.offsetTop !== top && target.getClientRects().length) {
+          target.scrollIntoView({behavior: 'instant'});
+        }
+      });
+      pendingScroll = {disconnect: () => cancelAnimationFrame(frame)};
+    }
     return;
   }
+  if (!search) return;
   const query = new URLSearchParams(search);
   for (const [key, value] of new URLSearchParams(tabParams)) {
     if (query.get(key) !== value) return;

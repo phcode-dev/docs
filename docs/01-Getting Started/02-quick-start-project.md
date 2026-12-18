@@ -18,7 +18,7 @@ import openProject from '@site/src/data/open-project-videos.json';
 
 In Phoenix Code, your **project** is the folder where you keep your website. If you already have a site, open that folder. You can keep your HTML, CSS and images where they are.
 
-Have [just one HTML file](#one-file)? You can open it directly in the desktop app. To start from scratch, [create an HTML site](#create-a-html-project) or [write your first HTML file](/blog/how-to-create-an-html-file#create-a-file-named-indexhtml).
+Have [just one HTML file](#one-file)? You can open it directly in the desktop app. To start from scratch, [create an HTML project in Phoenix Code](#create-a-html-project).
 
 ## Open a folder {#open-folder}
 
@@ -113,9 +113,9 @@ If the page looks plain or pictures are missing, check that you have the files i
 
 ## Create an HTML project {#create-a-html-project}
 
-1. In **Start Project**, choose **HTML5**.
+1. Click the <TutorialIcon name="startProject" label="folder with a plus sign" /> at the top left. In **Start Project**, choose **HTML5**.
 2. Enter a **Project name** and check the **Location** where Phoenix Code will create the folder. Choose a location you can find again.
-3. Click **Create Project**. Open `index.html` in **Files** to see the starter page.
+3. Click **Create Project**. Open `index.html` in **Files**. If **Live Preview** is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right. Look for **Hello World** on the page.
 
 <VideoPlayer src="https://docs-images.phcode.dev/videos/quick-start-project/html-project.mp4" />
 
