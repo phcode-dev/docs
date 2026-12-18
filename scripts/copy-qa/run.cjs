@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 assert.equal(process.env.GITHUB_ACTIONS,'true');
 assert.equal(process.env.RUNNER_ENVIRONMENT,'github-hosted');
-assert(['win32','darwin'].includes(process.platform));
+assert(['linux'].includes(process.platform));
 const mac=process.platform==='darwin';
 const out='results',dir=path.join(os.homedir(),'Documents','Practice');
 const project=path.join(dir,'first-website'),src=path.join(dir,'photo.jpg');
@@ -12,8 +12,8 @@ fs.mkdirSync(out);assert(!fs.existsSync(dir));fs.mkdirSync(dir,{recursive:true})
 fs.cpSync('static/tutorials/first-website',project,{recursive:true});
 fs.copyFileSync('static/tutorials/photo.jpg',src);
 run('javac',['-d','.',path.join(__dirname,'Desktop.java')],{stdio:'inherit'});
-if(mac)run('open',[dir]);else spawn('explorer.exe',[dir],{detached:true,stdio:'ignore'}).unref();
-const actions=[4700,'snap ready',mac?'key META+2':'key CONTROL+SHIFT+6',1100,'snap list',...require('./steps.cjs')(mac)];
+spawn('openbox',['--sm-disable'],{stdio:'ignore'}).unref();run('sleep',['1']);run('gsettings',['set','org.gnome.nautilus.preferences','default-folder-viewer','list-view']);run('gsettings',['set','org.gnome.desktop.interface','enable-animations','false']);spawn('nautilus',['--new-window',dir],{stdio:'ignore'}).unref();
+const actions=[4700,'snap ready','key CONTROL+2',1100,'snap list',...require('./steps.cjs')(mac)];
 fs.writeFileSync('actions.txt',actions.map(t=>typeof t==='number'?'wait '+t:t).join('\n'));
 run('java',['-Dapple.awt.UIElement=true','-cp','.','Desktop'],{stdio:'inherit',timeout:50000});
 if(actions.includes('start')){
