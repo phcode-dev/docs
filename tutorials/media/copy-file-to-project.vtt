@@ -1,25 +1,19 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.350 line:70%
-Right-click photo.jpg in Downloads.
+00:00:00.000 --> 00:00:02.640 line:72%
+Select photo.jpg in Files.
 
-00:00:02.350 --> 00:00:04.710 line:70%
-Choose Copy.
+00:00:02.640 --> 00:00:04.470 line:72%
+Press Ctrl + C to copy.
 
-00:00:04.710 --> 00:00:07.180 line:70%
-Open your project folder.
+00:00:04.470 --> 00:00:07.160 line:72%
+Double-click first-website.
 
-00:00:07.180 --> 00:00:09.840 line:70%
-Double-click the images folder.
+00:00:07.160 --> 00:00:10.550 line:72%
+Double-click images.
 
-00:00:09.840 --> 00:00:12.200 line:70%
-Right-click an empty space.
+00:00:10.550 --> 00:00:12.990 line:72%
+Press Ctrl + V to paste.
 
-00:00:12.200 --> 00:00:15.000 line:70%
-Choose Paste.
-
-00:00:15.000 --> 00:00:18.250 line:70%
-In Phoenix Code, expand images.
-
-00:00:18.250 --> 00:00:21.400 line:70%
-Check for photo.jpg beside trail.svg.
+00:00:12.990 --> 00:00:14.900 line:72%
+Check for photo.jpg and trail.svg.
