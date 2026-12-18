@@ -6,6 +6,9 @@ description: Copy an existing file into your Phoenix Code project, show and sort
 ---
 
 import React from 'react';
+import TabItem from '@theme/TabItem';
+import OperatingSystemTabs from '@site/src/components/OperatingSystemTabs';
+import TutorialIcon from '@site/src/components/TutorialIcon';
 import VideoPlayer from '@site/src/components/Video/player';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import copyFile from '@site/src/data/copy-file-to-project-video.json';
@@ -34,18 +37,51 @@ The **File Tree** in the sidebar shows the files and folders in your project, in
 
 You can add a photo to a [local project](/docs/quick-start-project#open-folder) without changing your HTML. For the practice website, use your computer's file manager to put a copy of the image in `first-website/images`. The steps are the same in **Phoenix Pro** and **Community (free)**.
 
-To try it, [download the practice website](pathname:///tutorials/first-website.zip) and extract it. In Phoenix Code, choose **Open Folder…** and select `first-website`. Save <a href="/tutorials/photo.jpg" download="photo.jpg">photo.jpg</a> in **Downloads**.
+[Download the practice ZIP](pathname:///tutorials/Practice.zip). Each video starts in the **Practice** folder with `photo.jpg` beside `first-website`.
 
-1. Open **File Explorer** on Windows, **Finder** on Mac or your Linux file manager. In **Downloads**, right-click `photo.jpg` and choose **Copy**.
-2. In the same file manager, open `first-website`. Look for the `images` folder next to `index.html`. Double-click `images`. You should see `trail.svg` inside.
-3. Right-click an empty space in that folder and choose **Paste** (`Ctrl+V` on Windows or Linux, `Cmd+V` on Mac). If a file with that name already exists, choose a different name to keep both.
-4. In Phoenix Code, click the arrow beside `images` in the File Tree. Check that both `photo.jpg` and `trail.svg` are there.
+<OperatingSystemTabs groupId="tutorial-os" queryString="os">
+<TabItem value="windows" label="Windows">
 
-The video shows Phoenix Code on the left and the Linux file manager on the right, with **Downloads** and **first-website** open in separate tabs.
+In **File Explorer**, right-click the ZIP, choose **Extract All…** and click **Extract**. Open the extracted **Practice** folder.
 
-<RecordedVideo video={copyFile} showWatchLink />
+1. Click `photo.jpg` once and press **Ctrl+C** to copy it. Windows may show the name as **photo**.
+2. Double-click **first-website**, then double-click **images**.
+3. Press **Ctrl+V** to paste. You should see **photo** and **trail** together.
 
-The original photo stays in **Downloads**. Live Preview still shows the hills because `index.html` uses `trail.svg`. To show the new photo, [add it to the page](/docs/tutorials/add-images).
+<RecordedVideo video={copyFile.windows} preload="none" showWatchLink />
+
+</TabItem>
+<TabItem value="macos" label="macOS">
+
+In **Finder**, double-click the ZIP to extract it. Open the **Practice** folder.
+
+1. Click `photo.jpg` once and press **Command+C** to copy it.
+2. Double-click **first-website**, then double-click **images**.
+3. Press **Command+V** to paste. You should see `photo.jpg` and `trail.svg` together.
+
+<RecordedVideo video={copyFile.macos} preload="none" showWatchLink />
+
+</TabItem>
+<TabItem value="linux" label="Linux">
+
+Extract the ZIP and open **Practice** in your file manager. The video uses **Files** on Ubuntu.
+
+1. Click `photo.jpg` once and press **Ctrl+C** to copy it.
+2. Open **first-website**, then open **images**. In Ubuntu Files, double-click each folder.
+3. Press **Ctrl+V** to paste. You should see `photo.jpg` and `trail.svg` together.
+
+<RecordedVideo video={copyFile.linux} preload="none" showWatchLink />
+
+</TabItem>
+</OperatingSystemTabs>
+
+To check the copy in Phoenix Code, click the <TutorialIcon name="startProject" label="folder with a plus" /> at the top left. Choose **Open Folder…** and select `first-website`. In the File Tree, click the arrow beside **images**. Both files should be there.
+
+<img src="/tutorials/media/copied-photo-file-tree.png" width="360" height="226" alt="The expanded images folder in first-website contains photo.jpg and trail.svg" />
+
+Your original photo stays in **Practice**. Open `index.html` and you'll still see the hills in Live Preview because the page uses `trail.svg`. To display your photo, [add it to the page](/docs/tutorials/add-images).
+
+For your own site, copy your file and paste it into the folder you opened in Phoenix Code or one of its subfolders. If the name is already in use, rename the copy to keep both files.
 
 ### File Tree Context Menu
 

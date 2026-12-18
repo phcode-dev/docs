@@ -5,7 +5,7 @@ const {parseArgs} = require('node:util');
 const {load} = require('cheerio');
 const {unzipSync} = require('fflate');
 const robotsParser = require('robots-parser');
-const {TUTORIALS, PROJECTS, projectFiles} = require('./package-tutorials.cjs');
+const {PROJECTS, projectFiles} = require('./package-tutorials.cjs');
 const {PUBLICATIONS_PATH, validatePublications} = require('../plugins/tutorial-media/publications');
 const anchorVideos = require('../src/data/anchor-tutorial-videos.json');
 const {readWatchVideos} = require('../plugins/tutorial-media/watch-videos');
@@ -280,7 +280,7 @@ function verify(build, release = false) {
     indexLinks += links.length;
   }
   for (const project of PROJECTS) {
-    const files = projectFiles(path.join(TUTORIALS, project));
+    const files = projectFiles(project);
     const archive = unzipSync(fs.readFileSync(path.join(build, `tutorials/${project}.zip`)));
     assert.deepEqual(Object.keys(archive).sort(), Object.keys(files).map(name => `${project}/${name}`).sort(),
       `Stale practice ZIP: ${project}`);

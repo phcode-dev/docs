@@ -3,21 +3,32 @@ const path = require('node:path');
 const {zipSync} = require('fflate');
 
 const TUTORIALS = path.join(__dirname, '../static/tutorials');
-const PROJECTS = ['first-website', 'bootstrap-starter', 'image-text-layout', 'pdf-menu-preview', 'compare-css', 'cafe-hours', 'center-buttons', 'link-css', 'scoreboard'];
+const PROJECTS = ['first-website', 'bootstrap-starter', 'image-text-layout', 'pdf-menu-preview', 'compare-css', 'cafe-hours', 'center-buttons', 'link-css', 'scoreboard', 'Practice'];
 
-function projectFiles(folder, relative = '') {
+function filesIn(folder, relative = '') {
   const files = {};
   for (const entry of fs.readdirSync(path.join(folder, relative), {withFileTypes: true})) {
     const name = relative ? `${relative}/${entry.name}` : entry.name;
-    if (entry.isDirectory()) Object.assign(files, projectFiles(folder, name));
+    if (entry.isDirectory()) Object.assign(files, filesIn(folder, name));
     else if (entry.isFile()) files[name] = fs.readFileSync(path.join(folder, name));
   }
   return files;
 }
 
+function projectFiles(project) {
+  // Start the copy exercise with the original photo outside the website.
+  if (project === 'Practice') {
+    return {
+      'photo.jpg': fs.readFileSync(path.join(TUTORIALS, 'photo.jpg')),
+      ...filesIn(TUTORIALS, 'first-website'),
+    };
+  }
+  return filesIn(path.join(TUTORIALS, project));
+}
+
 function packageTutorials() {
   for (const project of PROJECTS) {
-    const files = projectFiles(path.join(TUTORIALS, project));
+    const files = projectFiles(project);
     const entries = Object.fromEntries(Object.keys(files).sort().map(name => [`${project}/${name}`, files[name]]));
     // Stable entry order and metadata keep repeat builds byte-for-byte identical.
     const archive = zipSync(entries, {
