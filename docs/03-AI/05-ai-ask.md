@@ -1,36 +1,76 @@
 ---
-title: Live Preview and Editor
+title: Use Ask AI in Phoenix Code
+toc_max_heading_level: 2
+sidebar_label: Live Preview and Editor
 slug: "/Pro Features/ai-ask"
+description: Pick a heading in Phoenix Pro’s Live Preview or select CSS in the code editor. Ask Visual AI for a change, check the result and undo it if needed.
 ---
 
-import React from 'react';
-import VideoPlayer from '@site/src/components/Video/player';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import TutorialIcon from '@site/src/components/TutorialIcon';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import videos from '@site/src/data/ai-setup-videos.json';
 
-**Ask AI** lets you ask about the thing you are looking at: an element in the Live Preview, a passage in a Markdown page, or a selection in the code. Your question goes to the AI panel with a screenshot or the exact source location attached, so you don't have to describe where it is.
+Click a heading in **Phoenix Pro** or select code in **Community (free)** to show the assistant exactly what you want to change. Use a practice project in the desktop app and [set up Visual AI with Claude Code](./01-ai-setup.md) first.
 
-<VideoPlayer
-  src="https://docs-images.phcode.dev/videos/ai/ai-ask-element.mp4"
-/>
+## Try an edit with Visual AI {#asking-about-an-element}
 
-## Asking About an Element
+<Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
+<TabItem value="pro" label="Phoenix Pro">
 
-Select an element in the Live Preview in [Edit Mode](../02-Live%20Preview/02-live-preview-edit.md). The element toolbar ends with an **Ask AI** button *(sparkle icon, with an Ask AI label when the preview is wide enough)*:
+### Change a heading in Live Preview {#edit-heading-in-live-preview}
 
-![Ask AI on the element toolbar](../images/pro/ai-ask-button.png "The Ask AI button at the end of the element toolbar")
+<RecordedVideo video={videos.pro} preload="none" showWatchLink />
 
-Click it. The **Ask AI** dialog opens with a screenshot of the element already attached, labelled with its selector, like `h1` or `div.card`. Hover the label to see the full selector and the file and line it comes from.
+1. Open **index.html**. Click the <TutorialIcon name="preview" label="lightning bolt" /> on the right if Live Preview is closed. Find the pen at the top of the preview, above the page itself. Click it if it’s gray. An <TutorialIcon name="pen" label="orange pen" active /> means [Edit Mode](../02-Live%20Preview/02-live-preview-edit.md) is on.
+2. Click the heading on the page. In the video it’s **The Pizzeria**. On the blue toolbar that appears beside the heading, click <TutorialIcon name="askAI" label="Ask AI" /> at the far right. In a narrow preview, look for just the sparkles.
+3. Check that the attached picture shows your heading. The label under it identifies the element, such as `h1`. Hover over the label to see the file and line. Check the picture for private details before sending it.
+4. Type **Make this heading a little smaller and add some letter spacing.** Press **Enter** or click **Send to Visual AI**.
 
-![The Ask AI dialog](../images/pro/ai-ask-dialog.png "The Ask AI dialog with an element attached")
+Check the heading in Live Preview. The letters should be farther apart and the words should stay the same.
 
-Type your question and press `Enter`, or click **Send to Visual AI**. The chat shows your message with the screenshot, and the AI gets the selector and the source location along with it.
+<details>
+<summary>Where is the Ask AI button?</summary>
 
-The dialog can carry more than one thing:
+![Sparkles at the end of the selected element’s toolbar](../images/pro/ai-ask-button.png)
 
-- **Select element** *(the dashed card)*: Pick another element on the page. The page dims, and the element under the pointer is outlined. Click it to attach it, or press `Esc` to cancel.
-- **Add selected**: Attaches the element that is currently selected in the preview.
-- **Screenshot**: Draw a rectangle over any part of the window and attach it.
+The button in the preview’s top toolbar opens an empty dialog. Use the button beside the selected heading to attach it automatically.
 
-![Picking an element](../images/pro/ai-ask-picker.png "Picking another element to add as context")
+![Ask AI dialog with the selected heading attached](../images/pro/ai-ask-dialog.png)
+
+</details>
+
+</TabItem>
+<TabItem value="community" label="Community (free)">
+
+### Edit a CSS rule in the code editor {#edit-a-css-rule}
+
+This works in both editions. The video uses a `.button` rule in **styles.css**. In the [Tea and Coffee practice project](../10-Tutorials/13-center-text-and-buttons.md#1-open-the-practice-page), select the `button` rule without the dot.
+
+<RecordedVideo video={videos.community} preload="none" showWatchLink />
+
+1. Open **styles.css** from **Files**. In the editor, drag to select the whole button rule, from its selector through the closing brace.
+2. Click <TutorialIcon name="askAI" label="Ask AI" /> beside the blue selection. Check that the attached card shows **styles.css** and the lines you selected.
+3. Type **Make this button rounder and give it a soft shadow.** Press **Enter** or click **Send to Visual AI**.
+4. Check the edited rule. In the example, `border-radius` changes from `8px` to `999px` and a new `box-shadow` line appears. Your values may differ.
+
+Open the HTML page in **Live Preview** and check the button’s corners and shadow.
+
+</TabItem>
+</Tabs>
+
+In the chat, click **Show diff** on the edited file to [review the changes](./04-ai-reviewing-changes.md#reviewing-diffs). If you want the old style back, [undo the edit](./04-ai-reviewing-changes.md#undo-and-restore).
+
+If you see **Transfer to Codex CLI** or **Transfer to Claude Code CLI**, [send the question to that terminal](#sending-to-a-cli) or switch back to **Visual AI with Claude Code** in the AI panel.
+
+## Attach another part of the page
+
+- **Select element** (the dashed card) lets you pick another element in the preview. Click the outlined element to attach it or press **Esc** to cancel.
+- **Add selected** attaches the element you’ve already selected in the preview.
+- **Screenshot** lets you draw a rectangle around part of the window. Check the image for private details before sending it.
+
+![Picking another element to add as context](../images/pro/ai-ask-picker.png)
 
 Up to 10 images can go with one question, including images pasted from the clipboard. Click the **x** on a card to remove it. The dialog keeps your draft when you close it, switch files, or close the Live Preview, so you can come back to it.
 
@@ -50,15 +90,11 @@ Click it to attach the selection to the dialog as a card showing the file name, 
 
 ## Asking About Code
 
-Select some code in the editor with the mouse, or move the pointer over a selection. A small toolbar appears above it with an **Ask AI** button:
+Select some code in the editor with the mouse, or move the pointer over a selection. Click **Ask AI** on the small toolbar beside the selection.
 
 ![Ask AI on a code selection](../images/pro/ai-ask-code.png "The Ask AI button on a code selection")
 
-Click it to attach the exact range to the dialog. The AI reads those lines from the editor, so it sees unsaved changes too. To hide this button, right-click in the editor and turn off **Show Ask AI**.
-
-<VideoPlayer
-  src="https://docs-images.phcode.dev/videos/ai/ai-ask-code.mp4"
-/>
+The dialog shows the exact range attached. The AI reads those lines from the editor, so it sees unsaved changes too. To hide this button, right-click in the editor and turn off **Show Ask AI**.
 
 ## Sending to a CLI
 

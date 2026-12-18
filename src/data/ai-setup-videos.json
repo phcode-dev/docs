@@ -1,0 +1,82 @@
+{
+  "claude": {
+    "watchPath": "/videos/set-up-claude-code",
+    "guidePath": "/docs/Pro%20Features/ai-setup#step-1-sign-in-to-phoenix-code",
+    "title": "Set up Claude Code for Visual AI in Phoenix Code",
+    "context": "Start in the left sidebar of the desktop app. The walkthrough combines a signed-out recording, examples of the setup controls and a restaurant demo. Private browser steps are skipped.",
+    "source": "/tutorials/media/set-up-claude-code.mp4",
+    "poster": "/tutorials/media/set-up-claude-code.jpg",
+    "captions": "/tutorials/media/set-up-claude-code.vtt",
+    "width": 1440,
+    "height": 916,
+    "label": "Set up Claude Code for Visual AI in Phoenix Code",
+    "metadata": {
+      "name": "Set up Claude Code for Visual AI in Phoenix Code",
+      "description": "Open the AI tab, choose a Claude account, then try a first request and check the new section in Live Preview.",
+      "duration": "PT29.6S",
+      "dateCreated": "2026-12-18"
+    },
+    "guideLinkText": "Follow the Claude Code setup steps",
+    "durationLimitSeconds": 30
+  },
+  "codex": {
+    "watchPath": "/videos/set-up-codex-cli",
+    "guidePath": "/docs/Pro%20Features/set-up-codex?edition=pro#set-up-codex-cli",
+    "title": "Set up Codex CLI in Phoenix Pro",
+    "context": "Start beside Files in the left sidebar. The walkthrough uses examples of the setup controls, the ChatGPT sign-in menu and the connection icon shared by both command-line tools. It skips installation time, browser sign-in and trust prompts.",
+    "source": "/tutorials/media/set-up-codex-cli.mp4",
+    "poster": "/tutorials/media/set-up-codex-cli.jpg",
+    "captions": "/tutorials/media/set-up-codex-cli.vtt",
+    "width": 1440,
+    "height": 916,
+    "label": "Set up Codex CLI in Phoenix Pro",
+    "metadata": {
+      "name": "Set up Codex CLI in Phoenix Pro",
+      "description": "Find the Codex installer, select Sign in with ChatGPT and recognize the green plug that indicates a connection to Phoenix Code.",
+      "duration": "PT28.9S",
+      "dateCreated": "2026-12-18"
+    },
+    "guideLinkText": "Follow the Codex setup steps",
+    "durationLimitSeconds": 30
+  },
+  "pro": {
+    "watchPath": "/videos/edit-heading-with-visual-ai",
+    "guidePath": "/docs/Pro%20Features/ai-ask?edition=pro#edit-heading-in-live-preview",
+    "title": "Change a heading with Ask AI in Phoenix Pro",
+    "context": "The sample restaurant page is open in Live Preview with Edit Mode on. Visual AI with Claude Code is already set up.",
+    "source": "/tutorials/media/edit-heading-with-visual-ai.mp4",
+    "poster": "/tutorials/media/edit-heading-with-visual-ai.jpg",
+    "captions": "/tutorials/media/edit-heading-with-visual-ai.vtt",
+    "width": 1440,
+    "height": 916,
+    "label": "Change a heading with Ask AI in Phoenix Pro",
+    "metadata": {
+      "name": "Change a heading with Ask AI in Phoenix Pro",
+      "description": "Select a heading, attach it to Ask AI and check the smaller type and wider letter spacing in Live Preview.",
+      "duration": "PT23.4S",
+      "dateCreated": "2026-12-18"
+    },
+    "guideLinkText": "Follow the Phoenix Pro Live Preview steps",
+    "durationLimitSeconds": 30
+  },
+  "community": {
+    "watchPath": "/videos/edit-css-with-visual-ai",
+    "guidePath": "/docs/Pro%20Features/ai-ask?edition=community#edit-a-css-rule",
+    "title": "Edit a CSS button rule with Ask AI in Phoenix Code",
+    "context": "The restaurant site’s styles.css file is open. Selecting code works in both Phoenix Pro and Community with Visual AI set up.",
+    "source": "/tutorials/media/edit-css-with-visual-ai.mp4",
+    "poster": "/tutorials/media/edit-css-with-visual-ai.jpg",
+    "captions": "/tutorials/media/edit-css-with-visual-ai.vtt",
+    "width": 1440,
+    "height": 916,
+    "label": "Edit a CSS button rule with Ask AI in Phoenix Code",
+    "metadata": {
+      "name": "Edit a CSS button rule with Ask AI in Phoenix Code",
+      "description": "Select a button rule and ask Visual AI for rounder corners and a soft shadow. Check the changes to border-radius and box-shadow.",
+      "duration": "PT23.8S",
+      "dateCreated": "2026-12-18"
+    },
+    "guideLinkText": "Follow the steps for selecting code in Community",
+    "durationLimitSeconds": 30
+  }
+}

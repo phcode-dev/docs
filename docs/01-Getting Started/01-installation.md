@@ -66,7 +66,7 @@ Students and teachers can [check whether their school qualifies for free Phoenix
 
 Open [web.phcode.dev](https://web.phcode.dev/) to edit HTML and CSS in your browser. To [open a folder from your computer](/docs/quick-start-project#open-folder), use Chrome or Edge. If the project is [stored in your browser](/docs/quick-start-project#default-project), download a ZIP copy before switching computers.
 
-Use the desktop app if you need the built-in [Terminal](/docs/Features/terminal) or [AI panel](/docs/Pro%20Features/ai-setup).
+Use the desktop app if you need the built-in [Terminal](/docs/Features/terminal) or [AI panel](/docs/Pro%20Features/ai-chat).
 
 If you used the browser app at phcode.dev before, your projects, settings, and extensions are copied over the first time you open web.phcode.dev. To run the copy again, choose **Help > Migrate My Data From phcode.dev…**. This transfer is not available in Safari or on iOS.
 

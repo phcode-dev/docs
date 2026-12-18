@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.700
+In styles.css, find the .button rule.
+
+00:00:02.700 --> 00:00:05.833
+Drag to select the rule and both braces.
+
+00:00:05.833 --> 00:00:09.167
+Click Ask AI beside the blue selection.
+
+00:00:09.167 --> 00:00:12.200
+Check the attached lines from styles.css.
+
+00:00:12.200 --> 00:00:15.800
+Ask for rounder corners and a soft shadow.
+
+00:00:15.800 --> 00:00:18.067
+Press Enter to send the request.
+
+00:00:18.067 --> 00:00:21.167
+In the editor, check the new border-radius.
+
+00:00:21.167 --> 00:00:23.800
+Find the new box-shadow line in the same rule.
