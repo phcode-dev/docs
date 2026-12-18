@@ -1,16 +1,18 @@
 ---
 title: Open a website folder and save your first edit
 sidebar_label: Quick start
+toc_max_heading_level: 2
 slug: "/quick-start-project"
-description: Open your HTML, CSS and images together in Phoenix Code. Preview a change, save it to your computer and find your project again. Includes a practice website.
-image: /tutorials/media/open-project.jpg
+description: Open a website folder on Windows, macOS or Linux. Edit a heading on the page in Phoenix Pro or in HTML in Community, then save your work.
+image: /tutorials/media/open-project-pro-windows.jpg
 ---
 
 import React from 'react';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 import VideoPlayer from '@site/src/components/Video/player';
-import RecordedVideo from '@site/src/components/Video/RecordedVideo';
-import Tabs from '@site/src/components/OperatingSystemTabs';
+import EditionVideos from '@site/src/components/Video/EditionVideos';
+import OperatingSystemTabs from '@site/src/components/OperatingSystemTabs';
+import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import openProject from '@site/src/data/open-project-videos.json';
 
@@ -20,37 +22,37 @@ Have [just one HTML file](#one-file)? You can open it directly in the desktop ap
 
 ## Open a folder {#open-folder}
 
-These steps work in **Phoenix Pro** and **Community (free)**. Use the [desktop app](/docs/intro) or open [web.phcode.dev](https://web.phcode.dev/) in Chrome or Edge on a computer.
+In **Phoenix Pro**, you can change a heading directly on the page. In **Community (free)**, edit the HTML and watch Live Preview update. Both methods save the change in `index.html`.
 
-To follow along, [download the practice website](pathname:///tutorials/first-website.zip). Choose your computer below to see how to open the folder and save an edit.
+Use the [desktop app](/docs/intro) or open [web.phcode.dev](https://web.phcode.dev/) in Chrome or Edge on a computer. To follow the videos, [download the practice website](pathname:///tutorials/first-website.zip).
 
-<Tabs groupId="tutorial-os" queryString="os">
+<OperatingSystemTabs groupId="tutorial-os" queryString="os">
 
 <TabItem value="windows" label="Windows">
 
-Right-click the ZIP, choose **Extract All…**, then **Browse** to **Documents** and click **Extract**. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Select Folder**. Press `Ctrl+S` to save your edit.
+Right-click the ZIP, choose **Extract All…**, then **Browse** to **Documents** and click **Extract**. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Select Folder**.
 
-<RecordedVideo video={openProject.windows} preload="none" showWatchLink />
+<EditionVideos pro={openProject.proWindows} community={openProject.windows} />
 
 </TabItem>
 
 <TabItem value="macos" label="macOS">
 
-In Finder, move the ZIP to **Documents** and double-click it. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Open**. Press `Cmd+S` to save your edit.
+In Finder, move the ZIP to **Documents** and double-click it. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Open**.
 
-<RecordedVideo video={openProject.macos} preload="none" showWatchLink />
+<EditionVideos pro={openProject.proMacos} community={openProject.macos} />
 
 </TabItem>
 
 <TabItem value="linux" label="Linux">
 
-In your file manager, move the ZIP to **Documents**, right-click it and choose **Extract Here**. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Open**. Choose **File → Save File** or press `Ctrl+S` to save your edit.
+In your file manager, move the ZIP to **Documents**, right-click it and choose **Extract Here**. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Open**.
 
-<RecordedVideo video={openProject.linux} preload="none" showWatchLink />
+<EditionVideos pro={openProject.proLinux} community={openProject.linux} />
 
 </TabItem>
 
-</Tabs>
+</OperatingSystemTabs>
 
 ### Open the site in Phoenix Code {#open-the-site}
 
@@ -63,12 +65,35 @@ The practice page shows **Trail Notes** and the heading **A little time outside.
 
 ## Change a heading and save it {#save-your-edit}
 
-1. In the code for `index.html`, find the heading on line 20. Double-click just the word `outside` and type `away`. Leave the `<h1>` and `</h1>` tags in place.
-2. Look for **A little time away.** in Live Preview. The page can update while the file still has unsaved changes.
-3. Choose **File → Save File** or use the shortcut shown above the video. If Chrome asks to save changes to the folder, choose **Save changes**.
-4. The dot on the `index.html` tab disappears. To check the saved copy, open `index.html` from your folder in a browser. You should see the new heading there too.
+<Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
 
-To change text directly on the page in Phoenix Pro, see [Edit text and fonts](/docs/tutorials/edit-text-fonts). To try another change in either edition, [replace the picture](/docs/tutorials/add-images).
+<TabItem value="pro" label="Phoenix Pro">
+
+### Edit the heading in Live Preview {#edit-heading-in-preview}
+
+1. Click the <TutorialIcon name="expand" label="maximize icon" /> in the preview toolbar. In **Design Mode**, the page fills the workspace.
+2. Check the <TutorialIcon name="pen" active label="orange pen" /> in the toolbar. If the pen is gray, click it to turn on **Edit Mode**.
+3. Double-click **A little time outside.** on the page. A text box appears around the heading.
+4. Double-click **outside** to select just that word. Type `away` and press **Enter**. The heading now reads **A little time away.**
+5. Click the <TutorialIcon name="save" label="floppy disk" /> beside the file list to **Save File**.
+
+</TabItem>
+
+<TabItem value="community" label="Community (free)">
+
+### Edit the heading in HTML {#edit-heading-in-html}
+
+1. In `index.html`, find the heading on line 20. Double-click just the word `outside` and type `away`. Leave the `<h1>` and `</h1>` tags in place.
+2. Look for **A little time away.** in Live Preview. The page can update while the file still has unsaved changes.
+3. Choose **File → Save File** or press `Ctrl+S` (`Cmd+S` on Mac).
+
+</TabItem>
+
+</Tabs>
+
+If your browser asks to save changes to the folder, choose **Save changes**. The dot beside `index.html` disappears. To check the saved copy, open `index.html` from your folder in a browser and look for **A little time away.**
+
+Next, [change the font](/docs/tutorials/edit-text-fonts) or [replace the picture](/docs/tutorials/add-images).
 
 ## Find a project you opened before {#recent-projects}
 
