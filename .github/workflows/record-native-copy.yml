@@ -2,6 +2,7 @@ name: Record a native file copy
 on:
   push:
     branches: [qa/native-copy-project-dec19]
+    paths: [".github/workflows/record-native-copy.yml","scripts/copy-qa/**"]
 permissions:
   contents: read
 jobs:
@@ -9,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, macos-15]
+        os: [windows-2022]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 6
     steps:

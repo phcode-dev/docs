@@ -11,12 +11,9 @@ const [archive,hash]=linux ? ['phoenix-code_5.5.13.AppImage','64fd347bbff2c6f51e
 ? ['Phoenix.Code_aarch64.app.tar.gz','e3e364e60b1d297af0d1cb4daaa3c3f0a660223b7921ce27dcf2b89184c5105c']
 : ['Phoenix.Code_5.5.13_x64_windows_portable.zip','bbb3863c2a420f4a4c9bfd239d0add12b24a6491d5857c4b486eb431d558a546'];
 const out='results',bin=path.resolve('desktop');
-const docs=path.join(os.homedir(),'Documents'),project=path.join(docs,'center-buttons'),page=path.join(project,'index.html');
+const docs=path.join(os.homedir(),'Documents'),project=path.join(docs,'center-buttons'),page=path.join(project,'page.html');
 fs.mkdirSync(out);fs.mkdirSync(bin);fs.mkdirSync(docs,{recursive:true});
 assert(!fs.existsSync(project));fs.cpSync('static/tutorials/center-buttons',project,{recursive:true});
-const html=fs.readFileSync(page,'utf8');
-const original=html.replace('<h1>', '<h1 style="text-align: center;">').replace('class="actions"', 'class="actions" style="display: flex; justify-content: center; align-items: center; gap: 12px;"');
-fs.writeFileSync(page,original);
 const exec=(cmd,args)=>run(cmd,args,{stdio:'inherit',timeout:130000});
 exec('curl',['--retry','2','-fsSL','https://github.com/phcode-dev/phoenix-desktop/releases/download/prod-app-v5.5.13/'+archive,'-o',archive]);
 assert.equal(createHash('sha256').update(fs.readFileSync(archive)).digest('hex'),hash);

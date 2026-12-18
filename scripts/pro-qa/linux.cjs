@@ -11,8 +11,8 @@ module.exports=()=>{const mac=false;
  ...act(71,155),'snap documents',
  ...act(239,126),'snap select',
  ...act(974,737),725,'snap project',
- ...act(63,214),1650,'snap page',
+ ...act(63,168),1650,'snap page',
  ...act(662,35),240,'snap design',
-  ...tap(136,67),'snap layers',...tap(84,124),'snap body'
+  ...tap(733,448),"snap outside",...tap(198,74),"snap layers"
  ];
 };

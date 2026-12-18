@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Center the whole group</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { margin: 0; }
+    .page { min-height: 100dvh; }
+    main { width: 90%; max-width: 360px; margin: 0; }
+    h1 { margin-top: 0; text-align: center; }
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main>
+      <h1>Choose a drink</h1>
+      <div class="actions">
+        <button type="button">Tea</button>
+        <button type="button">Coffee</button>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

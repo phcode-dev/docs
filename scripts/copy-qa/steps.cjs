@@ -1,8 +1,7 @@
 module.exports=mac=>{
- const mod=mac?'META':'CONTROL',m=(x,y,t=800)=>'cursor '+x+' '+y+' '+t;
- const x=mac?282:350,y=mac?203:233;
- return [m(x+118,y+75,220),600,'start',500,m(x+24,y,860),270,'click',480,'snap selected',830,
- 'key '+mod+'+C',300,'snap copied',780,m(x+36,y-21,680),290,'double',1270,'snap folder',
- ...(mac?['key META+2',560,'snap folder2']:[]),330,m(x+20,mac?222:212,820),365,'double',1220,'snap target',
- ...(mac?['key META+2',500,'snap target2']:[]),m(x+132,y+76,740),660,'key '+mod+'+V',1000,'snap paste',1750,'stop'];
+ const m=(x,y,t=800)=>'cursor '+x+' '+y+' '+t;
+ return [m(458,303,210),400,'start',500,m(315,233,900),140,'click',360,'snap selected',890,
+ 'key CONTROL+C',410,'snap copied',920,m(316,212,680),150,'double',240,m(463,253,510),535,'snap folder',
+ 360,m(316,212,820),145,'double',310,m(455,288,720),700,'snap target',
+ 350,'key CONTROL+V',1000,'snap paste',1750,'stop'];
 };
