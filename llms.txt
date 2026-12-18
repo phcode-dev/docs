@@ -48,13 +48,14 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## AI
 
-- [AI](https://docs.phcode.dev/docs/Pro%20Features/ai-chat): Ask about your code, review AI changes and use Claude Code or Codex in Phoenix Code. Compare the AI options in Phoenix Pro and Community.
-- [Setup](https://docs.phcode.dev/docs/Pro%20Features/ai-setup): Sign in to Visual AI with an existing Claude Code account or an API key. Find the separate setup for Codex in the Phoenix Code desktop app.
+- [Getting started with AI](https://docs.phcode.dev/docs/Pro%20Features/ai-chat): Choose Visual AI with Claude Code or Codex in the Phoenix Code desktop app. Compare the Pro and Community options and try your first request.
+- [Set up Claude Code in Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/ai-setup): Sign in to Visual AI with your Claude account or an API key. Try a change on a practice website and check the result in Live Preview.
+- [Set up Codex in Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex): Install Codex CLI in Phoenix Pro, sign in with ChatGPT and check the editor connection. In Community, run Codex in the Terminal.
 - [Chatting](https://docs.phcode.dev/docs/Pro%20Features/ai-chatting): The Start Screen
 - [Permission Modes](https://docs.phcode.dev/docs/Pro%20Features/ai-permissions): The permission mode decides how much the AI can do without asking you. The current mode is shown at the bottom left of the panel. Click it to pick another one, or press Shift + Tab in the message box to cycle through them.
 - [Reviewing and Undoing Changes](https://docs.phcode.dev/docs/Pro%20Features/ai-review): Reviewing Diffs
-- [Live Preview and Editor](https://docs.phcode.dev/docs/Pro%20Features/ai-ask): Ask AI lets you ask about the thing you are looking at: an element in the Live Preview, a passage in a Markdown page, or a selection in the code. Your question goes to the AI panel with a screenshot or the exact source location…
-- [Claude Code CLI and Codex CLI](https://docs.phcode.dev/docs/Pro%20Features/ai-cli): Upgrade to Phoenix Code Pro to access this feature.
+- [Use Ask AI in Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/ai-ask): Pick a heading in Phoenix Pro’s Live Preview or select CSS in the code editor. Ask Visual AI for a change, check the result and undo it if needed.
+- [Use Claude Code CLI and Codex CLI](https://docs.phcode.dev/docs/Pro%20Features/ai-cli): Run Claude Code CLI or Codex CLI in Phoenix Pro. Check the editor connection, manage permissions, switch projects and stop or restart a session.
 - [Image Search](https://docs.phcode.dev/docs/Pro%20Features/ai-images): Ask the AI for pictures and it searches Unsplash for you. The results appear in the chat, and the AI can put the photo you want on the page, either linked from Unsplash or downloaded into your project.
 - [Usage and Cost](https://docs.phcode.dev/docs/Pro%20Features/ai-usage): Phoenix Code keeps track of the tokens the AI uses and what they would cost at API list prices. Nothing here is billed by Phoenix Code. With a Claude subscription the cost is included in your plan, and with an API key your provider…
 - [Models and Providers](https://docs.phcode.dev/docs/Pro%20Features/ai-models): Choosing a Model

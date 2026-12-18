@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(globalThis.webpackChunkdocs)?globalThis.webpackChunkdocs:globalThis.webpackChunkdocs=[]).push([[1973],{52424(a){a.exports=JSON.parse('{"name":"phoenix-tutorial-media","id":"default"}')}}]);
