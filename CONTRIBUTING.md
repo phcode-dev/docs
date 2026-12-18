@@ -129,6 +129,15 @@ If both editions use the same steps, say so once and share the procedure. Label
 platform differences where they affect the action instead of duplicating an
 entire guide. Never describe a Pro-only control as available in Community.
 
+When native controls differ, follow the [Quick start example](docs/01-Getting%20Started/02-quick-start-project.md).
+Use `OperatingSystemTabs` with `groupId="tutorial-os"` and `queryString="os"`,
+with `windows`, `macos` and `linux` as the tab values. Keep shared steps outside
+the tabs. Put each native recording and its platform instructions together.
+Use `preload="none"` on the tabbed players so hidden videos can wait. Give each
+video a separate watch URL and link back to its tab, such as
+`/docs/quick-start-project?os=macos#open-folder`. Check automatic selection,
+a manual switch and a direct link on a different OS.
+
 For Pro visual-editing tasks, show Design Mode when its larger preview helps.
 Explain how to enter it and enable Edit Mode when needed. Community code-editing
 tasks should show the editor beside Live Preview and explain Highlight Mode

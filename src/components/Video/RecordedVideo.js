@@ -4,9 +4,9 @@ import TutorialVideo from './TutorialVideo';
 import styles from './VideoWatchPage.module.css';
 
 // Articles and watch pages share the recording, captions, and structured data.
-export default function RecordedVideo({video, className, showWatchLink = false}) {
+export default function RecordedVideo({video, className, showWatchLink = false, preload = 'metadata'}) {
   return <>
-    <TutorialVideo metadata={video.metadata} poster={video.poster}
+    <TutorialVideo metadata={video.metadata} poster={video.poster} preload={preload}
       width={video.width || 1360} height={video.height || 980}
       style={{width: '100%', height: 'auto'}} className={className}
       aria-label={video.label}>

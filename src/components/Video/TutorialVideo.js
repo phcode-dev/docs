@@ -106,7 +106,7 @@ export default function TutorialVideo({children, metadata, ...props}) {
         {JSON.stringify(structuredData).replace(/</g, '\\u003c')}
       </script>
     </Head>}
-    <video {...props} ref={ref} controls muted playsInline preload="metadata"
+    <video preload="metadata" {...props} ref={ref} controls muted playsInline
       onError={() => setFailed(true)} onLoadedMetadata={() => setFailed(false)}>{children}</video>
     {failed && <p role="status">
       This video couldn’t load. Follow the written steps below

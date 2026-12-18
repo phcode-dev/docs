@@ -10,7 +10,9 @@ import React from 'react';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 import VideoPlayer from '@site/src/components/Video/player';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
-import openProject from '@site/src/data/open-project-video.json';
+import Tabs from '@site/src/components/OperatingSystemTabs';
+import TabItem from '@theme/TabItem';
+import openProject from '@site/src/data/open-project-videos.json';
 
 In Phoenix Code, your **project** is the folder where you keep your website. If you already have a site, open that folder. You can keep your HTML, CSS and images where they are.
 
@@ -20,7 +22,37 @@ Have [just one HTML file](#one-file)? You can open it directly in the desktop ap
 
 These steps work in **Phoenix Pro** and **Community (free)**. Use the [desktop app](/docs/intro) or open [web.phcode.dev](https://web.phcode.dev/) in Chrome or Edge on a computer.
 
-**To follow the video**, [download the practice website](pathname:///tutorials/first-website.zip) and extract it into **Documents**. On Windows, right-click the ZIP and choose **Extract All**. On Mac, double-click it. On Linux, choose **Extract** in your file manager.
+To follow along, [download the practice website](pathname:///tutorials/first-website.zip). Choose your computer below to see how to open the folder and save an edit.
+
+<Tabs groupId="tutorial-os" queryString="os">
+
+<TabItem value="windows" label="Windows">
+
+Right-click the ZIP, choose **Extract All…**, then **Browse** to **Documents** and click **Extract**. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Select Folder**. Press `Ctrl+S` to save your edit.
+
+<RecordedVideo video={openProject.windows} preload="none" showWatchLink />
+
+</TabItem>
+
+<TabItem value="macos" label="macOS">
+
+In Finder, move the ZIP to **Documents** and double-click it. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Open**. Press `Cmd+S` to save your edit.
+
+<RecordedVideo video={openProject.macos} preload="none" showWatchLink />
+
+</TabItem>
+
+<TabItem value="linux" label="Linux">
+
+In your file manager, move the ZIP to **Documents**, right-click it and choose **Extract Here**. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Open**. Choose **File → Save File** or press `Ctrl+S` to save your edit.
+
+<RecordedVideo video={openProject.linux} preload="none" showWatchLink />
+
+</TabItem>
+
+</Tabs>
+
+### Open the site in Phoenix Code {#open-the-site}
 
 1. Click the <TutorialIcon name="startProject" label="folder with a plus sign" /> at the top left to open **Start Project**. If the window is already open, go to step 2.
 2. Choose **Open Folder…**. Select the folder that contains `index.html`, then confirm. For the practice site, choose `first-website`. If your browser asks to view the folder, check its name before allowing access.
@@ -29,13 +61,11 @@ These steps work in **Phoenix Pro** and **Community (free)**. Use the [desktop a
 
 The practice page shows **Trail Notes** and the heading **A little time outside.**
 
-<RecordedVideo video={openProject} showWatchLink />
-
 ## Change a heading and save it {#save-your-edit}
 
 1. In the code for `index.html`, find the heading on line 20. Double-click just the word `outside` and type `away`. Leave the `<h1>` and `</h1>` tags in place.
 2. Look for **A little time away.** in Live Preview. The page can update while the file still has unsaved changes.
-3. Choose **File → Save File** or press `Ctrl+S` on Windows or Linux, or `Cmd+S` on Mac. If Chrome asks to save changes to the folder, choose **Save changes**.
+3. Choose **File → Save File** or use the shortcut shown above the video. If Chrome asks to save changes to the folder, choose **Save changes**.
 4. The dot on the `index.html` tab disappears. To check the saved copy, open `index.html` from your folder in a browser. You should see the new heading there too.
 
 To change text directly on the page in Phoenix Pro, see [Edit text and fonts](/docs/tutorials/edit-text-fonts). To try another change in either edition, [replace the picture](/docs/tutorials/add-images).

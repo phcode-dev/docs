@@ -47,6 +47,17 @@ test('a media link cannot override conflicting edition or platform evidence', ()
   assert.equal(match('/docs/Features/find-in-files?edition=community', '/tutorials/media/find-in-files.mp4'), '/videos/find-in-files');
 });
 
+test('a platform-specific guide link must agree with the cited recording', () => {
+  const project = videos.filter(video => new URL(video.guidePath, origin).pathname === '/docs/quick-start-project');
+  const systems = project.map(video => new URL(video.guidePath, origin).searchParams.get('os'));
+  assert.deepEqual(systems.sort(), ['linux', 'macos', 'windows']);
+  for (const video of project) {
+    for (const guide of project) {
+      assert.equal(match(video.source, guide.guidePath), guide === video ? video.watchPath : undefined);
+    }
+  }
+});
+
 test('unknown media, malformed links and lookalike hosts cannot supply a player', () => {
   const media = '/tutorials/media/find-in-files.mp4';
   for (const url of ['https://example.com' + media, '//example.com' + media,
