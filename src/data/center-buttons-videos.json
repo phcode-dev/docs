@@ -38,5 +38,25 @@
     },
     "guideLinkText": "Copy the centering CSS",
     "durationLimitSeconds": 30
+  },
+  "page": {
+    "watchPath": "/videos/center-container-on-page",
+    "guidePath": "/docs/tutorials/center-text-and-buttons#center-container-on-page",
+    "title": "Center a container horizontally and vertically with CSS",
+    "context": "The Tea and Coffee buttons are already centered inside the green box. The video starts with index.html and styles.css open in Phoenix Code and the CSS from the guide ready to paste.",
+    "source": "/tutorials/media/center-container-on-page.mp4",
+    "poster": "/tutorials/media/center-container-on-page.jpg",
+    "captions": "/tutorials/media/center-container-on-page.vtt",
+    "width": 1366,
+    "height": 1012,
+    "label": "Watch the heading and green box move together to the middle of the page and stay centered as Live Preview narrows",
+    "metadata": {
+      "name": "Center a container horizontally and vertically with CSS",
+      "description": "Find the main element in Phoenix Code, paste the flexbox and auto margin rules into styles.css and narrow Live Preview to check the result.",
+      "duration": "PT21.8S",
+      "dateCreated": "2026-12-19"
+    },
+    "guideLinkText": "Copy the CSS for centering the whole container",
+    "durationLimitSeconds": 30
   }
 }

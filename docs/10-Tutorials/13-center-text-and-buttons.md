@@ -2,7 +2,7 @@
 title: Center text and buttons in a div in Phoenix Code
 sidebar_label: Center text and buttons
 slug: /tutorials/center-text-and-buttons
-description: Center a heading and place two buttons side by side in the middle of a div. Use Phoenix Pro’s visual controls or copy the CSS in Community.
+description: Center text and buttons in a div with Phoenix Pro or Community, then use CSS to center the whole container horizontally and vertically on the page.
 image: /tutorials/media/center-buttons-result.png
 toc_max_heading_level: 2
 ---
@@ -16,6 +16,8 @@ import videos from '@site/src/data/center-buttons-videos.json';
 To center **text**, select the heading or paragraph and change its text alignment. To center **two buttons together**, select the box around both buttons and change its layout.
 
 In this example, you'll center **Choose a drink** above a green box, then move **Tea** and **Coffee** to the middle of the box.
+
+Already have the buttons in place? [Center the whole container on the page](#center-container-on-page).
 
 ![The heading is centered above the green box. Tea and Coffee sit side by side, with equal space above and below them.](/tutorials/media/center-buttons-result.png)
 
@@ -111,13 +113,46 @@ If the outline surrounds just **Tea** or **Coffee**, click an empty part of the 
 
 The heading should be centered over the box. **Tea** and **Coffee** should sit together in the middle with a small gap. Narrow the preview and check that the pair stays centered.
 
+## Center the whole container on the page {#center-container-on-page}
+
+The buttons are now centered inside the green box, but the box is still near the top of the page. To move the heading and box together, center the `<main>` element that holds them both.
+
+**Phoenix Pro** and **Community (free)** use the same CSS here. Keep Live Preview beside the editor. If you're in Design Mode, click the <TutorialIcon name="restore" label="restore icon" /> in the preview toolbar to bring the editor back.
+
+1. In `index.html`, click the opening `<main>` tag above **Choose a drink**. In Highlight Mode, the outline in Live Preview surrounds the heading and the green box.
+2. Open `styles.css`. Keep the earlier rules and paste this CSS on a new line after the last `}`.
+
+   ```css
+   body {
+     margin: 0;
+     min-height: 100dvh;
+     display: flex;
+   }
+
+   main {
+     width: 90%;
+     max-width: 360px;
+     margin: auto;
+   }
+
+   h1 { margin-top: 0; }
+   ```
+
+3. Click <TutorialIcon name="save" label="Save File" /> to the left of the editor. Drag the divider between the editor and Live Preview to the right. The heading and box should stay in the middle, with equal space above and below the group.
+
+<RecordedVideo video={videos.page} showWatchLink />
+
+`min-height: 100dvh` makes the page at least as tall as the visible browser window. With `display: flex` on the parent, `margin: auto` centers `main` in both directions. The box can shrink on narrow screens.
+
+On this practice page, `main` is the only element inside `body`. If your page also has a header or footer, apply the flex layout to the section that should hold the centered content. Give that section enough height for the content to move.
+
 ## Use the same steps on your own page
 
 **How do I center text in a div?** If the div contains a line of text, select it and choose **Align center**. In CSS, if your HTML is `<div class="message">Welcome</div>`, use `.message { text-align: center; }`.
 
 **Why didn't the buttons move vertically?** A box that's only as tall as its buttons has no extra height. The practice project gives `.actions` a `min-height` of `180px`. Try adding `min-height: 180px;` to your own container's CSS rule.
 
-**How do I center the whole box on the page?** Give the box a maximum width and let the browser split the leftover space between its side margins. The practice project does this for `main` in `styles.css`.
+**How do I center a box horizontally only?** Give the box a maximum width and let the browser split the leftover space between its side margins. This is how the practice page starts.
 
 ```css
 main {
