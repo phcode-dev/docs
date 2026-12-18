@@ -2,12 +2,13 @@
 title: File management with Working Files and tabs
 sidebar_label: File Management
 slug: "/file-management"
-description: Show and sort open files, arrange folders in the file tree, compare files side by side, switch tabs and recover unsaved work in Phoenix Code.
+description: Copy an existing file into your Phoenix Code project, show and sort open files, compare files side by side, switch tabs and recover unsaved work.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import copyFile from '@site/src/data/copy-file-to-project-video.json';
 import sortFiles from '@site/src/data/sort-files-video.json';
 import compareFiles from '@site/src/data/compare-files-video.json';
 
@@ -25,10 +26,26 @@ To hide the list, open the same menu and uncheck **Show Working Files**.
 
 ## File Tree
 
-The **File Tree** appears in the sidebar and shows the complete folder structure of the open project.
-It lists all files and folders in a hierarchical view.
+The **File Tree** in the sidebar shows the files and folders in your project, including files you haven't opened.
 
 ![File Tree](../images/fileManagement/file-tree.png "File Tree")
+
+### Copy an existing file into your project {#copy-file-to-project}
+
+In **Phoenix Pro** and **Community (free)**, use your computer's file manager to copy a file into a [local folder you've opened in Phoenix Code](/docs/quick-start-project#open-folder). You can keep a photo there for later without changing your HTML.
+
+To try it, [download the practice website](pathname:///tutorials/first-website.zip) and extract it. In Phoenix Code, choose **Open Folder…** and select `first-website`. Save <a href="/tutorials/photo.jpg" download="photo.jpg">photo.jpg</a> in **Downloads**.
+
+1. Open **File Explorer** on Windows, **Finder** on Mac or your Linux file manager. In **Downloads**, right-click `photo.jpg` and choose **Copy**.
+2. In the same file manager, open `first-website`. Look for the `images` folder next to `index.html`. Double-click `images`. You should see `trail.svg` inside.
+3. Right-click an empty space in that folder and choose **Paste** (`Ctrl+V` on Windows or Linux, `Cmd+V` on Mac). If a file with that name already exists, choose a different name to keep both.
+4. In Phoenix Code, click the arrow beside `images` in the File Tree. Check that both `photo.jpg` and `trail.svg` are there.
+
+The video shows Phoenix Code on the left and the Linux file manager on the right, with **Downloads** and **first-website** open in separate tabs.
+
+<RecordedVideo video={copyFile} showWatchLink />
+
+The original photo stays in **Downloads**. Live Preview still shows the hills because `index.html` uses `trail.svg`. To show the new photo, [add it to the page](/docs/tutorials/add-images).
 
 ### File Tree Context Menu
 
