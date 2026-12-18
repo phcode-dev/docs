@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Phoenix Code","url":"https://phcode.dev","logo":"https://docs.phcode.dev/img/logo.svg","sameAs":["https://x.com/phcodedev","https://github.com/phcode-dev/","https://discord.gg/rBpTBPttca","https://www.youtube.com/channel/UCNK2a8DKqPQQe3GlfTk-RHg"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Phoenix Code Documentation","url":"https://docs.phcode.dev"}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.7830ce04.css">
-<script src="/assets/js/runtime~main.b4ac3568.js" defer="defer"></script>
-<script src="/assets/js/main.7fb2923d.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1c9b87b4.js" defer="defer"></script>
+<script src="/assets/js/main.af017545.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -40,11 +40,11 @@ results may also be displayed inline in the editor (as gutter markers, etc.).
 In the future, support may also be added for error/warning providers that cannot process a single file at a time
 (e.g. a full-project compiler).</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="CODE_INSPECTION_GUTTER"></a>
+<a name="CODE_INSPECTION_GUTTER" id="CODE_INSPECTION_GUTTER" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="code_inspection_gutter--string">CODE_INSPECTION_GUTTER : <code>string</code><a href="#code_inspection_gutter--string" class="hash-link" aria-label="Direct link to code_inspection_gutter--string" title="Direct link to code_inspection_gutter--string" translate="no">​</a></h2>
 <p>Code inspection gutter</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="Type"></a>
+<a name="Type" id="Type" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="type">Type<a href="#type" class="hash-link" aria-label="Direct link to Type" title="Direct link to Type" translate="no">​</a></h2>
 <p>Values for problem&#x27;s &#x27;type&#x27; property</p>
 <p><strong>Kind</strong>: global constant</p>
@@ -57,31 +57,31 @@ In the future, support may also be added for error/warning providers that cannot
 </ul>
 </li>
 </ul>
-<a name="Type.ERROR"></a>
+<a name="Type.ERROR" id="Type.ERROR" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="typeerror">Type.ERROR<a href="#typeerror" class="hash-link" aria-label="Direct link to Type.ERROR" title="Direct link to Type.ERROR" translate="no">​</a></h3>
 <p>Unambiguous error, such as a syntax error</p>
 <p><strong>Kind</strong>: static property of <a href="#Type" class=""><code>Type</code></a></p>
-<a name="Type.WARNING"></a>
+<a name="Type.WARNING" id="Type.WARNING" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="typewarning">Type.WARNING<a href="#typewarning" class="hash-link" aria-label="Direct link to Type.WARNING" title="Direct link to Type.WARNING" translate="no">​</a></h3>
 <p>Maintainability issue, probable error / bad smell, etc.</p>
 <p><strong>Kind</strong>: static property of <a href="#Type" class=""><code>Type</code></a></p>
-<a name="Type.META"></a>
+<a name="Type.META" id="Type.META" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="typemeta">Type.META<a href="#typemeta" class="hash-link" aria-label="Direct link to Type.META" title="Direct link to Type.META" translate="no">​</a></h3>
 <p>Inspector unable to continue, code too complex for static analysis, etc. Not counted in err/warn tally.</p>
 <p><strong>Kind</strong>: static property of <a href="#Type" class=""><code>Type</code></a></p>
-<a name="getProvidersForPath"></a>
+<a name="getProvidersForPath" id="getProvidersForPath" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="getprovidersforpathfilepath--object">getProvidersForPath(filePath) ⇒ <code>Object</code><a href="#getprovidersforpathfilepath--object" class="hash-link" aria-label="Direct link to getprovidersforpathfilepath--object" title="Direct link to getprovidersforpathfilepath--object" translate="no">​</a></h2>
 <p>Returns a list of provider for given file path, if available.
 Decision is made depending on the file extension.</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th></tr></thead><tbody><tr><td>filePath</td><td><code>string</code></td></tr></tbody></table>
-<a name="getProviderIDsForLanguage"></a>
+<a name="getProviderIDsForLanguage" id="getProviderIDsForLanguage" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="getprovideridsforlanguagelanguageid--arraystring">getProviderIDsForLanguage(languageId) ⇒ <code>Array.&lt;string&gt;</code><a href="#getprovideridsforlanguagelanguageid--arraystring" class="hash-link" aria-label="Direct link to getprovideridsforlanguagelanguageid--arraystring" title="Direct link to getprovideridsforlanguagelanguageid--arraystring" translate="no">​</a></h2>
 <p>Returns an array of the IDs of providers registered for a specific language</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>Array.&lt;string&gt;</code> - Names of registered providers.</p>
 <table><thead><tr><th>Param</th><th>Type</th></tr></thead><tbody><tr><td>languageId</td><td><code>string</code></td></tr></tbody></table>
-<a name="inspectFile"></a>
+<a name="inspectFile" id="inspectFile" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="inspectfilefile-providerlist--promise">inspectFile(file, providerList) ⇒ <code>$.Promise</code><a href="#inspectfilefile-providerlist--promise" class="hash-link" aria-label="Direct link to inspectfilefile-providerlist--promise" title="Direct link to inspectfilefile-providerlist--promise" translate="no">​</a></h2>
 <p>Runs a file inspection over passed file. Uses the given list of providers if specified, otherwise uses
 the set of providers that are registered for the file&#x27;s language.
@@ -94,7 +94,7 @@ If there are no providers registered for this file, the Promise yields null inst
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>$.Promise</code> - a jQuery promise that will be resolved with ?{provider<!-- -->:Object<!-- -->, result: ?{errors:!Array, aborted<!-- -->:boolean<!-- -->}}</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>file</td><td><code>File</code></td><td>File that will be inspected for errors.</td></tr><tr><td>providerList</td><td><code>Object</code></td><td>Array</td></tr></tbody></table>
-<a name="scrollToProblem"></a>
+<a name="scrollToProblem" id="scrollToProblem" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="scrolltoproblemlinenumber--jquery--null">scrollToProblem(lineNumber) ⇒ <code>jQuery</code> | <code>null</code><a href="#scrolltoproblemlinenumber--jquery--null" class="hash-link" aria-label="Direct link to scrolltoproblemlinenumber--jquery--null" title="Direct link to scrolltoproblemlinenumber--jquery--null" translate="no">​</a></h2>
 <p>Scrolls to the problem line</p>
 <p><strong>Kind</strong>: global function</p>
@@ -104,21 +104,21 @@ If there are no providers registered for this file, the Promise yields null inst
 <p>Run inspectors for the current document and publish results from the latest unchanged scan.
 Does not scan while inspection is disabled. Keeps valid fixes available until a current scan replaces them.</p>
 <p><strong>Kind</strong>: global function</p>
-<a name="toggleEnabled"></a>
+<a name="toggleEnabled" id="toggleEnabled" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="toggleenabledenabled-donotsave">toggleEnabled(enabled, doNotSave)<a href="#toggleenabledenabled-donotsave" class="hash-link" aria-label="Direct link to toggleEnabled(enabled, doNotSave)" title="Direct link to toggleEnabled(enabled, doNotSave)" translate="no">​</a></h2>
 <p>Enable or disable all inspection.</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>enabled</td><td><code>boolean</code></td><td>Enabled state. If omitted, the state is toggled.</td></tr><tr><td>doNotSave</td><td><code>boolean</code></td><td>true if the preference should not be saved to user settings. This is generally for events triggered by project-level settings.</td></tr></tbody></table>
-<a name="_fixProblem"></a>
+<a name="_fixProblem" id="_fixProblem" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="_fixproblemfixid">_fixProblem(fixID)<a href="#_fixproblemfixid" class="hash-link" aria-label="Direct link to _fixProblem(fixID)" title="Direct link to _fixProblem(fixID)" translate="no">​</a></h2>
 <p>Apply one fix if its document and text still match the displayed inspection results.</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>fixID</td><td><code>string</code></td><td>ID assigned to the displayed fix.</td></tr></tbody></table>
-<a name="_fixAllProblems"></a>
+<a name="_fixAllProblems" id="_fixAllProblems" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="_fixallproblems">_fixAllProblems()<a href="#_fixallproblems" class="hash-link" aria-label="Direct link to _fixAllProblems()" title="Direct link to _fixAllProblems()" translate="no">​</a></h2>
 <p>Apply all displayed fixes only to the document version that was inspected.</p>
 <p><strong>Kind</strong>: global function</p>
-<a name="Error"></a>
+<a name="Error" id="Error" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="error--object">Error : <code>Object</code><a href="#error--object" class="hash-link" aria-label="Direct link to error--object" title="Direct link to error--object" translate="no">​</a></h2>
 <p>Registers a provider for a specific language to inspect files and provide linting results.</p>
 <p>The provider is passed the text of the file and its full path. Providers should not assume that

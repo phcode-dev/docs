@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Phoenix Code","url":"https://phcode.dev","logo":"https://docs.phcode.dev/img/logo.svg","sameAs":["https://x.com/phcodedev","https://github.com/phcode-dev/","https://discord.gg/rBpTBPttca","https://www.youtube.com/channel/UCNK2a8DKqPQQe3GlfTk-RHg"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Phoenix Code Documentation","url":"https://docs.phcode.dev"}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.7830ce04.css">
-<script src="/assets/js/runtime~main.b4ac3568.js" defer="defer"></script>
-<script src="/assets/js/main.7fb2923d.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1c9b87b4.js" defer="defer"></script>
+<script src="/assets/js/main.af017545.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -36,7 +36,14 @@ Events_
 - EVENT_CHANGE (`change`) - Fired when theres a change that should refresh the UI
 - EVENT_SHOULD_SELECT (`select`) - Fired when a selection has been made in the file tree and the file tree should be selected
 - EVENT_SHOULD_FOCUS (`focus`)
-- ERROR_CREATION (`creationError`) - Triggered when theres a problem creating a file"></a>
+- ERROR_CREATION (`creationError`) - Triggered when theres a problem creating a file" id="The ProjectModel provides methods for accessing information about the current open project.
+It also manages the view model to display a FileTreeView of the project.
+
+Events_
+- EVENT_CHANGE (`change`) - Fired when theres a change that should refresh the UI
+- EVENT_SHOULD_SELECT (`select`) - Fired when a selection has been made in the file tree and the file tree should be selected
+- EVENT_SHOULD_FOCUS (`focus`)
+- ERROR_CREATION (`creationError`) - Triggered when theres a problem creating a file" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-projectmodel-provides-methods-for-accessing-information-about-the-current-open-project">The ProjectModel provides methods for accessing information about the current open project.<a href="#the-projectmodel-provides-methods-for-accessing-information-about-the-current-open-project" class="hash-link" aria-label="Direct link to The ProjectModel provides methods for accessing information about the current open project." title="Direct link to The ProjectModel provides methods for accessing information about the current open project." translate="no">​</a></h2>
 <p>It also manages the view model to display a FileTreeView of the project.</p>
 <p>Events:</p>
@@ -47,60 +54,60 @@ Events_
 <li class="">ERROR_CREATION (<code>creationError</code>) - Triggered when theres a problem creating a file
 <strong>Kind</strong>: global class</li>
 </ul>
-<a name="InMemoryFile"></a>
+<a name="InMemoryFile" id="InMemoryFile" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="inmemoryfile">InMemoryFile<a href="#inmemoryfile" class="hash-link" aria-label="Direct link to InMemoryFile" title="Direct link to InMemoryFile" translate="no">​</a></h2>
 <p>Provides the data source for a project and manages the view model for the FileTreeView.</p>
 <p><strong>Kind</strong>: global variable</p>
-<a name="EVENT_CHANGE"></a>
+<a name="EVENT_CHANGE" id="EVENT_CHANGE" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="event_change--string">EVENT_CHANGE : <code>string</code><a href="#event_change--string" class="hash-link" aria-label="Direct link to event_change--string" title="Direct link to event_change--string" translate="no">​</a></h2>
 <p>Triggered when change occurs.</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="EVENT_SHOULD_SELECT"></a>
+<a name="EVENT_SHOULD_SELECT" id="EVENT_SHOULD_SELECT" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="event_should_select--string">EVENT_SHOULD_SELECT : <code>string</code><a href="#event_should_select--string" class="hash-link" aria-label="Direct link to event_should_select--string" title="Direct link to event_should_select--string" translate="no">​</a></h2>
 <p>Triggered when item should be selected.</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="EVENT_SHOULD_FOCUS"></a>
+<a name="EVENT_SHOULD_FOCUS" id="EVENT_SHOULD_FOCUS" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="event_should_focus--string">EVENT_SHOULD_FOCUS : <code>string</code><a href="#event_should_focus--string" class="hash-link" aria-label="Direct link to event_should_focus--string" title="Direct link to event_should_focus--string" translate="no">​</a></h2>
 <p>Triggered when item should receive focus.</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="EVENT_FS_RENAME_STARTED"></a>
+<a name="EVENT_FS_RENAME_STARTED" id="EVENT_FS_RENAME_STARTED" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="event_fs_rename_started--string">EVENT_FS_RENAME_STARTED : <code>string</code><a href="#event_fs_rename_started--string" class="hash-link" aria-label="Direct link to event_fs_rename_started--string" title="Direct link to event_fs_rename_started--string" translate="no">​</a></h2>
 <p>Triggered when file system rename operation starts.</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="EVENT_FS_RENAME_END"></a>
+<a name="EVENT_FS_RENAME_END" id="EVENT_FS_RENAME_END" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="event_fs_rename_end--string">EVENT_FS_RENAME_END : <code>string</code><a href="#event_fs_rename_end--string" class="hash-link" aria-label="Direct link to event_fs_rename_end--string" title="Direct link to event_fs_rename_end--string" translate="no">​</a></h2>
 <p>Triggered when file system rename operation ends.</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="ERROR_CREATION"></a>
+<a name="ERROR_CREATION" id="ERROR_CREATION" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="error_creation--string">ERROR_CREATION : <code>string</code><a href="#error_creation--string" class="hash-link" aria-label="Direct link to error_creation--string" title="Direct link to error_creation--string" translate="no">​</a></h2>
 <p>Error during creation.</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="ERROR_INVALID_FILENAME"></a>
+<a name="ERROR_INVALID_FILENAME" id="ERROR_INVALID_FILENAME" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="error_invalid_filename--string">ERROR_INVALID_FILENAME : <code>string</code><a href="#error_invalid_filename--string" class="hash-link" aria-label="Direct link to error_invalid_filename--string" title="Direct link to error_invalid_filename--string" translate="no">​</a></h2>
 <p>Error because of Invalid filename</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="ERROR_NOT_IN_PROJECT"></a>
+<a name="ERROR_NOT_IN_PROJECT" id="ERROR_NOT_IN_PROJECT" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="error_not_in_project--string">ERROR_NOT_IN_PROJECT : <code>string</code><a href="#error_not_in_project--string" class="hash-link" aria-label="Direct link to error_not_in_project--string" title="Direct link to error_not_in_project--string" translate="no">​</a></h2>
 <p>Error when an item is not in a project</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="defaultIgnoreGlobs"></a>
+<a name="defaultIgnoreGlobs" id="defaultIgnoreGlobs" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="defaultignoreglobs">defaultIgnoreGlobs<a href="#defaultignoreglobs" class="hash-link" aria-label="Direct link to defaultIgnoreGlobs" title="Direct link to defaultIgnoreGlobs" translate="no">​</a></h2>
 <p>Glob definition of files and folders that should be excluded directly
 inside node domain watching with chokidar</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="FILE_RENAMING"></a>
+<a name="FILE_RENAMING" id="FILE_RENAMING" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="file_renaming--number">FILE_RENAMING : <code>number</code><a href="#file_renaming--number" class="hash-link" aria-label="Direct link to file_renaming--number" title="Direct link to file_renaming--number" translate="no">​</a></h2>
 <p>File renaming</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="FILE_CREATING"></a>
+<a name="FILE_CREATING" id="FILE_CREATING" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="file_creating--number">FILE_CREATING : <code>number</code><a href="#file_creating--number" class="hash-link" aria-label="Direct link to file_creating--number" title="Direct link to file_creating--number" translate="no">​</a></h2>
 <p>File creating</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="RENAME_CANCELLED"></a>
+<a name="RENAME_CANCELLED" id="RENAME_CANCELLED" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rename_cancelled--number">RENAME_CANCELLED : <code>number</code><a href="#rename_cancelled--number" class="hash-link" aria-label="Direct link to rename_cancelled--number" title="Direct link to rename_cancelled--number" translate="no">​</a></h2>
 <p>Rename cancelled</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="isValidFilename"></a>
+<a name="isValidFilename" id="isValidFilename" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="isvalidfilenamefilename--boolean">isValidFilename(filename) ⇒ <code>boolean</code><a href="#isvalidfilenamefilename--boolean" class="hash-link" aria-label="Direct link to isvalidfilenamefilename--boolean" title="Direct link to isvalidfilenamefilename--boolean" translate="no">​</a></h2>
 <p>Returns true if this matches valid filename specifications.
 See <a href="http://msdn.microsoft.com/en-us/library/windows/desktop/aa365247(v=vs.85).aspx" target="_blank" rel="noopener noreferrer" class="">http://msdn.microsoft.com/en-us/library/windows/desktop/aa365247(v=vs.85).aspx</a></p>
@@ -108,26 +115,26 @@ See <a href="http://msdn.microsoft.com/en-us/library/windows/desktop/aa365247(v=
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>boolean</code> - true if the filename is valid</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>filename</td><td><code>string</code></td><td>to check</td></tr></tbody></table>
-<a name="isValidPath"></a>
+<a name="isValidPath" id="isValidPath" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="isvalidpathpath--boolean">isValidPath(path) ⇒ <code>boolean</code><a href="#isvalidpathpath--boolean" class="hash-link" aria-label="Direct link to isvalidpathpath--boolean" title="Direct link to isvalidpathpath--boolean" translate="no">​</a></h2>
 <p>Returns true if given path is valid.</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>boolean</code> - true if the filename is valid</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>path</td><td><code>string</code></td><td>to check</td></tr></tbody></table>
-<a name="shouldShow"></a>
+<a name="shouldShow" id="shouldShow" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="shouldshowentry--boolean">shouldShow(entry) ⇒ <code>boolean</code><a href="#shouldshowentry--boolean" class="hash-link" aria-label="Direct link to shouldshowentry--boolean" title="Direct link to shouldshowentry--boolean" translate="no">​</a></h2>
 <p>Returns false for files and directories that are not commonly useful to display.</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>boolean</code> - true if the file should be displayed</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>entry</td><td><code>FileSystemEntry</code></td><td>File or directory to filter</td></tr></tbody></table>
-<a name="shouldIndex"></a>
+<a name="shouldIndex" id="shouldIndex" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="shouldindexentry--boolean">shouldIndex(entry) ⇒ <code>boolean</code><a href="#shouldindexentry--boolean" class="hash-link" aria-label="Direct link to shouldindexentry--boolean" title="Direct link to shouldindexentry--boolean" translate="no">​</a></h2>
 <p>Returns false for files and directories that should not be indexed for search or code hints.
 If the entry is a directory, its children should be indexed too.</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>boolean</code> - true if the file should be displayed</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>entry</td><td><code>FileSystemEntry</code></td><td>File or directory to filter</td></tr></tbody></table>
-<a name="doCreate"></a>
+<a name="doCreate" id="doCreate" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="docreatepath-isfolder--promise">doCreate(path, isFolder) ⇒ <code>$.Promise</code><a href="#docreatepath-isfolder--promise" class="hash-link" aria-label="Direct link to docreatepath-isfolder--promise" title="Direct link to docreatepath-isfolder--promise" translate="no">​</a></h2>
 <p>Creates a new file or folder at the given path. The returned promise is rejected if the filename
 is invalid, the new path already exists or some other filesystem error comes up.</p>

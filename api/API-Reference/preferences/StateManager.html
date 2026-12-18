@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Phoenix Code","url":"https://phcode.dev","logo":"https://docs.phcode.dev/img/logo.svg","sameAs":["https://x.com/phcodedev","https://github.com/phcode-dev/","https://discord.gg/rBpTBPttca","https://www.youtube.com/channel/UCNK2a8DKqPQQe3GlfTk-RHg"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Phoenix Code Documentation","url":"https://docs.phcode.dev"}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.7830ce04.css">
-<script src="/assets/js/runtime~main.b4ac3568.js" defer="defer"></script>
-<script src="/assets/js/main.7fb2923d.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1c9b87b4.js" defer="defer"></script>
+<script src="/assets/js/main.af017545.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -33,29 +33,29 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="_">_<a href="#_" class="hash-link" aria-label="Direct link to _" title="Direct link to _" translate="no">​</a></h2>
 <p>StateManager</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="PROJECT_CONTEXT"></a>
+<a name="PROJECT_CONTEXT" id="PROJECT_CONTEXT" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="project_context--string">PROJECT_CONTEXT : <code>string</code><a href="#project_context--string" class="hash-link" aria-label="Direct link to project_context--string" title="Direct link to project_context--string" translate="no">​</a></h2>
 <p>Project specific context</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="GLOBAL_CONTEXT"></a>
+<a name="GLOBAL_CONTEXT" id="GLOBAL_CONTEXT" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="global_context--string">GLOBAL_CONTEXT : <code>string</code><a href="#global_context--string" class="hash-link" aria-label="Direct link to global_context--string" title="Direct link to global_context--string" translate="no">​</a></h2>
 <p>Global context</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="PROJECT_THEN_GLOBAL_CONTEXT"></a>
+<a name="PROJECT_THEN_GLOBAL_CONTEXT" id="PROJECT_THEN_GLOBAL_CONTEXT" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="project_then_global_context--string">PROJECT_THEN_GLOBAL_CONTEXT : <code>string</code><a href="#project_then_global_context--string" class="hash-link" aria-label="Direct link to project_then_global_context--string" title="Direct link to project_then_global_context--string" translate="no">​</a></h2>
 <p>Project or global context</p>
 <p><strong>Kind</strong>: global constant</p>
-<a name="getVal"></a>
+<a name="getVal" id="getVal" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="getvalid-context">getVal(id, [context])<a href="#getvalid-context" class="hash-link" aria-label="Direct link to getVal(id, [context])" title="Direct link to getVal(id, [context])" translate="no">​</a></h2>
 <p>Convenience function that gets a view state</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td><code>string</code></td><td>preference to get</td></tr><tr><td>[context]</td><td><code>Object</code> | <code>string</code></td><td>Optional additional information about the request, can be:  - ScopeManager.PROJECT_CONTEXT  if you want to get project specific value  or  - ScopeManager.GLOBAL_CONTEXT if you want to get it from global context and not the project context.  - null/undefined if you want to get from project context first, and then global context if not found in project context.</td></tr><tr><td>[context.scope]</td><td><code>string</code></td><td>Eg. user - deprecated, do not use</td></tr><tr><td>[context.layer]</td><td><code>string</code></td><td>Eg. project - deprecated, do not use</td></tr><tr><td>[context.layerID]</td><td><code>string</code></td><td>Eg. /tauri/path/to/project - deprecated, do not use</td></tr></tbody></table>
-<a name="setVal"></a>
+<a name="setVal" id="setVal" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="setvalid-value-context">setVal(id, value, [context])<a href="#setvalid-value-context" class="hash-link" aria-label="Direct link to setVal(id, value, [context])" title="Direct link to setVal(id, value, [context])" translate="no">​</a></h2>
 <p>Convenience function that sets a view state and then saves the file</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td><code>string</code></td><td>preference to set</td></tr><tr><td>value</td><td><code>*</code></td><td>new value for the preference</td></tr><tr><td>[context]</td><td><code>Object</code> | <code>string</code></td><td>Optional additional information about the request, can be:  ScopeManager.PROJECT_CONTEXT  if you want to get project specific value  or  ScopeManager.GLOBAL_CONTEXT or null if you want to set globally.</td></tr><tr><td>[context.scope]</td><td><code>string</code></td><td>Eg. user - deprecated, do not use</td></tr><tr><td>[context.layer]</td><td><code>string</code></td><td>Eg. project - deprecated, do not use</td></tr><tr><td>[context.layerID]</td><td><code>string</code></td><td>Eg. /tauri/path/to/project - deprecated, do not use</td></tr></tbody></table>
-<a name="definePreferenceInternal"></a>
+<a name="definePreferenceInternal" id="definePreferenceInternal" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="definepreferenceinternalid-type-initial-options--object">definePreferenceInternal(id, type, initial, options) ⇒ <code>Object</code><a href="#definepreferenceinternalid-type-initial-options--object" class="hash-link" aria-label="Direct link to definepreferenceinternalid-type-initial-options--object" title="Direct link to definepreferenceinternalid-type-initial-options--object" translate="no">​</a></h2>
 <p>returns a preference instance that can be listened <code>.on(&quot;change&quot;, cbfn(changeType))</code> . The callback fucntion will be called
 whenever there is a change in the supplied id with a changeType argument. The change type can be one of the two:
@@ -63,12 +63,12 @@ CHANGE_TYPE_INTERNAL - if change is made within the current app window/browser t
 CHANGE_TYPE_EXTERNAL - if change is made in a different app window/browser tab</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th></tr></thead><tbody><tr><td>id</td></tr><tr><td>type</td></tr><tr><td>initial</td></tr><tr><td>options</td></tr></tbody></table>
-<a name="getPreferenceInternal"></a>
+<a name="getPreferenceInternal" id="getPreferenceInternal" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="getpreferenceinternalid--object">getPreferenceInternal(id) ⇒ <code>Object</code><a href="#getpreferenceinternalid--object" class="hash-link" aria-label="Direct link to getpreferenceinternalid--object" title="Direct link to getpreferenceinternalid--object" translate="no">​</a></h2>
 <p>Get the preference instance for the given ID.</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th></tr></thead><tbody><tr><td>id</td><td><code>string</code></td></tr></tbody></table>
-<a name="createExtensionStateManager"></a>
+<a name="createExtensionStateManager" id="createExtensionStateManager" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="createextensionstatemanagerextensionid--object">createExtensionStateManager(extensionID) ⇒ <code>object</code><a href="#createextensionstatemanagerextensionid--object" class="hash-link" aria-label="Direct link to createextensionstatemanagerextensionid--object" title="Direct link to createextensionstatemanagerextensionid--object" translate="no">​</a></h2>
 <p>create a state manager for an extension.
 ensure that the IDs are unique.</p>

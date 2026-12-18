@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Phoenix Code","url":"https://phcode.dev","logo":"https://docs.phcode.dev/img/logo.svg","sameAs":["https://x.com/phcodedev","https://github.com/phcode-dev/","https://discord.gg/rBpTBPttca","https://www.youtube.com/channel/UCNK2a8DKqPQQe3GlfTk-RHg"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Phoenix Code Documentation","url":"https://docs.phcode.dev"}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.7830ce04.css">
-<script src="/assets/js/runtime~main.b4ac3568.js" defer="defer"></script>
-<script src="/assets/js/main.7fb2923d.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1c9b87b4.js" defer="defer"></script>
+<script src="/assets/js/main.af017545.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -33,13 +33,13 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="_">_<a href="#_" class="hash-link" aria-label="Direct link to _" title="Direct link to _" translate="no">​</a></h2>
 <p>This is a collection of utility functions for gathering performance data.</p>
 <p><strong>Kind</strong>: global variable</p>
-<a name="createPerfMeasurement"></a>
+<a name="createPerfMeasurement" id="createPerfMeasurement" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="createperfmeasurementid-name">createPerfMeasurement(id, name)<a href="#createperfmeasurementid-name" class="hash-link" aria-label="Direct link to createPerfMeasurement(id, name)" title="Direct link to createPerfMeasurement(id, name)" translate="no">​</a></h2>
 <p>Create a new PerfMeasurement key. Adds itself to the module export.
 Can be accessed on the module, e.g. PerfUtils.MY_PERF_KEY.</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td><code>string</code></td><td>Unique ID for this measurement name</td></tr><tr><td>name</td><td><code>name</code></td><td>A short name for this measurement</td></tr></tbody></table>
-<a name="markStart"></a>
+<a name="markStart" id="markStart" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="markstartname--object--arrayobject">markStart(name) ⇒ <code>Object</code> | <code>Array.&lt;Object&gt;</code><a href="#markstartname--object--arrayobject" class="hash-link" aria-label="Direct link to markstartname--object--arrayobject" title="Direct link to markstartname--object--arrayobject" translate="no">​</a></h2>
 <p>Start a new named timer. The name should be as descriptive as possible, since
 this name will appear as an entry in the performance report.
@@ -51,7 +51,7 @@ return value allows clients to construct the name once.</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>Object</code> | <code>Array.&lt;Object&gt;</code> - Opaque timer id or array of timer ids.</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>name</td><td><code>string</code> | <code>Array.&lt;string&gt;</code></td><td>Single name or an Array of names.</td></tr></tbody></table>
-<a name="addMeasurement"></a>
+<a name="addMeasurement" id="addMeasurement" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="addmeasurementid">addMeasurement(id)<a href="#addmeasurementid" class="hash-link" aria-label="Direct link to addMeasurement(id)" title="Direct link to addMeasurement(id)" translate="no">​</a></h2>
 <p>Stop a timer and add its measurements to the performance data.</p>
 <p>Multiple measurements can be stored for any given name. If there are
@@ -60,7 +60,7 @@ multiple values for a name, they are stored in an Array.</p>
 measured time is relative to app startup.</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td><code>Object</code></td><td>Timer id.</td></tr></tbody></table>
-<a name="updateMeasurement"></a>
+<a name="updateMeasurement" id="updateMeasurement" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="updatemeasurementid">updateMeasurement(id)<a href="#updatemeasurementid" class="hash-link" aria-label="Direct link to updateMeasurement(id)" title="Direct link to updateMeasurement(id)" translate="no">​</a></h2>
 <p>This function is similar to addMeasurement(), but it allows timing the
 <em>last</em> event, when you don&#x27;t know which event will be the last one.</p>
@@ -75,14 +75,14 @@ determine if this is the first or subsequent call, so the measurement is
 not updatable, and it is handled in addMeasurement().</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td><code>Object</code></td><td>Timer id.</td></tr></tbody></table>
-<a name="finalizeMeasurement"></a>
+<a name="finalizeMeasurement" id="finalizeMeasurement" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="finalizemeasurementid">finalizeMeasurement(id)<a href="#finalizemeasurementid" class="hash-link" aria-label="Direct link to finalizeMeasurement(id)" title="Direct link to finalizeMeasurement(id)" translate="no">​</a></h2>
 <p>Remove timer from lists so next action starts a new measurement</p>
 <p>updateMeasurement may not have been called, so timer may be
 in either or neither list, but should never be in both.</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td><code>Object</code></td><td>Timer id.</td></tr></tbody></table>
-<a name="isActive"></a>
+<a name="isActive" id="isActive" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="isactiveid--boolean">isActive(id) ⇒ <code>boolean</code><a href="#isactiveid--boolean" class="hash-link" aria-label="Direct link to isactiveid--boolean" title="Direct link to isactiveid--boolean" translate="no">​</a></h2>
 <p>Returns whether a timer is active or not, where &quot;active&quot; means that
 timer has been started with addMark(), but has not been added to perfdata
@@ -90,21 +90,21 @@ with addMeasurement().</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>boolean</code> - Whether a timer is active or not.</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td><code>Object</code></td><td>Timer id.</td></tr></tbody></table>
-<a name="getDelimitedPerfData"></a>
+<a name="getDelimitedPerfData" id="getDelimitedPerfData" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="getdelimitedperfdata--string">getDelimitedPerfData() ⇒ <code>string</code><a href="#getdelimitedperfdata--string" class="hash-link" aria-label="Direct link to getdelimitedperfdata--string" title="Direct link to getdelimitedperfdata--string" translate="no">​</a></h2>
 <p>Returns the performance data as a tab delimited string</p>
 <p><strong>Kind</strong>: global function</p>
-<a name="getData"></a>
+<a name="getData" id="getData" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="getdataid">getData(id)<a href="#getdataid" class="hash-link" aria-label="Direct link to getData(id)" title="Direct link to getData(id)" translate="no">​</a></h2>
 <p>Returns the measured value for the given measurement name.</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>id</td><td><code>Object</code></td><td>The measurement to retrieve.</td></tr></tbody></table>
-<a name="getHealthReport"></a>
+<a name="getHealthReport" id="getHealthReport" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="gethealthreport--object">getHealthReport() ⇒ <code>Object</code><a href="#gethealthreport--object" class="hash-link" aria-label="Direct link to gethealthreport--object" title="Direct link to gethealthreport--object" translate="no">​</a></h2>
 <p>Returns the Performance metrics to be logged for health report</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>Object</code> - An object with the health data logs to be sent</p>
-<a name="searchData"></a>
+<a name="searchData" id="searchData" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="searchdataregexp--array">searchData(regExp) ⇒ <code>Array</code><a href="#searchdataregexp--array" class="hash-link" aria-label="Direct link to searchdataregexp--array" title="Direct link to searchdataregexp--array" translate="no">​</a></h2>
 <p>To search data given the regular expression</p>
 <p><strong>Kind</strong>: global function</p>

@@ -20,8 +20,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Phoenix Code","url":"https://phcode.dev","logo":"https://docs.phcode.dev/img/logo.svg","sameAs":["https://x.com/phcodedev","https://github.com/phcode-dev/","https://discord.gg/rBpTBPttca","https://www.youtube.com/channel/UCNK2a8DKqPQQe3GlfTk-RHg"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Phoenix Code Documentation","url":"https://docs.phcode.dev"}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.7830ce04.css">
-<script src="/assets/js/runtime~main.b4ac3568.js" defer="defer"></script>
-<script src="/assets/js/main.7fb2923d.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1c9b87b4.js" defer="defer"></script>
+<script src="/assets/js/main.af017545.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -34,52 +34,52 @@
 <p>Functions for iterating through tokens in the current editor buffer. Useful for doing
 light parsing that can rely purely on information gathered by the code coloring mechanism.</p>
 <p><strong>Kind</strong>: global variable</p>
-<a name="getTokenAt"></a>
+<a name="getTokenAt" id="getTokenAt" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="gettokenatcm-pos-precise--object">getTokenAt(cm, pos, precise) ⇒ <code>Object</code><a href="#gettokenatcm-pos-precise--object" class="hash-link" aria-label="Direct link to gettokenatcm-pos-precise--object" title="Direct link to gettokenatcm-pos-precise--object" translate="no">​</a></h2>
 <p>Like cm.getTokenAt, but with caching. Way more performant for long lines.</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>Object</code> - Token for position</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>cm</td><td><code>CodeMirror</code></td><td></td></tr><tr><td>pos</td><td><code>Object</code></td><td></td></tr><tr><td>precise</td><td><code>boolean</code></td><td>If given, results in more current results. Suppresses caching.</td></tr></tbody></table>
-<a name="getInitialContext"></a>
+<a name="getInitialContext" id="getInitialContext" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="getinitialcontextcm-pos--object">getInitialContext(cm, pos) ⇒ <code>Object</code><a href="#getinitialcontextcm-pos--object" class="hash-link" aria-label="Direct link to getinitialcontextcm-pos--object" title="Direct link to getinitialcontextcm-pos--object" translate="no">​</a></h2>
 <p>Creates a context object for the given editor and position, suitable for passing to the
 move functions.</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th></tr></thead><tbody><tr><td>cm</td><td><code>CodeMirror</code></td></tr><tr><td>pos</td><td><code>Object</code></td></tr></tbody></table>
-<a name="movePrevToken"></a>
+<a name="movePrevToken" id="movePrevToken" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="moveprevtokenctx-precise--boolean">movePrevToken(ctx, [precise]) ⇒ <code>boolean</code><a href="#moveprevtokenctx-precise--boolean" class="hash-link" aria-label="Direct link to moveprevtokenctx-precise--boolean" title="Direct link to moveprevtokenctx-precise--boolean" translate="no">​</a></h2>
 <p>Moves the given context backwards by one token.</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>boolean</code> - whether the context changed</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>ctx</td><td><code>Object</code></td><td></td></tr><tr><td>[precise]</td><td><code>boolean</code></td><td>If code is being edited, use true (default) for accuracy.      If parsing unchanging code, use false to use cache for performance.</td></tr></tbody></table>
-<a name="isAtStart"></a>
+<a name="isAtStart" id="isAtStart" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="isatstartctx--boolean">isAtStart(ctx) ⇒ <code>boolean</code><a href="#isatstartctx--boolean" class="hash-link" aria-label="Direct link to isatstartctx--boolean" title="Direct link to isatstartctx--boolean" translate="no">​</a></h2>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>boolean</code> - true if movePrevToken() would return false without changing pos</p>
 <table><thead><tr><th>Param</th><th>Type</th></tr></thead><tbody><tr><td>ctx</td><td><code>Object</code></td></tr></tbody></table>
-<a name="moveNextToken"></a>
+<a name="moveNextToken" id="moveNextToken" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="movenexttokenctx-precise--boolean">moveNextToken(ctx, [precise]) ⇒ <code>boolean</code><a href="#movenexttokenctx-precise--boolean" class="hash-link" aria-label="Direct link to movenexttokenctx-precise--boolean" title="Direct link to movenexttokenctx-precise--boolean" translate="no">​</a></h2>
 <p>Moves the given context forward by one token.</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>boolean</code> - whether the context changed</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>ctx</td><td><code>Object</code></td><td></td></tr><tr><td>[precise]</td><td><code>boolean</code></td><td>If code is being edited, use true (default) for accuracy.      If parsing unchanging code, use false to use cache for performance.</td></tr></tbody></table>
-<a name="isAtEnd"></a>
+<a name="isAtEnd" id="isAtEnd" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="isatendctx--boolean">isAtEnd(ctx) ⇒ <code>boolean</code><a href="#isatendctx--boolean" class="hash-link" aria-label="Direct link to isatendctx--boolean" title="Direct link to isatendctx--boolean" translate="no">​</a></h2>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>boolean</code> - true if moveNextToken() would return false without changing pos</p>
 <table><thead><tr><th>Param</th><th>Type</th></tr></thead><tbody><tr><td>ctx</td><td><code>Object</code></td></tr></tbody></table>
-<a name="moveSkippingWhitespace"></a>
+<a name="moveSkippingWhitespace" id="moveSkippingWhitespace" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="moveskippingwhitespacemovefxn-ctx--boolean">moveSkippingWhitespace(moveFxn, ctx) ⇒ <code>boolean</code><a href="#moveskippingwhitespacemovefxn-ctx--boolean" class="hash-link" aria-label="Direct link to moveskippingwhitespacemovefxn-ctx--boolean" title="Direct link to moveskippingwhitespacemovefxn-ctx--boolean" translate="no">​</a></h2>
 <p>Moves the given context in the given direction, skipping any whitespace it hits.</p>
 <p><strong>Kind</strong>: global function<br>
 <strong>Returns</strong>: <code>boolean</code> - whether the context changed</p>
 <table><thead><tr><th>Param</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>moveFxn</td><td><code>function</code></td><td>the function to move the context</td></tr><tr><td>ctx</td><td><code>Object</code></td><td></td></tr></tbody></table>
-<a name="offsetInToken"></a>
+<a name="offsetInToken" id="offsetInToken" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="offsetintokencontext--number">offsetInToken(context) ⇒ <code>number</code><a href="#offsetintokencontext--number" class="hash-link" aria-label="Direct link to offsetintokencontext--number" title="Direct link to offsetintokencontext--number" translate="no">​</a></h2>
 <p>In the given context, get the character offset of pos from the start of the token.</p>
 <p><strong>Kind</strong>: global function</p>
 <table><thead><tr><th>Param</th><th>Type</th></tr></thead><tbody><tr><td>context</td><td><code>Object</code></td></tr></tbody></table>
-<a name="getModeAt"></a>
+<a name="getModeAt" id="getModeAt" class="anchorTargetStickyNavbar_Vzrq"></a>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="getmodeatcm-pos-precise--object">getModeAt(cm, pos, precise) ⇒ <code>Object</code><a href="#getmodeatcm-pos-precise--object" class="hash-link" aria-label="Direct link to getmodeatcm-pos-precise--object" title="Direct link to getmodeatcm-pos-precise--object" translate="no">​</a></h2>
 <p>Returns the mode object and mode name string at a given position</p>
 <p><strong>Kind</strong>: global function</p>
