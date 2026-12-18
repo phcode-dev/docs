@@ -18,7 +18,7 @@ class Desktop {
         log.println((System.currentTimeMillis()-t0)+" "+s);
         log.flush();
     }
-    static void hold(int duration) throws Exception {Thread.sleep(duration);}
+    static void hold(long duration) throws Exception {Thread.sleep(duration);}
     static void move(int x,int y,int ms) throws Exception {
         Point p=MouseInfo.getPointerInfo().getLocation();
         trace("move "+p.x+" "+p.y+" "+x+" "+y+" "+ms);
@@ -44,7 +44,7 @@ class Desktop {
         try (PrintWriter times=new PrintWriter(new File(out,"frames.txt"))){
             for(int i=0;i<1200&&active;i++){
                 long began=System.currentTimeMillis();
-                var img=camera.createScreenCapture(rect);
+                java.awt.image.BufferedImage img=camera.createScreenCapture(rect);
                 long ts=(began+System.currentTimeMillis())/2-t0;
                 ImageIO.write(img,"png",new File(folder,i+".png"));
                 times.println(i+" "+ts);times.flush();
