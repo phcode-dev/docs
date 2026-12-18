@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, macos-15]
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     steps:
@@ -22,7 +22,14 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: node scripts/quick-start-qa/run.cjs
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends openbox xvfb xauth dbus-x11 xdg-user-dirs
+          xdg-user-dirs-update
+          xvfb-run -a -s "-screen 0 1024x768x24 -nolisten tcp" dbus-run-session -- node scripts/quick-start-qa/run.cjs
+      - if: runner.os != 'Linux'
+        run: node scripts/quick-start-qa/run.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
