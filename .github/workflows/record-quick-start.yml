@@ -1,0 +1,32 @@
+name: Record opening the practice site
+on:
+  push:
+    branches: [qa/quick-start-native]
+permissions:
+  contents: read
+jobs:
+  record:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/quick-start-qa
+            static/tutorials/first-website
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: node scripts/quick-start-qa/run.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          path: results/
+          name: desktop-${{ matrix.os }}
+          retention-days: 2
+          compression-level: 1
