@@ -27,15 +27,15 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Getting Started
 
-- [What is Phoenix Code?](https://docs.phcode.dev/docs/what-is-phoenix-code): Phoenix Code is a lightweight editor built for the web. See your HTML and CSS changes instantly in Live Preview, or edit the page visually and let Phoenix update your code.
+- [What is Phoenix Code?](https://docs.phcode.dev/docs/what-is-phoenix-code): Edit HTML, CSS and JavaScript and see your changes in Live Preview. Open an existing website, try a sample page or compare Phoenix Pro and Community.
 - [Phoenix Code Installation Guide](https://docs.phcode.dev/docs/intro): Install or uninstall the Phoenix Code desktop app on Windows, macOS, or Linux. Learn how to remove the app and keep your saved projects and settings.
-- [Quick Start Project](https://docs.phcode.dev/docs/quick-start-project): This section provides an overview of how to create and manage projects using the Start Project Dialog in Phoenix Code.
+- [Open a website folder and save your first edit](https://docs.phcode.dev/docs/quick-start-project): Open your HTML, CSS and images together in Phoenix Code. Preview a change, save it to your computer and find your project again. Includes a practice website.
 - [Phoenix Code won’t open or crashes on startup](https://docs.phcode.dev/docs/startup-crash): Get the Phoenix Code desktop editor running again on Windows, macOS, or Linux. Copy a startup error, repair the app, and reopen your saved project.
 
 ## Live Preview
 
 - [Live Preview](https://docs.phcode.dev/docs/Features/Live%20Preview): Preview HTML and CSS in Phoenix Code, use the Live Preview toolbar, and open the JavaScript console in Chrome to see messages and errors from your page.
-- [Design Mode](https://docs.phcode.dev/docs/design-mode): Design Mode is a layout that hides the code editor and gives that entire space to your Live Preview. It is built for visual-first work: chatting with the AI while you watch changes land in the preview, editing your page directly in Live…
+- [Design Mode](https://docs.phcode.dev/docs/design-mode): Expand Live Preview in Phoenix Code, bring the code editor back and learn when to use Edit Mode to change the page.
 - [Live Preview Edit](https://docs.phcode.dev/docs/Pro%20Features/live-preview-edit): Upgrade to Phoenix Code Pro to access this feature.
 - [Styles Bar](https://docs.phcode.dev/docs/Pro%20Features/styles-bar): Upgrade to Phoenix Code Pro to access this feature.
 - [Layers Panel](https://docs.phcode.dev/docs/Pro%20Features/layers-panel): Upgrade to Phoenix Code Pro to access this feature.
@@ -48,8 +48,8 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## AI
 
-- [AI](https://docs.phcode.dev/docs/Pro%20Features/ai-chat): Free accounts get a limited number of Visual AI chats each day and month. Phoenix Code Pro removes the limits and adds the Claude Code CLI and Codex CLI inside the panel. See Free Account Limits.
-- [Setup](https://docs.phcode.dev/docs/Pro%20Features/ai-setup): AI in Phoenix Code is powered by Claude Code, the coding agent from Anthropic. Claude Code ships inside the desktop app, so there is nothing to install. To start chatting you need two things:
+- [AI](https://docs.phcode.dev/docs/Pro%20Features/ai-chat): Ask about your code, review AI changes and use Claude Code or Codex in Phoenix Code. Compare the AI options in Phoenix Pro and Community.
+- [Setup](https://docs.phcode.dev/docs/Pro%20Features/ai-setup): Sign in to Visual AI with an existing Claude Code account or an API key. Find the separate setup for Codex in the Phoenix Code desktop app.
 - [Chatting](https://docs.phcode.dev/docs/Pro%20Features/ai-chatting): The Start Screen
 - [Permission Modes](https://docs.phcode.dev/docs/Pro%20Features/ai-permissions): The permission mode decides how much the AI can do without asking you. The current mode is shown at the bottom left of the panel. Click it to pick another one, or press Shift + Tab in the message box to cycle through them.
 - [Reviewing and Undoing Changes](https://docs.phcode.dev/docs/Pro%20Features/ai-review): Reviewing Diffs

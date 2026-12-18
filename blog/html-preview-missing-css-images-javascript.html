@@ -19,9 +19,9 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Phoenix Code","url":"https://phcode.dev","logo":"https://docs.phcode.dev/img/logo.svg","sameAs":["https://x.com/phcodedev","https://github.com/phcode-dev/","https://discord.gg/rBpTBPttca","https://www.youtube.com/channel/UCNK2a8DKqPQQe3GlfTk-RHg"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Phoenix Code Documentation","url":"https://docs.phcode.dev"}</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.7830ce04.css">
-<script src="/assets/js/runtime~main.5a90cd55.js" defer="defer"></script>
-<script src="/assets/js/main.af017545.js" defer="defer"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.bc5d77e0.css">
+<script src="/assets/js/runtime~main.332db9bd.js" defer="defer"></script>
+<script src="/assets/js/main.56aba5a9.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -162,37 +162,26 @@ If it also needs a backend server, run that server too.</p>
 <p>If your own inline script still fails, open the developer tools <strong>Console</strong>.
 Fix the first error from your script, then test again.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="open-the-complete-project-in-phoenix-code">Open the complete project in Phoenix Code<a href="#open-the-complete-project-in-phoenix-code" class="hash-link" aria-label="Direct link to Open the complete project in Phoenix Code" title="Direct link to Open the complete project in Phoenix Code" translate="no">​</a></h2>
-<p>For a complete editing workspace, use <a href="https://phcode.dev/" target="_blank" rel="noopener noreferrer" class="">Phoenix Code</a>.
-Work on your HTML, CSS and JavaScript files together, with Live Preview alongside
-your code.</p>
-<p>For HTML that links to local CSS, images, or scripts, use
-<a class="" href="/docs/quick-start-project#open-folder">Phoenix Code&#x27;s project workflow</a>.
-Follow the extracted practice project above. Open its original
-<code>index.html</code>, which uses local paths. The hosted example above was only for
-testing resource permissions.</p>
-<p>For your own project:</p>
+<p>The Viewer opens one local HTML file. To preview it with the CSS, images, and
+scripts on your computer, open the folder that contains the whole website.</p>
 <ol>
-<li class="">If you edited the document in the Viewer, use <strong>Download .html</strong> to save it.
-This downloads the HTML source; it does not collect referenced images or
-stylesheets.</li>
-<li class="">Keep that HTML file with its CSS, JavaScript, and images in the folders its
-paths point to.</li>
-<li class="">Open <a href="https://phcode.dev/" target="_blank" rel="noopener noreferrer" class="">Phoenix Code</a> on desktop, or use <a href="https://web.phcode.dev" target="_blank" rel="noopener noreferrer" class="">its browser app</a>
-in Chrome or Edge for local-folder access.</li>
-<li class="">In the <strong>Start Project Dialog</strong>, choose <strong>Open Folder</strong> and select the folder
-containing the HTML file. If the dialog is closed, click the folder icon at
-the top left to open it again. The project files should appear in the file list.</li>
-<li class="">Click your HTML file in the file list. If the preview is hidden, click the
+<li class="">If you edited the page in the Viewer, choose <strong>Download .html</strong>. This saves
+only the HTML. Put it back in your project folder, keeping the
+<a href="#keep-local-files-in-the-expected-folders" class="">same paths to the other files</a>.</li>
+<li class="">Use the <a href="https://phcode.dev/downloads.html" target="_blank" rel="noopener noreferrer" class="">Phoenix Code desktop app</a> or
+<a href="https://web.phcode.dev/" target="_blank" rel="noopener noreferrer" class="">open the web editor</a> in Chrome or Edge.
+<a class="" href="/docs/quick-start-project#open-folder">Open your project folder</a> in Phoenix Pro or Community (free).
+For the example above, choose the extracted <code>image-text-layout</code> folder.</li>
+<li class="">Open your HTML file. For the practice project, use the original <code>index.html</code>,
+which links to local files. If the preview is hidden, click the
 <span data-tutorial-icon-label="preview"><span class="firstWord_vfhG"><svg viewBox="-8.5 7.5 24 24" fill="currentColor" class="icon_qpoT" aria-hidden="true" focusable="false" data-tutorial-icon="preview" data-tutorial-icon-src="/img/tutorial-icons/preview.svg"><polygon points="6.5 18.5 .5 14.5 -7.5 24.5 .5 19.5 6.5 23.5 14.5 13.5" transform="translate(0 1)"></polygon></svg> <strong>lightning</strong></span><strong> bolt</strong></span> at the top of the right
-toolbar to show <a class="" href="/docs/Features/Live Preview">Live Preview</a>.</li>
+toolbar to show <a class="" href="/docs/Features/Live Preview#showing-or-hiding-live-preview">Live Preview</a>.</li>
 <li class="">If Phoenix Code asks whether you trust the project, choose <strong>Trust &amp; Execute
 Preview</strong> only for a project you trust.</li>
-<li class="">Fix any incorrect paths in the HTML and use <strong>File &gt; Save File</strong>. In Live
-Preview, check that the stylesheet changes the page and the
-image loads.</li>
+<li class="">If the page still looks plain, <a class="" href="/docs/tutorials/link-css-to-html#which-path-goes-in-href">check the stylesheet path in <code>href</code></a>.
+For a missing photo, <a href="#keep-local-files-in-the-expected-folders" class="">check its <code>src</code> path</a>.
+Save any corrections with <strong>File &gt; Save File</strong> and check the preview again.</li>
 </ol>
-<p>The Viewer link does not transfer your project. Save your edited HTML in its
-project folder, then open that folder in Phoenix Code.</p>
 <p>In the practice project, opening <code>index.html</code> should show <strong>Plan a woodland walk</strong>,
 the forest photo, and <strong>Take the scenic route</strong>. To arrange that photo beside its
 text, continue with the <a class="" href="/docs/tutorials/image-text-layout">image-and-text layout tutorial</a>.</p>
