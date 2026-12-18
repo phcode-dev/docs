@@ -218,7 +218,7 @@ The video starts with `hello.py` saved and the [integrated terminal open](#3-ope
    ```
 
 2. Read the last line. **NameError** means Python couldn't find a name you used. Line 1 stores `"Sam"` in `name`. Line 2 asks for `student`, which you haven't defined.
-3. Look for `hello.py` and `line 2` in the traceback. With `hello.py` open, choose **Navigate → Go to Line**. Type `2` after the colon so the field reads `:2`, then press **Enter**.
+3. Look for `hello.py` and `line 2` in the traceback. With `hello.py` open, choose **Navigate → Go to Line**. Type `2` after the colon so the field reads `:2`, then press **Enter**. The cursor moves to the start of line 2. [See the keyboard shortcut and how to jump to a column](/docs/editing-text#go-to-line).
 4. On line 2, double-click `student` and type `name`. The line should now read `print("Hello", name)`. Click <TutorialIcon name="save" label="Save File" /> beside the file list.
 5. Click in the terminal and run the same command again. Look just below the new command for `Hello Sam`. The earlier error stays in the terminal history.
 
