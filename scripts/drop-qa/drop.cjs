@@ -1,1 +1,9 @@
-module.exports=()=>[670,'snap startview','cursor 813 250 750',360,'press',240,'cursor 431 316 1700',555,'snap hover','release',1500,'snap opened','cursor 85 185 730',300,'right',650,'snap menu'];
+module.exports=()=>[
+ 660,'cursor 758 333 310',520,'snap startview','start',600,'cursor 896 211 920',440,
+ 'press',245,'cursor 424 287 2120',450,'snap hover','release',1650,'snap opened',810,
+ 'cursor 104 144 1180',385,'right',1140,'snap menu',
+ 'cursor 135 224 820',635,'click',1310,'snap copied',
+ 'cursor 75 214 860',480,'right',1190,'snap pasteMenu',
+ 'cursor 104 382 975',545,'click',810,'snap pasted',
+ 'cursor 365 328 990',2370,'snap final','stop'
+];
