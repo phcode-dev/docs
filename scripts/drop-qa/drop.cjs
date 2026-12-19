@@ -5,5 +5,8 @@ module.exports=()=>[
  'cursor 166 232 820',635,'click',1310,'snap copied',
  'cursor 62 228 860',480,'right',1190,'snap pasteMenu',
  'cursor 123 396 975',545,'click',810,'snap pasted',
- 'cursor 365 328 990',2370,'snap final','stop'
+ 'cursor 365 328 990',1170,'snap final',
+ 'cursor 528 69 1070',375,'click',1050,'snap closedcopy',
+ 'cursor 87 252 1350',440,'click',1450,'snap checkedcopy',
+ 'cursor 356 297 710',1800,'snap checkedfinal','stop'
 ];
