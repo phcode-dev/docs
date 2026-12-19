@@ -1,0 +1,42 @@
+name: Verify desktop drag from outside Phoenix Code
+on:
+  push:
+    branches: [qa/drag-external-photo]
+    paths: [".github/workflows/record-external-drag.yml","scripts/drop-qa/**"]
+permissions:
+  contents: read
+jobs:
+  record:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/drop-qa
+            static/tutorials/first-website
+            static/tutorials/photo.jpg
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends nautilus xdotool wmctrl gnome-keyring libfuse2 openbox xvfb xauth dbus-x11 xdg-user-dirs
+          xdg-user-dirs-update
+          xvfb-run -a -s "-screen 0 1024x768x24 -nolisten tcp" dbus-run-session -- node scripts/drop-qa/run.cjs
+      - if: runner.os != 'Linux'
+        run: node scripts/drop-qa/run.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          path: results/
+          name: desktop-${{ matrix.os }}
+          retention-days: 1
+          compression-level: 1
