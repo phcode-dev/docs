@@ -17,7 +17,7 @@ You can add your own photo to an HTML page in either edition of **Phoenix Code**
 - In **[Phoenix Pro](/docs/tutorials/add-images?edition=pro#turn-on-visual-editing)**, select the picture in Live Preview, open **Image Gallery**, and choose **Select from device**. Phoenix Code copies the photo into your project and updates the page.
 - In **[Community (free)](/docs/tutorials/add-images?edition=community#copy-your-picture)**, copy the photo into your project's `images` folder. Use **Highlight Mode** to find the picture's `<img>` tag, then replace its `src` filename and `alt` description.
 
-In this guide, you'll open a small practice website and replace its landscape illustration with your picture. To keep a photo in the project without changing the page, [copy it into the project folder](/docs/file-management#copy-file-to-project).
+In this guide, you'll open a small practice website and replace its landscape illustration with your picture. To save a photo in the project without changing the page, [drag it into the desktop editor and save a copy](/docs/file-management#drag-photo-into-phoenix-code) or [copy it with your file manager](/docs/file-management#copy-file-to-project).
 
 **You'll need:** a JPG or PNG picture on your computer, and Phoenix Code. Both Community (free) and Phoenix Pro work for this guide.
 

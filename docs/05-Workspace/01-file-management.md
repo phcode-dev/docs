@@ -2,7 +2,7 @@
 title: File management with Working Files and tabs
 sidebar_label: File Management
 slug: "/file-management"
-description: Copy an existing file into your Phoenix Code project, show and sort open files, compare files side by side, switch tabs and recover unsaved work.
+description: Drag a photo into Phoenix Code, copy it from Working Files into your project, sort open files, compare files side by side and recover unsaved work.
 ---
 
 import React from 'react';
@@ -33,9 +33,29 @@ The **File Tree** in the sidebar shows the files and folders in your project, in
 
 ![File Tree](../images/fileManagement/file-tree.png "File Tree")
 
+### Drag a photo from your computer into Phoenix Code {#drag-photo-into-phoenix-code}
+
+In the **desktop app**, dropping a photo on the code editor opens the original in **Working Files**. To save a copy in your project, use **Copy** and **Paste** in the sidebar. The steps are the same in **Phoenix Pro** and **Community (free)**.
+
+To follow along, [download the practice ZIP](pathname:///tutorials/Practice.zip) and extract it. In Phoenix Code, [open the `first-website` folder](/docs/quick-start-project#open-folder) and click `index.html`. Leave the **Practice** folder open in your file manager so you can see `photo.jpg` beside `first-website`.
+
+1. Drag `photo.jpg` from your file manager and release it over the **code in the editor**. The photo opens in a tab.
+2. Under **Working Files**, right-click `photo.jpg` and choose **Copy**. If you can't see the list, [show Working Files](#showing-or-hiding-working-files).
+3. Under **first-website**, right-click **images** and choose **Paste**. Expand **images** to check that `photo.jpg` appears beside `trail.svg`.
+
+<RecordedVideo video={copyFile.drag} preload="none" showWatchLink />
+
+The original stays in **Practice**. If the preview tab is blank, close it and click `photo.jpg` under **images** to reopen the copy.
+
+Copying the photo leaves your web page unchanged. To show it on the page, open `index.html` and [replace the hills in Live Preview or edit the image tag](/docs/tutorials/add-images#3-add-your-photo).
+
+**Why didn't dropping the photo onto the folder work?** Dragging inside the File Tree moves a file already in the project. For a photo outside the project, drop it on the editor first. If the photo doesn't open or you're using Phoenix Code in a browser, [copy it with your file manager](#copy-file-to-project).
+
 ### Copy an existing file into your project folder {#copy-file-to-project}
 
 You can add a photo to a [local project](/docs/quick-start-project#open-folder) without changing your HTML. For the practice website, use your computer's file manager to put a copy of the image in `first-website/images`. The steps are the same in **Phoenix Pro** and **Community (free)**.
+
+Already dragged the photo into the editor? [Copy it from Working Files](#drag-photo-into-phoenix-code).
 
 [Download the practice ZIP](pathname:///tutorials/Practice.zip). Each video starts in the **Practice** folder with `photo.jpg` beside `first-website`.
 

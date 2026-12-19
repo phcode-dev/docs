@@ -58,5 +58,25 @@
     },
     "guideLinkText": "Download the practice files and follow the Linux steps",
     "durationLimitSeconds": 30
+  },
+  "drag": {
+    "watchPath": "/videos/drag-photo-into-phoenix-code",
+    "guidePath": "/docs/file-management#drag-photo-into-phoenix-code",
+    "title": "Drag a photo into Phoenix Code and save a copy in your project",
+    "context": "The desktop app has first-website open with index.html in the editor. The original photo is outside the project, beside the first-website folder in Ubuntu Files.",
+    "source": "/tutorials/media/drag-photo-into-phoenix-code.mp4",
+    "poster": "/tutorials/media/drag-photo-into-phoenix-code.jpg",
+    "captions": "/tutorials/media/drag-photo-into-phoenix-code.vtt",
+    "width": 1280,
+    "height": 1050,
+    "label": "Drag photo.jpg from the file manager onto the code, then copy it from Working Files and paste it into the project’s images folder",
+    "metadata": {
+      "name": "Drag a photo into Phoenix Code and save a copy in your project",
+      "description": "Drop an external photo on the editor to open it. Choose Copy in Working Files, paste into the images folder and check for photo.jpg in the File Tree.",
+      "duration": "PT21S",
+      "dateCreated": "2026-12-19"
+    },
+    "guideLinkText": "Get the practice files and follow the drag-and-drop steps",
+    "durationLimitSeconds": 30
   }
 }
