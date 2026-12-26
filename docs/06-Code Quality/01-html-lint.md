@@ -1,22 +1,27 @@
 ---
+title: Check HTML for errors with the HTML linter
+sidebar_label: HTML Validator
 slug: "/Features/Problems Panel/html-lint"
-description: Turn on HTML linting in Phoenix Code, see errors in the Problems panel, and fix a duplicate ID.
+description: Enable HTML linting on save in Phoenix Code, fix a duplicate ID in the Problems panel and find out why a file is treated as plain text.
 image: /tutorials/media/html-lint-duplicate-id.png
 ---
 
-# HTML Validator
-
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import video from '@site/src/data/html-lint-video.json';
+import textFile from '@site/src/data/fix-html-linter-video.json';
 
-Phoenix Code can check your HTML for mistakes when you save. These steps work in Phoenix Pro and Community (free).
+The **HTML Validator** checks your file when you save. In **Phoenix Pro** and **Community (free)**, the **Problems** panel shows the line number and explains each error.
 
-## Turn on HTML linting
+If you already see **No linter available for Text**, [check the filename](#no-linter-for-text).
+
+## Enable HTML linting in the View menu {#turn-on-html-linting}
 
 1. Open the `.html` file you want to check.
 2. Open **View** in the top menu and look for **Lint Files on Save**. A checkmark means it’s on. If the checkmark is missing, click **Lint Files on Save**.
 3. After editing your HTML, choose **File → Save File** (`Ctrl+S` on Windows or Linux, `Cmd+S` on macOS).
 4. If the **Problems** panel is hidden, choose **View → Problems**. The panel opens below the editor. Click an error to jump to its line.
+
+If the panel says **Linting is disabled**, turn on **Lint Files on Save** in **View** and save your changes. **No HTML problems found** means the check ran and found no errors.
 
 ## Try it with a duplicate ID
 
@@ -45,6 +50,20 @@ Change the paragraph’s `id="trail"` to `id="walk"` and leave the heading as it
 <div style={{maxWidth: '27rem', marginInline: 'auto'}}>
   <RecordedVideo video={video} showWatchLink />
 </div>
+
+## Fix “No linter available for Text” {#no-linter-for-text}
+
+Phoenix Code sees the open file as plain text. A file called `lint-check.txt` can contain HTML tags and still show **Text** in the bottom bar. Turning linting on again won’t change the file type.
+
+[![The editor tab says lint-check.txt, the bottom bar says Text and the Problems panel reports No linter available for Text.](/tutorials/media/html-linter-text-warning.png)](pathname:///tutorials/media/html-linter-text-warning.png)
+
+If this is an HTML page saved with the wrong extension, save your changes first. Leave ordinary text files alone.
+
+1. In the project file list on the left, right-click the file and choose **Rename**.
+2. Select the **whole filename**, including `.txt`, with `Ctrl+A` (`Cmd+A` on Mac). Type the name ending in `.html`, such as `lint-check.html`, and press **Enter**.
+3. Check that the bottom bar says **HTML**. Open **View → Problems** if the panel closed. If you [enabled linting](#turn-on-html-linting), the [example above](#try-it-with-a-duplicate-id) now shows a duplicate ID on line 9.
+
+<RecordedVideo video={textFile} showWatchLink />
 
 ## Advanced Use Cases
 

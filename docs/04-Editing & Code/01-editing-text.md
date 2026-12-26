@@ -1,15 +1,18 @@
 ---
 title: Editing Text
 slug: "/editing-text"
-description: Jump to a line and column in Phoenix Code, edit with multiple cursors, switch off overwrite mode and choose tabs or spaces for indentation.
+description: Jump to a line, use multiple cursors, change indentation and edit your Phoenix Code preferences in phcode.json.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import goToLine from '@site/src/data/go-to-line-video.json';
+import preferences from '@site/src/data/edit-preferences-video.json';
 
 Use [Go to Line](#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](#multi-cursor). To change what the **Tab** key inserts, see [Tabs and spaces](#auto-space-detection).
+
+Looking for a setting in `phcode.json`? [Open the editor preferences](#open-the-preferences-file).
 
 ## Go to a line number or column {#go-to-line}
 
@@ -164,19 +167,31 @@ For a supported file such as HTML or CSS, right-click in the editor and choose [
   macTitle="Beautify Code: Cmd + B"
 />
 
-## Editing Preferences
-You can personalize Phoenix to suit your workflow by adjusting the preferences.
+## Editor preferences and settings {#editing-preferences}
 
-### Open the Preferences File:
-![Open Preferences File Image](../images/editingText/preferences.png "Click on File and then click on Open Preferences File")
-To modify the preferences, go to `File` > `Open Preferences File`.
+To [change the editor font or background](/docs/customizing-editor), choose **View → Themes…**. To [change what the Tab key inserts](#auto-space-detection), use the bottom bar. Both settings are available without editing a file.
 
-### Understanding the Preferences Layout
-Once selected, two files will appear side by side:
-* defaultPreferences.json (on the left) :- This file is a read-only file containing the default settings.
-* phcode.json (on the right) :- This file is editable and used for any custom preferences you wish to apply.
+### Open the preferences file {#open-the-preferences-file}
 
-### Modifying Preferences
-![Modify Preferences Image](../images/editingText/modify-preferences.png "Modify phcode.json file to update the preferences settings")
-To change a preference, simply write the desired configuration and values in the **phcode.json** and save the file. These custom settings will automatically override the corresponding values in the default preferences.
+In **Phoenix Pro** and **Community (free)**, choose **File → Open Preferences File**. Two files open side by side.
+
+<a href="/tutorials/media/open-preferences-menu.png"><img src="/tutorials/media/open-preferences-menu.png" width="247" height="510" style={{height: 'auto'}} loading="lazy" alt="File menu with Open Preferences File highlighted just above Keyboard Shortcuts." /></a>
+
+### Which file can I edit? {#understanding-the-preferences-layout}
+
+**Edit `phcode.json` on the right.** The left file, `defaultPreferences.json`, is read-only. Use it to look up setting names and their default values.
+
+[![The read-only defaults on the left and the editable phcode.json on the right with font size, code hints and word wrap settings.](/tutorials/media/editor-preferences.png)](pathname:///tutorials/media/editor-preferences.png)
+
+### Change a preference in phcode.json {#modifying-preferences}
+
+If the setting already appears on the right, change its value in place. Otherwise, add just that setting inside the braces. Keep the other settings. Separate entries with commas and leave the last entry without a comma.
+
+For example, to make the code larger, find `"fonts.fontSize": "12px"` on the right. Select just `12px` and type `16px`. Keep the quotes. If the setting is missing, add `"fonts.fontSize": "16px"` inside the braces.
+
+With **phcode.json** active, choose **File → Save File**. Click your original file's tab. Its text should now look larger. You can change the value back the same way.
+
+<RecordedVideo video={preferences} showWatchLink />
+
+For another example, see [how to turn off autocomplete and check the result](/docs/Features/Code%20Intelligence#turn-off-autocomplete).
 

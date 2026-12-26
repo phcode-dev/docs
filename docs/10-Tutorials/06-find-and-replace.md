@@ -1,7 +1,7 @@
 ---
 title: Find and replace text in one file
 slug: /tutorials/find-and-replace
-description: Find and replace a word or phrase in one file in Phoenix Code, or turn a comma-separated list into one item per line.
+description: Find and replace text or special characters in one file in Phoenix Code. Split a list at commas or replace line breaks with commas to join the lines.
 image: /tutorials/media/find-replace-one-file.png
 toc_max_heading_level: 2
 ---
@@ -12,7 +12,7 @@ import videos from '@site/src/data/find-replace-videos.json';
 
 Use **Find → Replace** to change a heading or correct a word in the file you have open. Enter the old text and the words you want to use in its place.
 
-You'll open a file, find the text, replace it, and save. These steps work in **Community (free)** and **Phoenix Pro**.
+The steps are the same in **Phoenix Pro** and **Community (free)**. You can also [replace special characters](#special-characters), [split a list into lines](#replace-commas-with-line-breaks) or [join lines with commas](#replace-line-breaks).
 
 ## 1. Open your file
 
@@ -60,7 +60,18 @@ A **match** is one place where the old text appears. Phoenix Code highlights a m
 
 **Shortcut:** open Replace with **Ctrl+H** on Windows/Linux or **Cmd+Option+F** on macOS. Use **Find → Replace** if your browser or operating system handles the shortcut instead.
 
+## Find and replace special characters {#special-characters}
+
+In [Find → Replace](#2-enter-the-old-and-new-text), leave **Regular Expression** (`.*`) off to search for punctuation exactly as you typed it.
+
+- **Insert a copyright symbol.** Type `(c)` in **Find…** and paste `©` into **Replace with…**. This changes `Trail (c)` to `Trail ©`.
+- **Change punctuation.** To change `Hello.` to `Hello!`, enter `.` in **Find…** and `!` in **Replace with…**. With regular expressions on, a period can match almost any character.
+
+Check the highlighted match and click **Replace** once before changing the rest of the file.
+
 ## Replace commas with line breaks
+
+To put each item on its own line, select the separator in the editor. Typing `\n` in **Replace with…** inserts a backslash and the letter `n`, even with **Regular Expression** turned on.
 
 To try this, type `red,green,blue` on one line in a plain text file.
 
@@ -79,9 +90,26 @@ blue
 
 Choose **File → Save File** to keep the result, or **Edit → Undo** to bring the commas back.
 
-Typing `\n` in **Replace with…** inserts a backslash and the letter `n`, even with **Regular Expression** turned on.
+For another separator, such as a semicolon, select that character instead of the comma in step 1.
 
 <RecordedVideo video={videos.replaceCommasWithLineBreaks} showWatchLink />
+
+## Replace line breaks with commas {#replace-line-breaks}
+
+Start with the three lines above, with no blank line after `blue`. This time, use `\n` in **Find…** to match an existing line break.
+
+1. Choose **Find → Replace** and turn on **Regular Expression** (`.*`). The button turns blue.
+2. Type `\n` in **Find…**. The counter should show **1 of 2** because three lines have two breaks between them.
+3. Type a comma in **Replace with…**. To join sentences, you can enter a single space instead.
+
+   [![The Find box contains a backslash followed by n, Regular Expression is blue, the counter reads 1 of 2 and Replace with contains a comma.](/tutorials/media/find-line-breaks.png)](pathname:///tutorials/media/find-line-breaks.png)
+
+4. Click **Replace All** only if you want to join every line in the file. Otherwise, use **Replace** on individual matches. A final line break after the last word also counts as a match.
+5. Check for `red,green,blue` on one line. If the result looks right, choose **File → Save File**. To reverse the change, choose **Edit → Undo**.
+
+<RecordedVideo video={videos.replaceLineBreaks} showWatchLink />
+
+For your next ordinary search, switch **Regular Expression** off again.
 
 ## Need help?
 

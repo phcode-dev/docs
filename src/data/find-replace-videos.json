@@ -59,6 +59,26 @@
     "guideLinkText": "Follow the steps to replace commas with line breaks",
     "durationLimitSeconds": 30
   },
+  "replaceLineBreaks": {
+    "watchPath": "/videos/replace-line-breaks",
+    "guidePath": "/docs/tutorials/find-and-replace#replace-line-breaks",
+    "title": "Replace line breaks with commas in Phoenix Code",
+    "context": "The file colors.txt contains red, green and blue on three lines. Join the lines in one file in Phoenix Pro or Community (free).",
+    "source": "/tutorials/media/replace-line-breaks.mp4",
+    "poster": "/tutorials/media/replace-line-breaks.png",
+    "captions": "/tutorials/media/replace-line-breaks.vtt",
+    "width": 1130,
+    "height": 952,
+    "label": "Find two line breaks in colors.txt, replace them with commas and save the single line",
+    "metadata": {
+      "name": "Replace line breaks with commas in Phoenix Code",
+      "description": "Use Find → Replace in one file. Turn on Regular Expression, find the two line breaks and replace them with commas to put three colors on one line.",
+      "duration": "PT22.2S",
+      "dateCreated": "2026-12-27"
+    },
+    "guideLinkText": "Follow the steps to join lines with commas",
+    "durationLimitSeconds": 30
+  },
   "replaceInFiles": {
     "watchPath": "/videos/replace-in-files",
     "guidePath": "/docs/tutorials/replace-in-files",

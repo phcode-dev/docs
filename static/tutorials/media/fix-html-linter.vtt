@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.933 line:29%
+The .txt file is read as plain text.
+
+00:00:01.933 --> 00:00:04.454 line:57%
+Right-click lint-check.txt in your project.
+
+00:00:04.454 --> 00:00:06.340 line:29%
+Choose Rename.
+
+00:00:06.340 --> 00:00:08.476 line:57%
+Select the full name with Ctrl+A or Cmd+A.
+
+00:00:08.476 --> 00:00:13.858 line:57%
+Type lint-check.html and press Enter.
+
+00:00:13.858 --> 00:00:17.300 line:33%
+The HTML linter found a duplicate ID.

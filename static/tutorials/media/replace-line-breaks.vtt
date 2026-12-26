@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.702 line:58%
+Join three lines with commas.
+
+00:00:01.702 --> 00:00:05.924 line:64%
+Choose Find → Replace.
+
+00:00:05.924 --> 00:00:09.181 line:58%
+Turn on Regular Expression (.*).
+
+00:00:09.181 --> 00:00:12.708 line:58%
+In Find, type \n for a line break.
+
+00:00:12.708 --> 00:00:15.955 line:58%
+Enter a comma in Replace with.
+
+00:00:15.955 --> 00:00:18.599 line:58%
+Check both matches. Click Replace All.
+
+00:00:18.599 --> 00:00:22.200 line:58%
+Save with Ctrl+S or Cmd+S on Mac.
