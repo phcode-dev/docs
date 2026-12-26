@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.152 line:56%
+Open Live Preview with the lightning bolt.
+
+00:00:03.152 --> 00:00:06.007 line:56%
+Click the arrow beside index.html.
+
+00:00:06.007 --> 00:00:09.698 line:31%
+Only continue if you trust this project.
+
+00:00:09.698 --> 00:00:12.685 line:31%
+Press Ctrl+Shift+J in the Chrome preview.
+
+00:00:12.685 --> 00:00:15.438 line:31%
+Click the Console’s Filter box.
+
+00:00:15.438 --> 00:00:18.786 line:31%
+Type “Preview connected” in Filter.
+
+00:00:18.786 --> 00:00:22.100 line:31%
+Check the message and its source file.

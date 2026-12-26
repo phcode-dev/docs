@@ -14,7 +14,7 @@ Links below open the complete documentation pages, including screenshots, videos
 - [Share your website](https://docs.phcode.dev/docs/tutorials/share-website): Send someone a link to your website or a ZIP of its files. Step-by-step instructions for Community and Phoenix Pro.
 - [How to use Bootstrap in Phoenix Code](https://docs.phcode.dev/docs/tutorials/bootstrap): Download a Bootstrap 5 starter page, change a button in Phoenix Code and use Live Preview to see two columns stack on a phone screen.
 - [How to run a Python file in Phoenix Code](https://docs.phcode.dev/docs/tutorials/run-python): Install Python 3 and run a Python file in Phoenix Code on Windows, macOS or Linux. Learn to read a traceback, find the failing line and fix a NameError.
-- [Find and replace text in one file](https://docs.phcode.dev/docs/tutorials/find-and-replace): Find and replace a word or phrase in one file in Phoenix Code, or turn a comma-separated list into one item per line.
+- [Find and replace text in one file](https://docs.phcode.dev/docs/tutorials/find-and-replace): Find and replace text or special characters in one file in Phoenix Code. Split a list at commas or replace line breaks with commas to join the lines.
 - [Replace text across files](https://docs.phcode.dev/docs/tutorials/replace-in-files): Find text across your project with the magnifying glass, then use Replace in Files in Phoenix Code to review, replace, and save your changes.
 - [Put an image next to text in Phoenix Code](https://docs.phcode.dev/docs/tutorials/image-text-layout): Put an image next to text using Phoenix Pro's Layout controls or CSS in Community. Follow the steps with a practice project, screenshots, and a short video.
 - [Edit text and change fonts in Phoenix Code](https://docs.phcode.dev/docs/tutorials/edit-text-fonts): Edit a heading, change its font and size, or change the color of one word in HTML. Follow along in Phoenix Pro or Community with the Trail Notes practice website.
@@ -63,7 +63,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Editing & Code
 
-- [Editing Text](https://docs.phcode.dev/docs/editing-text): Jump to a line and column in Phoenix Code, edit with multiple cursors, switch off overwrite mode and choose tabs or spaces for indentation.
+- [Editing Text](https://docs.phcode.dev/docs/editing-text): Jump to a line, use multiple cursors, change indentation and edit your Phoenix Code preferences in phcode.json.
 - [Editing Colors](https://docs.phcode.dev/docs/editing-colors): This section provides an overview of the core color editing features in Phoenix Code.
 - [Quick Edit](https://docs.phcode.dev/docs/Features/quick-edit): The Quick Edit feature in Phoenix Code allows you to edit CSS files directly within HTML files. This integration helps you focus on one file at a time, reducing distractions. Using Quick Edit with the Live Preview function provides…
 - [Syntax Highlighting](https://docs.phcode.dev/docs/Features/syntax-highlighting): Syntax highlighting improves code readability by coloring different syntax elements in your code. This feature helps you quickly identify keywords, variables, and other code components, aiding in error detection and code comprehension.
@@ -84,7 +84,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Code Quality
 
-- [HTML Validator](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint): Turn on HTML linting in Phoenix Code, see errors in the Problems panel, and fix a duplicate ID.
+- [Check HTML for errors with the HTML linter](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint): Enable HTML linting on save in Phoenix Code, fix a duplicate ID in the Problems panel and find out why a file is treated as plain text.
 - [ESLint for Javascript Problems](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint): Phoenix Code provides a comprehensive interface for identifying and resolving
 
 ## Code Intelligence
