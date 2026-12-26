@@ -74,9 +74,9 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Workspace
 
-- [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management): Drag a photo into Phoenix Code, copy it from Working Files into your project, sort open files, compare files side by side and recover unsaved work.
+- [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management): Open a mapped network drive on Windows, copy files into a Phoenix Code project, sort Working Files, compare files side by side and recover unsaved work.
 - [Find In Files](https://docs.phcode.dev/docs/Features/find-in-files): Use the magnifying glass in Phoenix Code to find words across your project, preview matching lines, and open the file you need. Includes folder and file-type filters.
-- [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor): Change the editor font and font size in Phoenix Code, zoom the interface, switch themes, and adjust line height and indent guides.
+- [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor): Change the editor background color, font and text size in Phoenix Code. See how the theme affects the blinking text cursor.
 - [Change a keyboard shortcut in Phoenix Code](https://docs.phcode.dev/docs/Features/keyboard-shortcuts): Assign a keyboard shortcut in Phoenix Code, check which command already uses a key combination, and remove a shortcut or reset all custom keys.
 - [Terminal](https://docs.phcode.dev/docs/Features/terminal): Open a terminal in your project folder, switch shells and tabs, and check Arabic and English output in the Phoenix Code desktop app.
 - [Git](https://docs.phcode.dev/docs/Features/git): Getting Started with Git in Phoenix Code
@@ -89,7 +89,7 @@ Links below open the complete documentation pages, including screenshots, videos
 
 ## Code Intelligence
 
-- [Code Intelligence](https://docs.phcode.dev/docs/Features/Code%20Intelligence): Phoenix Code helps you write code faster with code hints, parameter hints, documentation popups, jump to definition, and live error checking. Most of it works out of the box with no setup.
+- [Code Intelligence](https://docs.phcode.dev/docs/Features/Code%20Intelligence): Turn off autocomplete in Phoenix Code, bring back code hints, and control parameter hints, documentation popups and error checking.
 - [JavaScript & TypeScript](https://docs.phcode.dev/docs/Features/js-ts-code-intelligence): Phoenix Code ships full code intelligence for JavaScript, TypeScript, JSX, and TSX, powered by the TypeScript language server. It understands your whole project, so completions, navigation, and error checking work across files. It is on…
 - [PHP](https://docs.phcode.dev/docs/Features/php-code-intelligence): Phoenix Code supports full code intelligence for PHP: completions with documentation, parameter hints, hover info, Go to Definition, Find Usages, and error checking in the Problems panel.
 - [JSON](https://docs.phcode.dev/docs/Features/json-code-intelligence): Phoenix Code has code intelligence for JSON files, with extra features for package.json. Hints, hover info, and error checking work as described in Code Intelligence.
