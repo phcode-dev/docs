@@ -1,35 +1,42 @@
 ---
 title: Customizing the Editor
 slug: "/customizing-editor"
-description: Change the editor font and font size in Phoenix Code, zoom the interface, switch themes, and adjust line height and indent guides.
+description: Change the editor background color, font and text size in Phoenix Code. See how the theme affects the blinking text cursor.
 ---
 
 import React from 'react';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import editorFont from '@site/src/data/editor-font-video.json';
+import editorTheme from '@site/src/data/editor-theme-video.json';
 
-To make your code easier to read in **Phoenix Pro** or **Community (free)**, open **View → Themes…**. You can [change the editor font and size](#font) without changing the appearance of your website.
+In **Phoenix Pro** and **Community (free)**, open **View → Themes…** to [change the editor background](#switching-the-theme) or [adjust the font and text size](#font). Your website keeps its own colors and fonts.
 
 ## Themes
 
-Phoenix Code ships with two built-in themes:
+Choose **System Default** to follow your computer’s light or dark appearance, or pick a theme to keep the editor light or dark.
 
-- **Phoenix Dark Neo**: default dark theme
-- **Phoenix Light Neo**: default light theme
+### Change the editor background color {#switching-the-theme}
 
-You can install more themes, create your own, or remove themes you have installed, see [Extensions](./extensions).
+1. Open a file so you can see how the colors look with your code.
+2. Choose **View → Themes…** above the editor.
+3. In **Current Theme**, select **Phoenix Dark Neo** for a dark background or **Phoenix Light Neo** for a light one. The editor previews the colors immediately.
+4. Click **Done** to keep the theme or **Cancel** to go back.
 
-### Switching the Theme
+<RecordedVideo video={editorTheme} showWatchLink />
 
-Open **View → Themes…** and pick a theme from **Current Theme**. You'll see a preview immediately. Click **Done** to keep it or **Cancel** to go back.
+For more colors, click **Get More...** beside **Current Theme** to [browse community themes](./extensions).
 
-![Current Theme and Use Theme Scrollbars in the Themes Settings dialog](../images/editingText/themes-settings-theme.png "View > Themes...: pick a theme and toggle theme scrollbars")
+### Can I change the text cursor color? {#cursor-color}
 
-Click **Get More...** to browse community themes. See [Extensions](./extensions) for installation steps.
+The blinking line where you type is the **text cursor** (also called the **caret** or **insertion point**). Its color comes from the editor theme. **Themes Settings** has no separate cursor color picker.
+
+If the cursor is hard to see, [switch themes](#switching-the-theme), click **Done**, then click inside a line of code. **Phoenix Dark Neo** uses a light cursor and **Phoenix Light Neo** uses a dark one.
 
 ### Use Theme Scrollbars
 
 The **Use Theme Scrollbars** checkbox controls scrollbar styling.
+
+[![Current Theme and Use Theme Scrollbars in the Themes Settings dialog](../images/editingText/themes-settings-theme.png)](../images/editingText/themes-settings-theme.png)
 
 - **On** (default): scrollbars use colors from the active theme.
 - **Off**: scrollbars use your operating system's default style.

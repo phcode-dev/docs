@@ -1,0 +1,20 @@
+{
+  "watchPath": "/videos/change-editor-theme",
+  "guidePath": "/docs/customizing-editor#switching-the-theme",
+  "title": "Change the editor background color in Phoenix Code",
+  "context": "A file is open in Phoenix Code. This example starts with a light background in Chrome on Linux. Phoenix Pro and Community (free) share the same theme controls.",
+  "source": "/tutorials/media/change-editor-theme.mp4",
+  "poster": "/tutorials/media/change-editor-theme.png",
+  "captions": "/tutorials/media/change-editor-theme.vtt",
+  "width": 1344,
+  "height": 1260,
+  "label": "See how to choose Phoenix Dark Neo and check the text cursor",
+  "metadata": {
+    "name": "Change the editor background color in Phoenix Code",
+    "description": "Open Themes from the View menu, choose Phoenix Dark Neo and click Done. Click in your code to see the lighter text cursor against the dark background.",
+    "duration": "PT17.2S",
+    "dateCreated": "2026-12-27"
+  },
+  "guideLinkText": "See the editor theme settings",
+  "durationLimitSeconds": 30
+}

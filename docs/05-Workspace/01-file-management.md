@@ -33,6 +33,12 @@ The **File Tree** in the sidebar shows the files and folders in your project, in
 
 ![File Tree](../images/fileManagement/file-tree.png "File Tree")
 
+### Can I open a folder on a network drive in Windows? {#windows-network-drive}
+
+The Phoenix Code desktop app on Windows can’t open a network share directly by its address, such as `\\server\team`. **Phoenix Pro** and **Community (free)** both require the share to be mounted first. In File Explorer, right-click **This PC** to find [Map network drive](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/file-sharing-over-a-network-in-windows).
+
+For example, if the share has the drive letter `Z:`, your project at `\\server\team\website` appears as `Z:\website`. That’s the folder to select in [Open Folder…](/docs/quick-start-project?os=windows#open-folder). If it won’t open in File Explorer, check your connection and access to the share first.
+
 ### Drag a photo from your computer into Phoenix Code {#drag-photo-into-phoenix-code}
 
 In the **desktop app**, dropping a photo on the code editor opens the original in **Working Files**. To save a copy in your project, use **Copy** and **Paste** in the sidebar. The steps are the same in **Phoenix Pro** and **Community (free)**.
