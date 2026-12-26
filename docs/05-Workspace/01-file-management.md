@@ -2,7 +2,7 @@
 title: File management with Working Files and tabs
 sidebar_label: File Management
 slug: "/file-management"
-description: Drag a photo into Phoenix Code, copy it from Working Files into your project, sort open files, compare files side by side and recover unsaved work.
+description: Open a mapped network drive on Windows, copy files into a Phoenix Code project, sort Working Files, compare files side by side and recover unsaved work.
 ---
 
 import React from 'react';
@@ -14,6 +14,7 @@ import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import copyFile from '@site/src/data/copy-file-to-project-video.json';
 import sortFiles from '@site/src/data/sort-files-video.json';
 import compareFiles from '@site/src/data/compare-files-video.json';
+import windowsDrive from '@site/src/data/windows-drive-video.json';
 
 ## Show open files in the sidebar (Working Files) {#showing-or-hiding-working-files}
 
@@ -33,11 +34,28 @@ The **File Tree** in the sidebar shows the files and folders in your project, in
 
 ![File Tree](../images/fileManagement/file-tree.png "File Tree")
 
-### Can I open a folder on a network drive in Windows? {#windows-network-drive}
+### Open a folder on a Windows network drive {#windows-network-drive}
 
-The Phoenix Code desktop app on Windows can’t open a network share directly by its address, such as `\\server\team`. **Phoenix Pro** and **Community (free)** both require the share to be mounted first. In File Explorer, right-click **This PC** to find [Map network drive](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/file-sharing-over-a-network-in-windows).
+On Windows, the Phoenix Code desktop app can’t open a network share directly by its address, such as `\\server\team`. Mount the share first. Windows calls this **mapping a network drive**. The steps are the same in **Phoenix Pro** and **Community (free)**.
 
-For example, if the share has the drive letter `Z:`, your project at `\\server\team\website` appears as `Z:\website`. That’s the folder to select in [Open Folder…](/docs/quick-start-project?os=windows#open-folder). If it won’t open in File Explorer, check your connection and access to the share first.
+**Already see a drive letter under This PC?** Skip to step 4 and use that letter.
+
+1. Press `Windows + E` to open File Explorer. Right-click **This PC** in the sidebar and choose **Map network drive**.
+2. Pick an available letter under **Drive**, such as `Z:`. In **Folder**, enter your share address. The screenshot uses `\\localhost\team`, a test share on the same computer.
+
+   [![The Map Network Drive dialog shows drive Z and the test share in Folder, with Finish at the bottom right.](/tutorials/media/windows-map-network-drive.png)](pathname:///tutorials/media/windows-map-network-drive.png)
+
+3. Click **Finish**. Look for the new drive under **This PC**.
+4. In Phoenix Code, click the <TutorialIcon name="startProject" label="folder with a plus sign" /> at the top left. Choose [Open Folder…](/docs/quick-start-project?os=windows#open-folder).
+5. In **Folder**, enter the path using the drive letter. For a project named `website` on the new drive, enter `Z:\website`.
+
+   [![The Windows folder picker in Phoenix Code with Z:\website in the Folder box and Select Folder below it.](/tutorials/media/windows-mapped-project.png)](pathname:///tutorials/media/windows-mapped-project.png)
+
+6. Click **Select Folder**. Look for your project in the **Files** sidebar and open a file to check it.
+
+<RecordedVideo video={windowsDrive} showWatchLink />
+
+If the drive won’t open in File Explorer, check your network connection and permission to use the share. [Microsoft’s network drive instructions](https://support.microsoft.com/en-us/windows/experience/connectivity-networking/file-sharing-over-a-network-in-windows) show where to find the command on Windows 10 and 11.
 
 ### Drag a photo from your computer into Phoenix Code {#drag-photo-into-phoenix-code}
 

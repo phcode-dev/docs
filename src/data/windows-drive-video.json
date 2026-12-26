@@ -1,0 +1,20 @@
+{
+  "watchPath": "/videos/map-windows-network-drive",
+  "guidePath": "/docs/file-management#windows-network-drive",
+  "title": "Open a network folder in Phoenix Code on Windows",
+  "context": "The sample website is already in a shared folder. This demo uses a test share on the Windows computer itself. Use your own share address and a free drive letter. Phoenix Pro and Community (free) use the same steps.",
+  "source": "/tutorials/media/map-windows-network-drive.mp4",
+  "poster": "/tutorials/media/map-windows-network-drive.png",
+  "captions": "/tutorials/media/map-windows-network-drive.vtt",
+  "width": 1280,
+  "height": 1192,
+  "label": "See how to map a shared folder as drive Z in File Explorer and open the website folder in Phoenix Code",
+  "metadata": {
+    "name": "Open a network folder in Phoenix Code on Windows",
+    "description": "Map a shared folder to a drive letter in File Explorer, open the website folder on that drive in Phoenix Code and check the project files.",
+    "duration": "PT29.2S",
+    "dateCreated": "2026-12-27"
+  },
+  "guideLinkText": "Read the Windows network drive instructions",
+  "durationLimitSeconds": 30
+}
