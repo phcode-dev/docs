@@ -56,6 +56,9 @@ query in both indices after the records update.
 
 The search popup and full page share [the same matching code](../../src/components/KeywordSearch/results.mjs).
 It uses Algolia's highlighted terms to favor headings that cover the search.
+When sections of the same guide and tab match the same words in opposite orders,
+it prefers the order the reader typed. It compares headings with headings and
+snippets with snippets, requiring a match in the section title in either case.
 It preserves the order of equally good matches and ranks each batch separately
 so loading more never moves earlier results. Keep the highlight markers in the
 DocSearch configuration in sync with both views.
