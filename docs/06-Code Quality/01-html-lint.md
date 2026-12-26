@@ -16,12 +16,14 @@ If you already see **No linter available for Text**, [check the filename](#no-li
 
 ## Enable HTML linting in the View menu {#turn-on-html-linting}
 
+If the panel says **Linting is disabled**, switch on the linter and save your file.
+
 1. Open the `.html` file you want to check.
 2. Open **View** in the top menu and look for **Lint Files on Save**. A checkmark means it’s on. If the checkmark is missing, click **Lint Files on Save**.
 3. After editing your HTML, choose **File → Save File** (`Ctrl+S` on Windows or Linux, `Cmd+S` on macOS).
 4. If the **Problems** panel is hidden, choose **View → Problems**. The panel opens below the editor. Click an error to jump to its line.
 
-If the panel says **Linting is disabled**, turn on **Lint Files on Save** in **View** and save your changes. **No HTML problems found** means the check ran and found no errors.
+**No HTML problems found** means the check ran and found no errors.
 
 ## Try it with a duplicate ID
 
