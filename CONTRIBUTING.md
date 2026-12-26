@@ -162,6 +162,13 @@ screenshots, and recordings in agreement.
 
 ## Use recognizable icons and useful screenshots
 
+Include a useful image alongside the video for each new or substantially
+revised tutorial, procedure and blog post. For software instructions, capture
+the real screen at the point where readers need to recognize a control or
+check their result. Place the image beside that step with a full-size link.
+The player poster alone doesn't give readers a still image they can inspect
+while the video plays. Keep existing visuals when they still match the steps.
+
 - Pair a control's shape with its written name and location. Reuse
   [TutorialIcon](src/components/TutorialIcon/index.js), for example
   `<TutorialIcon name="preview" label="lightning bolt" />`. Use the actual

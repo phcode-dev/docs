@@ -13,9 +13,12 @@ When the steps are the same, name both editions and give the procedure once.
 Before adding or changing tutorial recordings, video players, video metadata,
 or watch pages, read the
 [video contributor notes](CONTRIBUTING.md#adding-or-updating-tutorial-videos).
-Include a video for each new tutorial, how-to procedure (including additions to
-existing guides), and blog post. Show each distinct edition workflow in its
-own tab. For shared steps, use one video. Verify playback before publication.
+Include both a useful image and a short video for each new or substantially
+revised tutorial, how-to procedure (including additions to existing guides),
+and blog post. For product steps, capture a real screenshot of the key control
+or result. Show each distinct edition workflow in its own tab. For shared
+steps, use one set of visuals. Verify image legibility and video playback
+before publication.
 Add the media, describe it once in `src/data/<topic>-video.json` or an existing
 `<topic>-videos.json`, and embed it in the guide. The build generates the watch
 page, transcript, and video sitemap entry. Deployment preserves original publication dates.
