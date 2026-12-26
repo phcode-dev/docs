@@ -164,6 +164,13 @@ index while the original wording still returns an older answer. After
 publishing a relevant agent configuration change, retest both wordings.
 See [how Agent Studio caches opening messages](https://www.algolia.com/blog/product/guardrails-agent-studio).
 
+Check the language of both clarifying questions and answers. Start with a
+short prompt, then try a question in another language followed by a control
+label or pasted error. The reply should stay in the reader's language even
+when the source uses a different one. Switch languages in a complete request
+and try an explicit language choice. Verify that the agent follows each
+change and preserves the control labels, code and links from the source.
+
 Check the search tool calls in Agent Studio separately from the public search
 page. Try an ambiguous request and follow up with the intended outcome. Repeat
 with a different outcome and with a complete request that needs no question.
