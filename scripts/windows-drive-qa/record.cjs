@@ -54,7 +54,16 @@ try{
     assert.equal(sha('Z:\\website\\index.html'),sha(path.join(source,'index.html')));
     console.log('Confirmed Z:\\website\\index.html matches the sample.');
   }
-  if(scripts.setup){openEditor();desktop('open',scripts.setup.concat(scripts.open))}
+  if(scripts.setup){
+    openEditor();
+    desktop('startup',[12000,'snap foreground']);
+    // Read the top left of the disposable desktop, where Windows puts the app icon.
+    const desktopPixelColors=shell("Add-Type -AssemblyName System.Drawing; $shot=[System.Drawing.Bitmap]::new((Resolve-Path results/foreground.png).Path); foreach($x in (3..23)){foreach($y in (2..21)){ $color=$shot.GetPixel($x,$y); Write-Output ($color.R.ToString()+','+$color.G+','+$color.B) }}; $shot.Dispose()");
+    const active=desktopPixelColors.split(/\s+/).some(rgb=>{const [r,g,b]=rgb.split(',').map(Number);return r>226 && g>42 && g<188 && b<84});
+    const showEditor=active?[]:['cursor 640 746 442','click',1350];
+    console.log('Phoenix window was in front:',active);
+    desktop('open',showEditor.concat(scripts.setup,scripts.open));
+  }
 }finally{
   shell("if(Test-Path Z:\\){net use Z: /delete /yes | Out-Null};Remove-SmbShare -Name team -Force");
 }
