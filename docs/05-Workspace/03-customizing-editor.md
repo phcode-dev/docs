@@ -22,9 +22,11 @@ Choose **System Default** to follow your computer’s light or dark appearance, 
 3. In **Current Theme**, select **Phoenix Dark Neo** for a dark background or **Phoenix Light Neo** for a light one. The editor previews the colors immediately.
 4. Click **Done** to keep the theme or **Cancel** to go back.
 
-<RecordedVideo video={editorTheme} showWatchLink />
+[![Themes Settings with Phoenix Dark Neo selected under Current Theme and Done in the lower right corner.](/tutorials/media/editor-current-theme.png)](pathname:///tutorials/media/editor-current-theme.png)
 
 For more colors, click **Get More...** beside **Current Theme** to [browse community themes](./extensions).
+
+<RecordedVideo video={editorTheme} showWatchLink />
 
 ### Can I change the text cursor color? {#cursor-color}
 
@@ -32,11 +34,13 @@ The blinking line where you type is the **text cursor** (also called the **caret
 
 If the cursor is hard to see, [switch themes](#switching-the-theme), click **Done**, then click inside a line of code. **Phoenix Dark Neo** uses a light cursor and **Phoenix Light Neo** uses a dark one.
 
+In this example, the light line between the **k** and **s** in **walks** shows where the next letter will go.
+
+[![A light text cursor between the k and s in Coastal walks on a dark editor background.](/tutorials/media/editor-dark-cursor.png)](pathname:///tutorials/media/editor-dark-cursor.png)
+
 ### Use Theme Scrollbars
 
-The **Use Theme Scrollbars** checkbox controls scrollbar styling.
-
-[![Current Theme and Use Theme Scrollbars in the Themes Settings dialog](../images/editingText/themes-settings-theme.png)](../images/editingText/themes-settings-theme.png)
+Select **Use Theme Scrollbars** below **Current Theme** to use the theme’s scrollbar style. [See the checkbox in Themes Settings](../images/editingText/themes-settings-theme.png).
 
 - **On** (default): scrollbars use colors from the active theme.
 - **Off**: scrollbars use your operating system's default style.

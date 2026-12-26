@@ -42,6 +42,10 @@ To dismiss the suggestion list once, press `Esc`. To disable code hints in **Pho
    }
    ```
 
+   This example keeps an existing font size. A comma after `"16px"` separates the two settings. Leave the last setting without a comma.
+
+   [![The editable phcode.json has a comma after the font size on line 2 and showCodeHints set to false on line 3.](/tutorials/media/code-hints-preferences.png)](pathname:///tutorials/media/code-hints-preferences.png)
+
 3. Save **phcode.json** with **File → Save File** or press `Ctrl + S` (`Cmd + S` on Mac).
 4. Return to an HTML file and type `<` on a blank line inside `<body>`. The list should stay closed. Delete the test character.
 
