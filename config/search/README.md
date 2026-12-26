@@ -180,6 +180,19 @@ change. A related page can help locate the guide without supporting the answer.
 Record search results and answer quality separately. A manual search confirms
 what can be retrieved, but only a conversation tests which query the agent uses.
 
+Compare changes in the same preview with the same questions and follow-ups.
+Keep the conversation history intact within each test. When changing models
+and instructions, test the new model with the published instructions first.
+Compare the time to a complete reply, total tokens and searches per turn.
+Count an exact repeat only when both the source URL and the returned passage
+match a previous hit in that turn. Different sections or editions can share
+a page. Keep private questions and raw traces out of the repository.
+
+Check whether a necessary follow-up search still finds missing evidence.
+Review the actual steps, links and visuals before accepting a faster reply.
+If the answer regrouped steps, make sure a reader who has already completed
+part of the task can still find the right place to resume.
+
 Open both the screenshot and its full-size link from each answer. Check that
 they load and show the requested selection. If a guide replaces a bundled
 image, keep the published URLs available for saved answers. For a retired
@@ -246,9 +259,9 @@ changes are confined to AI extraction and the source DOM is restored afterward.
 The agent should use one or two relevant screenshots in a visual walkthrough
 without a custom renderer or an explicit request for pictures. Both system and
 agent instructions must agree: a generic instruction to be concise must not
-remove the required modes, numbered steps, or useful illustrations. Request three
-source records initially and search again for missing details instead of sending
-many full articles to the model.
+remove the required modes, numbered steps, or useful illustrations. Size the
+search to the missing evidence. Read the returned passages before trying
+another query and reuse applicable evidence on follow-ups.
 Use standalone `![description](source-image-url)` followed by a separate full-size
 link. The maintained renderer also supports images nested in Markdown links, so
 valid model output does not depend on this preferred format. Never construct
