@@ -1,0 +1,28 @@
+name: Check a mapped drive in Phoenix Code on Windows
+on:
+  push:
+    branches: [qa/windows-mapped-folder]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: windows-2022
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/windows-drive-qa
+            static/tutorials/first-website
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/windows-drive-qa/record.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: drive-check
+          path: results
+          retention-days: 1
+          compression-level: 1
