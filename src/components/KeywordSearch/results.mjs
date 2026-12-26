@@ -122,6 +122,47 @@ function preferMatchingIntro(batch, terms) {
   }
 }
 
+// Only reorder siblings in their own slots. A preference must never move
+// another page or change the order of equally good matches.
+function preferSiblings(batch, classify) {
+  const groups = new Map();
+  for (const [index, row] of batch.entries()) {
+    const match = classify(row);
+    if (!match) continue;
+    const {key, preferred} = match;
+    if (!groups.has(key)) groups.set(key, {slots: [], first: [], rest: []});
+    const group = groups.get(key);
+    group.slots.push(index);
+    (preferred ? group.first : group.rest).push(row);
+  }
+  for (const {slots, first, rest} of groups.values()) {
+    const rows = first.concat(rest);
+    slots.forEach((slot, i) => { batch[slot] = rows[i]; });
+  }
+}
+
+// Opposite operations can share all their words. Compare only complete
+// permutations of the highlighted terms in the same field and guide tab.
+function preferQueryOrder(batch, terms) {
+  if (terms.length < 2) return;
+  const signature = [...terms].sort().join(' ');
+  preferSiblings(batch, ({guide, item}) => {
+    // Keep the existing order for inherited or prefix-only title matches.
+    if (!guide?.hash || !coverage(item.title, highlighted(item.title))) return;
+    for (const field of ['title', 'summary']) {
+      // Longer snippets can repeat words after the first complete match.
+      const matches = highlighted(item[field]).slice(0, terms.length);
+      if (matches.length !== terms.length || [...matches].sort().join(' ') !== signature) continue;
+      // A highlighted prefix alone is not a complete word match.
+      if (!coverage(item[field], terms)) continue;
+      return {
+        key: guide.pathname + guide.search + '#' + field,
+        preferred: matches.every((word, i) => word === terms[i]),
+      };
+    }
+  });
+}
+
 function rankBatch(batch, query) {
   const terms = matchedTerms(batch.map(row => row.item), query);
   const pages = new Map();
@@ -156,22 +197,9 @@ function rankBatch(batch, query) {
   }
   batch.sort((a, b) => b.score - a.score);
   preferMatchingIntro(batch, terms);
-  // Reorder siblings in their own slots only. Edition preference can never
-  // promote a different guide above a more relevant task.
-  const families = new Map();
-  for (const row of batch) {
-    if (!row.choices?.length) continue;
-    const key = row.guide.pathname;
-    if (!families.has(key)) families.set(key, []);
-    families.get(key).push(row);
-  }
-  for (const siblings of families.values()) {
-    siblings.sort((a, b) => Number(!!b.preferred) - Number(!!a.preferred));
-  }
-  return batch.map(row => {
-    const best = row.choices?.length ? families.get(row.guide.pathname).shift() : row;
-    return best.written ?? best;
-  });
+  preferQueryOrder(batch, terms);
+  preferSiblings(batch, row => row.choices?.length && {key: row.guide.pathname, preferred: row.preferred});
+  return batch.map(row => row.written ?? row);
 }
 
 export function groupResults(items, query, catalog, pageSize = items.length) {

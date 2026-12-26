@@ -34,6 +34,43 @@ test('a matching section beats an inherited title, with the original hit preserv
   assert.equal(winner.title, task);
 });
 
+test('opposite actions in one guide follow matched word order, including a linked recording', () => {
+  const forward = hit('/convert#forward', 'Export the file', 'Conversion');
+  const reverse = hit('/convert#reverse', mark('B') + ' to ' + mark('A'), 'Conversion');
+  const other = hit('/other#section', mark('A') + ' or ' + mark('B'), 'Examples');
+  const video = hit('/videos/export', 'Convert from ' + mark('A') + ' to ' + mark('B'));
+  const videos = createCatalog([{guidePath: forward.url, watchPath: video.url}], origin);
+  const items = [reverse, other, video, forward];
+  const rows = groupResults(items, 'A to B', videos);
+  assert.deepEqual(rows.map(r => r.item), [forward, other, reverse]);
+  assert.equal(rows[0].links[0].item, video);
+  assert.equal(groupResults(items, 'B to A', videos)[0].item, reverse);
+  assert.equal(groupResults(items, 'A to B', videos, 2)[0].item, reverse);
+});
+
+test('compare complete snippet matches only within one guide and tab', () => {
+  const a = {...hit('/transfer#one', 'From ' + mark('phone')), summary: mark('phone') + ' to ' + mark('laptop')};
+  const b = {...hit('/transfer#two', 'From ' + mark('laptop')), summary: mark('laptop') + ' to ' + mark('phone')};
+  const query = 'laptop to phone';
+  assert.equal(results([a, b], query)[0].item, b);
+  assert.equal(results([b, a], 'phone to laptop')[0].item, a);
+  const longer = {...a, summary: a.summary + '. Unlock the ' + mark('phone') + ' first.'};
+  assert.equal(results([longer, b], query)[0].item, b);
+  assert.equal(results([b, longer], 'phone to laptop')[0].item, longer);
+  for (const different of [
+    {...b, url: '/another#two'},
+    {...b, url: '/transfer?device=tablet#two'},
+    {...b, title: 'Overview'},
+    {...b, title: mark('laptop') + 's'},
+    {...b, summary: b.summary + 'book'},
+    {...b, summary: mark('laptop')},
+    {...b, summary: a.summary},
+  ]) {
+    assert.equal(results([a, different], query)[0].item, a);
+  }
+  assert.equal(results([a, b], 'laptop laptop phone')[0].item, a);
+});
+
 test('a matching introduction beats an inherited title only within the same page', () => {
   const section = {...hit('/guide#limits', 'Limits', task), summary: mark('Basic')};
   const other = hit('/other', 'Example');
