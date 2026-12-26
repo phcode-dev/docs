@@ -45,13 +45,14 @@ shell("New-SmbShare -Name team -Path $env:GUIDE_SAMPLES -ReadAccess ([Security.P
 try{
   assert.equal(sha(path.join(share,'website','index.html')),sha(path.join(source,'index.html')));
   console.log('Sample is readable on this runner via SMB.');
-  if(scripts.setup){openEditor();desktop(scripts.setup)}
+
   launch(path.join(process.env.WINDIR,'explorer.exe'),['shell:MyComputerFolder']);
   desktop(scripts.actions);
   if (scripts.verify){
     assert.equal(sha('Z:\\website\\index.html'),sha(path.join(source,'index.html')));
     console.log('Confirmed Z:\\website\\index.html matches the sample.');
   }
+  if(scripts.setup){openEditor();desktop(scripts.setup.concat(scripts.open))}
 }finally{
   shell("if(Test-Path Z:\\){net use Z: /delete /yes | Out-Null};Remove-SmbShare -Name team -Force");
 }

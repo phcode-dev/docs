@@ -10,12 +10,9 @@ module.exports=({share})=>{
   'set Z:\\website','key CONTROL+V',830,'snap folder','key ENTER',920,'snap directory',
   ...tap(445,468),1550,'snap project',...tap(63,216),1810,'snap page'
  ];
-
- return {setup,verify:true,actions:[
-  2400,'key WINDOWS+UP',810,'cursor 63 244 460','right',800,'snap menu','key ESCAPE',380,
-  ...tap(94,36),...tap(244,70),1200,'snap map',
-  'set '+share,'key CONTROL+V',970,'snap typed','key ENTER',3050,'snap done',
-  'key ALT+F4',790,'snap closed','key ALT+F4',840,'snap closed2',
-  ...open
+ return {setup,open,verify:true,actions:[
+  2900,'key WINDOWS+UP',800,'snap explorer','cursor 64 244 470','right',850,'snap menu','key ESCAPE',410,
+  ...tap(94,36),'snap computer',...tap(244,70),1320,'snap map',
+  'set '+share,'key CONTROL+V',960,'snap typed','key ENTER',3940,'snap done',
  ]};
 };
