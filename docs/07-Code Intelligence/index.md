@@ -1,9 +1,12 @@
 ---
 title: Code Intelligence
 slug: "/Features/Code Intelligence"
+description: Turn off autocomplete in Phoenix Code, bring back code hints, and control parameter hints, documentation popups and error checking.
 ---
 
 import VideoPlayer from '@site/src/components/Video/player';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import codeHints from '@site/src/data/code-hints-video.json';
 
 **Phoenix Code** helps you write code faster with code hints, parameter hints, documentation popups, jump to definition, and live error checking. Most of it works out of the box with no setup.
 
@@ -18,11 +21,35 @@ This page explains what each feature does and how to tune it. For what you get i
 As you type, a popup suggests what could come next: HTML tags, CSS properties and values, JavaScript symbols, JSON keys, file paths, and more.
 
 - Hints appear automatically as you type.
-- Press `Ctrl + Space` to open them any time, or use `Edit > Show Code Hints`.
+- With hints enabled, choose **Edit → Show Code Hints** or press `Ctrl + Space` to open the list manually.
 - Use the arrow keys to pick one, then press `Enter` or `Tab` to insert it.
 - Press `Esc` to close the popup.
 
 ![Code hints popup](../images/codeIntelligence/code-hints.png "Code hints appear as you type")
+
+### Turn off autocomplete (code hints) {#turn-off-autocomplete}
+
+To dismiss the suggestion list once, press `Esc`. To disable code hints in **Phoenix Pro** or **Community (free)**, set `showCodeHints` to `false`. This stops automatic suggestions and also prevents **Edit → Show Code Hints** and `Ctrl + Space` from opening the list.
+
+1. Choose **File → Open Preferences File**. Edit **phcode.json** on the right. The file on the left, **defaultPreferences.json**, is read-only.
+2. Find `showCodeHints` in **phcode.json** and change its value to `false`. If it’s missing, keep your existing settings, add a comma after the last one and put `"showCodeHints": false` on the next line before the closing brace.
+
+   If the file is empty or contains only `{}`, use this complete example.
+
+   ```json
+   {
+     "showCodeHints": false
+   }
+   ```
+
+3. Save **phcode.json** with **File → Save File** or press `Ctrl + S` (`Cmd + S` on Mac).
+4. Return to an HTML file and type `<` on a blank line inside `<body>`. The list should stay closed. Delete the test character.
+
+<RecordedVideo video={codeHints} showWatchLink />
+
+**To turn autocomplete back on**, change `false` to `true` and save **phcode.json**. If the list stays hidden in just one project, check its [project settings](#settings-for-one-project).
+
+If you still see a box showing a function’s arguments, that’s a [parameter hint](#parameter-hints). Its setting is `showParameterHints`.
 
 ### Documentation Beside Hints
 
@@ -34,7 +61,7 @@ For languages with full code intelligence, the selected hint shows a documentati
 
 When you type inside a function call, right after `(` or `,`, a popup shows the function's parameters and highlights the one you are on. It follows your cursor as you move between arguments.
 
-Press `Ctrl + Shift + Space` to show it any time, or use `Edit > Show Parameter Hint`.
+With parameter hints enabled, choose **Edit → Show Parameter Hint** or press `Ctrl + Shift + Space`.
 
 To see how each argument matches a parameter, [pass two numbers to a JavaScript function](/docs/tutorials/javascript-functions).
 
@@ -121,7 +148,7 @@ By default, JavaScript files get completion, docs, and navigation, but not full 
 
 ## Settings
 
-You can turn every part of this on or off from your preferences file. See [Editing Preferences](/docs/editing-text#editing-preferences) to learn how to open and edit it. Preferences files get code hints too, so `Ctrl + Space` works while you edit them.
+Use [Editing Preferences](/docs/editing-text#editing-preferences) to open and edit **phcode.json**. With code hints enabled, `Ctrl + Space` lists available settings as you edit the file.
 
 ### General
 
@@ -196,7 +223,7 @@ For example, to turn off JavaScript and TypeScript code intelligence in one proj
 
 ### Q. Why don't I see any code hints?
 
-Check that `showCodeHints` is not set to `false`, both in your preferences file and in the project's `.phcode.json`.
+Check `showCodeHints` in **phcode.json** and in the project's **.phcode.json**. If it’s `false`, [turn code hints back on](#turn-off-autocomplete). The project setting takes precedence.
 
 ### Q. Why do HTML and CSS hints work, but JavaScript feels basic or JSON validation is missing?
 
