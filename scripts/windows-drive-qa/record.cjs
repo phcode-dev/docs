@@ -20,7 +20,7 @@ fs.cpSync(source,project,{recursive:true});
 process.env.GUIDE_SAMPLES=folder;
 assert(!fs.existsSync('Z:\\'));
 run('javac',['-d','.',path.join(__dirname,'Desktop.java')]);
-function desktop(list){
+function desktop(folder,list){
   fs.writeFileSync('actions.txt',list.map(a=>typeof a==='number'?'wait '+a:a).join('\n'));
   run('java',['-cp','.','Desktop']);
   if(!list.includes('start'))return;
@@ -31,6 +31,8 @@ function desktop(list){
     fs.unlinkSync(file);return seen.get(hash)+' '+time;
   });
   fs.writeFileSync(out+'/frames.txt',frames.join('\n')+'\n');
+  const target=path.join(out,folder);fs.mkdirSync(target);
+  for(const f of ['motion.txt','frames','frames.txt']) fs.renameSync(path.join(out,f),path.join(target,f));
 }
 function openEditor(){
   const archive='Phoenix.Code_5.5.13_x64_windows_portable.zip';
@@ -47,12 +49,12 @@ try{
   console.log('Sample is readable on this runner via SMB.');
 
   launch(path.join(process.env.WINDIR,'explorer.exe'),['shell:MyComputerFolder']);
-  desktop(scripts.actions);
+  desktop('map',scripts.actions);
   if (scripts.verify){
     assert.equal(sha('Z:\\website\\index.html'),sha(path.join(source,'index.html')));
     console.log('Confirmed Z:\\website\\index.html matches the sample.');
   }
-  if(scripts.setup){openEditor();desktop(scripts.setup.concat(scripts.open))}
+  if(scripts.setup){openEditor();desktop('open',scripts.setup.concat(scripts.open))}
 }finally{
   shell("if(Test-Path Z:\\){net use Z: /delete /yes | Out-Null};Remove-SmbShare -Name team -Force");
 }
