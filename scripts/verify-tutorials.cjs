@@ -101,6 +101,13 @@ function verify(build, release = false) {
     return file;
   }
 
+  // Each site publishes its own sitemap. Check the actual files in this build.
+  const declaredSitemaps = robots.getSitemaps();
+  assert(declaredSitemaps.includes(`${ORIGIN}/sitemap.xml`), 'robots.txt must list the generated sitemap');
+  for (const url of declaredSitemaps) {
+    assert.equal(new URL(url).origin, ORIGIN, `Sitemap belongs to another site: ${url}`);
+    target(url);
+  }
   const sitemap = load(fs.readFileSync(path.join(build, 'sitemap.xml'), 'utf8'), {xmlMode: true});
   assert.equal(sitemap('urlset').attr('xmlns:video'), 'http://www.google.com/schemas/sitemap-video/1.1');
   const indexed = new Map(sitemap('urlset > url').toArray().map(node => [sitemap(node).children('loc').text(), node]));
