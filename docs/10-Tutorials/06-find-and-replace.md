@@ -69,11 +69,11 @@ In [Find → Replace](#2-enter-the-old-and-new-text), leave **Regular Expression
 
 Check the highlighted match and click **Replace** once before changing the rest of the file.
 
-## Replace commas with line breaks
+## Replace commas with new lines {#replace-commas-with-line-breaks}
 
-To put each item on its own line, select the separator in the editor. Typing `\n` in **Replace with…** inserts a backslash and the letter `n`, even with **Regular Expression** turned on.
+**Start with one line** like `red,green,blue` in a plain text file. To split a list into one item per line, replace the commas with line breaks (newlines).
 
-To try this, type `red,green,blue` on one line in a plain text file.
+Use **Enter** on the selected commas. Typing `\n` in **Replace with…** inserts a backslash and the letter `n`, even with **Regular Expression** turned on.
 
 1. In the editor, click just before the first comma. Hold **Shift** and press **Right Arrow** once to select only the comma.
 2. Open **Find** and click the words **Select All Occurrences**. The menu closes and both commas in `red,green,blue` are highlighted. In your own file, check that you want to replace every highlighted comma.
@@ -96,9 +96,9 @@ For another separator, such as a semicolon, select that character instead of the
 
 ## Replace line breaks with commas {#replace-line-breaks}
 
-To put a list on one line, replace the line breaks (newlines) between items with commas. Check the line numbers on the left first. If a long line wraps across the screen, the next row has no new line number and there’s no break to replace.
+**Start with one item per line.** To put a list on one line, replace the line breaks (newlines) between items with commas. Check the line numbers on the left first. If a long line wraps across the screen, the next row has no new line number and there’s no break to replace.
 
-Start with the three lines above, with no blank line after `blue`. This time, use `\n` in **Find…** to match an existing line break.
+Try it with `red`, `green` and `blue` on three separate lines, with no empty line after `blue`. Use `\n` in **Find…** to match an existing line break.
 
 1. Choose **Find → Replace** and turn on **Regular Expression** (`.*`). The button turns blue.
 2. Type `\n` in **Find…**. The counter should show **1 of 2** because three lines have two breaks between them.
