@@ -78,8 +78,9 @@ Run `npm run test:links` to test the checker. After a direct
 Run `npm run test:search` before releasing search changes. The JavaScript tests
 cover edition-specific links, crawler extraction, and the maintained DocSearch
 package. Normal builds also run `npm run verify:search` to check the search page's
-robots tag and tab metadata in the generated HTML. Run it separately after a
-direct `npm run docusaurus -- build`.
+robots tag and tab metadata in the generated HTML. Each page in the sitemap
+must have one main heading, a unique title and a unique description. Run
+`npm run verify:search` separately after a direct `npm run docusaurus -- build`.
 
 See [search configuration](config/search/README.md) for the supported Algolia
 settings, agent instructions, deployment and recrawl order, and query checks.

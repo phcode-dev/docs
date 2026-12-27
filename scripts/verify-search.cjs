@@ -23,8 +23,37 @@ function verifyEditionOrder(readPage) {
   }
 }
 
+// Check the initial HTML a crawler sees. The sitemap excludes redirects,
+// practice files and search results, which intentionally lack page metadata.
+function verifyPageMetadata(buildDirectory, readPage) {
+  const sitemap = cheerio.load(fs.readFileSync(path.join(buildDirectory, 'sitemap.xml')), {xmlMode: true});
+  const locations = sitemap('urlset > url > loc');
+  assert.ok(locations.length, 'The sitemap must list public pages');
+  const titles = new Map();
+  const descriptions = new Map();
+
+  function checkUnique(values, field, value, file) {
+    assert.ok(value, `${file} needs a ${field}`);
+    assert.ok(!values.has(value), `${file} and ${values.get(value)} share a ${field}: ${value}`);
+    values.set(value, file);
+  }
+
+  locations.each((_, element) => {
+    const {pathname} = new URL(sitemap(element).text());
+    const route = decodeURIComponent(pathname.slice(1));
+    const file = route ? route + '.html' : 'index.html';
+    const $ = readPage(file);
+    assert.equal($('h1').length, 1, `${file} needs one main heading`);
+    assert.equal($('head title').length, 1, `${file} needs one title`);
+    assert.equal($('head meta[name="description"]').length, 1, `${file} needs one description`);
+    checkUnique(titles, 'title', $('head title').text().trim(), file);
+    checkUnique(descriptions, 'description', $('head meta[name="description"]').attr('content')?.trim(), file);
+  });
+}
+
 function verifySearchBuild(buildDirectory = path.resolve(__dirname, '../build')) {
   const readPage = (relative) => cheerio.load(fs.readFileSync(path.join(buildDirectory, relative), 'utf8'));
+  verifyPageMetadata(buildDirectory, readPage);
   verifyEditionOrder(readPage);
   const search = readPage('search.html');
   const robots = search('meta[name="robots"]').attr('content') || '';
@@ -70,7 +99,7 @@ function verifySearchBuild(buildDirectory = path.resolve(__dirname, '../build'))
     assert.equal($('svg').attr('viewBox'), tutorial(element).attr('viewBox'), `${url}: control geometry must match the article`);
     assert.equal($('svg').attr('width'), '20', `${url}: icons must have an intrinsic inline size`);
   });
-  console.log('Search release checks passed: robots, edition links, and published control icons.');
+  console.log('Search release checks passed: page metadata, robots, edition links, and published control icons.');
 }
 
 if (require.main === module) verifySearchBuild(process.argv[2]);
