@@ -7,8 +7,10 @@ function importedModule(content) {
 
 function readOverviews(markdown) {
   const overviews = new Map();
-  const [preamble, ...entries] = markdown.trim().split(/^## /m);
-  if (preamble || !entries.length) throw new Error('Expected a ## module path in the API overviews');
+  const [title, ...entries] = markdown.trim().split(/^## /m);
+  if (!entries.length || (title && !/^# .+$/.test(title.trim()))) {
+    throw new Error('Expected a ## module path in the API overviews');
+  }
   for (const entry of entries) {
     const [path, ...lines] = entry.trim().split(/\r?\n/);
     const name = path.trim();

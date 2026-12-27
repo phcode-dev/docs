@@ -15,7 +15,7 @@ const parseApi = (content, frontMatter = {}, filePath = 'api/API-Reference/ui/Bo
   parseFrontMatter({filePath, defaultParseFrontMatter: async () => ({content, frontMatter})});
 
 test('an API overview becomes the visible opening line and the native Docusaurus excerpt', async () => {
-  const overviews = readOverviews('## data/Box\n\nStore values.\n\n## ui/Box\n\nCall `open()`\nto open a box.');
+  const overviews = readOverviews('# API\n\n## data/Box\n\nStore values.\n\n## ui/Box\n\nCall `open()`\nto open a box.');
   const source = apiPage.replaceAll('\n', '\r\n');
   const page = addOverview(source, overviews);
   assert.equal(page, 'Call `open()` to open a box.\n\n' + source);
