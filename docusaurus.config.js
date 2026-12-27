@@ -148,6 +148,13 @@ const config = {
 				blog: {
 					blogTitle: "Phoenix Code Blog",
 					blogDescription: "Read Phoenix Code release notes and follow practical guides to editing HTML, styling pages with CSS and working with images and PDFs.",
+					// Keep posts with identical dates on stable archive pages across builds.
+					processBlogPosts({blogPosts}) {
+						return [...blogPosts].sort((a, b) =>
+							b.metadata.date.getTime() - a.metadata.date.getTime() ||
+							a.metadata.permalink.localeCompare(b.metadata.permalink, "en")
+						);
+					},
 					rehypePlugins: [searchTabHeadings],
 					showReadingTime: true,
 					blogSidebarCount: 'ALL',
