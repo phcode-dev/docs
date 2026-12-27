@@ -34,6 +34,14 @@ test('page text includes hidden tabs, nested code, answers and links without the
   assert.doesNotMatch(text, /Site links|Sidebar|Copy me/);
 });
 
+test('double-escaped image labels are readable without decoding literal entities in code', () => {
+  const text = pageText(html(`
+    <img alt="Project&amp;#39;s editor" title="View &amp;gt; Themes" src="/editor.png">
+    <p><code>&amp;gt;</code></p>`), guide);
+  assert.ok(text.includes(`![Project's editor](${origin}/editor.png "View > Themes")`));
+  assert.ok(text.includes('`&gt;`'));
+});
+
 test('page text keeps tables, the recording and the transcript', () => {
   const text = pageText(html(`
     <table><thead><tr><th>Edition</th></tr></thead><tbody><tr><td>Pro</td></tr></tbody></table>
