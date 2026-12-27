@@ -17,6 +17,8 @@ In **Phoenix Pro**, you can use a command-line interface (CLI) in the **AI** pan
 
 First time here? [Set up Claude Code](./01-ai-setup.md) or [set up Codex](./01-codex-setup.md). If you’re using **Community (free)**, you can [run a CLI in the bottom Terminal](#open-in-terminal).
 
+Using DeepSeek through OpenRouter? Follow the setup for [Claude Code](./01-OpenRouter/01-visual-ai.md) or [Codex CLI](./01-OpenRouter/02-codex.md).
+
 ## Open a terminal in the AI panel {#opening-a-cli}
 
 1. Click **AI** beside **Files** at the top left. If you’re already in a session, click **Back** in the panel header.

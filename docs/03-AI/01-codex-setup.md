@@ -15,6 +15,8 @@ import videos from '@site/src/data/ai-setup-videos.json';
 
 Use your **ChatGPT account** to run Codex in the Phoenix Code desktop app. In **Phoenix Pro**, Codex can see which file you’re editing. In **Community (free)**, it runs separately in the Terminal. You can skip Claude setup.
 
+Using an OpenRouter API key instead of ChatGPT? [Set up Codex CLI with DeepSeek](./01-OpenRouter/02-codex.md).
+
 ## 1. Find Codex in the AI panel {#find-codex}
 
 <OpenAIPanel />

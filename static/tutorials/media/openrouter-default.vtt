@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.930 line:67%
+Choose File → Open Files.
+
+00:00:02.930 --> 00:00:04.740 line:67%
+On Linux, press Ctrl+L for the path.
+
+00:00:04.740 --> 00:00:07.555 line:67%
+Enter ~/.claude/settings.json
+
+00:00:07.555 --> 00:00:10.085 line:34%
+Click Open at the bottom right.
+
+00:00:10.085 --> 00:00:11.875 line:67%
+Find model in your user settings.
+
+00:00:11.875 --> 00:00:14.440 line:66%
+Select the old model inside the quotes.
+
+00:00:14.440 --> 00:00:17.365 line:67%
+Paste the DeepSeek model ID.
+
+00:00:17.365 --> 00:00:19.215 line:67%
+Keep your other settings.
+
+00:00:19.215 --> 00:00:22.592 line:42%
+Choose File → Save File.
+
+00:00:22.592 --> 00:00:25.100 line:67%
+DeepSeek is now the default model.

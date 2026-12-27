@@ -39,5 +39,7 @@ When you’re ready to make a change, [try editing a heading or a CSS rule](./05
 - [Choose a permission mode](./03-ai-permission-modes.md) or [review and undo a Visual AI edit](./04-ai-reviewing-changes.md).
 - [Find photos for your page](./07-ai-images.md).
 - [Manage command-line sessions](./06-ai-cli.md) and check which project is connected.
+- Use DeepSeek through OpenRouter in [Visual AI](./01-OpenRouter/01-visual-ai.md) or [Codex CLI](./01-OpenRouter/02-codex.md).
+- [Build a day and night switch](./01-OpenRouter/03-trail-card.md) and review your first AI edit.
 - [Check usage and cost](./08-ai-usage.md) or [change your model or provider](./09-ai-models-providers.md).
 - [Turn AI off or back on](./10-ai-disable.md).

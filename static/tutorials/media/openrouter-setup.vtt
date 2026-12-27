@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.635 line:75%
+Choose File → Open Folder.
+
+00:00:02.635 --> 00:00:04.480 line:75%
+Find the extracted trail-notes folder.
+
+00:00:04.480 --> 00:00:07.065 line:75%
+Choose trail-notes and click Select.
+
+00:00:07.065 --> 00:00:09.235 line:75%
+Open index.html in Files.
+
+00:00:09.235 --> 00:00:10.675 line:75%
+Right-click below the files.
+
+00:00:10.675 --> 00:00:12.175 line:75%
+Choose New Folder.
+
+00:00:12.175 --> 00:00:14.843 line:75%
+Type .claude and press Enter.
+
+00:00:14.843 --> 00:00:17.558 line:75%
+Right-click .claude → New File.
+
+00:00:17.558 --> 00:00:20.950 line:75%
+Type settings.local.json and press Enter.
+
+00:00:20.950 --> 00:00:23.860 line:75%
+Paste the model setting from the guide.
+
+00:00:23.860 --> 00:00:27.000 line:75%
+Choose File → Save File.
+
+00:00:27.000 --> 00:00:29.800 line:75%
+Open index.html. Find AI beside Files.

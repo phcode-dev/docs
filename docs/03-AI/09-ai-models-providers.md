@@ -3,13 +3,15 @@ title: Models and Providers
 slug: "/Pro Features/ai-models"
 ---
 
+Choose a model for your chat and manage the provider that handles your requests. For DeepSeek through OpenRouter, follow the setup for [Visual AI](./01-OpenRouter/01-visual-ai.md) or [Codex CLI](./01-OpenRouter/02-codex.md).
+
 ## Choosing a Model
 
 The model name sits at the left of the panel header. It appears when you move the pointer over the panel. Click it to pick a different model.
 
 ![Model dropdown in the chat header](../images/pro/ai-model-dropdown.png "The model dropdown")
 
-- **Default**: Lets Claude Code pick, using the model setting of your Claude account. Once you have sent a message on Default, the row shows which model that is, for example *Currently Fable*.
+- **Default** uses Claude Code’s model selection. You can [set a model once for all projects](./01-OpenRouter/01-visual-ai.md?scope=all#all-projects). A [project model setting](./01-OpenRouter/01-visual-ai.md?scope=project#project-model) takes priority in that folder. After the first reply, the row can show which model Claude Code selected.
 - The models you can pick, with a short description of each. The list is refreshed from Claude Code after your first reply.
 
 You can switch models in the middle of a chat. The new model takes over from your next message and keeps the conversation history, and a notice in the chat confirms the switch. The first reply after a switch can take a little longer. The message box placeholder shows which model you are talking to, like *Ask Opus 5.5...*.
@@ -59,4 +61,4 @@ With a provider active on the Claude Code tab, Visual AI skips the Claude login.
 - **Anthropic Claude** (default): Recommended. Create an API key at [platform.claude.com](https://platform.claude.com).
 - **z.ai GLM**: Tested working as a drop-in alternative. Use z.ai's Anthropic-compatible endpoint as the base URL.
 - **Other Anthropic-compatible providers**: Add the provider's base URL and API key on the Claude Code tab.
-- **OpenAI-compatible providers**: Add them on the Codex tab. They apply to the Codex CLI.
+- **Codex CLI** uses the **Codex** tab. Check that the provider supports the Responses API. If Codex still asks you to sign in with an OpenRouter key selected, [check the Codex configuration](./01-OpenRouter/02-codex.md?edition=pro#config).
