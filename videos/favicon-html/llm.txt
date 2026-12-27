@@ -1,0 +1,28 @@
+# Generate a favicon and add it to HTML in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/favicon-html)
+
+29 seconds · On-screen instructions
+
+[Generate an orange F favicon, copy the three icons and HTML links into Trail Notes and reload the browser tab](https://docs.phcode.dev/tutorials/media/favicon-html.mp4)
+
+The video uses Ubuntu Files, Chrome and a local web server. The generator and the Trail Notes home page are open in separate tabs. The site is served at the root, with index.html open in Phoenix Code.
+
+[Get the HTML and check your icon paths](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html#make-the-icon-files)
+
+**Read the video’s on-screen instructions**
+
+1. Click Try a sample.
+2. Check the F on both tabs.
+3. Click Download icons to get favicon.zip.
+4. Right-click favicon.zip.
+5. Click Extract. Open the new folder.
+6. Select the three icons. Leave README.txt.
+7. Press Ctrl+C. Open your site folder.
+8. Paste them beside index.html (Ctrl+V).
+9. Click Copy HTML for a root-level site.
+10. Start a line above the closing head tag.
+11. Paste the links. Press Ctrl+S to save.
+12. Switch back to your site in Chrome.
+13. Click Reload to check the new icon.
+14. Look for the orange F beside the title.

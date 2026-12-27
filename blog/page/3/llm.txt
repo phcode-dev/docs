@@ -4,7 +4,7 @@
 
 ## [How to Open an HTML File in Chrome](https://docs.phcode.dev/blog/open-an-html-file-in-chrome)
 
-November 20, 2026 · 4 min read
+November 20, 2026 · 5 min read
 
 [![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
 
@@ -12,7 +12,7 @@ November 20, 2026 · 4 min read
 
 Co-Founder, Phoenix Code
 
-In desktop Chrome, press **Ctrl+O** on Windows or Linux, or **Command+O** on a Mac. Select your `.html` file and click **Open**. Chrome displays the page directly from your computer, even before you publish it.
+In Chrome, press **Ctrl+O** on Windows or Linux, or **Command+O** on a Mac. Find your `.html` file and double-click it. Chrome opens the page from your computer. You can check it before you publish it.
 
 ## [Build a responsive CSS Grid sidebar that stacks on phones](https://docs.phcode.dev/blog/responsive-css-grid-sidebar)
 

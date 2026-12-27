@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.833 line:29%
+Click Try a sample.
+
+00:00:01.833 --> 00:00:03.267 line:56%
+Check the F on both tabs.
+
+00:00:03.267 --> 00:00:05.700 line:32%
+Click Download icons to get favicon.zip.
+
+00:00:05.700 --> 00:00:07.833 line:61%
+Right-click favicon.zip.
+
+00:00:07.833 --> 00:00:10.633 line:61%
+Click Extract. Open the new folder.
+
+00:00:10.633 --> 00:00:12.867 line:60%
+Select the three icons. Leave README.txt.
+
+00:00:12.867 --> 00:00:14.633 line:62%
+Press Ctrl+C. Open your site folder.
+
+00:00:14.633 --> 00:00:16.500 line:62%
+Paste them beside index.html (Ctrl+V).
+
+00:00:16.500 --> 00:00:18.533 line:28%
+Click Copy HTML for a root-level site.
+
+00:00:18.533 --> 00:00:20.867 line:61%
+Start a line above the closing head tag.
+
+00:00:20.867 --> 00:00:22.967 line:62%
+Paste the links. Press Ctrl+S to save.
+
+00:00:22.967 --> 00:00:24.867 line:65%
+Switch back to your site in Chrome.
+
+00:00:24.867 --> 00:00:26.533 line:60%
+Click Reload to check the new icon.
+
+00:00:26.533 --> 00:00:28.533 line:63%
+Look for the orange F beside the title.

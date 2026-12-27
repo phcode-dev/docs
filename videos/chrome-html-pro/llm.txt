@@ -1,0 +1,25 @@
+# Open HTML in Chrome and edit the page in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/chrome-html-pro)
+
+25 seconds · On-screen instructions
+
+[Open index.html in Chrome, change the heading in Phoenix Pro Design Mode and reload the saved page](https://docs.phcode.dev/tutorials/media/chrome-html-pro.mp4)
+
+The Trail Notes practice folder is extracted and index.html is open in Phoenix Pro on Linux. The orange pen shows Edit Mode is on.
+
+[Follow the Phoenix Pro steps](https://docs.phcode.dev/blog/open-an-html-file-in-chrome?edition=pro#edit-in-phoenix-pro)
+
+**Read the video’s on-screen instructions**
+
+1. Press Ctrl+O in a new tab.
+2. Double-click index.html in first-website.
+3. Find “A little time outside.”
+4. Maximize Live Preview for Design Mode.
+5. Check that the pen is orange.
+6. Double-click the heading.
+7. Press Ctrl+A to select just the heading.
+8. Type “My weekend walks.” and press Enter.
+9. Click the disk to save index.html.
+10. Return to the same tab and click Reload.
+11. Look for “My weekend walks.” in Chrome.

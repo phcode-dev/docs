@@ -1,0 +1,25 @@
+# Open HTML in Chrome and edit it in Phoenix Code Community
+
+[Open the original page](https://docs.phcode.dev/videos/chrome-html-community)
+
+24 seconds · On-screen instructions
+
+[Use Highlight Mode to locate the HTML heading, edit its text and reload index.html in Chrome](https://docs.phcode.dev/tutorials/media/chrome-html-community.mp4)
+
+The Trail Notes folder is extracted and index.html is open on Linux with the file list collapsed. The HTML and Highlight Mode steps work in Community (free) and Phoenix Pro.
+
+[Follow the Community steps](https://docs.phcode.dev/blog/open-an-html-file-in-chrome?edition=community#edit-the-html-in-community)
+
+**Read the video’s on-screen instructions**
+
+1. Press Ctrl+O in a new tab.
+2. Double-click index.html in first-website.
+3. Find “A little time outside.”
+4. Click the arrow beside the pen.
+5. Choose Highlight Mode.
+6. Click the heading in the preview.
+7. Drag across the words inside the h1 tags.
+8. Type “My weekend walks.”
+9. Check Live Preview and save with Ctrl+S.
+10. Return to the same tab and click Reload.
+11. Look for “My weekend walks.” in Chrome.

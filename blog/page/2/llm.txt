@@ -106,7 +106,7 @@ Suppose you want a label on your website to match the orange on a trail sign. Wh
 
 ## [How to Add a Favicon in HTML](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html)
 
-November 20, 2026 · 4 min read
+November 20, 2026 · 5 min read
 
 [![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
 
@@ -114,7 +114,7 @@ November 20, 2026 · 4 min read
 
 Co-Founder, Phoenix Code
 
-A favicon is the small picture beside a page title in a browser tab. If you already have an icon, one line in your HTML can put it on the tab. If you’re starting with a logo, you can make the icon and use it on every page of your site.
+A favicon is the small icon beside a page title in a browser tab. If you have `favicon.ico`, put it beside `index.html` and link to it in the page’s `<head>`. If you only have a logo, [make the icon files](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html#make-the-icon-files) first.
 
 ## [Make a Markdown table with aligned columns](https://docs.phcode.dev/blog/make-a-markdown-table)
 

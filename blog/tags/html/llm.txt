@@ -96,7 +96,7 @@ If you have a Base64-encoded message, paste it into **Base64 Encoded** in the Ph
 
 ## [How to Add a Favicon in HTML](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html)
 
-November 20, 2026 · 4 min read
+November 20, 2026 · 5 min read
 
 [![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
 
@@ -104,11 +104,11 @@ November 20, 2026 · 4 min read
 
 Co-Founder, Phoenix Code
 
-A favicon is the small picture beside a page title in a browser tab. If you already have an icon, one line in your HTML can put it on the tab. If you’re starting with a logo, you can make the icon and use it on every page of your site.
+A favicon is the small icon beside a page title in a browser tab. If you have `favicon.ico`, put it beside `index.html` and link to it in the page’s `<head>`. If you only have a logo, [make the icon files](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html#make-the-icon-files) first.
 
 ## [How to Open an HTML File in Chrome](https://docs.phcode.dev/blog/open-an-html-file-in-chrome)
 
-November 20, 2026 · 4 min read
+November 20, 2026 · 5 min read
 
 [![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
 
@@ -116,7 +116,7 @@ November 20, 2026 · 4 min read
 
 Co-Founder, Phoenix Code
 
-In desktop Chrome, press **Ctrl+O** on Windows or Linux, or **Command+O** on a Mac. Select your `.html` file and click **Open**. Chrome displays the page directly from your computer, even before you publish it.
+In Chrome, press **Ctrl+O** on Windows or Linux, or **Command+O** on a Mac. Find your `.html` file and double-click it. Chrome opens the page from your computer. You can check it before you publish it.
 
 ## [Build a responsive CSS Grid sidebar that stacks on phones](https://docs.phcode.dev/blog/responsive-css-grid-sidebar)
 
