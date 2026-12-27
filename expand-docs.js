@@ -1,21 +1,20 @@
-// Script that automatically adds _category_.json file to 
-// API-Reference Dir to expand it by one level
+// Enrich the disposable reference copy after fetching the Phoenix API docs.
+// Docusaurus uses the opening line for the page and social descriptions.
+const path = require('node:path');
+const fs = require('node:fs');
+const {readOverviews, addOverview} = require('./plugins/api-description');
 
-const path = require('path');
-const fs = require('fs');
+const directory = path.join('api', 'API-Reference');
+if (fs.existsSync(directory)) {
+  const overviews = readOverviews(fs.readFileSync('api/_module-overviews.md', 'utf8'));
+  for (const file of fs.readdirSync(directory, {recursive: true})) {
+    if (!file.endsWith('.md')) continue;
+    const target = path.join(directory, file);
+    const content = fs.readFileSync(target, 'utf8');
+    const updated = addOverview(content, overviews);
+    if (updated !== content) fs.writeFileSync(target, updated);
+  }
 
-const API_DOCS = path.join('api', 'API-Reference');
-
-const categoryJsonTemplate = 
-`{
-    "collapsible": true,
-    "collapsed": false
-}`;
-
-if (fs.existsSync(API_DOCS)) {
-    const categoryJsonPath = path.join(API_DOCS, '_category_.json');
-    fs.writeFileSync(categoryJsonPath, categoryJsonTemplate, 'utf-8');
-    console.log('_category_.json created successfully!');
+  const category = {collapsible: true, collapsed: false};
+  fs.writeFileSync(path.join(directory, '_category_.json'), JSON.stringify(category, null, 4));
 }
-
-

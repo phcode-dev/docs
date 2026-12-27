@@ -87,6 +87,19 @@ settings, agent instructions, deployment and recrawl order, and query checks.
 The reviewed DocSearch source dependency has its own
 [provenance, rebuild instructions, and removal criteria](vendor/docsearch-react/README.md).
 
+### API module introductions
+
+Edit [the module overviews](api/_module-overviews.md) to explain what an extension
+can do with a module. Use the exact path from `brackets.getModule()` as a
+level-two heading. Write one paragraph below it and check the method names
+against the Phoenix API. Wrap identifiers in backticks so the build can flag
+names that no longer appear in the reference.
+
+The build replaces `api/API-Reference` with a fresh copy from Phoenix and runs
+`expand-docs.js` to put each introduction above its import. Docusaurus uses
+that paragraph for the page description. A new module without an introduction
+keeps a description based on its import and available members.
+
 ### Text copies for AI assistants
 
 Append `/llm.txt` to a public page's path to get its Markdown text. For example,
