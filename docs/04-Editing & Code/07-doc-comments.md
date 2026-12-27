@@ -1,6 +1,7 @@
 ---
 title: Doc Comments
 slug: "/Features/doc-comments"
+description: Type /** above a function in Phoenix Code to generate a documentation comment. Fill in the description, parameters and return value.
 ---
 
 import VideoPlayer from '@site/src/components/Video/player';

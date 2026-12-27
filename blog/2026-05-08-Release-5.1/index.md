@@ -1,7 +1,7 @@
 ---
 slug: release-5.1
 title: "Phoenix Code 5.1: AI, Design Mode & More"
-description: "Phoenix Code 5.1 introduces an AI assistant powered by Claude Code, a brand new Design Mode, a rich Markdown editor, an integrated terminal, and Phoenix Neo themes."
+description: "Try the Claude Code assistant in Phoenix Code 5.1, edit a page in Design Mode, format Markdown and run commands in the built-in terminal."
 authors: [arun, charly, devvaannsh, electrofist, ansu, phoenixBot]
 tags: [AI, Claude Code, Design Mode, Markdown Editor, Terminal, Live Preview Edit, Phoenix Pro, Phoenix Neo, Windows, Linux, Mac, Release]
 ---

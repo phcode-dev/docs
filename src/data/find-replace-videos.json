@@ -12,7 +12,7 @@
     "label": "Find text with the magnifying glass, preview a match, and open its file",
     "metadata": {
       "name": "Find text across project files in Phoenix Code",
-      "description": "Click the magnifying glass, search for Trail Notes in the first-website project, preview a matching line, and double-click it to open about.html at line 21 in this 24-second walkthrough.",
+      "description": "Search a project for “Trail Notes” with the magnifying glass in Phoenix Code. Click a result to preview the line or double-click to open its file.",
       "duration": "PT24S",
       "dateCreated": "2026-11-11"
     },
@@ -32,7 +32,7 @@
     "label": "Find and replace a heading in one file",
     "metadata": {
       "name": "Find and replace text in one file in Phoenix Code",
-      "description": "Open index.html in the first-website project, use Find > Replace to change a heading, review the highlighted match, and save the file. A 26-second walkthrough using features available in Community and Pro.",
+      "description": "Use Find → Replace in Phoenix Code to change a heading in index.html. Check the highlighted match before you replace it and save.",
       "duration": "PT26S",
       "dateCreated": "2026-11-10"
     },
@@ -52,7 +52,7 @@
     "label": "Select both commas in colors.txt, press Enter, and save one color per line",
     "metadata": {
       "name": "Replace commas with line breaks in Phoenix Code",
-      "description": "Follow the pointer through Find → Select All Occurrences, check both highlighted commas, and press Enter to put each color on its own line. The last few seconds show what opens when you click the keyboard icon beside the command.",
+      "description": "Select one comma, choose Find → Select All Occurrences and press Enter. See how to put red, green and blue on separate lines in Phoenix Code.",
       "duration": "PT25.24S",
       "dateCreated": "2026-12-05"
     },
@@ -92,7 +92,7 @@
     "label": "Find a name with the magnifying glass, review the replacements, and save across files",
     "metadata": {
       "name": "Find and replace text across files in Phoenix Code",
-      "description": "Click the magnifying glass to find a website name across the first-website project, switch to Replace in Files, review the matches, and save the changes. Click the magnifying glass again to check the old name in this 28-second walkthrough.",
+      "description": "Use Replace in Files to rename “Trail Notes” across three HTML files. Review the matches, save and search for the old name to check your edits.",
       "duration": "PT28S",
       "dateCreated": "2026-11-10"
     },

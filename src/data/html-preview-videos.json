@@ -10,7 +10,7 @@
     "label": "Load hosted CSS and images in HTML Viewer: a silent recording of the real controls and result",
     "metadata": {
       "name": "Load hosted CSS and images in HTML Viewer",
-      "description": "The hosted example from the guide is already in HTML Viewer. Turn on Allow external resources to load its stylesheet and woodland photo from docs.phcode.dev. Scripts stay off; this setting does not open neighboring files on your computer.",
+      "description": "Turn on Allow external resources in HTML Viewer to load a hosted stylesheet and photo while keeping scripts off.",
       "duration": "PT11.4S",
       "dateCreated": "2026-11-19"
     },
@@ -30,7 +30,7 @@
     "label": "Test inline JavaScript in HTML Viewer: a silent recording of the real controls and result",
     "metadata": {
       "name": "Test inline JavaScript in HTML Viewer",
-      "description": "The guide’s self-contained HTML example and Test button are already in the source. Click with scripts off, enable Allow external resources and Run scripts, then click again to see Clicked. This demonstrates inline code, not an external script file.",
+      "description": "Test an inline JavaScript button in HTML Viewer. Turn on Allow external resources and Run scripts, then click again to check the result.",
       "duration": "PT17.533333S",
       "dateCreated": "2026-11-19"
     },

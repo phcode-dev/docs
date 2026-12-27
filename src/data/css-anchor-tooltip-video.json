@@ -11,7 +11,7 @@
   "label": "Watch the Trail grade tooltip follow its button in Phoenix Code Live Preview",
   "metadata": {
     "name": "Make a CSS tooltip follow its button in Phoenix Code",
-    "description": "Paste the anchor rules in index.html and hover over Trail grade to check the two left edges. Change the button’s margin from 2rem to 4rem and watch the tooltip follow.",
+    "description": "Use CSS anchor positioning to align a tooltip below a button. Change the button’s margin and watch the tooltip move with it.",
     "duration": "PT25.1S",
     "dateCreated": "2026-12-02T20:01:36.837Z"
   },

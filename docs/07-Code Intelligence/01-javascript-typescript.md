@@ -1,6 +1,7 @@
 ---
 title: JavaScript & TypeScript
 slug: "/Features/js-ts-code-intelligence"
+description: Use JavaScript and TypeScript code hints in the Phoenix Code desktop app. Add imports automatically, jump to definitions and check errors across files.
 ---
 
 import VideoPlayer from '@site/src/components/Video/player';

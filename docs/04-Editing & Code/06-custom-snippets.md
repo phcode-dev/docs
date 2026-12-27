@@ -1,6 +1,7 @@
 ---
 title: Custom Snippets
 slug: "/Features/custom-snippets"
+description: Create a custom snippet in Phoenix Code, expand a short abbreviation from the code hints menu and choose where the cursor lands.
 ---
 
 import React from 'react';

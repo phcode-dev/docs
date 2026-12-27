@@ -31,7 +31,7 @@
     "label": "Build the Trail Notes table in HTML using Community features",
     "metadata": {
       "name": "Build an illustrated HTML table in Phoenix Code Community",
-      "description": "Use Highlight Mode to find the insertion point in about.html. Paste the table, change Pine Loop to 3 km, add Lake Walk at 4 km, and check both rows in Live Preview.",
+      "description": "Use Highlight Mode to find where to paste an HTML table in Phoenix Code Community. Edit a distance, add a row and check both in Live Preview.",
       "duration": "PT33.65S",
       "dateCreated": "2026-11-28"
     },
@@ -50,7 +50,7 @@
     "label": "Center the Trail distances table in Phoenix Code with automatic side margins",
     "metadata": {
       "name": "Center an HTML table with CSS",
-      "description": "Change the side margins of the Trail Notes table to auto in styles.css. Save the file and check that the table is centered while the distances stay right-aligned.",
+      "description": "Set the left and right margins to auto in styles.css to center an HTML table. Check that the distances still line up on the right.",
       "duration": "PT12S",
       "dateCreated": "2026-12-17"
     },

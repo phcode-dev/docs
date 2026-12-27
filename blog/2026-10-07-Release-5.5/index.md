@@ -1,7 +1,7 @@
 ---
 slug: release-5.5
 title: "Phoenix Code 5.5.11: Layers, Visual AI & ChatGPT Codex"
-description: "See and edit your page’s HTML structure, try design ideas with Phoenix AI, and bring ChatGPT Codex and Claude Code CLI into a visual workflow. Plus simpler AI setup, demos, usage graphs, and photo search."
+description: "Explore Layers in Phoenix Code 5.5.11, try design changes in Live Preview and connect Claude Code CLI or ChatGPT Codex to your project."
 authors: [arun, devvaannsh, charly, electrofist, ansu, phoenixBot]
 tags: [Live Preview Edit, AI, Claude Code, Git, Phoenix Pro, Windows, Linux, Mac, Release]
 ---

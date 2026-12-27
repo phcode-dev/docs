@@ -10,7 +10,7 @@
     "label": "Phoenix Pro walkthrough: arrange a photo and text using Layout controls, save index.html, and check the phone preview",
     "metadata": {
       "name": "Put an image next to text with Phoenix Pro's Layout controls",
-      "description": "Select the photo-and-text container in Design Mode, set Flex with centered alignment, wrapping, and a 24 px gap, then save index.html and check the phone preview.",
+      "description": "Place a photo beside text in Phoenix Pro with Flex, a 24 px gap and wrapping. Save the page and check how it looks on a phone.",
       "duration": "PT26S",
       "dateCreated": "2026-11-17"
     },

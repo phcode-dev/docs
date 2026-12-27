@@ -192,12 +192,25 @@ const config = {
 			{
 				redirects: [
 					...appLinks,
+					{ from: ['/api', '/api/intro'], to: '/api/getting-started' },
+					{ from: '/api/writing-ext-themes', to: '/api/getting-started#documentation-structure' },
 					{ from: '/api/creating-extensionss', to: '/api/creating-extensions' },
+					{ from: '/docs', to: '/docs/what-is-phoenix-code' },
+					{ from: '/docs/pro', to: '/docs/what-is-phoenix-code#free-vs-pro' },
+					{ from: '/docs/install/windows', to: '/docs/intro#windows--macos' },
+					{ from: '/docs/keyboard-shortcuts', to: '/docs/Features/keyboard-shortcuts' },
+					{ from: '/docs/features/code', to: '/docs/Features/Code Intelligence' },
 					{ from: '/docs/Features/themes', to: '/docs/customizing-editor#themes' },
-					{ from: ['/docs/Features/live-preview', '/docs/Features/Live Preview/live-preview'], to: '/docs/Features/Live Preview' },
+					{
+						from: ['/docs/features/live', '/docs/Features/live-preview', '/docs/Features/Live Preview/live-preview'],
+						to: '/docs/Features/Live Preview',
+					},
 					{ from: '/docs/Features/recent-files', to: '/docs/file-management#recent-files' },
 					{ from: '/docs/Features/editor-rulers', to: '/docs/customizing-editor#editor-rulers' },
-					{ from: '/docs/Features/live-preview-settings', to: '/docs/Features/Live Preview/live-preview-settings' },
+					{
+						from: ['/docs/live-preview-settings', '/docs/Features/live-preview-settings'],
+						to: '/docs/Features/Live Preview/live-preview-settings',
+					},
 					{ from: '/docs/Linux', to: '/docs/intro#linux' },
 					{ from: '/docs/Features/Live Preview/markdown-live-preview', to: '/docs/Pro Features/markdown-editor' },
 				],

@@ -1,6 +1,6 @@
 ---
 slug: "/Features/find-in-files"
-description: Use the magnifying glass in Phoenix Code to find words across your project, preview matching lines, and open the file you need. Includes folder and file-type filters.
+description: Use the magnifying glass in Phoenix Code to search across files. Filter by folder or file type, preview a match and open the matching line.
 toc_max_heading_level: 2
 ---
 

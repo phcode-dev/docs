@@ -1,6 +1,7 @@
 ---
 title: Syntax Highlighting
 slug: "/Features/syntax-highlighting"
+description: See how Phoenix Code colors keywords, strings, comments and functions in JavaScript, and compare syntax highlighting in two editor themes.
 ---
 
 **Syntax highlighting** improves code readability by coloring different syntax elements in your code. This feature helps you quickly identify keywords, variables, and other code components, aiding in error detection and code comprehension.

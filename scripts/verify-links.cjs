@@ -96,12 +96,12 @@ function verify(buildDir, siteUrl = SITE_URL) {
         check(document(element).attr(attribute), base, file, navigation);
       });
     }
-    // Client redirects also need a real destination, even without an <a> tag.
+    // A redirect to a section needs both the destination page and its anchor.
     document('meta[http-equiv]').each((_, element) => {
       if (document(element).attr('http-equiv').toLowerCase() !== 'refresh') return;
       const content = document(element).attr('content') || '';
       const match = /^\s*[\d.]+\s*;\s*url\s*=\s*(.*?)\s*$/i.exec(content);
-      if (match) check(match[1].replace(/^(['"])(.*)\1$/, '$2'), base, file);
+      if (match) check(match[1].replace(/^(['"])(.*)\1$/, '$2'), base, file, true);
     });
   }
 

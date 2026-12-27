@@ -1,6 +1,7 @@
 ---
 title: Beautify Code
 slug: "/Features/beautify-code"
+description: Use Beautify Code in Phoenix Code to adjust indentation and spacing. Format a file with a keyboard shortcut or automatically when you save.
 ---
 
 import React from 'react';

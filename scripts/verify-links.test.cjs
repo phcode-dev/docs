@@ -88,6 +88,17 @@ test('requires a direct target for a section instead of a page-only redirect', t
     error.message.includes('index.html -> /old/#steps (missing section)'));
 });
 
+test('checks the target heading when a redirect points to a section', t => {
+  const build = fixture(t, {
+    'index.html': '<meta http-equiv="refresh" content="0; url=/guide#install">',
+    'guide.html': '<h2 id="install">Install</h2>',
+  });
+  assert.match(verify(build), /^PASS:/);
+  fs.writeFileSync(path.join(build, 'guide.html'), '<h2 id="other">Other</h2>');
+  assert.throws(() => verify(build), error =>
+    error.message.includes('index.html -> /guide#install (missing section)'));
+});
+
 test('catches the absolute Editor Rulers URL in a rendered blog post', t => {
   const build = fixture(t, {
     'index.html': '<a href="/blog/release-3.6">Release</a>',

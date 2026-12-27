@@ -1,6 +1,7 @@
 ---
 title: Emmet
 slug: "/Features/emmet"
+description: Expand Emmet abbreviations into HTML and CSS in Phoenix Code. Recognize the Emmet icon in code hints and learn how to turn suggestions on or off.
 ---
 
 import React from 'react';
