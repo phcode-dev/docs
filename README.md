@@ -87,6 +87,38 @@ settings, agent instructions, deployment and recrawl order, and query checks.
 The reviewed DocSearch source dependency has its own
 [provenance, rebuild instructions, and removal criteria](vendor/docsearch-react/README.md).
 
+### Text copies for AI assistants
+
+Append `/llm.txt` to a public page's path to get its Markdown text. For example,
+[the image tutorial](https://docs.phcode.dev/docs/tutorials/add-images) has a
+[text copy](https://docs.phcode.dev/docs/tutorials/add-images/llm.txt). Leave off
+query strings and fragments. The copy includes all edition and platform tabs.
+Video pages include the on-screen instructions.
+
+Docusaurus writes these files from the rendered pages. The directory at
+[`/llms.txt`](https://docs.phcode.dev/llms.txt) links to user guides and the
+API, blog and video directories. Edit the original content to update its copy.
+Run `npm run verify:tutorials` after a build to check the public files and links.
+
+### IndexNow for production
+
+The production workflow uses the `INDEXNOW_KEY` Actions secret. Configure it
+once with a dedicated [IndexNow verification key](https://www.indexnow.org/documentation).
+The deployment publishes the required verification file at the site root.
+Never reuse a password or a key from another service.
+
+The workflow compares the previous GitHub Pages snapshot with the new sitemap,
+page text and metadata. Only added, edited or removed page URLs are submitted.
+The notification waits until the public site serves the expected release and key.
+Check the IndexNow step in the production workflow for the response. HTTP 202
+means key verification is pending. Acceptance does not guarantee indexing.
+Comparison or notification failures are reported without blocking publication.
+
+For a local preview, run `npm run build`, then
+`git fetch --no-tags origin refs/heads/gh-pages` and
+`node scripts/indexnow.cjs preview`. The preview reads `FETCH_HEAD` and prints
+the changed URLs without submitting them.
+
 ### Tutorial release checks
 
 Before adding or changing a video, read the

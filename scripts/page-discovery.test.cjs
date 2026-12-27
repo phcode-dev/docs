@@ -1,0 +1,118 @@
+const assert = require('node:assert/strict');
+const {test} = require('node:test');
+const {pageText} = require('../plugins/llms-txt/page-text');
+const {changedPages, notify} = require('./indexnow.cjs');
+
+const origin = 'https://docs.phcode.dev';
+const guide = origin + '/docs/My%20guide';
+const html = (body, title = 'My guide') =>
+  `<html><head><title>${title}</title></head><body><main><h1>My guide</h1>${body}</main></body></html>`;
+
+test('page text includes hidden tabs, nested code, answers and links without the site controls', () => {
+  const text = pageText(html(`
+    <nav>Site links</nav><aside>Sidebar</aside>
+    <ul role="tablist"><li role="tab">Pro</li><li role="tab">Community</li></ul>
+    <div>
+      <div role="tabpanel"><p>First method</p></div>
+      <div role="tabpanel" hidden><p>Second method</p>
+        <pre class="language-html"><code><div class="token-line"><span>&lt;main&gt;</span></div><div class="token-line">  Hello</div></code></pre>
+      </div>
+    </div>
+    <details><summary>Question</summary><p>Answer</p></details>
+    <p><a href="sibling#one">Go</a> <img alt="Setting" src="/setting.png"></p>
+    <a href="/full.png"><img alt="Thumbnail" src="data:image/png;base64,AAA"></a>
+    <a href="javascript:alert(1)">Unsafe</a><a href="https://[">Invalid</a>
+    <button>Copy me</button>`), guide);
+  assert.match(text, /\*\*Pro\*\*[\s\S]*First method[\s\S]*\*\*Community\*\*[\s\S]*Second method/);
+  assert.ok(text.includes('```html\n<main>\n  Hello\n```'));
+  assert.ok(text.includes('[Open the original page](' + guide + ')'));
+  assert.ok(text.includes('[Go](' + origin + '/docs/sibling#one)'));
+  assert.ok(text.includes('![Setting](' + origin + '/setting.png)'));
+  assert.ok(text.includes('[Thumbnail](' + origin + '/full.png)'));
+  assert.doesNotMatch(text, /data:image|javascript:|\[Invalid\]\(/);
+  assert.match(text, /Question[\s\S]*Answer/);
+  assert.doesNotMatch(text, /Site links|Sidebar|Copy me/);
+});
+
+test('page text keeps tables, the recording and the transcript', () => {
+  const text = pageText(html(`
+    <table><thead><tr><th>Edition</th></tr></thead><tbody><tr><td>Pro</td></tr></tbody></table>
+    <video aria-label="Show me"><source src="/clip.mp4"></video>
+    <details><summary>Transcript</summary><ol><li>First step</li></ol></details>`), guide);
+  assert.match(text, /\| Edition \|[\s\S]*\| Pro \|/);
+  assert.ok(text.includes('[Show me](' + origin + '/clip.mp4)'));
+  assert.ok(text.includes('1. First step'));
+});
+
+function files(pages) {
+  const output = new Map();
+  const items = Object.entries(pages).map(([route, content]) => {
+    const url = origin + encodeURI(route);
+    output.set((route.slice(1) || 'index') + '.html', content);
+    output.set(route.slice(1) + (route === '/' ? '' : '/') + 'llm.txt', pageText(content, url));
+    return '<url><loc>' + url + '</loc></url>';
+  });
+  output.set('sitemap.xml', '<urlset>' + items.join('') + '</urlset>');
+  return file => output.get(file);
+}
+
+test('only added, updated and removed canonical pages are reported', () => {
+  const previous = files({
+    '/': html('<nav>Old links</nav>Same'),
+    '/docs/My guide': html('Original'),
+    '/removed': html('Gone'),
+    '/title': html('Unchanged'),
+  });
+  const current = files({
+    '/': html('<nav>New links</nav>Same'),
+    '/docs/My guide': html('Edited'),
+    '/new': html('Added'),
+    '/title': html('Unchanged', 'Improved title'),
+  });
+  assert.deepEqual(changedPages(previous, current), [guide, origin + '/new', origin + '/removed', origin + '/title']);
+  assert.deepEqual(changedPages(current, current), []);
+  assert.throws(() => changedPages(previous, files({})), /empty sitemap/);
+});
+
+const plan = {key: 'example-key', revision: 'test-release', urls: [guide, guide]};
+const response = (status, body) => ({status, text: async () => body});
+
+test('IndexNow waits for the live revision and verified key, then submits each URL once', async () => {
+  let checks = 0;
+  const posted = [];
+  const statuses = await notify(plan, async (url, options) => {
+    if (url.startsWith(origin + '/release.txt?')) return response(200, ++checks === 1 ? 'old' : plan.revision);
+    if (url === origin + '/' + plan.key + '.txt') return response(200, checks === 2 ? 'wrong' : plan.key);
+    assert.equal(url, 'https://api.indexnow.org/indexnow');
+    assert.equal(options.method, 'POST');
+    assert.equal(options.redirect, 'error');
+    posted.push(JSON.parse(options.body));
+    return response(202);
+  }, async () => {});
+  assert.equal(checks, 3);
+  assert.deepEqual(statuses, [202]);
+  assert.deepEqual(posted, [{host: 'docs.phcode.dev', key: plan.key, urlList: [guide]}]);
+});
+
+test('empty, foreign and noncanonical URL lists produce no requests', async () => {
+  let calls = 0;
+  const request = async () => {calls++;};
+  assert.deepEqual(await notify({...plan, urls: []}, request), []);
+  for (const url of ['https://phcode.dev/', guide + '?tab=1', guide + '#step', 'https://user@docs.phcode.dev/']) {
+    await assert.rejects(notify({...plan, urls: [url]}, request), /canonical URLs/);
+  }
+  assert.equal(calls, 0);
+});
+
+test('an unpublished deployment never posts and rejected submissions are reported', async () => {
+  const posts = [];
+  await assert.rejects(notify(plan, async (url, options) => {
+    if (options.method === 'POST') posts.push(url);
+    return response(404);
+  }, async () => {}), /not confirmed/);
+  assert.equal(posts.length, 0);
+  await assert.rejects(notify(plan, async (url, options) => {
+    if (options.method === 'POST') return response(429);
+    return response(200, url.includes('release.txt') ? plan.revision : plan.key);
+  }), /HTTP 429/);
+});

@@ -161,6 +161,6 @@ test('AI index lists only built public pages from the latest version', async t =
   await plugin.postBuild({outDir: f.outDir, routesBuildMetadata});
   const index = await fs.readFile(path.join(f.outDir, 'llms.txt'), 'utf8');
   assert.equal((index.match(/^- \[/gm) || []).length, 1);
-  assert(index.includes('https://docs.phcode.dev/help/docs/public'));
+  assert(index.includes('https://docs.phcode.dev/help/docs/public/llm.txt'));
   assert.equal(plugin.injectHtmlTags().headTags[0].attributes.href, '/help/llms.txt');
 });

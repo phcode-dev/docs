@@ -1,9 +1,9 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const {flattenRoutes} = require('@docusaurus/utils');
+const {pageText} = require('./page-text');
 
-// Use Docusaurus's loaded content, not its cache directory: cached metadata can
-// outlive renamed/deleted docs. The output links to the rendered pages, which
-// retain both edition tabs, icon labels, videos, and other MDX content.
+// Use Docusaurus's loaded content. Cached metadata can outlive deleted docs.
 function singleLine(value) {
   return String(value || '').replace(/\s+/g, ' ').trim();
 }
@@ -13,7 +13,7 @@ function escapeMarkdown(value) {
 }
 
 function docLink(doc, siteUrl) {
-  const url = new URL(doc.permalink, siteUrl).href
+  const url = new URL(doc.permalink.replace(/\/$/, '') + '/llm.txt', siteUrl).href
     .replace(/\(/g, '%28').replace(/\)/g, '%29');
   let description = singleLine(doc.description);
   if (description.length > 240) {
@@ -52,10 +52,14 @@ function sections(docs, siteUrl, introduction) {
 
 module.exports = function llmsTxtPlugin({siteConfig}) {
   let docsContent = {};
+  let posts = [];
+  let videos = [];
   return {
     name: 'phoenix-docs-llms-txt',
     allContentLoaded({allContent}) {
       docsContent = allContent['docusaurus-plugin-content-docs'] || {};
+      posts = allContent['docusaurus-plugin-content-blog']?.default?.blogPosts || [];
+      videos = allContent['phoenix-tutorial-media']?.default?.videos || [];
     },
     injectHtmlTags() {
       return siteConfig.noIndex ? {} : {
@@ -66,14 +70,26 @@ module.exports = function llmsTxtPlugin({siteConfig}) {
         }}],
       };
     },
-    async postBuild({outDir, routesBuildMetadata}) {
+    async postBuild({outDir, routes = [], routesBuildMetadata}) {
       if (siteConfig.noIndex) return;
+      const visible = route => {
+        const metadata = routesBuildMetadata[route] ?? routesBuildMetadata[route.replace(/\/$/, '')];
+        return metadata && !metadata.noIndex;
+      };
+      const paths = new Set(flattenRoutes(routes).map(route => route.path).filter(visible));
+      for (const route of paths) {
+        const relative = decodeURIComponent(route.slice(siteConfig.baseUrl.length));
+        const url = new URL(route, siteConfig.url);
+        const file = path.join(outDir, relative || 'index') + '.html';
+        const text = pageText(await fs.readFile(file, 'utf8'), url.href);
+        await fs.mkdir(path.join(outDir, relative), {recursive: true});
+        await fs.writeFile(path.join(outDir, relative, 'llm.txt'), text);
+      }
       const publicDocs = (id) => {
         const version = docsContent[id]?.loadedVersions.find(item => item.isLast && !item.noIndex);
         const seen = new Set();
         return (version?.docs || []).filter(doc => {
-          const route = routesBuildMetadata[doc.permalink];
-          if (doc.draft || doc.unlisted || !route || route.noIndex || seen.has(doc.permalink)) return false;
+          if (doc.draft || doc.unlisted || !visible(doc.permalink) || seen.has(doc.permalink)) return false;
           seen.add(doc.permalink);
           return true;
         });
@@ -84,14 +100,15 @@ module.exports = function llmsTxtPlugin({siteConfig}) {
       let index = sections(docs, siteConfig.url, [
         '# Phoenix Code documentation',
         '> Official user guides and tutorials for Phoenix Code, a code editor for building websites, with Live Preview and visual editing features.',
-        'The tutorials distinguish the free Community edition from Phoenix Pro. Pro offers visual editing; Community guides explain how to locate and edit the HTML. Check the edition and platform requirements on each page.',
-        'Links below open the complete documentation pages, including screenshots, videos, code examples, and both edition tabs. This index is regenerated from the current public documentation on every site build.',
+        'Check the edition and platform requirements in each guide. Phoenix Pro includes visual editing. Community guides explain how to locate and edit the HTML.',
+        'Each link opens a Markdown copy with a link to the original page. Append /llm.txt to a page URL to read its text.',
       ].join('\n\n'));
 
+      const directories = [];
       const apiDocs = publicDocs('api');
       if (apiDocs.length) {
         const apiIndexUrl = new URL(`${siteConfig.baseUrl}api/llms.txt`, siteConfig.url).href;
-        index += `\n## Optional\n\n- [Extension developer documentation](${apiIndexUrl}): A separate index of extension and theme development guides, UI recipes, and API reference pages.\n`;
+        directories.push(`- [Extension developer documentation](${apiIndexUrl}): Themes, extensions and the JavaScript API reference.`);
         const apiIndex = sections(apiDocs, siteConfig.url, [
           '# Phoenix Code extension developer documentation',
           '> Official guides and API reference for developing Phoenix Code extensions and themes.',
@@ -100,8 +117,26 @@ module.exports = function llmsTxtPlugin({siteConfig}) {
         await fs.mkdir(path.join(outDir, 'api'), {recursive: true});
         await fs.writeFile(path.join(outDir, 'api', 'llms.txt'), apiIndex, 'utf8');
       }
+      const collections = [
+        ['blog', 'Blog articles', posts.map(post => post.metadata)],
+        ['videos', 'Videos and transcripts', videos.map(video => ({
+          permalink: siteConfig.baseUrl + video.watchPath.slice(1),
+          title: video.title,
+          description: video.metadata.description,
+        }))],
+      ];
+      for (const [folder, title, items] of collections) {
+        const links = items.filter(item => !item.draft && !item.unlisted && visible(item.permalink))
+          .map(item => docLink(item, siteConfig.url));
+        if (!links.length) continue;
+        const name = `${folder}/llms.txt`;
+        directories.push(`- [${title}](${new URL(siteConfig.baseUrl + name, siteConfig.url).href})`);
+        await fs.mkdir(path.join(outDir, folder), {recursive: true});
+        await fs.writeFile(path.join(outDir, name), `# Phoenix Code ${title}\n\n## ${title}\n\n${links.join('\n')}\n`);
+      }
+      if (directories.length) index += `\n## Optional\n\n${directories.join('\n')}\n`;
       await fs.writeFile(path.join(outDir, 'llms.txt'), index, 'utf8');
-      console.log(`[llms.txt] Indexed ${docs.length} user guides and ${apiDocs.length} developer pages.`);
+      console.log(`[llms.txt] Generated ${paths.size} page files and ${directories.length + 1} indexes.`);
     },
   };
 };

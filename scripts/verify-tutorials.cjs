@@ -279,13 +279,28 @@ function verify(build, release = false) {
   }
 
   let indexLinks = 0;
-  for (const filename of ['llms.txt', 'api/llms.txt']) {
+  const textLinks = new Set();
+  for (const filename of ['llms.txt', 'api/llms.txt', 'blog/llms.txt', 'videos/llms.txt']) {
     const index = fs.readFileSync(path.join(build, filename), 'utf8');
     const links = [...index.matchAll(/^- \[(?:\\.|[^\\\]])*\]\(([^)]+)\)/gm)].map(match => match[1]);
     assert(index.startsWith('# Phoenix Code') && links.length && links.length === new Set(links).size,
       `Invalid or duplicate AI-index entries: ${filename}`);
-    for (const link of links) target(link);
+    for (const link of links) {
+      assert(target(link), `AI-index entry must stay on this site: ${link}`);
+      textLinks.add(decodeURIComponent(new URL(link).pathname));
+    }
     indexLinks += links.length;
+  }
+  for (const url of indexed.keys()) {
+    const route = decodeURIComponent(new URL(url).pathname);
+    const textUrl = route.replace(/\/$/, '') + '/llm.txt';
+    const text = fs.readFileSync(target(encodeURI(textUrl)), 'utf8');
+    assert(text.startsWith('# ') && text.includes(`[Open the original page](${new URL(url).href})`),
+      `Missing page text or incorrect source link: ${route}`);
+    const html = load(fs.readFileSync(target(url), 'utf8'));
+    if (html('html').is('.docs-doc-page, .blog-post-page') || watchUrls.includes(url)) {
+      assert(textLinks.has(textUrl), `Missing from the AI indexes: ${textUrl}`);
+    }
   }
   for (const project of PROJECTS) {
     const files = projectFiles(project);

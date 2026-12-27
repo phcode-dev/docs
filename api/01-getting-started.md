@@ -29,6 +29,8 @@ This page lists all the standard libraries that are available for use inside **P
 
 ## API Reference
 
+If you use a coding assistant, give it the [extension API index](https://docs.phcode.dev/api/llms.txt) to find the right module. To share just one page, append `/llm.txt` to its URL. For example, open the [CommandManager reference as Markdown](https://docs.phcode.dev/api/API-Reference/command/CommandManager/llm.txt).
+
 The API-Reference directory contains detailed reference documentation for each part of the Phoenix Code API. Each page here corresponds to different components, functions, or modules of the API, providing explanations, usage examples, and detailed parameter descriptions.
 
 > This documentation is automatically generated from the source code. To learn more about how these docs are generated, refer to [this link](https://github.com/phcode-dev/phoenix/wiki/02-Writing-Docs).

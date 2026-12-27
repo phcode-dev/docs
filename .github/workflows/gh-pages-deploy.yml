@@ -47,6 +47,12 @@ jobs:
         run: npm run verify:tutorials -- --release
       - name: copy cname to build folder
         run: cp CNAME ./build
+      - name: Compare public pages with the previous deployment
+        id: indexnow
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/indexnow.cjs prepare
 
       # Popular action to deploy to GitHub Pages:
       # Docs: https://github.com/peaceiris/actions-gh-pages#%EF%B8%8F-docusaurus
@@ -63,3 +69,11 @@ jobs:
           # You can swap them out with your own user credentials.
           user_name: github-actions[bot]
           user_email: 41898282+github-actions[bot]@users.noreply.github.com
+
+      - name: Notify IndexNow once this release is live
+        if: success() && steps.indexnow.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: node scripts/indexnow.cjs submit
