@@ -38,6 +38,42 @@ function trackInteractions(win, {baseUrl, customFields}, send) {
   doc.addEventListener('click', selectTab, true);
   doc.addEventListener('keydown', selectTab, true);
 
+  // Read the filtered count after typing settles or just before a selection.
+  // Never put search terms in analytics.
+  let searchTimer;
+  let pendingSearch;
+  function recordSearch() {
+    if (!pendingSearch) return;
+    win.clearTimeout(searchTimer);
+    const input = pendingSearch;
+    pendingSearch = undefined;
+    if (!input.isConnected || !input.value.trim()) return;
+    const count = Number(input.closest('[data-video-results]')?.dataset.videoResults);
+    if (!Number.isInteger(count) || count < 0) return;
+    send(count ? 'video_library_search' : 'video_library_no_results', {result_count: count});
+  }
+  doc.addEventListener('input', ({target, isComposing}) => {
+    if (target.type !== 'search' || !target.closest('[data-video-results]')) return;
+    win.clearTimeout(searchTimer);
+    pendingSearch = undefined;
+    if (isComposing || !target.value.trim()) return;
+    pendingSearch = target;
+    searchTimer = win.setTimeout(recordSearch, 1000);
+  });
+
+  // Capture the click before Docusaurus handles navigation. A visit to a
+  // watch page alone can't tell us whether a reader picked a recommendation.
+  doc.addEventListener('click', event => {
+    const link = event.target.closest?.('a[data-video-list]');
+    if (event.defaultPrevented || !link || link.origin !== win.location.origin ||
+        !link.pathname.startsWith(baseUrl + 'videos/')) return;
+    const list = link.dataset.videoList;
+    if (list === 'library' || list === 'related') {
+      if (list === 'library') recordSearch();
+      send(list === 'library' ? 'video_library_select' : 'video_related_select', {video_path: link.pathname});
+    }
+  }, true);
+
   doc.addEventListener('click', event => {
     if (event.defaultPrevented) return;
     const link = event.target.closest?.('article a[href]');

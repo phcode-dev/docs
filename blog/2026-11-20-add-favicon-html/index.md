@@ -1,7 +1,7 @@
 ---
 slug: how-to-add-a-favicon-in-html
 title: How to Add a Favicon in HTML
-description: Add a favicon to your HTML pages, choose the right icon path for a site in a subfolder, and check it from a browser tab.
+description: Copy the HTML link for a favicon, generate icons from a logo and check the browser tab. Fix paths for local files, subfolders and nested pages.
 image: /tutorials/media/favicon-generator-tab-previews.png
 date: 2026-11-20
 authors:
@@ -10,38 +10,48 @@ authors:
 tags: [Tools, HTML]
 ---
 
-A favicon is the small picture beside a page title in a browser tab. If you already have an icon, one line in your HTML can put it on the tab. If you’re starting with a logo, you can make the icon and use it on every page of your site.
+A favicon is the small icon beside a page title in a browser tab. If you have `favicon.ico`, put it beside `index.html` and link to it in the page’s `<head>`. If you only have a logo, [make the icon files](/blog/how-to-add-a-favicon-in-html#make-the-icon-files) first.
 
 <!-- truncate -->
 
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import video from '@site/src/data/favicon-html-video.json';
+
 ## Add an existing favicon
 
-Put `favicon.ico` at the top of your published site. For example, if your site is `https://example.com`, the icon should open at `https://example.com/favicon.ico`. In each HTML page, add this line just before `</head>`, or update the existing icon link.
+Open `index.html` in **Phoenix Pro** or **Community (free)**. The HTML steps are the same in both editions. Insert this line just before `</head>`. If a link with `rel="icon"` is already there, update its `href`.
 
 ```html
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="favicon.ico">
 ```
 
-Save and publish the HTML and icon, then open the page in a new browser tab. If your site lives in a folder such as `/trail-notes/`, use `href="/trail-notes/favicon.ico"` instead. [Check the icon on both pages](#check-the-icon-on-both-pages).
+Save the file and reload the page. This link works when the icon and the HTML file share a folder, including when you [open a local HTML file in Chrome](/blog/open-an-html-file-in-chrome). If your published site has pages in several folders, use [one path that works from every page](#link-the-files-from-each-html-page).
 
 ## Make the icon files
 
-1. Open the free [Phoenix Code Favicon Generator](https://phcode.dev/tools/favicon-generator.html). Click **Choose image** to open a PNG, JPG, or WebP file. To follow along without artwork, click **Try a sample**.
+Open the [Phoenix Code Favicon Generator](https://phcode.dev/tools/favicon-generator.html). The video uses the sample **F** and a Trail Notes practice site running on a local web server. Its home page is at the site root, so the copied links work as written.
+
+<RecordedVideo video={video} showWatchLink />
+
+1. Click **Choose image** to open a PNG, JPG or WebP file. To follow along without artwork, click **Try a sample**.
 2. Look at **Light tab** and **Dark tab**. Both show the icon at 16 × 16 pixels. If the lettering disappears at this size, try a single letter or a simpler shape.
-3. Click **Download icons** and extract `favicon.zip`. Copy `favicon.ico`, `favicon-96x96.png`, and `apple-touch-icon.png` into the folder that holds your home page. The ZIP also includes a `README.txt` you can keep for reference.
+3. Click **Download icons** and open your **Downloads** folder. Right-click `favicon.zip` and choose **Extract All** on Windows or **Extract** in Ubuntu Files. On a Mac, double-click the ZIP.
+4. Open the extracted folder. Select `favicon.ico`, `favicon-96x96.png` and `apple-touch-icon.png`. Copy the three files into the folder that holds `index.html`. You can leave `README.txt` behind.
 
 <a href="/tutorials/media/favicon-generator-tab-previews.png"><img src="/tutorials/media/favicon-generator-tab-previews.png" width="574" height="512" style={{height: 'auto'}} loading="lazy" alt="Favicon Generator shows the sample letter F beside the page title on light and dark tabs, above the Download icons button." /></a>
 
 ## Link the files from each HTML page
 
-In the generator, scroll to **Add it to your website** and click **Copy HTML**. The links start with `/`, which means the top of your domain. Check the address where your icon will be published before pasting them.
+In the generator, scroll to **Add it to your website** and click **Copy HTML**. A leading `/` starts at the root of the website. For a page opened directly from your computer with `file:`, use the [same-folder link](#add-an-existing-favicon) instead.
 
 | Where the icon file opens | What to use |
 | --- | --- |
 | `https://example.com/favicon.ico` | Use the generator’s HTML as copied. |
 | `https://example.com/trail-notes/favicon.ico` | Add `/trail-notes/` before each filename as shown below. Substitute your own public folder name. |
 
-For the second case, the project folder contains these files.
+**Site at the root.** Open `index.html` in Phoenix Code. Make a new line before `</head>`, paste the copied links and choose **File → Save File**. Repeat on each page. Publish the HTML and the three icons together, then [check your tabs](#check-the-icon-on-both-pages).
+
+**Site in a subfolder.** Suppose the site lives at `https://example.com/trail-notes/` with this layout.
 
 ```text
 trail-notes/
@@ -53,7 +63,7 @@ trail-notes/
     └── about.html
 ```
 
-Open `index.html` in your editor. Place these three lines just before `</head>`. If the page already has icon links, update their paths. Do the same in `guides/about.html`, then save both files and publish them along with the icons.
+Use these three lines just before `</head>` in both `index.html` and `guides/about.html`. Replace existing icon links so they don’t compete. Save both files and publish them along with the icons.
 
 ```html
 <link rel="icon" href="/trail-notes/favicon.ico" sizes="16x16 32x32 48x48">
@@ -68,5 +78,7 @@ The first two links give browsers a choice of tab icons. The last supplies the i
 1. Open the published home page in its own browser tab. Look to the left of its title for your icon.
 2. Open the nested About page in a second tab. It should show the same icon. If only the home page works, look for `href="favicon.ico"` on the About page. That spelling makes the browser look for `guides/favicon.ico`. Use the shared path from the example.
 3. If the icon is missing on both pages, open its address directly on your own domain. For Trail Notes, that path is `/trail-notes/favicon-96x96.png`. You should see the image. A missing-page message or your site’s home page means the image is unavailable at that address.
+
+<a href="/tutorials/media/favicon-chrome-tabs.png"><img src="/tutorials/media/favicon-chrome-tabs.png" width="664" height="108" style={{height: 'auto'}} loading="lazy" alt="The Home and About tabs both show the orange F. The About page is inside the guides folder." /></a>
 
 If the image opens directly but the tab still shows an old icon, try a fresh private window. To see which icon URL the browser requested, open developer tools, select **Network**, and reload the page. [Check a failed resource in an HTML preview](/blog/html-preview-missing-css-images-javascript#check-a-failed-resource).

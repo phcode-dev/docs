@@ -141,3 +141,68 @@ test('a video resuming after buffering does not generate another start', () => {
   fire('playing', {...video, currentSrc: 'https://example.com/tutorials/media/guide.mp4'});
   assert.deepEqual(events().map(([name]) => name), ['tutorial_video_start', 'tutorial_video_complete']);
 });
+
+function videoLibrary() {
+  const {win, fire, events} = browser();
+  const timers = new Map();
+  let id = 0;
+  win.setTimeout = callback => { timers.set(++id, callback); return id; };
+  win.clearTimeout = key => timers.delete(key);
+  const library = {dataset: {videoResults: '8'}};
+  const input = {
+    type: 'search', isConnected: true, value: 'private words',
+    closest: selector => selector === '[data-video-results]' ? library : null,
+  };
+  function click(videoList, path, defaultPrevented = false) {
+    const link = Object.assign(new URL(path, site.url), {dataset: {videoList}});
+    fire('click', {closest: selector => selector === 'a[data-video-list]' ? link : null}, {defaultPrevented});
+  }
+  function settle() {
+    for (const callback of [...timers.values()]) callback();
+    timers.clear();
+  }
+  return {fire, events, input, library, click, settle};
+}
+
+test('video selections distinguish the library from related links and omit URL parameters', () => {
+  const {fire, input, events, click, settle} = videoLibrary();
+  fire('input', input);
+  click('library', '/videos/example?private=query#time');
+  settle(); // A quick selection records the search once before navigation.
+  click('related', '/videos/next');
+  click('related', 'https://other.example/videos/other');
+  click('library', '/blog/article');
+  click('library', '/videos/cancelled', true);
+  click('other', '/videos/unknown');
+  assert.deepEqual(events(), [
+    ['video_library_search', {result_count: 8}],
+    ['video_library_select', {video_path: '/videos/example'}],
+    ['video_related_select', {video_path: '/videos/next'}],
+  ]);
+});
+
+test('library searches send only the final result count after typing settles', () => {
+  const {fire, input, library, events, settle} = videoLibrary();
+  fire('input', input);
+  fire('input', input);
+  assert.deepEqual(events(), []);
+  library.dataset.videoResults = '0';
+  settle();
+  fire('input', input);
+  library.dataset.videoResults = '2';
+  settle();
+  fire('input', input);
+  fire('input', input, {isComposing: true});
+  settle();
+  fire('input', {...input, closest: () => null});
+  settle();
+  fire('input', input);
+  input.value = ' ';
+  settle();
+  fire('input', {...input, value: 'another search', isConnected: false});
+  settle();
+  assert.deepEqual(events(), [
+    ['video_library_no_results', {result_count: 0}],
+    ['video_library_search', {result_count: 2}],
+  ]);
+});
