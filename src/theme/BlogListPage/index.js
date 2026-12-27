@@ -12,19 +12,20 @@ import SearchMetadata from '@theme/SearchMetadata';
 import {collectionTitle, collectionDescription} from '@site/src/blogMetadata';
 
 export default function BlogListPage(props) {
-  const {metadata, sidebar, items} = props;
-  const {blogTitle, blogDescription, page} = metadata;
-  const title = collectionTitle(blogTitle, page);
-  const description = page > 1 ? collectionDescription(title, items) : blogDescription;
+  const metadata = props.metadata;
+  const title = collectionTitle(metadata.blogTitle, metadata.page);
+  const description = metadata.page > 1
+    ? collectionDescription(title, props.items)
+    : metadata.blogDescription;
   const classes = [ThemeClassNames.wrapper.blogPages, ThemeClassNames.page.blogListPage];
   return (
     <HtmlClassNameProvider className={classes.join(' ')}>
       <PageMetadata title={title} description={description} />
       <SearchMetadata tag="blog_posts_list" />
       <BlogListPageStructuredData {...props} />
-      <BlogLayout sidebar={sidebar}>
+      <BlogLayout sidebar={props.sidebar}>
         <h1>{title}</h1>
-        <BlogPostItems items={items} />
+        <BlogPostItems items={props.items} />
         <BlogListPaginator metadata={metadata} />
       </BlogLayout>
     </HtmlClassNameProvider>
