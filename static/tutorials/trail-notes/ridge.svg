@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <title>A river winds through pine forests below a mountain pass</title>
+  <!-- Open ridge.svg#evening to switch the palette and sky. -->
+  <style>
+    #evening {
+      --sky: #72ced1; --haze: #ffe89f; --edge: #ffae70; --sun: #fff6c4;
+      --far: #eba278; --peak: #c2593a; --ridge: #9a422c; --snow: #fff0c0;
+      --bluff: #4d7970; --bank: #17615e; --forest: #12433f; --tree: #062f33;
+      --lake: #75d5cc; --light: #fff0b8; --stars: 0; --birds: 1;
+    }
+    #evening:target {
+      --sky: #152258; --haze: #9453a9; --edge: #ff8080; --sun: #fdf3da;
+      --far: #be6e91; --peak: #694d9b; --ridge: #42367f; --snow: #ffbca2;
+      --bluff: #353673; --bank: #193367; --forest: #10224b; --tree: #061632;
+      --lake: #687ed8; --light: #ffd0c0; --stars: 1; --birds: 0;
+    }
+  </style>
+  <g id="evening">
+    <defs>
+      <linearGradient id="sky" x2="0" y2="1">
+        <stop stop-color="var(--sky)"/>
+        <stop offset=".72" stop-color="var(--haze)"/>
+        <stop offset="1" stop-color="var(--edge)"/>
+      </linearGradient>
+      <linearGradient id="lake" x2="0" y2="1">
+        <stop stop-color="var(--light)"/>
+        <stop offset=".77" stop-color="var(--lake)"/>
+      </linearGradient>
+      <path id="fir" d="M0 0 -12 31 -6 29 -21 56 -12 53 -29 83 -16 79 -36 113 -6 109 -5 134 5 134 6 109 36 113 16 79 29 83 12 53 21 56 6 29 12 31Z"/>
+      <g id="grove">
+        <use href="#fir" transform="translate(12 32) scale(.33)"/>
+        <use href="#fir" transform="translate(30 7) scale(.54)"/>
+        <use href="#fir" transform="translate(56 25) scale(.4)"/>
+        <use href="#fir" transform="translate(75 0) scale(.62)"/>
+        <use href="#fir" transform="translate(99 42) scale(.26)"/>
+      </g>
+      <path id="star" d="M0-12 2-2 10 0 2 2 0 12-2 2-10 0-2-2Z"/>
+    </defs>
+    <path fill="url(#sky)" d="M0 0H960V408H0Z"/>
+    <g fill="var(--sun)">
+      <g opacity="var(--birds)">
+        <circle cx="643" cy="204" r="137" opacity=".2"/>
+        <circle cx="643" cy="204" r="110" opacity=".3"/>
+        <circle cx="643" cy="204" r="86"/>
+        <path d="M0 83H164L224 90H0ZM14 103H204L286 108H14ZM765 133H960V122H819ZM480 171H636L532 176H480ZM504 244H814L704 252H504Z" opacity=".78"/>
+        <path fill="none" stroke="var(--tree)" stroke-width="5" stroke-linecap="round" d="M442 119q18 0 25 13 5-15 21-21M493 84q11 0 16 7 4-9 14-11M389 78q13-1 19 8 4-11 17-14"/>
+      </g>
+      <g opacity="var(--stars)">
+        <circle cx="661" cy="123" r="103" opacity=".09"/>
+        <circle cx="661" cy="123" r="78" opacity=".12"/>
+        <circle cx="661" cy="123" r="58"/>
+        <use href="#star" x="171" y="111"/><use href="#star" x="450" y="60"/>
+        <use href="#star" x="537" y="172"/><use href="#star" x="790" y="63"/>
+        <use href="#star" x="843" y="156"/><use href="#star" x="321" y="37"/>
+        <path stroke="var(--sun)" stroke-width="4" stroke-linecap="round" d="M48 108h1m29-75h1m33 141h1m85-137h1m69 52h1m107-18h1m34 54h1m71-10h1m82-64h1m-11 173h1m151-195h1m62 106h1m110-40h1m32-41h1"/>
+        <path d="m292 105 89-56-85 61z"/>
+      </g>
+    </g>
+    <path fill="var(--far)" d="M0 256 130 172 284 239 438 174 537 270 596 242 677 283 769 206 818 249 960 164V378H0Z"/>
+    <path fill="var(--peak)" d="M0 318 81 222 144 249 300 119 362 194 430 233 492 309 558 282 690 334 762 287 877 187 960 228V398H0Z"/>
+    <path fill="var(--ridge)" d="m300 119-15 105-38 29 44 9-111 69L0 361V242l81-20 63 27ZM430 233l-13 59-48-17-48 50 154 9 17-25ZM877 187l26 85-54-14-77 62 188-9V228Z"/>
+    <path fill="var(--snow)" d="m195 207 105-88 62 75 68 39-60-19-34 4-30-54-19 49-20-19-42 26 15-25ZM824 233l53-46 53 26-41-6-17 10-5-11Z"/>
+    <path fill="var(--bluff)" d="M0 214Q197 346 352 304T659 358Q836 297 960 259V420H0Z"/>
+    <path fill="url(#lake)" d="M0 360H960V600H0Z"/>
+    <path fill="var(--light)" opacity=".82" d="M363 382H684L436 389ZM581 403H732L590 410ZM285 433H537L482 441H285ZM421 485H713L634 496H490ZM225 555H572L498 567H312Z"/>
+    <g fill="var(--bank)">
+      <path d="M0 294Q207 302 339 362L503 397 0 432ZM960 297Q794 335 657 365L582 378H960Z"/>
+      <use href="#grove" transform="translate(175 284) scale(.6)"/>
+      <use href="#grove" transform="translate(240 317) scale(.38)"/>
+      <use href="#grove" transform="translate(824 283) scale(.5)"/>
+      <use href="#grove" transform="translate(766 302) scale(.45)"/>
+    </g>
+    <g fill="var(--forest)">
+      <path d="M0 332Q161 347 304 418L390 430H0ZM960 340Q829 373 713 412L463 466Q661 458 746 518L960 585Z"/>
+      <use href="#grove" x="71" y="306"/><use href="#grove" transform="translate(174 339) scale(.69)"/>
+      <use href="#grove" transform="translate(708 340) scale(1.15)"/><use href="#grove" transform="translate(623 389) scale(.65)"/>
+      <use href="#fir" transform="translate(857 250) scale(1.4)"/>
+    </g>
+    <g fill="var(--tree)">
+      <path d="M0 402Q118 383 246 456L542 529Q419 537 307 600H0ZM960 410Q804 481 697 550L513 600H960Z"/>
+      <use href="#fir" transform="translate(59 152) scale(2.68)"/>
+      <use href="#fir" transform="translate(156 264) scale(1.66)"/>
+      <use href="#fir" transform="translate(227 354) scale(1.23)"/>
+      <use href="#grove" transform="translate(252 412) scale(.99)"/>
+      <use href="#fir" transform="translate(912 143) scale(3.06)"/>
+      <use href="#fir" transform="translate(789 283) scale(2.1)"/>
+      <use href="#grove" transform="translate(604 464) scale(1.27)"/>
+    </g>
+  </g>
+</svg>

@@ -47,6 +47,8 @@ Open **AI Settings** at the bottom of the start screen and choose **Claude Code*
 
 Use a key from [Anthropic](https://platform.claude.com) or an [Anthropic-compatible provider](./09-ai-models-providers.md#compatible-providers). Keep the key in the provider settings and out of your chat.
 
+Using OpenRouter? [Choose DeepSeek for Visual AI](./01-OpenRouter/01-visual-ai.md) and check which model answered before your first edit.
+
 ## 3. Try your first edit {#first-request}
 
 The video shows a pizzeria. You can try the same request on the practice café menu from step 1. Work on a copy if you want to keep your original files.
