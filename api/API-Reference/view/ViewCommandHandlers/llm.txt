@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/ViewCommandHandlers)
 
+Read or change the editor font family and size in Phoenix Code. Restore the font settings and listen for changes to the size.
+
 ### Import :
 
 ```js

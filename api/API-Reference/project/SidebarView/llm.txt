@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/project/SidebarView)
 
+Show or hide the Phoenix Code sidebar from an extension. Use `isVisible()` to check its state, read its current width and resize it.
+
 ### Import :
 
 ```js

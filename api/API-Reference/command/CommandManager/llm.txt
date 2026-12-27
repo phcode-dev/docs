@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/command/CommandManager)
 
+Register a command in Phoenix Code, give it a name and run it from a menu or shortcut. Change its enabled or checked state as the editor changes.
+
 ### Import :
 
 ```js

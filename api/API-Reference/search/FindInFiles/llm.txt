@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/search/FindInFiles)
 
+Search across files in Phoenix Code. Choose which files to search, read matches one page at a time and apply replacements to the results.
+
 ### Import :
 
 ```js

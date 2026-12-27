@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar)
 
+Add an indicator to the Phoenix Code status bar and update its tooltip or style. Show a busy indicator while a task runs and hide it when the task finishes.
+
 ### Import :
 
 ```js

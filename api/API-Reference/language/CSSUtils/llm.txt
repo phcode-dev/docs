@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/language/CSSUtils)
 
+Find CSS selectors at the cursor and match them to rules across a project. Use `CSSUtils` to inspect a property or add a rule to a stylesheet.
+
 ### Import :
 
 ```js

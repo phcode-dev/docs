@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/ZipUtils)
 
+Create a ZIP archive from a folder or extract one to a chosen location. Use `ZipUtils` to work with downloaded data or a URL.
+
 ### Import :
 
 ```js

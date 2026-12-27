@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/FeatureGate)
 
+Register a feature switch for a Phoenix Code extension. Check whether a feature is enabled, change its state or list the available switches.
+
 ### Import :
 
 ```js

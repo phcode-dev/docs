@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/ExtensionUtils)
 
+Load an extension’s files and stylesheets using paths relative to its module. Read extension metadata and add embedded or linked styles.
+
 ### Import :
 
 ```js

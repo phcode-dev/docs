@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/editor)
 
+Use the Phoenix Code editor API to read or move the cursor, work with selections and add an inline widget to a specific line of a document.
+
 ### Import :
 
 ```js

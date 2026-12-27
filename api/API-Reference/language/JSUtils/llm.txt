@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/language/JSUtils)
 
+Find JavaScript functions by name in one block of source text or across a set of files. Compare the two search methods in `JSUtils`.
+
 ### Import :
 
 ```js

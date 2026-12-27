@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/language/XMLUtils)
 
+Use `getTagInfo()` to inspect the XML tag at the cursor. Distinguish tags, attributes and values, and extract the query text for a value.
+
 ### Import :
 
 ```js

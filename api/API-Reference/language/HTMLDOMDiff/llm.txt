@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/language/HTMLDOMDiff)
 
+Compare HTML node trees with `domdiff()`. Get a list of edits for inserted, moved or deleted elements and changes to text and attributes.
+
 ### Import :
 
 ```js

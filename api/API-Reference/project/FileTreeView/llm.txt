@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/project/FileTreeView)
 
+Add icons or CSS classes to entries in the Phoenix Code file tree. See how the sidebar displays project files and handles drag operations.
+
 ### Import :
 
 ```js

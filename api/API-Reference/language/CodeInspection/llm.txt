@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/language/CodeInspection)
 
+Find the linters registered for a file or language in Phoenix Code. Run an inspection, distinguish errors from warnings and jump to a problem.
+
 ### Import :
 
 ```js

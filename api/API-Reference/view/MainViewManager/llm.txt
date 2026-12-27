@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/MainViewManager)
 
+Find the active pane, switch focus and get the current file or editor. List open files or inspect the working set for a single pane.
+
 ### Import :
 
 ```js

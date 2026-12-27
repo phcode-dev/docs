@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/search/QuickOpen)
 
+Add a search provider to Quick Open in Phoenix Code. Register a `QuickOpenPlugin`, start a search and highlight the matching text in each result.
+
 ### Import :
 
 ```js

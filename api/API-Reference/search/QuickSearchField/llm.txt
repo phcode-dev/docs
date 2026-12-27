@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/search/QuickSearchField)
 
+Add a search results dropdown to an existing input field. Update its text, refresh results when data arrives and remove the field’s search behavior.
+
 ### Import :
 
 ```js

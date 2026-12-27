@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/command/Commands)
 
+Find the command IDs Phoenix Code assigns to actions like opening a folder, saving a file and creating a project. Use these IDs in your extension.
+
 ### Import :
 
 ```js

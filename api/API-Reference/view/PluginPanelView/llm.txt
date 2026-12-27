@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView)
 
+Control a plugin panel’s visibility in Phoenix Code. Register handlers to decide when the panel can open and respond to requests to close it.
+
 ### Import :
 
 ```js

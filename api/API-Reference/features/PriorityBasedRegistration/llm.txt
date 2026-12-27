@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/features/PriorityBasedRegistration)
 
+See how Phoenix Code chooses a provider for a language. It checks higher priorities first and skips providers that the user disabled in preferences.
+
 ### Import :
 
 ```js

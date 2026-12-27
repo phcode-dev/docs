@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/search/FindUtils)
 
+Parse a search query and replace matching text. See how `parseDollars()` turns dollar expressions in the replacement into text from captured groups.
+
 ### Import :
 
 ```js

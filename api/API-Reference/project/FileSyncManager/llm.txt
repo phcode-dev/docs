@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/project/FileSyncManager)
 
+Check open files for changes made outside Phoenix Code. `syncOpenDocuments()` reloads saved files and prompts the user about files with unsaved edits.
+
 ### Import :
 
 ```js

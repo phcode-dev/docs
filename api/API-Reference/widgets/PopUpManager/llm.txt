@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager)
 
+Let users dismiss a popup with Escape. Register a close handler, manage keyboard selection and remove the popup when it’s no longer needed.
+
 ### Import :
 
 ```js

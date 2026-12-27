@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem)
 
+Listen for file system changes in Phoenix Code with `on()` and `off()`. Register a protocol adapter to handle files that use a different URL scheme.
+
 ### Import :
 
 ```js

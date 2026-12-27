@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/Resizer)
 
+Use `makeResizable()` to let users resize or collapse an element in Phoenix Code. Show, hide or toggle it and restore its size between sessions.
+
 ### Import :
 
 ```js

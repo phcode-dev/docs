@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/ViewUtils)
 
+Scroll an item into view, measure how much of it is clipped and add scroll shadows. Distinguish files with identical names in different folders.
+
 ### Import :
 
 ```js

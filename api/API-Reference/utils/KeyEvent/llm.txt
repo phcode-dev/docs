@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/KeyEvent)
 
+Match numeric keyboard event codes to named constants. Use `KeyEvent` to identify Tab, Escape and the arrow keys in older keyboard event handlers.
+
 ### Import :
 
 ```js

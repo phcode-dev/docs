@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/command/KeyBindingManager)
 
+Bind a keyboard shortcut to a Phoenix Code command. Check the active keymap, remove a binding or register a custom set of shortcuts.
+
 ### Import :
 
 ```js

@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/NodeUtils)
 
+Check whether Node.js is ready in Phoenix Code. Use `NodeUtils` to download a file, extract a ZIP archive or open the system terminal.
+
 ### Import :
 
 ```js

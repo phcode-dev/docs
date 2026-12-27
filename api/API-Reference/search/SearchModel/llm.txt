@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/search/SearchModel)
 
+Keep a search query and its results together. Learn when to call `fireChange()` so listeners know that the set of matches has changed.
+
 ### Import :
 
 ```js

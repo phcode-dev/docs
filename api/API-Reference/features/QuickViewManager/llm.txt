@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/features/QuickViewManager)
 
+Show a preview when the pointer hovers over code. Register a Quick View provider for a language and decide which tokens should trigger the popup.
+
 ### Import :
 
 ```js

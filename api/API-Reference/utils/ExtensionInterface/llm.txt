@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/ExtensionInterface)
 
+Let one extension call functions from another. Register a named interface, check that it exists or wait for it to become available.
+
 ### Import :
 
 ```js

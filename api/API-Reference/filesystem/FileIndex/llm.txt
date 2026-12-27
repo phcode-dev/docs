@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex)
 
+See how the file system caches entries by path. Follow a file through the index when it’s added, renamed or removed, or visit every cached entry.
+
 ### Import :
 
 ```js

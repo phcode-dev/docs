@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/project/FileTreeViewModel)
 
+See how the file tree stores project entries and signals changes. Use `isFile()` to tell whether an entry in the tree represents a file.
+
 ### Import :
 
 ```js

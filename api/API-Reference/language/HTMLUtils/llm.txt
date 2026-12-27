@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/language/HTMLUtils)
 
+Read the HTML tag and attributes at the cursor, distinguish opening and closing tags and find embedded style blocks with `HTMLUtils`.
+
 ### Import :
 
 ```js

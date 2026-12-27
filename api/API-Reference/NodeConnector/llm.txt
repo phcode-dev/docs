@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/NodeConnector)
 
+Call Node.js functions from a Phoenix Code extension with `execPeer` and send events with `triggerPeer`. Check when the other side is ready to respond.
+
 ### Import :
 
 ```js

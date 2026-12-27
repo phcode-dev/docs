@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/ThemeManager)
 
+List installed themes, check which theme is active and switch themes in Phoenix Code. Listen for theme changes or check the system’s dark mode setting.
+
 ### Import :
 
 ```js

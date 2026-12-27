@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry)
 
+Check whether a file or folder exists and read its details with `stat()`. Compare renaming an entry, deleting it and moving it to the trash.
+
 ### Import :
 
 ```js

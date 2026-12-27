@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemError)
 
+Look up the error strings returned by Phoenix Code file and directory operations. Learn which callback values mean the operation succeeded.
+
 ### Import :
 
 ```js

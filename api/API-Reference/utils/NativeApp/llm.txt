@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/NativeApp)
 
+Open a Live Preview browser or launch a URL in the default browser. Find the application support folder and see how to close preview windows.
+
 ### Import :
 
 ```js

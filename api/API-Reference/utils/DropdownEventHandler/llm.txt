@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler)
 
+Handle mouse and keyboard input in a dropdown list. Supply callbacks for selection, closing and key presses, then open or close the list from code.
+
 ### Import :
 
 ```js

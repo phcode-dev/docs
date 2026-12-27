@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/Async)
 
+Run asynchronous operations in sequence or in parallel. Queue tasks with `PromiseQueue`, limit how long an operation can take or retry it after a failure.
+
 ### Import :
 
 ```js

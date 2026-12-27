@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/file/FileUtils)
 
+Read and write text files with `FileUtils`, detect line endings and convert paths between formats. Extract a filename or extension from a path.
+
 ### Import :
 
 ```js

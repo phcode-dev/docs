@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs)
 
+Add a tab to the Phoenix Code sidebar, place content inside it and make it active. Listen for tabs being added, removed or selected.
+
 ### Import :
 
 ```js

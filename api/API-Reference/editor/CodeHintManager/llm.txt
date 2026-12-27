@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/editor/CodeHintManager)
 
+Add code completions for a language with `registerHintProvider()`. Find out when Phoenix Code asks for hints and how a provider inserts a selection.
+
 ### Import :
 
 ```js

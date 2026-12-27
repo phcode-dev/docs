@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/language/LanguageManager)
 
+Identify a file’s language by path or extension. Look up the editor mode, recognized filenames and comment syntax for a language in Phoenix Code.
+
 ### Import :
 
 ```js

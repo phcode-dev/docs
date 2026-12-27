@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/command/KeyboardOverlayMode)
 
+Use the keyboard overlay to navigate editor panes. See how the arrow keys move between panes, Enter selects one and Escape closes the overlay.
+
 ### Import :
 
 ```js

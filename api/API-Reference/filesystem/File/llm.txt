@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/File)
 
+Get a `File` object with `FileSystem.getFileForPath()` in a Phoenix Code extension. Read or write text, choose an encoding and handle errors in the callback.
+
 ### Import :
 
 ```js

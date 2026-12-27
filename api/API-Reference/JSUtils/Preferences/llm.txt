@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences)
 
+Control which files Phoenix Code analyzes for JavaScript hints. Set file size and count limits and exclude folders or filenames with `Preferences`.
+
 ### Import :
 
 ```js

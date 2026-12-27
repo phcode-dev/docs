@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager)
 
+Create a bottom panel or plugin panel, adjust its size and update the editor layout. Check whether a panel is visible or Design Mode is active.
+
 ### Import :
 
 ```js

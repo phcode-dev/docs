@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/language/JSONUtils)
 
+Find out whether the cursor is on a JSON key or value. Use `getContextInfo()` to inspect nearby tokens and `stripQuotes()` to read a string.
+
 ### Import :
 
 ```js

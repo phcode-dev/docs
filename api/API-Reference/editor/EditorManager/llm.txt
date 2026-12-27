@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/editor/EditorManager)
 
+Find the focused editor, open a document or create an inline editor. See how Phoenix Code distinguishes the main editor from an inline one.
+
 ### Import :
 
 ```js

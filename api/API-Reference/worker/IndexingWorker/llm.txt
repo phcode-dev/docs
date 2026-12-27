@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/worker/IndexingWorker)
 
+Use the indexing worker’s project file cache to avoid heavy reads on the main thread. Add a worker script and track indexing progress.
+
 ### Import :
 
 ```js

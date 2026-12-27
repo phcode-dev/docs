@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile)
 
+Check whether a remote file exists, read its contents and save changes. Use the `RemoteFile` methods to rename the file or move it to the trash.
+
 ### Import :
 
 ```js

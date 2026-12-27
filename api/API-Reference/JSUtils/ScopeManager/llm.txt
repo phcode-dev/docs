@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/JSUtils/ScopeManager)
 
+Request JavaScript hints, parameter help or a jump to a definition. Follow how `ScopeManager` passes editor changes and queries to Tern.
+
 ### Import :
 
 ```js

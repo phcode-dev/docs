@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/Directory)
 
+List the files in a directory, create a folder or check whether it is empty. Compare the callback and asynchronous methods for directory operations.
+
 ### Import :
 
 ```js

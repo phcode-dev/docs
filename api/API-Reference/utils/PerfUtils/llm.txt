@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/PerfUtils)
 
+Measure how long an operation takes in Phoenix Code. Mark the start, record measurements and retrieve the timing data with `PerfUtils`.
+
 ### Import :
 
 ```js

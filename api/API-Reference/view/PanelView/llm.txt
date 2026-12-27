@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/PanelView)
 
+Manage the tabs in the bottom panel. Show a panel, give it focus and handle requests to close its tab or change its visibility.
+
 ### Import :
 
 ```js

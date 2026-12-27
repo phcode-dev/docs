@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/VideoPlayer)
 
+Embed a video in a Phoenix Code view with `createPlayer()` or use `renderFullScreenPlayer()` to display it in a full-screen player.
+
 ### Import :
 
 ```js

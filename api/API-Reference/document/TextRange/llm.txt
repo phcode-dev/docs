@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/document/TextRange)
 
+Track a range of lines as a document changes. Read the updated start and end lines and call `dispose()` when your extension no longer needs the range.
+
 ### Import :
 
 ```js

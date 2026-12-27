@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/ColorUtils)
 
+Add a color swatch to a code hint with `formatColorHint()`. See which CSS color names and formats Phoenix Code recognizes in the editor.
+
 ### Import :
 
 ```js

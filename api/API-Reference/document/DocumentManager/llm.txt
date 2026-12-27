@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/document/DocumentManager)
 
+Find an open document by its path, load one from disk or create an untitled document. Listen for edits, file renames and changes to the saved state.
+
 ### Import :
 
 ```js

@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/StringUtils)
 
+Format text, escape a string for a regular expression or convert a character offset to a line number with the `StringUtils` module.
+
 ### Import :
 
 ```js

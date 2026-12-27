@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/project/FileViewController)
 
+Open a file from the project tree, add it to Working Files or launch it in an external application. Check which view has the selection.
+
 ### Import :
 
 ```js

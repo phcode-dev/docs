@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/worker/WorkerComm)
 
+Connect a web worker to a Phoenix Code extension with `createWorkerComm()`. Set up both ends of the connection and listen for initialization.
+
 ### Import :
 
 ```js

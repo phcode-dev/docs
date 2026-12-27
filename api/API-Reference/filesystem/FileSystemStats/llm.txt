@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats)
 
+Read a file system entry’s size, modification time and real path. Check `isFile` and `isDirectory` to tell files and folders apart.
+
 ### Import :
 
 ```js

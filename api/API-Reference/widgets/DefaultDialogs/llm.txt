@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs)
 
+Find the IDs for built-in Phoenix Code dialogs, including error messages, unsaved changes and files modified or deleted outside the editor.
+
 ### Import :
 
 ```js

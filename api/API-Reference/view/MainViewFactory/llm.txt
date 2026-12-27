@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/MainViewFactory)
 
+Register a view factory so Phoenix Code can display a file type. Find out how the editor picks a suitable factory for a given file path.
+
 ### Import :
 
 ```js

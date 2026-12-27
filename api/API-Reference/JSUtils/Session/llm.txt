@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/JSUtils/Session)
 
+Use a JavaScript hinting session to read the token at the cursor, find the current function call and get hints that match the typed text.
+
 ### Import :
 
 ```js

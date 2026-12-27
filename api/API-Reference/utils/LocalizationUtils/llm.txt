@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/LocalizationUtils)
 
+Display a language name from its code, format a date and time for the user’s locale or show how long ago an event happened.
+
 ### Import :
 
 ```js

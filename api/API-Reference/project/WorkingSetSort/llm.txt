@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort)
 
+Define a sort order for Working Files with a comparison function. Register it as a command and choose when the list should sort automatically.
+
 ### Import :
 
 ```js

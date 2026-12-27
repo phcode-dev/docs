@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/search/QuickOpenHelper)
 
+Decide which queries a Quick Open plugin should handle. Preview the matching location as a result gains focus and navigate there on selection.
+
 ### Import :
 
 ```js

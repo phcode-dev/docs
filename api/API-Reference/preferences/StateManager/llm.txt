@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/preferences/StateManager)
 
+Create a state manager for your extension with `createExtensionStateManager()`. Choose whether a value applies to one project or across projects.
+
 ### Import :
 
 ```js

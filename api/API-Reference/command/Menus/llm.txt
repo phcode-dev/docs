@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/command/Menus)
 
+Add a command to a Phoenix Code menu or context menu. Group related items with dividers and submenus, and control when the context menu opens.
+
 ### Import :
 
 ```js

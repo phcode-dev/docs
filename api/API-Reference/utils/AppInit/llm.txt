@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/AppInit)
 
+Choose when to run your extension’s startup code. Compare `htmlReady()`, `appReady()` and `extensionsLoaded()` to see what’s available at each stage.
+
 ### Import :
 
 ```js

@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton)
 
+Create a dropdown button with a searchable list. Customize each item, mark the selected value and listen for the menu to open or close.
+
 ### Import :
 
 ```js

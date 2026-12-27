@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/TokenUtils)
 
+Read the token at the cursor and move through nearby tokens in either direction. Skip whitespace and identify the language mode at a position.
+
 ### Import :
 
 ```js

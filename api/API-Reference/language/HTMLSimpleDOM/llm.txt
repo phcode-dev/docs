@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM)
 
+Build a simple DOM tree from HTML. Use `SimpleNode` to distinguish text from elements and track changes to a node’s attributes.
+
 ### Import :
 
 ```js

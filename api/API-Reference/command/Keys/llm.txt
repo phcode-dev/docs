@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/command/Keys)
 
+Handle keyboard events in a Phoenix Code extension. Use the `KEY` constants to recognize Enter, Escape, Tab, Space and Backspace in your event handler.
+
 ### Import :
 
 ```js

@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager)
 
+Save view state with a project and retrieve it when the view opens again. See which parts the view or its factory needs to restore.
+
 ### Import :
 
 ```js

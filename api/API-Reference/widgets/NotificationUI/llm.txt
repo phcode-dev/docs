@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/widgets/NotificationUI)
 
+Show a notification next to an element or a toast inside a container. Build it from a template and check why the notification closed.
+
 ### Import :
 
 ```js

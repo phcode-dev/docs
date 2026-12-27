@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/preferences/PreferencesManager)
 
+Access preferences for a Phoenix Code extension. Compare project and global settings, find the user preferences file and save or restore view state.
+
 ### Import :
 
 ```js

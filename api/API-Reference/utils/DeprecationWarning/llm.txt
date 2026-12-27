@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/DeprecationWarning)
 
+Warn developers when an extension uses an outdated API. Log a deprecation warning with a call stack or flag an event or constant for replacement.
+
 ### Import :
 
 ```js

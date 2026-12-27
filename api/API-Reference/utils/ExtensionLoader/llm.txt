@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/ExtensionLoader)
 
+Find the user’s extension folder and see how Phoenix Code loads and tests extensions. Listen for successful loads, failures and disabled extensions.
+
 ### Import :
 
 ```js

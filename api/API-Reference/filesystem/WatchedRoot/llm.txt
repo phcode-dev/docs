@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot)
 
+See which file or directory Phoenix Code is watching, how filters limit the entries it tracks and when a file system watch becomes active.
+
 ### Import :
 
 ```js

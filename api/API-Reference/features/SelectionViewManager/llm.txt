@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/features/SelectionViewManager)
 
+Show a custom preview when someone selects text in the editor. Register a Selection View provider and position its popup beside the selection.
+
 ### Import :
 
 ```js

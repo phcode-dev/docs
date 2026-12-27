@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/EventDispatcher)
 
+Add events to a JavaScript object with `makeEventDispatcher()`. Register a listener, run it once, remove it or trigger an event with arguments.
+
 ### Import :
 
 ```js

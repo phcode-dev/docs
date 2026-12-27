@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/search/FindBar)
 
+Open a Find or Replace bar for one file or a project. Read the query and replacement text, display the match count and control result navigation.
+
 ### Import :
 
 ```js

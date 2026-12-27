@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/features/NewFileContentManager)
 
+Start new files with a template. Register a content provider for a language and return the text Phoenix Code should insert when it creates a file.
+
 ### Import :
 
 ```js

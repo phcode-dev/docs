@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/search/SearchResultsView)
 
+Listen for actions in the Phoenix Code search results panel. The panel sends `replaceBatch` when someone clicks Replace and `close` when it closes.
+
 ### Import :
 
 ```js

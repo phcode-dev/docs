@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/EventManager)
 
+Share events between Phoenix Code extensions. Register a named event handler, check whether it exists and send it an event with `triggerEvent()`.
+
 ### Import :
 
 ```js

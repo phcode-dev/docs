@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/features/TaskManager)
 
+Show a long-running task in the Phoenix Code status bar with `addNewTask()`. Update its progress and message, then mark the task as complete or failed.
+
 ### Import :
 
 ```js

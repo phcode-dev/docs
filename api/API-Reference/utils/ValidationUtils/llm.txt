@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/ValidationUtils)
 
+Check whether a value is an integer or falls within a numeric range. Compare `isIntegerInRange()` and `isWithinRange()` when decimals are allowed.
+
 ### Import :
 
 ```js

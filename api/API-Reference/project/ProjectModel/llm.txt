@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/project/ProjectModel)
 
+Check filenames and paths before creating a project entry. Follow rename events and see which files the project model displays or indexes.
+
 ### Import :
 
 ```js

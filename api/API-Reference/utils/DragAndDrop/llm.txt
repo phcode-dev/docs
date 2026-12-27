@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/utils/DragAndDrop)
 
+Check whether a drag contains items Phoenix Code can open. Attach drop handlers and see how the order of dropped files determines the active file.
+
 ### Import :
 
 ```js

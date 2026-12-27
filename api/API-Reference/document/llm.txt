@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/document)
 
+Read and edit the contents of an open document. Use `replaceRange()` to change part of the text and `isDirty` to check for unsaved changes.
+
 ### Import :
 
 ```js

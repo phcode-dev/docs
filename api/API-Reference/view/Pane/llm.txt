@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/view/Pane)
 
+See how a view factory adds files and editors to a pane. Learn why extensions should avoid keeping a reference after the pane closes.
+
 ### Import :
 
 ```js

@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/project/ProjectManager)
 
+Get the current project folder and turn a full path into a project-relative path. Listen for projects opening, closing and refreshing in Phoenix Code.
+
 ### Import :
 
 ```js

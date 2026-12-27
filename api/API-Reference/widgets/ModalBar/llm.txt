@@ -2,6 +2,8 @@
 
 [Open the original page](https://docs.phcode.dev/api/API-Reference/widgets/ModalBar)
 
+Build a modal bar from a template in Phoenix Code. Get its root element, measure its height and control how the bar closes.
+
 ### Import :
 
 ```js
