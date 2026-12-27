@@ -1,7 +1,7 @@
 ---
 title: Upload your website with SFTP
 slug: /tutorials/upload-website-sftp
-description: Use FileZilla Client to upload a Phoenix Code website to your web host, open it in a browser, and publish one small edit. Follow along on Windows, macOS, or Linux.
+description: Upload a Phoenix Code website with FileZilla and SFTP on Windows, macOS or Linux. Open the live site, change a heading and publish the update.
 image: /tutorials/media/sftp-website-updated.png
 toc_max_heading_level: 2
 ---

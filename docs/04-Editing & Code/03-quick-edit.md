@@ -1,6 +1,7 @@
 ---
 title: Quick Edit
 slug: "/Features/quick-edit"
+description: Use Quick Edit in Phoenix Code to change an element’s CSS while working in HTML. Check the result in Live Preview without switching files.
 ---
 
 import React from 'react';

@@ -1,7 +1,7 @@
 ---
 slug: fix-trailing-comma-json
 title: Find and fix a trailing comma in JSON
-description: Use the reported line and column to find an extra comma in a JSON array or object. Try a broken example, keep the comma inside a place name, and save the corrected file.
+description: Use the error line and column to find a trailing comma in a JSON array or object. Remove it without changing commas inside quoted text.
 image: /tutorials/media/json-trailing-comma-error.png
 date: 2026-11-20
 authors:

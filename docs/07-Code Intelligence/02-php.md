@@ -1,6 +1,7 @@
 ---
 title: PHP
 slug: "/Features/php-code-intelligence"
+description: Get PHP code hints in the Phoenix Code desktop app. Jump to a definition, find where a function is used and check errors in the Problems panel.
 ---
 
 **Phoenix Code** supports full code intelligence for PHP: completions with documentation, parameter hints, hover info, Go to Definition, Find Usages, and error checking in the Problems panel.

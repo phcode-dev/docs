@@ -12,7 +12,7 @@
     "label": "Phoenix Pro walkthrough: choose a photo from your device and set its description in first-website",
     "metadata": {
       "name": "Replace an existing image in Phoenix Pro using Design Mode",
-      "description": "Replace the picture in the first-website practice project using Phoenix Pro. Open Image Gallery in Design Mode, select a photo from your device, set its alt description in Element Properties, and save.",
+      "description": "Replace a picture in Phoenix Pro. Open Image Gallery in Design Mode, choose a photo from your device and add alt text in Element Properties.",
       "duration": "PT29.6S",
       "dateCreated": "2026-11-10"
     },
@@ -32,7 +32,7 @@
     "label": "Community walkthrough: replace an image using Highlight Mode in first-website",
     "metadata": {
       "name": "Replace an existing image in Phoenix Code Community using Highlight Mode",
-      "description": "Replace the picture in the first-website practice project using free Community features. Use Highlight Mode to find its existing img tag, change only the src path and alt description, keep the other attributes, and save.",
+      "description": "Click a picture in Highlight Mode to find its HTML in Phoenix Code Community. Change the src and alt values and keep the other image settings.",
       "duration": "PT28S",
       "dateCreated": "2026-11-19"
     },

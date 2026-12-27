@@ -10,7 +10,7 @@
     "label": "PNG to PDF walkthrough: load sample images, drag to reorder pages, choose A4 and download the PDF",
     "metadata": {
       "name": "Convert PNG images to one PDF with Phoenix Code",
-      "description": "Drag and drop two sample PNGs into page order, choose A4 with automatic orientation and 10 mm margins, then create and download the PDF. Check both saved pages in Chrome's PDF viewer.",
+      "description": "Drag two PNGs into page order, choose A4 with 10 mm margins and download one PDF. Open it in Chrome to check both pages.",
       "duration": "PT19.966667S",
       "dateCreated": "2026-11-12"
     },
@@ -30,7 +30,7 @@
     "label": "PNG to PDF settings walkthrough: change from Fit to image to A4, set margins and transparency, then create and download",
     "metadata": {
       "name": "Choose PNG-to-PDF paper, margins and transparency",
-      "description": "Choose A4, 10 mm margins and transparent image areas using the converter menus. Create and download the PDF, then check the saved landscape page in Chrome's PDF viewer.",
+      "description": "Convert a transparent PNG to a landscape PDF. Choose A4, set 10 mm margins, keep transparent areas and check the download in Chrome.",
       "duration": "PT11.433333S",
       "dateCreated": "2026-11-12"
     },

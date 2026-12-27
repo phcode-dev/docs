@@ -12,7 +12,7 @@
     "label": "Open first-website in Phoenix Pro on Windows, double-click the heading in Design Mode and save the new text to index.html",
     "metadata": {
       "name": "Edit a heading in Phoenix Pro Design Mode on Windows",
-      "description": "Open a website folder on Windows and change “A little time outside.” to “A little time away.” directly in Live Preview. Press Enter and save index.html with the Save File button.",
+      "description": "Use Select Folder in Phoenix Pro on Windows. Double-click the heading in Design Mode, change “outside” to “away” and save index.html.",
       "duration": "PT29.3S",
       "dateCreated": "2026-12-18"
     },
@@ -32,7 +32,7 @@
     "label": "Open first-website on Windows, edit the heading in index.html, check Live Preview and save the file",
     "metadata": {
       "name": "Open a folder and edit HTML in Phoenix Code Community on Windows",
-      "description": "In Phoenix Code on Windows, select the practice folder in Documents and click Select Folder. Edit index.html, check the heading in Live Preview and press Ctrl+S to save.",
+      "description": "Use Select Folder on Windows to open a site in Phoenix Code Community. Edit a heading in index.html, check Live Preview and press Ctrl+S.",
       "duration": "PT26.6S",
       "dateCreated": "2026-12-18"
     },
@@ -52,7 +52,7 @@
     "label": "Open first-website in Phoenix Pro on macOS, double-click the heading in Design Mode and save the new text to index.html",
     "metadata": {
       "name": "Edit a heading in Phoenix Pro Design Mode on macOS",
-      "description": "Open a website folder on macOS and change “A little time outside.” to “A little time away.” directly in Live Preview. Press Enter and save index.html with the Save File button.",
+      "description": "Open a website in Phoenix Pro on macOS. In Design Mode, double-click the heading, change “outside” to “away” and save index.html.",
       "duration": "PT29.3S",
       "dateCreated": "2026-12-18"
     },
@@ -72,7 +72,7 @@
     "label": "Open first-website on macOS, edit the heading in index.html, check Live Preview and save the file",
     "metadata": {
       "name": "Open a folder and edit HTML in Phoenix Code Community on macOS",
-      "description": "In Phoenix Code on macOS, select the practice folder in Documents and click Open. Edit index.html, check the heading in Live Preview and press Command+S to save.",
+      "description": "Open a website folder on macOS in Phoenix Code Community. Edit index.html, check the new heading in Live Preview and press Command+S.",
       "duration": "PT26.6S",
       "dateCreated": "2026-12-18"
     },
@@ -92,7 +92,7 @@
     "label": "Open first-website in Phoenix Pro on Linux, double-click the heading in Design Mode and save the new text to index.html",
     "metadata": {
       "name": "Edit a heading in Phoenix Pro Design Mode on Linux",
-      "description": "Open a website folder on Linux and change “A little time outside.” to “A little time away.” directly in Live Preview. Press Enter and save index.html with the Save File button.",
+      "description": "Open a website in Phoenix Pro on Linux. In Design Mode, double-click the heading, change “outside” to “away” and save index.html.",
       "duration": "PT29.3S",
       "dateCreated": "2026-12-18"
     },
@@ -112,7 +112,7 @@
     "label": "Open first-website on Linux, edit the heading in index.html, check Live Preview and save the file",
     "metadata": {
       "name": "Open a folder and edit HTML in Phoenix Code Community on Linux",
-      "description": "In Phoenix Code on Linux, select the practice folder in Documents and click Open. Edit index.html, check the heading in Live Preview and choose File → Save File to save.",
+      "description": "Open a website folder on Linux in Phoenix Code Community. Edit the heading in index.html, check Live Preview and choose File → Save File.",
       "duration": "PT26.5S",
       "dateCreated": "2026-12-18"
     },

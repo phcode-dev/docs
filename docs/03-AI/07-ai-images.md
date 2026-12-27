@@ -1,6 +1,7 @@
 ---
 title: Image Search
 slug: "/Pro Features/ai-images"
+description: Ask Phoenix Code AI to find photos on Unsplash. Choose a picture for your page and use its link or download it into your project.
 ---
 
 import React from 'react';

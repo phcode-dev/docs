@@ -11,7 +11,7 @@
   "label": "Install autosave and watch the unsaved dot disappear when you switch apps",
   "metadata": {
     "name": "Enable autosave when you switch apps in Phoenix Code",
-    "description": "Install Autosave Files on Window Blur in Phoenix Code, edit a saved file and switch apps. When you return, the dot beside the filename is gone and your edit is saved.",
+    "description": "Install Autosave Files on Window Blur in Phoenix Code. Edit a CSS file, switch apps and check that the unsaved dot disappears.",
     "duration": "PT28.2S",
     "dateCreated": "2026-12-17"
   },

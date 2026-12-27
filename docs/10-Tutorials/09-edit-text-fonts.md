@@ -2,7 +2,7 @@
 title: Edit text and change fonts in Phoenix Code
 sidebar_label: Edit text and fonts
 slug: /tutorials/edit-text-fonts
-description: Edit a heading, change its font and size, or change the color of one word in HTML. Follow along in Phoenix Pro or Community with the Trail Notes practice website.
+description: Edit a heading, change its font and size, and color one word in HTML. Practice in Phoenix Pro or Community with the Trail Notes website.
 image: /tutorials/media/text-font-pro-font-picker.png
 toc_max_heading_level: 2
 ---

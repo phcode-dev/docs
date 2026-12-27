@@ -1,6 +1,7 @@
 ---
 title: Usage and Cost
 slug: "/Pro Features/ai-usage"
+description: Check token usage and estimated API costs for each chat or model in Phoenix Code. See how the estimate differs from your provider’s bill.
 ---
 
 Phoenix Code keeps track of the tokens the AI uses and what they would cost at API list prices. Nothing here is billed by Phoenix Code. With a Claude subscription the cost is included in your plan, and with an API key your provider bills you. The figures are there to help you see what a task costs.

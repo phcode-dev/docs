@@ -1,6 +1,7 @@
 ---
 title: Python
 slug: "/Features/python-code-intelligence"
+description: Set up Python code hints in the Phoenix Code desktop app. Find definitions and usages, check type errors and apply quick fixes in the Problems panel.
 ---
 
 **Phoenix Code** supports full code intelligence for Python: completions with documentation, parameter hints, hover info, Go to Definition, Find Usages, and type error checking with quick fixes in the Problems panel.

@@ -1,6 +1,7 @@
 ---
 title: JSON
 slug: "/Features/json-code-intelligence"
+description: Find npm packages and versions as you edit package.json in Phoenix Code. Check JSON settings and review dependency warnings in the desktop app.
 ---
 
 **Phoenix Code** has code intelligence for JSON files, with extra features for `package.json`. Hints, hover info, and error checking work as described in [Code Intelligence](./Code%20Intelligence).

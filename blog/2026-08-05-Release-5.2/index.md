@@ -1,7 +1,7 @@
 ---
 slug: release-5.2
 title: "Phoenix Code 5.2: Styles Bar, Code Intelligence & More"
-description: "Phoenix Code 5.2 introduces the Styles Bar for visual styling in Live Preview, IDE-grade code intelligence for JavaScript, TypeScript, JSON, Python, and PHP, AI model selection, an improved Git panel, and video and audio preview."
+description: "Style pages in Live Preview with the new Styles Bar in Phoenix Code 5.2. Get code hints for JavaScript, TypeScript, JSON, Python and PHP."
 authors: [arun, charly, devvaannsh, electrofist, ansu, phoenixBot]
 tags: [Styles Bar, Code Intelligence, Live Preview Edit, AI, Claude Code, Git, Phoenix Pro, Windows, Linux, Mac, Release]
 ---

@@ -1,6 +1,7 @@
 ---
 title: Permission Modes
 slug: "/Pro Features/ai-permissions"
+description: Choose when Phoenix Code AI can edit files or run commands. Compare the four permission modes and switch between them with Shift+Tab.
 ---
 
 import React from 'react';

@@ -1,6 +1,7 @@
 ---
 title: Turning AI Off
 slug: "/Pro Features/ai-disable"
+description: Turn off AI in Phoenix Code from the View menu. Save your work, confirm the restart and learn how to turn AI back on.
 ---
 
 If you don't want AI in your editor, you can switch it off completely. Go to `View > Enable AI` and unselect it. Phoenix Code asks you to confirm with the **Disable AI and Restart** button, then restarts right away to apply the change. You are asked to save any unsaved files first.

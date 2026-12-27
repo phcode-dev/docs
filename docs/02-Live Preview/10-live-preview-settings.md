@@ -1,5 +1,6 @@
 ---
 slug: "/Features/Live Preview/live-preview-settings"
+description: Connect Live Preview to your own development server in Phoenix Code. Set the server URL, choose the folder to serve and configure hot reloading.
 ---
 
 # Custom Live Preview Server
