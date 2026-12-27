@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.930 line:67%
+Choose File → Open Files.
+
+00:00:02.930 --> 00:00:04.740 line:67%
+On Linux, press Ctrl+L for the path.
+
+00:00:04.740 --> 00:00:07.555 line:67%
+Enter ~/.codex/config.toml
+
+00:00:07.555 --> 00:00:10.085 line:34%
+Click Open at the bottom right.
+
+00:00:10.085 --> 00:00:13.390 line:67%
+Find the first section in config.toml.
+
+00:00:13.390 --> 00:00:15.905 line:65%
+Paste the example above [history].
+
+00:00:15.905 --> 00:00:18.330 line:67%
+Check the provider and model.
+
+00:00:18.330 --> 00:00:20.660 line:27%
+Keep OPENAI_API_KEY as written.
+
+00:00:20.660 --> 00:00:23.425 line:38%
+Choose File → Save File.
+
+00:00:23.425 --> 00:00:26.100 line:68%
+DeepSeek is now the default model.

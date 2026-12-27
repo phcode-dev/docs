@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.180 line:58%
+Choose Visual AI with Claude Code.
+
+00:00:02.180 --> 00:00:04.390 line:58%
+Click the model in the top left.
+
+00:00:04.390 --> 00:00:07.020 line:58%
+Choose Default for this project.
+
+00:00:07.020 --> 00:00:10.850 line:58%
+Paste the read-only question.
+
+00:00:10.850 --> 00:00:12.550 line:58%
+Press Enter to send.
+
+00:00:12.550 --> 00:00:14.850 line:58%
+Check that it read index.html.
+
+00:00:14.850 --> 00:00:17.400 line:58%
+“Sunday walks” confirms file access.
+
+00:00:17.400 --> 00:00:19.970 line:64%
+In OpenRouter, click Logs.
+
+00:00:19.970 --> 00:00:22.150 line:48%
+In Generations, match the time.
+
+00:00:22.150 --> 00:00:24.230 line:47%
+Look for Claude Code under App.
+
+00:00:24.230 --> 00:00:26.310 line:47%
+Open the latest matching reply.
+
+00:00:26.310 --> 00:00:29.700 line:48%
+Check Model ID under Overview.

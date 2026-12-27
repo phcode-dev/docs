@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.210 line:71%
+Click AI beside Files.
+
+00:00:02.210 --> 00:00:04.684 line:78%
+Click AI Settings.
+
+00:00:04.684 --> 00:00:06.111 line:64%
+Choose Claude Code.
+
+00:00:06.111 --> 00:00:08.344 line:31%
+Click + Add Provider.
+
+00:00:08.344 --> 00:00:10.915 line:68%
+Name it OpenRouter.
+
+00:00:10.915 --> 00:00:12.773 line:68%
+Paste your key in API Key.
+
+00:00:12.773 --> 00:00:16.737 line:29%
+End the URL with /api.
+
+00:00:16.737 --> 00:00:18.918 line:27%
+Click Save Provider.
+
+00:00:18.918 --> 00:00:20.986 line:66%
+Set Active Provider to OpenRouter.
+
+00:00:20.986 --> 00:00:22.801 line:37%
+Click Done.
+
+00:00:22.801 --> 00:00:25.300 line:74%
+Open Visual AI with Claude Code.
