@@ -1,5 +1,6 @@
 ---
 title: Add Menus, Menu items and Keyboard Shortcuts
+description: Add a menu, submenu or command to Phoenix Code. Choose where the item appears and assign a keyboard shortcut in your extension.
 ---
 
 This document outlines the basic features of working with Menus, including:

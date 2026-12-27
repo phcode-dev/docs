@@ -1,5 +1,6 @@
 ---
 title: Creating Themes
+description: Create a Phoenix Code theme from the theme template, customize the colors and test the theme in the editor before publishing it.
 ---
 
 import React from 'react';

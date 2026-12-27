@@ -1,5 +1,6 @@
 ---
 slug: "/Features/Problems Panel/ESLint"
+description: Check JavaScript and JSX files with ESLint in the Phoenix Code desktop app. Find errors in the Problems panel and configure linting.
 ---
 
 # ESLint for Javascript Problems

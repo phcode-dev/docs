@@ -3,6 +3,7 @@ import Layout from '@theme/Layout';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
+import {pageTitle} from '@site/src/pageTitle';
 import RecordedVideo from './RecordedVideo';
 import styles from './VideoWatchPage.module.css';
 
@@ -11,7 +12,7 @@ export default function VideoWatchPage({video}) {
   const poster = withBaseUrl(video.poster, {absolute: true});
   const seconds = Math.round(Number(video.metadata.duration.slice(2, -1)));
 
-  return <Layout title={`${video.title} — video`} description={video.metadata.description}>
+  return <Layout title={pageTitle(video.title, `${video.title} — video`)} description={video.metadata.description}>
     <Head>
       <meta property="og:image" content={poster} />
       <meta name="twitter:image" content={poster} />

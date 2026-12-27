@@ -1,6 +1,7 @@
 ---
 title: Device Preview
 slug: "/Pro Features/device-preview"
+description: Test your website at phone, tablet and desktop widths in Phoenix Pro. Use the width ruler and CSS breakpoints to check a responsive layout.
 ---
 
 import React from 'react';

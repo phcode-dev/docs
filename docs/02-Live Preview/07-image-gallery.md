@@ -1,6 +1,7 @@
 ---
 title: Image Gallery
 slug: "/Pro Features/image-gallery"
+description: Use the Image Gallery in Phoenix Pro to choose a photo from your device, pick a project folder and set the image size in Live Preview.
 ---
 
 import React from 'react';

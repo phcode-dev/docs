@@ -1,5 +1,6 @@
 ---
 title: Show Dialogs
+description: Show a dialog in your Phoenix Code extension, add custom buttons and handle the response when a user clicks a button.
 ---
 
 This document outlines the basic features of working with Dialogs, including:

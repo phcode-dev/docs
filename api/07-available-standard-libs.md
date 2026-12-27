@@ -1,5 +1,6 @@
 ---
 title: Available Standard Libraries
+description: Find the JavaScript libraries and icon sets available to Phoenix Code extensions, including jQuery, Font Awesome, Devicon and file icons.
 ---
 
 The following standard libraries are available inside Phoenix Code:

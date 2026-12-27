@@ -1,6 +1,7 @@
 ---
 title: Measurements
 slug: "/Pro Features/measurements"
+description: Turn on Show Measurements in Phoenix Pro to see the pixel positions of a selected element’s edges in Live Preview.
 ---
 
 :::info Pro Feature

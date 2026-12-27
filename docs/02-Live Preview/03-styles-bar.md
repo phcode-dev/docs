@@ -1,6 +1,7 @@
 ---
 title: Styles Bar
 slug: "/Pro Features/styles-bar"
+description: Change fonts, text styles and background colors in Phoenix Pro with the Styles Bar. Choose where to save your CSS changes.
 ---
 
 import VideoPlayer from '@site/src/components/Video/player';

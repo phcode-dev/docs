@@ -1,6 +1,7 @@
 ---
 title: Reviewing and Undoing Changes
 slug: "/Pro Features/ai-review"
+description: Review AI edits in Phoenix Code, compare added and removed lines with Show diff, preview the result and restore earlier versions of your files.
 ---
 
 import React from 'react';

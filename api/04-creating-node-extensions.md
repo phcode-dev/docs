@@ -1,5 +1,6 @@
 ---
 title: Use node.js from your extension
+description: Use Node.js in a Phoenix Code extension. Configure the Node process and send messages between the editor and your Node code.
 ---
 
 This document outlines how to create node extensions for **Phoenix Code**.
