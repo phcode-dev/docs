@@ -1,0 +1,61 @@
+# 24 posts tagged with "Tools"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/tools/page/3)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [Why a Unix timestamp shows 1970 in JavaScript](https://docs.phcode.dev/blog/unix-timestamp-seconds-or-milliseconds)
+
+November 20, 2026 · 2 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Suppose a log says an event happened at `1735689600`. You expect January 1, 2025, but `new Date(1735689600)` gives you a date in January 1970. That log counts **seconds** since January 1, 1970 at midnight UTC. JavaScript expects **milliseconds** when you pass a number to `new Date()`.
+
+There are 1,000 milliseconds in a second. You can check the units in a browser before changing any code.
+
+## [Why Your HTML Preview Is Missing CSS, Images or JavaScript](https://docs.phcode.dev/blog/html-preview-missing-css-images-javascript)
+
+November 19, 2026 · 14 min read
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+An HTML file can link to CSS, images, and JavaScript without copying those files into it. If a preview is missing styles or images, first check the file paths and the preview permissions. If a button does nothing, check whether scripts are allowed. This guide also helps when CSS is not loading, HTML images are not showing, or JavaScript is not working in HTML.
+
+The examples below use [Phoenix HTML Viewer](https://phcode.dev/tools/html-viewer.html). HTML and CSS written inside the document work by default. Hosted files and JavaScript each need permission in the Viewer. The Viewer reads the HTML file you open; it does not import the files beside it.
+
+## [How to Convert PNG to PDF for Free Online](https://docs.phcode.dev/blog/how-to-convert-png-to-pdf-free-online)
+
+November 8, 2026 · 7 min read
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+You can turn a PNG screenshot, scanned page or diagram into a PDF without installing software. The [Phoenix Code PNG to PDF converter](https://phcode.dev/tools/png-to-pdf.html) combines still PNG images into one file, with one image per page. Conversion runs locally in your browser, and the downloaded PDF has no watermark. No account or subscription is required.
+
+This guide walks through choosing images, arranging pages and saving the result. For color, resolution and printing details, see [what PNG-to-PDF conversion preserves](https://docs.phcode.dev/blog/how-to-convert-png-to-pdf-without-losing-quality).
+
+## [PNG to PDF Quality: Pixels, Color and Print Size](https://docs.phcode.dev/blog/how-to-convert-png-to-pdf-without-losing-quality)
+
+November 8, 2026 · 8 min read
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Converting a PNG to PDF can preserve image detail, but “no quality loss” needs a precise meaning. Pixel dimensions, color profiles, bit depth and print size are different properties. Preserving one does not guarantee that all the others stay unchanged.
+
+The [Phoenix Code PNG to PDF converter](https://phcode.dev/tools/png-to-pdf.html) preserves original PNG pixel values, dimensions and bit depth, including 16-bit images. It uses lossless compression and copies supported embedded color profiles into the PDF. **Fit to image** also uses stored print resolution. PDF readers, screens and printers can still affect how colors look, so check the downloaded file and keep your source PNGs.

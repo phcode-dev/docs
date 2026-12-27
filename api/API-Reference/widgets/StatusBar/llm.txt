@@ -1,0 +1,122 @@
+# StatusBar
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar)
+
+### Import :
+
+```js
+const StatusBar = brackets.getModule("widgets/StatusBar")
+```
+
+## AppInit
+
+A status bar with support for file information and busy and status indicators. This is a semi-generic container; for the code that decides what content appears in the status bar, see client modules like EditorStatusBar. (Although in practice StatusBar's HTML structure and initialization assume it's only used for this one purpose, and all the APIs are on a singleton).
+
+**Kind**: global variable
+
+## showBusyIndicator(updateCursor)
+
+Shows the 'busy' indicator
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| updateCursor | `boolean` | Sets the cursor to "wait" |
+
+## hideBusyIndicator()
+
+Hides the 'busy' indicator
+
+**Kind**: global function
+
+## addIndicator(id, \[indicator], \[visible], \[style], \[tooltip], \[insertBefore])
+
+Registers a new status indicator
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | Registration id of the indicator to be updated. |
+| \[indicator] | `DOMNode` \| `jQueryObject` | Optional DOMNode for the indicator |
+| \[visible] | `boolean` | Shows or hides the indicator over the statusbar. |
+| \[style] | `string` | Sets the attribute "class" of the indicator. |
+| \[tooltip] | `string` | Sets the attribute "title" of the indicator. |
+| \[insertBefore] | `string` | An id of an existing status bar indicator. The new indicator will be inserted before (i.e. to the left of) the indicator specified by this parameter. |
+
+## updateIndicator(id, visible, \[style], \[tooltip])
+
+Updates a status indicator
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | Registration id of the indicator to be updated. |
+| visible | `boolean` | Shows or hides the indicator over the statusbar. |
+| \[style] | `string` | Sets the attribute "class" of the indicator. |
+| \[tooltip] | `string` | Sets the attribute "title" of the indicator. |
+
+## hideInformation()
+
+Hide the statusbar Information Panel
+
+**Kind**: global function
+
+## showInformation()
+
+Show the statusbar Information Panel
+
+**Kind**: global function
+
+## hideIndicators()
+
+Hide the statusbar Indicators
+
+**Kind**: global function
+
+## showIndicators()
+
+Show the statusbar Indicators
+
+**Kind**: global function
+
+## hideAllPanes()
+
+Hides all panels but not the status bar
+
+**Kind**: global function
+
+## showAllPanes()
+
+Shows all panels (will not show a hidden statusbar)
+
+**Kind**: global function
+
+## hide()
+
+Hide the statusbar
+
+**Kind**: global function
+
+## show()
+
+Show the statusbar
+
+**Kind**: global function
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#import-)
+- [AppInit](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#appinit)
+- [showBusyIndicator(updateCursor)](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#showbusyindicatorupdatecursor)
+- [hideBusyIndicator()](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#hidebusyindicator)
+- [addIndicator(id, \[indicator\], \[visible\], \[style\], \[tooltip\], \[insertBefore\])](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#addindicatorid-indicator-visible-style-tooltip-insertbefore)
+- [updateIndicator(id, visible, \[style\], \[tooltip\])](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#updateindicatorid-visible-style-tooltip)
+- [hideInformation()](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#hideinformation)
+- [showInformation()](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#showinformation)
+- [hideIndicators()](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#hideindicators)
+- [showIndicators()](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#showindicators)
+- [hideAllPanes()](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#hideallpanes)
+- [showAllPanes()](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#showallpanes)
+- [hide()](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#hide)
+- [show()](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar#show)

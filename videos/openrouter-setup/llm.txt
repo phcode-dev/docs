@@ -1,0 +1,26 @@
+# Set up a DeepSeek project in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/openrouter-setup)
+
+30 seconds · On-screen instructions
+
+[Open Trail Notes, create .claude/settings.local.json in the Files panel and save the DeepSeek model ID for Visual AI.](https://docs.phcode.dev/tutorials/media/openrouter-setup.mp4)
+
+This recording starts in the Phoenix Code desktop app on Linux. Extract the Trail Notes ZIP first. The folder picker looks different on Windows and macOS. The project file holds the model ID. Enter your key separately in AI Settings.
+
+[Set the model for this project](https://docs.phcode.dev/docs/Pro%20Features/openrouter?scope=project#project-model)
+
+**Read the video’s on-screen instructions**
+
+1. Choose File → Open Folder.
+2. Find the extracted trail-notes folder.
+3. Choose trail-notes and click Select.
+4. Open index.html in Files.
+5. Right-click below the files.
+6. Choose New Folder.
+7. Type .claude and press Enter.
+8. Right-click .claude → New File.
+9. Type settings.local.json and press Enter.
+10. Paste the model setting from the guide.
+11. Choose File → Save File.
+12. Open index.html. Find AI beside Files.

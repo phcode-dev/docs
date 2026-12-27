@@ -1,0 +1,22 @@
+# Change a keyboard shortcut in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/change-keyboard-shortcut)
+
+21 seconds · On-screen instructions
+
+[Watch how to assign Ctrl+Alt+9 to Line Numbers, then hide and show the numbers beside the text](https://docs.phcode.dev/tutorials/media/change-keyboard-shortcut.mp4)
+
+A three-line file is open in Phoenix Code on Linux. Line numbers are visible and the Line Numbers command has no shortcut yet.
+
+[Change, remove or reset keyboard shortcuts](https://docs.phcode.dev/docs/Features/keyboard-shortcuts)
+
+**Read the video’s on-screen instructions**
+
+1. Open View.
+2. Point to Line Numbers.
+3. Click the keyboard icon.
+4. Press a free shortcut, like Ctrl + Alt + 9.
+5. Check the new shortcut in the menu.
+6. Click back in the editor.
+7. Press Ctrl + Alt + 9 to hide the numbers.
+8. Press it again to bring them back.

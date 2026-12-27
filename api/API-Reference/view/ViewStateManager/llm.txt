@@ -1,0 +1,71 @@
+# ViewStateManager
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager)
+
+### Import :
+
+```js
+const ViewStateManager = brackets.getModule("view/ViewStateManager")
+```
+
+## view/ViewStateManager
+
+ViewStateManager is a singleton for views to park their global viwe state. The state is saved with project data but the View or View Factory is responsible for restoring the view state when the view is created.
+
+Views should implement `getViewState()` so that the view state can be saved and that data is cached for later use.
+
+Views or View Factories are responsible for restoring the view state when the view of that file is created by recalling the cached state. Views determine what data is store in the view state and how to restore it.
+
+- [view/ViewStateManager](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#module_view/ViewStateManager)
+
+  - [.reset()](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#module_view/ViewStateManager..reset)
+  - [.updateViewState(view, viewState)](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#module_view/ViewStateManager..updateViewState)
+  - [.getViewState(file)](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#module_view/ViewStateManager..getViewState) ⇒ `*`
+  - [.addViewStates(viewStates)](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#module_view/ViewStateManager..addViewStates)
+
+### view/ViewStateManager.reset()
+
+resets the view state cache
+
+**Kind**: inner method of [`view/ViewStateManager`](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#module_view/ViewStateManager)
+
+### view/ViewStateManager.updateViewState(view, viewState)
+
+Updates the view state for the specified view
+
+**Kind**: inner method of [`view/ViewStateManager`](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#module_view/ViewStateManager)
+
+| Param | Type | Description |
+| - | - | - |
+| view | `Object` | the to save state |
+| viewState | `*` | any data that the view needs to restore the view state. |
+
+### view/ViewStateManager.getViewState(file) ⇒ `*`
+
+gets the view state for the specified file
+
+**Kind**: inner method of [`view/ViewStateManager`](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#module_view/ViewStateManager)\
+**Returns**: `*` - whatever data that was saved earlier with a call setViewState
+
+| Param | Type | Description |
+| - | - | - |
+| file | `File` | the file to record the view state for |
+
+### view/ViewStateManager.addViewStates(viewStates)
+
+adds an array of view states
+
+**Kind**: inner method of [`view/ViewStateManager`](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#module_view/ViewStateManager)
+
+| Param | Type | Description |
+| - | - | - |
+| viewStates | `object.<string, *>` | View State object to append to the current set of view states |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#import-)
+
+- [view/ViewStateManager](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#viewviewstatemanager)
+
+  - [view/ViewStateManager.reset()](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#viewviewstatemanagerreset)
+  - [view/ViewStateManager.updateViewState(view, viewState)](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#viewviewstatemanagerupdateviewstateview-viewstate)
+  - [view/ViewStateManager.getViewState(file) ⇒ `*`](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#viewviewstatemanagergetviewstatefile--)
+  - [view/ViewStateManager.addViewStates(viewStates)](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager#viewviewstatemanageraddviewstatesviewstates)

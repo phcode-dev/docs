@@ -1,0 +1,22 @@
+# Drag a photo into Phoenix Code and save a copy in your project
+
+[Open the original page](https://docs.phcode.dev/videos/drag-photo-into-phoenix-code)
+
+21 seconds · On-screen instructions
+
+[Drag photo.jpg from the file manager onto the code, then copy it from Working Files and paste it into the project’s images folder](https://docs.phcode.dev/tutorials/media/drag-photo-into-phoenix-code.mp4)
+
+The desktop app has first-website open with index.html in the editor. The original photo is outside the project, beside the first-website folder in Ubuntu Files.
+
+[Get the practice files and follow the drag-and-drop steps](https://docs.phcode.dev/docs/file-management#drag-photo-into-phoenix-code)
+
+**Read the video’s on-screen instructions**
+
+1. Press and hold photo.jpg in Files.
+2. Drag it over the code and release.
+3. The original opens in a tab.
+4. Right-click photo.jpg in Working Files.
+5. Choose Copy.
+6. Right-click the images folder.
+7. Choose Paste.
+8. Check for photo.jpg under images.

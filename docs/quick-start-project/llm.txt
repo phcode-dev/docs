@@ -1,0 +1,157 @@
+# Open a website folder and save your first edit
+
+[Open the original page](https://docs.phcode.dev/docs/quick-start-project)
+
+In Phoenix Code, your **project** is the folder where you keep your website. If you already have a site, open that folder. You can keep your HTML, CSS and images where they are.
+
+Have [just one HTML file](https://docs.phcode.dev/docs/quick-start-project#one-file)? You can open it directly in the desktop app. To start from scratch, [create an HTML project in Phoenix Code](https://docs.phcode.dev/docs/quick-start-project#create-a-html-project).
+
+## Open a folder
+
+In **Phoenix Pro**, you can change a heading directly on the page. In **Community (free)**, edit the HTML and watch Live Preview update. Both methods save the change in `index.html`.
+
+Use the [desktop app](https://docs.phcode.dev/docs/intro) or open [web.phcode.dev](https://web.phcode.dev/) in Chrome or Edge on a computer. To follow the videos, [download the practice website](https://docs.phcode.dev/tutorials/first-website.zip).
+
+**Windows**
+
+Right-click the ZIP, choose **Extract All…**, then **Browse** to **Documents** and click **Extract**. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Select Folder**.
+
+**Phoenix Pro**
+
+[Open first-website in Phoenix Pro on Windows, double-click the heading in Design Mode and save the new text to index.html](https://docs.phcode.dev/tutorials/media/open-project-pro-windows.mp4)
+
+[Open video](https://docs.phcode.dev/videos/open-project-pro-windows)
+
+**Community (free)**
+
+[Open first-website on Windows, edit the heading in index.html, check Live Preview and save the file](https://docs.phcode.dev/tutorials/media/open-project-windows.mp4)
+
+[Open video](https://docs.phcode.dev/videos/open-project-windows)
+
+**macOS**
+
+In Finder, move the ZIP to **Documents** and double-click it. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Open**.
+
+**Phoenix Pro**
+
+[Open first-website in Phoenix Pro on macOS, double-click the heading in Design Mode and save the new text to index.html](https://docs.phcode.dev/tutorials/media/open-project-pro-macos.mp4)
+
+[Open video](https://docs.phcode.dev/videos/open-project-pro-macos)
+
+**Community (free)**
+
+[Open first-website on macOS, edit the heading in index.html, check Live Preview and save the file](https://docs.phcode.dev/tutorials/media/open-project-macos.mp4)
+
+[Open video](https://docs.phcode.dev/videos/open-project-macos)
+
+**Linux**
+
+In your file manager, move the ZIP to **Documents**, right-click it and choose **Extract Here**. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Open**.
+
+**Phoenix Pro**
+
+[Open first-website in Phoenix Pro on Linux, double-click the heading in Design Mode and save the new text to index.html](https://docs.phcode.dev/tutorials/media/open-project-pro-linux.mp4)
+
+[Open video](https://docs.phcode.dev/videos/open-project-pro-linux)
+
+**Community (free)**
+
+[Open first-website on Linux, edit the heading in index.html, check Live Preview and save the file](https://docs.phcode.dev/tutorials/media/open-project.mp4)
+
+[Open video](https://docs.phcode.dev/videos/open-project)
+
+### Open the site in Phoenix Code
+
+1. Click the **folder with a plus sign** at the top left to open **Start Project**. If the window is already open, go to step 2.
+2. Choose **Open Folder…**. Select the folder that contains `index.html`, then confirm. For the practice site, choose `first-website`. If your browser asks to view the folder, check its name before allowing access.
+3. In **Files** on the left, check that you see your folder's name. If you see **default project** or `phoenix-pro.html`, [reopen your folder](https://docs.phcode.dev/docs/quick-start-project#recent-projects).
+4. Click `index.html`. If **Live Preview** is closed, click the **lightning bolt** on the right. Choose **Trust & Execute Preview** only for a project you trust.
+
+The practice page shows **Trail Notes** and the heading **A little time outside.**
+
+## Change a heading and save it
+
+**Phoenix Pro**
+
+### Edit the heading in Live Preview
+
+1. Click the **maximize icon** in the preview toolbar. In **Design Mode**, the page fills the workspace.
+2. Check the **orange pen** in the toolbar. If the pen is gray, click it to turn on **Edit Mode**.
+3. Double-click **A little time outside.** on the page. A text box appears around the heading.
+4. Double-click **outside** to select just that word. Type `away` and press **Enter**. The heading now reads **A little time away.**
+5. Click the **floppy disk** beside the file list to **Save File**.
+
+**Community (free)**
+
+### Edit the heading in HTML
+
+1. In `index.html`, find the heading on line 20. Double-click just the word `outside` and type `away`. Leave the `<h1>` and `</h1>` tags in place.
+2. Look for **A little time away.** in Live Preview. The page can update while the file still has unsaved changes.
+3. Choose **File → Save File** or press `Ctrl+S` (`Cmd+S` on Mac).
+
+If your browser asks to save changes to the folder, choose **Save changes**. The dot beside `index.html` disappears. To check the saved copy, open `index.html` from your folder in a browser and look for **A little time away.**
+
+Next, [change the font](https://docs.phcode.dev/docs/tutorials/edit-text-fonts) or [replace the picture](https://docs.phcode.dev/docs/tutorials/add-images).
+
+## Find a project you opened before
+
+If you see a welcome page after an update, check the folder name in **Files**. Click the **folder with a plus sign** and select your folder under **Recent Projects**. Check the path if two projects have the same name.
+
+If yours is missing or you moved it, choose **Open Folder…** and select its current location. Then click the file you were editing.
+
+The **×** beside a recent project removes it from this list. Your files stay in their folder.
+
+![Recent Projects lists each project’s name and folder path.](https://docs.phcode.dev/assets/images/recent-projects-b5fe1561288247533c92ef8847c086ff.png)
+
+## What if I only have one HTML file?
+
+In the desktop app, choose **File → Open Files…** and select the HTML file. In the web app, [open its folder](https://docs.phcode.dev/docs/quick-start-project#open-folder) and select the file in **Files**.
+
+If the page looks plain or pictures are missing, check that you have the files it links to. [Find the missing CSS, images or JavaScript](https://docs.phcode.dev/blog/html-preview-missing-css-images-javascript#keep-local-files-in-the-expected-folders).
+
+## Create an HTML project
+
+1. Click the **folder with a plus sign** at the top left. In **Start Project**, choose **HTML5**.
+2. Enter a **Project name** and check the **Location** where Phoenix Code will create the folder. Choose a location you can find again.
+3. Click **Create Project**. Open `index.html` in **Files**. If **Live Preview** is closed, click the **lightning bolt** on the right. Look for **Hello World** on the page.
+
+[Watch video](https://docs-images.phcode.dev/videos/quick-start-project/html-project.mp4)
+
+### Choose a template
+
+In **Start Project**, choose **View More…**. Select a template such as **Blog Page**, check the preview, choose where to keep it and click **Create Project**.
+
+[Watch video](https://docs-images.phcode.dev/videos/quick-start-project/view-more-option.mp4)
+
+## Open a project from GitHub
+
+1. Copy the repository's HTTPS URL from the **Code** menu on GitHub.
+2. In **Start Project**, choose **Get from Git** and paste the URL into **Git Clone URL**.
+3. Select a destination folder and click **Create Project**. When the files appear, open the page you want to edit.
+
+The older recording shows a GitHub icon. Look for **Get from Git** in the current app.
+
+[Watch video](https://docs-images.phcode.dev/videos/quick-start-project/github-project.mp4)
+
+## Where does the default project save my work?
+
+**Default Project** opens a sample website. If you saved changes there, open **Default Project** again to find them. To switch to your own site, save your work first, then choose **Open Folder…**.
+
+In the web app, a project marked **Stored in Your Browser** lives in that browser profile. Use **File → Download Project** to keep a ZIP copy before clearing browser data or changing computers. When you open a local folder, **Save File** writes to the folder you chose.
+
+[Watch video](https://docs-images.phcode.dev/videos/quick-start-project/default-project.mp4)
+
+## Show or hide Start Project at startup
+
+Open **Start Project** with the **folder with a plus sign** or **File → Start Project…**. Click the gear at the bottom right and uncheck **Show This Dialogue On Startup**. Check it again to bring the window back at startup.
+
+[Watch video](https://docs-images.phcode.dev/videos/quick-start-project/turn-off-start-dialog.mp4)
+
+- [Open a folder](https://docs.phcode.dev/docs/quick-start-project#open-folder)
+- [Change a heading and save it](https://docs.phcode.dev/docs/quick-start-project#save-your-edit)
+- [Find a project you opened before](https://docs.phcode.dev/docs/quick-start-project#recent-projects)
+- [What if I only have one HTML file?](https://docs.phcode.dev/docs/quick-start-project#one-file)
+- [Create an HTML project](https://docs.phcode.dev/docs/quick-start-project#create-a-html-project)
+- [Open a project from GitHub](https://docs.phcode.dev/docs/quick-start-project#create-a-project-from-github)
+- [Where does the default project save my work?](https://docs.phcode.dev/docs/quick-start-project#default-project)
+- [Show or hide Start Project at startup](https://docs.phcode.dev/docs/quick-start-project#start-project-dialog)

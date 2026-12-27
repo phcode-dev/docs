@@ -1,0 +1,19 @@
+# Test inline JavaScript in HTML Viewer
+
+[Open the original page](https://docs.phcode.dev/videos/html-viewer-inline-javascript)
+
+18 seconds · On-screen instructions
+
+[Test inline JavaScript in HTML Viewer: a silent recording of the real controls and result](https://docs.phcode.dev/tutorials/media/html-preview-inline-javascript.mp4)
+
+The guide’s self-contained HTML example and Test button are already in the source. Click with scripts off, enable Allow external resources and Run scripts, then click again to see Clicked. This demonstrates inline code, not an external script file.
+
+[Read the HTML preview troubleshooting steps](https://docs.phcode.dev/blog/html-preview-missing-css-images-javascript#check-a-small-javascript-interaction)
+
+**Read the video’s on-screen instructions**
+
+1. With scripts off, the button does nothing.
+2. First, turn on Allow external resources.
+3. Then turn on Run scripts.
+4. Click Test button again.
+5. Clicked confirms the inline code ran.

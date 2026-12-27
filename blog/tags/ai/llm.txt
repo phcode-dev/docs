@@ -1,0 +1,461 @@
+# 3 posts tagged with "AI"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/ai)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [Phoenix Code 5.5.11: Layers, Visual AI & ChatGPT Codex](https://docs.phcode.dev/blog/release-5.5)
+
+October 7, 2026 · 8 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Devansh Agarwal](https://github.com/devvaannsh.png)](https://github.com/devvaannsh)
+
+[Devansh Agarwal](https://github.com/devvaannsh)
+
+Founding Engineer, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Krrish Parmar](https://github.com/Electrofist.png)](https://github.com/Electrofist)
+
+[Krrish Parmar](https://github.com/Electrofist)
+
+Designer, Phoenix Code
+
+[![Ansu Ann Koshy](https://github.com/AnsuKoshy.png)](https://github.com/AnsuKoshy)
+
+[Ansu Ann Koshy](https://github.com/AnsuKoshy)
+
+Product Growth, Phoenix Code
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+Phoenix Code 5.5.11 is now available at [phcode.dev](https://phcode.dev/).
+
+Phoenix Pro’s [Layers panel](https://docs.phcode.dev/blog/tags/ai#explore-and-edit-your-page-with-layers) lets you select and move HTML elements on your page. In the desktop app, you can also [ask AI to change a selection in Live Preview](https://docs.phcode.dev/blog/tags/ai#ask-ai-in-live-preview).
+
+- [Try interactive designs in chat](https://docs.phcode.dev/blog/tags/ai#intelligent-ui-in-ai-chat) or [find stock photos for your page](https://docs.phcode.dev/blog/tags/ai#discover-stock-photos-with-ai).
+- [Connect Claude Code or Codex CLI](https://docs.phcode.dev/blog/tags/ai#bring-your-claude-code--codex-cli-to-phoenix-code), [switch between sessions](https://docs.phcode.dev/blog/tags/ai#easier-ai-setup--quick-access) or [watch a demo](https://docs.phcode.dev/blog/tags/ai#ai-demos).
+- [Check your AI usage](https://docs.phcode.dev/blog/tags/ai#track-your-ai-usage) or [adjust thinking effort](https://docs.phcode.dev/blog/tags/ai#adjust-ai-thinking-effort) for supported models.
+
+## [Explore and Edit Your Page with Layers](https://docs.phcode.dev/app-links/layers-panel)
+
+**Edit your web pages visually, without touching code!** The new Layers sidebar lets you explore your page’s HTML structure, add, move, duplicate, or delete elements, and edit their properties.
+
+Change colors, fonts, sizes, and spacing with simple visual controls. Every change is instantly reflected in your code and Live Preview.
+
+> The Layers panel is a Phoenix Pro feature.
+
+![Image](https://docs-images.phcode.dev/in-app/pro-layersPanel.jpg)
+
+## [Ask AI in Live Preview](https://docs.phcode.dev/app-links/ai-ask)
+
+**Just point and ask AI, instead of explaining what you want to change!** Select any part of your page in Live Preview and ask AI to make changes. No need to describe where or what you're referring to.
+
+Ask AI to suggest alternative designs, explore color schemes, or try different fonts.
+
+**Ask AI also works with [custom server previews](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings)**, including PHP and other server-rendered pages, as well as selected code or Markdown text.
+
+> Available only in desktop apps.
+
+![](https://user-cdn.phcode.site/images/50f6bd8b-6d22-436f-ad53-8674891c457e.jpeg)
+
+## [Intelligent UI in AI Chat](https://docs.phcode.dev/app-links/ai-chat)
+
+**See what AI means, instead of just reading about it!** Phoenix AI can now show interactive designs, buttons, cards, layouts, and more directly in chat.
+
+Explore different styles, click through options, and adjust controls right in the conversation. Instead of just describing an idea, AI can show you how it looks and works—all without opening Live Preview or writing code.
+
+> This feature is available only in desktop apps.
+
+![](https://user-cdn.phcode.site/images/6d84fa6b-0a0c-47a7-b0b6-499cc20ec5fb.png)
+
+## [Bring Your Claude Code & Codex CLI to Phoenix Code](https://docs.phcode.dev/app-links/ai-cli)
+
+**Supercharge your existing CLI agents with rich, interactive visual workflows!** Use your existing Claude Code or Codex subscriptions in Phoenix Code to explore designs in Live Preview, try interactive options, and make changes visually instead of relying on text descriptions.
+
+Run multiple CLI sessions, switch between them easily, and send **Ask AI** requests directly to your agents. Track your AI consumption with the built-in **AI Usage Meter** (see below).
+
+> Running CLI agents inside Phoenix Code is a Phoenix Pro feature, available only in desktop apps.
+
+![](https://user-cdn.phcode.site/images/117a072b-efd1-4623-87d7-5c20746a9b6b.gif)
+
+## [Track Your AI Usage](https://docs.phcode.dev/app-links/ai-chat)
+
+**See how much AI you're using, all in one place!** Track token usage and estimated costs across Phoenix AI, Claude Code, and Codex CLI sessions.
+
+Explore daily usage graphs, monthly trends, and breakdowns by AI model. You can also clear your usage history without deleting your chats.
+
+> Costs are estimated using API list prices and may differ from your actual provider charges. Available only in desktop apps.
+
+![](https://user-cdn.phcode.site/images/84bdfaf0-31c1-45eb-8a59-3107179f7c04.png)
+
+## [Easier AI Setup & Quick Access](https://docs.phcode.dev/app-links/ai-chat)
+
+**Get started with your favorite AI tools more easily!** The new AI start screen brings Phoenix AI, ChatGPT Codex, and Claude Code CLI together in one place.
+
+Quickly set up your AI tools, switch running sessions, and pick up right where you left off.
+
+![Image](https://docs-images.phcode.dev/in-app/pro-aiPanel.jpg)
+
+## [AI Demos](https://docs.phcode.dev/app-links/ai-chat)
+
+See what you can create with Phoenix AI before signing in or using any AI credits. Watch a page take shape, explore the result, and reveal the prompt behind it. Click **Surprise Me** to try it.
+
+> This feature is available only in desktop apps.
+
+## [Adjust AI Thinking Effort](https://docs.phcode.dev/app-links/ai-chat)
+
+**Choose how much effort AI puts into solving your problems!** Use lower thinking effort for quick, simple tasks or higher effort for complex problems that need deeper reasoning.
+
+Select your preferred **Thinking Effort** for supported AI models, or leave it at **Default** to use the model's standard setting.
+
+> This feature is available only in desktop apps.
+
+![](https://user-cdn.phcode.site/images/3428ceb1-402d-4410-86ca-552bc02805b9.png)
+
+## [Discover Stock Photos with AI](https://docs.phcode.dev/app-links/ai-images)
+
+**Find the perfect photos for your website with the help of AI!** Explore real stock photos, discover new ideas, and let AI help you narrow down your choices to find images that fit your design.
+
+Ask AI to add your favorite photos directly to your page or download them into your project.
+
+> This feature is available only in desktop apps.
+
+![Image](https://docs-images.phcode.dev/in-app/pro-aiImages.jpg)
+
+## [Larger Image Previews in Markdown](https://docs.phcode.dev/app-links/markdown-editor)
+
+**Take a closer look at images without leaving your Markdown document!** Open images in a larger view to see details more clearly, whether you're reading or editing.
+
+Simply click an image in reader mode, or double-click it while editing. Press **Escape** to return to your document.
+
+## Terminal and Git improvements
+
+- **Name your terminals.** Rename terminal tabs so you can tell your development server, build, and shell apart.
+- **Keep your bearings after a project switch.** A notice lets you keep existing terminals running or restart them in the new project's folder, with confirmation when active processes would be stopped.
+- **Open terminal links.** Applications that print clickable terminal hyperlinks can now open them in your default browser.
+- **See what has been pushed.** Git history marks the last pushed commit and identifies the local commits above it. Branches that have not been pushed get a clear indication too.
+- **Open projects without Git interruptions.** Projects without a repository no longer trigger a “getting remotes” error dialog.
+
+## Notable fixes and performance improvements
+
+- Fixed a race where a delayed file reload could overwrite text typed or saved while the reload was in progress. ([Change](https://github.com/phcode-dev/phoenix/commit/e00a5a588))
+- Fixed stale Markdown preview updates reverting newer edits made in the code editor. ([Change](https://github.com/phcode-dev/phoenix/commit/f2f2382fb))
+- Live Preview reconnects after a dropped connection, and incomplete HTML is handled more reliably while you type. ([Reconnect](https://github.com/phcode-dev/phoenix/commit/44e914f2c), [HTML editing](https://github.com/phcode-dev/phoenix/commit/9b57186ae))
+- Reduced repeated CSS parsing, page measurements, and tree rebuilding during selection and editing in Live Preview and Layers.
+- Fixed JavaScript hints getting stuck while indexing HTML or PHP, and older project preferences arriving after a project switch. ([Hints](https://github.com/phcode-dev/phoenix/commit/1198f7f3a), [Preferences](https://github.com/phcode-dev/phoenix/commit/b24ad37a0))
+- Python and PHP language-server setup now limits automatic retries and keeps error details and a manual retry available in the task list. Python tooling also updates to Pyrefly 1.2.0 and Ruff 0.16.5. ([Setup](https://github.com/phcode-dev/phoenix/commit/9325978d4), [Tooling](https://github.com/phcode-dev/phoenix/commit/391fd391b))
+- Fixed the sidebar resize handle being left over the editor after the sidebar was collapsed. ([Change](https://github.com/phcode-dev/phoenix/commit/e0107ea35))
+- Dropping several files now leaves the last file in the drop order active, regardless of which one loads fastest. ([Change](https://github.com/phcode-dev/phoenix/commit/9d896d2c7))
+- Notifications stay open while you hover over them, giving you time to read or use their actions. ([Change](https://github.com/phcode-dev/phoenix/commit/a40ab64e9))
+- AI plan review now handles approval, revision, cancellation, and stopping more consistently. Chat also resumes following new messages after you have scrolled back to read older replies.
+
+## Platform and account notes
+
+- **Windows:** Fixed AI multiline edits being rejected when the file and the AI used different line endings. Language-server quick fixes also handle drive-letter capitalization correctly.
+- **macOS:** Improved semibold and bold text rendering in the interface.
+- **Managed desktop installations:** Administrators can point the updater at a custom update manifest, including a custom Linux installer URL.
+- **Accounts:** Desktop sign-in refreshes Pro access immediately, and existing subscribers no longer receive prompts to buy Pro again.
+
+Get the update at [phcode.dev](https://phcode.dev/), and let us know what you build in [GitHub Discussions](https://github.com/phcode-dev/phoenix/discussions).
+
+## [Phoenix Code 5.2: Styles Bar, Code Intelligence & More](https://docs.phcode.dev/blog/release-5.2)
+
+August 5, 2026 · 6 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Devansh Agarwal](https://github.com/devvaannsh.png)](https://github.com/devvaannsh)
+
+[Devansh Agarwal](https://github.com/devvaannsh)
+
+Founding Engineer, Phoenix Code
+
+[![Krrish Parmar](https://github.com/Electrofist.png)](https://github.com/Electrofist)
+
+[Krrish Parmar](https://github.com/Electrofist)
+
+Designer, Phoenix Code
+
+[![Ansu Ann Koshy](https://github.com/AnsuKoshy.png)](https://github.com/AnsuKoshy)
+
+[Ansu Ann Koshy](https://github.com/AnsuKoshy)
+
+Product Growth, Phoenix Code
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+Phoenix Code 5.2 is now available at [phcode.io](https://phcode.io/).
+
+This release brings the [Styles Bar](https://docs.phcode.dev/blog/tags/ai#style-your-page-visually-with-the-styles-bar) for styling your page visually, [Code Intelligence](https://docs.phcode.dev/blog/tags/ai#code-intelligence-for-javascript-typescript-json-python-and-php) for JavaScript, TypeScript, JSON, Python, and PHP, a [Starter Bar](https://docs.phcode.dev/blog/tags/ai#start-from-a-blank-page) for blank pages, [Doc Comment Generation](https://docs.phcode.dev/blog/tags/ai#generate-doc-comments), [AI Model Selection](https://docs.phcode.dev/blog/tags/ai#choose-your-ai-model), an [Improved Git Panel](https://docs.phcode.dev/blog/tags/ai#git-improvements), and [Video and Audio Preview](https://docs.phcode.dev/blog/tags/ai#video-and-audio-preview) right in the editor.
+
+## Style your page visually with the Styles Bar
+
+Select an element in Live Preview and the new Styles Bar appears with controls for fonts, colors, backgrounds, borders, spacing, and layout. Every change syncs to your code in real time.
+
+Pick where your edits are saved - inline on the element, in an existing CSS rule, or in a new rule the bar creates for you. You can also style `hover`, `focus`, and other element states, and the Live Preview turns the state on while you edit.
+
+The font picker covers system fonts and the full Google Fonts collection, with each font previewed in its own style. [Read More...](https://docs.phcode.dev/app-links/styles-bar)
+
+[Watch video](https://docs-images.phcode.dev/videos/styles-bar/styles-bar-hero.mp4)
+
+## Code Intelligence for JavaScript, TypeScript, JSON, Python, and PHP
+
+Phoenix Code now ships IDE-grade code intelligence: context-aware completions with documentation beside them, parameter hints, hover info, jump to definition, find usages, and live error checking with quick fixes.
+
+- **JavaScript & TypeScript** - full project intelligence with auto imports and automatically managed configuration.
+- **JSON** - schema-based completion and validation for well-known config files. In `package.json`, get npm package name and version suggestions as you type, and dependencies with known vulnerabilities are flagged.
+- **Python** - type-aware intelligence via Pyrefly, with Ruff powering code formatting.
+- **PHP** - full intelligence via Intelephense, installed on demand when you open a PHP file.
+
+Language servers set themselves up automatically in the background and run locally on your machine, so your code is not sent anywhere. [Read More...](https://docs.phcode.dev/app-links/code-intelligence)
+
+[Watch video](https://docs-images.phcode.dev/videos/code-intelligence/code-intelligence.mp4)
+
+> Code intelligence powered by language servers is available only in desktop apps.
+
+## Choose your AI model
+
+Pick which Claude model powers your AI chat, right from the chat header, and switch models even in the middle of a conversation.
+
+Prefer an editor without AI? It can now be switched off completely from `View > Enable AI` or the AI settings dialog. [Read More...](https://docs.phcode.dev/app-links/ai-models)
+
+![AI model selection](https://docs-images.phcode.dev/in-app/pro-aiModels.png)
+
+## Start from a blank page
+
+Edit Mode needs an element to work on, and a blank page has none. Now a Starter Bar appears on empty pages so you can add your first element right from the preview, and Phoenix Code creates the page structure for you. [Read More...](https://docs.phcode.dev/app-links/live-preview-edit)
+
+[Watch video](https://docs-images.phcode.dev/videos/live-preview-edit/starter-bar.mp4)
+
+## Generate Doc Comments
+
+Type `/**` on the line above a function or class and accept the hint that appears. Phoenix Code reads the signature and generates a documentation comment with every parameter filled in, in each language's own convention: JSDoc for JavaScript and TypeScript, PHPDoc for PHP, docstrings for Python, and more. [Read More...](https://docs.phcode.dev/app-links/doc-comments)
+
+[Watch video](https://docs-images.phcode.dev/videos/doc-comments/jsdoc-generation.mp4)
+
+## Git improvements
+
+Your current branch is now shown in the sidebar and on the Git panel toolbar. Click either one to switch branches or create a new one.
+
+The panel's menu also gets a new `Open All Changed Files` action that opens every modified file at once. [Read More...](https://docs.phcode.dev/app-links/git)
+
+![Git branch dropdown](https://docs.phcode.dev/assets/images/branch-dropdown-104b70650f59faf5356ecd51d6ec54df.png)
+
+## Video and Audio Preview
+
+Click a video or audio file in your project to play it right inside the editor, with the file's dimensions, duration, and size shown alongside. [Read More...](https://docs.phcode.dev/app-links/video-audio-preview)
+
+![Video preview](https://docs-images.phcode.dev/in-app/videoAudioPreview.jpg)
+
+## Notable changes and fixes
+
+- Pasting from Excel and other spreadsheets now inserts text instead of an image. ([#3033](https://github.com/phcode-dev/phoenix/pull/3033))
+- Editing an element's attributes in source code now updates the Control Box immediately. ([#3020](https://github.com/phcode-dev/phoenix/pull/3020))
+- Element selection in Live Preview no longer lands on the wrong element after property edits. ([#3055](https://github.com/phcode-dev/phoenix/pull/3055))
+- Media and image previews now show the file's real path instead of an internal path. ([#3032](https://github.com/phcode-dev/phoenix/pull/3032))
+- The Markdown editor's slash menu now opens at the cursor instead of the right edge. ([#2940](https://github.com/phcode-dev/phoenix/pull/2940))
+- The Markdown editor no longer indents image-only links on save. ([#2937](https://github.com/phcode-dev/phoenix/pull/2937))
+- Live Preview toolbar buttons are no longer hidden by long file names. ([#2942](https://github.com/phcode-dev/phoenix/pull/2942))
+- Quick access panel buttons no longer overflow when the bottom panel is small. ([#2945](https://github.com/phcode-dev/phoenix/pull/2945))
+- Opening the terminal now exits Design Mode correctly. ([#2915](https://github.com/phcode-dev/phoenix/pull/2915))
+- Fixed the Git toolbar icon causing exceptions at startup. ([#2904](https://github.com/phcode-dev/phoenix/pull/2904))
+- An expired Claude Code login is now detected, with a prompt to log in again from the chat panel. ([#3065](https://github.com/phcode-dev/phoenix/pull/3065))
+- The Claude CLI is now detected when installed via Homebrew or Linuxbrew. ([#2897](https://github.com/phcode-dev/phoenix/pull/2897))
+- The guided tour now appears for users who updated from older versions. ([#2892](https://github.com/phcode-dev/phoenix/pull/2892))
+
+## Performance & Stability
+
+- Fixed sidebar resize issues and removed unused title bar space in desktop apps. ([#3021](https://github.com/phcode-dev/phoenix/pull/3021))
+- Working set selection bugs fixed and rendering performance improved. ([#3039](https://github.com/phcode-dev/phoenix/pull/3039))
+- Screenshots are sharper on high-DPI displays and no longer fail from rounding errors. ([#2947](https://github.com/phcode-dev/phoenix/pull/2947), [#2953](https://github.com/phcode-dev/phoenix/pull/2953))
+
+## Platform Notes
+
+### Linux
+
+- Fixed auto-update failing to detect the installed AppImage path. ([#2926](https://github.com/phcode-dev/phoenix/pull/2926), [#2927](https://github.com/phcode-dev/phoenix/pull/2927))
+
+## [Phoenix Code 5.1: AI, Design Mode & More](https://docs.phcode.dev/blog/release-5.1)
+
+May 8, 2026 · 6 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Devansh Agarwal](https://github.com/devvaannsh.png)](https://github.com/devvaannsh)
+
+[Devansh Agarwal](https://github.com/devvaannsh)
+
+Founding Engineer, Phoenix Code
+
+[![Krrish Parmar](https://github.com/Electrofist.png)](https://github.com/Electrofist)
+
+[Krrish Parmar](https://github.com/Electrofist)
+
+Designer, Phoenix Code
+
+[![Ansu Ann Koshy](https://github.com/AnsuKoshy.png)](https://github.com/AnsuKoshy)
+
+[Ansu Ann Koshy](https://github.com/AnsuKoshy)
+
+Product Growth, Phoenix Code
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+Phoenix Code 5.1 is now available at [phcode.io](https://phcode.io/).
+
+This release brings AI into the editor with [Claude Code](https://docs.phcode.dev/blog/tags/ai#ai-with-visual-and-runtime-context), a new [Design Mode](https://docs.phcode.dev/blog/tags/ai#design-mode) for visual editing, a rich [Markdown editor](https://docs.phcode.dev/blog/tags/ai#rich-markdown-editor), a built-in [terminal](https://docs.phcode.dev/blog/tags/ai#built-in-terminal), responsive [device previews](https://docs.phcode.dev/blog/tags/ai#view-your-page-at-any-device-size), a [rebuilt Linux app](https://docs.phcode.dev/blog/tags/ai#linux), and a fresh new look with the [Phoenix Neo](https://docs.phcode.dev/blog/tags/ai#phoenix-neo-themes) themes.
+
+## AI with visual and runtime context
+
+Phoenix Code now includes an AI assistant powered by Claude Code, designed to support your creative workflow - not replace it.
+
+Most AI coding agents only read source code. AI in Phoenix Code looks at the rendered page too. It sees what the browser shows you, not just what the stylesheet or code implies.
+
+Ask why a layout feels off, fix tricky CSS issues, improve spacing or typography, or attach files and screenshots to show exactly what you mean. Bring AI in when you need it, and keep creating without leaving your flow.
+
+[Watch video](https://docs-images.phcode.dev/website/videos/ai-pro-dialog.mp4)
+
+## Design Mode
+
+Focus fully on your content while your code stays out of the way. Work side by side with AI and Live Preview. Edit content visually, whether you're building web pages or Markdown documents. [Read More...](https://docs.phcode.dev/app-links/design-mode)
+
+![Design Mode](https://docs-images.phcode.dev/in-app/pro-designMode.png)
+
+## Rich Markdown Editor
+
+Edit Markdown like a document in Live Preview. Format text, edit tables, and it’s easy to add images - just paste or pick one from your device, like in Google Docs or Word.
+
+An easier way to create Markdown files that you can share with others. [Read More...](https://docs.phcode.dev/app-links/markdown-editor)
+
+[Watch video](https://docs-images.phcode.dev/website/videos/markdown-pro-dialog.mp4)
+
+## Live Preview Edit Upgrades
+
+Live Preview Edit just got a major upgrade. You can format text with bold, italics, and more. Add new elements and update tags, classes, and attributes, all directly in Live Preview. [Read More...](https://docs.phcode.dev/app-links/live-preview-edit)
+
+![Live Preview Edit](https://docs-images.phcode.dev/in-app/pro-controlBox.png)
+
+## View your page at any device size
+
+Now you can quickly see how your page looks at different device sizes right inside Phoenix Code with a single click.
+
+Phoenix Code also picks up your CSS `@media` breakpoints so you can jump straight to where your layout switches. [Read More...](https://docs.phcode.dev/app-links/resize-ruler)
+
+[Watch video](https://docs-images.phcode.dev/website/videos/device-size-pro-dialog.mp4)
+
+## Built-in Terminal
+
+Phoenix Code now has a built-in tabbed terminal, so you can run commands right next to your code without switching windows. It supports your preferred shell and works across all supported platforms. [Read More...](https://docs.phcode.dev/app-links/terminal)
+
+![Built-in Terminal](https://docs-images.phcode.dev/in-app/terminal.png)
+
+## New Linux Platform
+
+Phoenix Code for Linux has been rebuilt from the ground up.
+
+The previous Linux app was harder to install and didn’t match the experience we wanted to deliver. We heard that feedback loud and clear. This release is powered by a brand-new Linux platform, bringing faster performance, easier installation, and a desktop experience that now stands alongside Windows and macOS.
+
+## All Your Tools, One Place
+
+We've changed how the Bottom Panel works to make it easier to access all your tools with a new tools drawer interface. Git, Terminal, Problems, and more are now all in one place. You can switch between them instantly or open multiple tools at once. [Read More...](https://docs.phcode.dev/app-links/git)
+
+![Bottom Panel](https://docs-images.phcode.dev/in-app/bottom-panel.png)
+
+## Phoenix Neo Themes
+
+Meet `Phoenix Dark Neo` and `Phoenix Light Neo`, the redesigned default themes with a cleaner, modernized look.
+
+Switch between them anytime from `View > Themes...`. [Read More...](https://docs.phcode.dev/app-links/themes)
+
+![Themes](https://docs-images.phcode.dev/in-app/themes-settings.png)
+
+## Notable changes and fixes
+
+- Prevented an out-of-memory crash that could occur while indexing very large projects — Phoenix now detects binary files and caps its index cache so big repos stay smooth. ([#2801](https://github.com/phcode-dev/phoenix/pull/2801))
+- Phoenix now recovers gracefully from a corrupted local database instead of crashing on startup. ([#2782](https://github.com/phcode-dev/phoenix/pull/2782))
+- Fixed a reflected XSS issue on the "browser not supported" page. ([#2851](https://github.com/phcode-dev/phoenix/pull/2851))
+- Fixed `File > Quit` not closing multi-window sessions on the desktop app. ([#2639](https://github.com/phcode-dev/phoenix/pull/2639))
+- Fixed a thin white line at the edges of Live Preview. ([#2855](https://github.com/phcode-dev/phoenix/pull/2855))
+- Fixed a modal overlay that could remain on screen when dialogs opened in quick succession. ([#2789](https://github.com/phcode-dev/phoenix/pull/2789))
+- Fixed Find in Files button placement when the input boxes were empty. ([#2680](https://github.com/phcode-dev/phoenix/pull/2680))
+- Fixed an issue where some pro trial users were being signed out early. ([#2658](https://github.com/phcode-dev/phoenix/pull/2658))
+
+## Performance & Stability
+
+- Sidebar layout is now preserved across hide and show, making expansion feel near-instant. ([#2834](https://github.com/phcode-dev/phoenix/pull/2834))
+- Fixed a race condition during Live Preview load that could cause a stale page to overwrite a fresh one. ([#2668](https://github.com/phcode-dev/phoenix/pull/2668))
+- Tightened Live Preview document handling and reduced editor event leaks. ([#2671](https://github.com/phcode-dev/phoenix/pull/2671))
+- Improved Live Preview edit performance for larger pages. ([#2793](https://github.com/phcode-dev/phoenix/pull/2793))
+- Smoother scrollbar behavior in the sidebar. ([#2726](https://github.com/phcode-dev/phoenix/pull/2726), [#2727](https://github.com/phcode-dev/phoenix/pull/2727))
+
+## Platform Notes
+
+### Linux
+
+- The desktop app is now built on a **Chromium-based renderer**, replacing the previous WebKit2GTK build (which was painfully slow). It ships as a **single AppImage** that runs across most major distributions, and now supports **auto-update**, bringing it to parity with macOS and Windows. ([#2635](https://github.com/phcode-dev/phoenix/pull/2635), [#2637](https://github.com/phcode-dev/phoenix/pull/2637), [#2651](https://github.com/phcode-dev/phoenix/pull/2651))
+
+### macOS
+
+- Avoided the Xcode "git install" dialog popping up at startup on Macs without git. ([#2662](https://github.com/phcode-dev/phoenix/pull/2662))
+- Fixed new-window dimensions being slightly off due to inner/outer measurement mix-up. ([#2720](https://github.com/phcode-dev/phoenix/pull/2720))
+
+### Windows
+
+- Fixed window size jumping when opening a new window from `File > New Window`. ([#2723](https://github.com/phcode-dev/phoenix/pull/2723))
+
+## All changes
+
+Please see [this link](https://github.com/phcode-dev/phoenix/commits/main/?since=2026-01-18\&until=2026-05-22) for a full list of changes in GitHub.
+
+## A Request from the Phoenix Team:
+
+- **Share your feedback:** <https://github.com/orgs/phcode-dev/discussions>
+- **Spread the word** about Phoenix to friends and colleagues.
+
+With gratitude,
+
+The Phoenix Team

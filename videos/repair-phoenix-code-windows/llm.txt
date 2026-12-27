@@ -1,0 +1,21 @@
+# Reinstall Phoenix Code with Windows Setup
+
+[Open the original page](https://docs.phcode.dev/videos/repair-phoenix-code-windows)
+
+23 seconds · On-screen instructions
+
+[Reinstall the Windows desktop app with Add/Reinstall components](https://docs.phcode.dev/tutorials/media/windows-startup-repair.mp4)
+
+The Windows installer has already opened, and Setup has found the same version of Phoenix Code. Follow the pointer from Already Installed to the Finish screen. The wait while Setup copies files is shortened.
+
+[Follow the Windows repair steps](https://docs.phcode.dev/docs/startup-crash#windows)
+
+**Read the video’s on-screen instructions**
+
+1. Choose Add/Reinstall components.
+2. Click Next to keep this installation.
+3. Keep the app folder and click Next.
+4. Keep the Start Menu folder and click Install.
+5. Wait while Setup replaces the app files.
+6. At Installation Complete, click Next.
+7. Leave Run Phoenix Code checked and click Finish.

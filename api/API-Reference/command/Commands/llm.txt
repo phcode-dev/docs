@@ -1,0 +1,1411 @@
+# Commands
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/command/Commands)
+
+### Import :
+
+```js
+const Commands = brackets.getModule("command/Commands")
+```
+
+## FILE_NEW_UNTITLED
+
+Creates a new untitled document
+
+**Kind**: global variable
+
+## FILE_NEW
+
+Creates a new file in the current project
+
+**Kind**: global variable
+
+## FILE_NEW_PROJECT
+
+Creates a new project
+
+**Kind**: global variable
+
+## FILE_NEW_FOLDER
+
+Creates a new folder in the current project
+
+**Kind**: global variable
+
+## FILE_DUPLICATE
+
+Duplicates the selected file or folder
+
+**Kind**: global variable
+
+## FILE_DUPLICATE_FILE
+
+Duplicates the selected file
+
+**Kind**: global variable
+
+## FILE_DOWNLOAD
+
+Downloads the selected file
+
+**Kind**: global variable
+
+## FILE_DOWNLOAD_PROJECT
+
+Downloads the entire project
+
+**Kind**: global variable
+
+## FILE_CUT
+
+Cuts the selected file or folder to clipboard
+
+**Kind**: global variable
+
+## FILE_COPY
+
+Copies the selected file or folder to clipboard
+
+**Kind**: global variable
+
+## FILE_COPY_PATH
+
+Copies the path of selected file or folder
+
+**Kind**: global variable
+
+## FILE_PASTE
+
+Pastes file or folder from clipboard
+
+**Kind**: global variable
+
+## FILE_OPEN
+
+Opens a file
+
+**Kind**: global variable
+
+## FILE_OPEN_FOLDER
+
+Opens a folder as a project
+
+**Kind**: global variable
+
+## FILE_SAVE
+
+Saves the current file
+
+**Kind**: global variable
+
+## FILE_SAVE_ALL
+
+Saves all open files
+
+**Kind**: global variable
+
+## FILE_SAVE_AS
+
+Saves current file with a new name
+
+**Kind**: global variable
+
+## FILE_CLOSE
+
+Closes the current file
+
+**Kind**: global variable
+
+## FILE_CLOSE_ALL
+
+Closes all open files
+
+**Kind**: global variable
+
+## FILE_CLOSE_LIST
+
+Closes files from list
+
+**Kind**: global variable
+
+## FILE_PIN
+
+Pins or unpins a file in the working set
+
+**Kind**: global variable
+
+## FILE_REOPEN_CLOSED
+
+Reopens last closed file
+
+**Kind**: global variable
+
+## FILE_OPEN_DROPPED_FILES
+
+Opens files that were dropped
+
+**Kind**: global variable
+
+## FILE_LIVE_FILE_PREVIEW
+
+Toggles live file preview
+
+**Kind**: global variable
+
+## FILE_LIVE_FILE_PREVIEW_SETTINGS
+
+Opens live preview settings
+
+**Kind**: global variable
+
+## TOGGLE_LIVE_PREVIEW_MB_MODE
+
+Toggles live preview multi-browser mode
+
+**Kind**: global variable
+
+## CMD_RELOAD_LIVE_PREVIEW
+
+Reloads live preview
+
+**Kind**: global variable
+
+## FILE_PROJECT_SETTINGS
+
+Opens project settings
+
+**Kind**: global variable
+
+## FILE_RENAME
+
+Renames selected file or folder
+
+**Kind**: global variable
+
+## FILE_DELETE
+
+Deletes selected file or folder
+
+**Kind**: global variable
+
+## FILE_EXTENSION_MANAGER
+
+Opens extension manager
+
+**Kind**: global variable
+
+## FILE_REFRESH
+
+Refreshes the file tree
+
+**Kind**: global variable
+
+## FILE_SHOW_FOLDERS_FIRST
+
+Toggles show folders first in file tree
+
+**Kind**: global variable
+
+## FILE_OPEN_PREFERENCES
+
+Opens preferences
+
+**Kind**: global variable
+
+## FILE_OPEN_KEYMAP
+
+Opens keymap settings
+
+**Kind**: global variable
+
+## FILE_NEW_WINDOW
+
+Opens new window
+
+**Kind**: global variable
+
+## FILE_CLOSE_WINDOW
+
+Closes current window
+
+**Kind**: global variable
+
+## FILE_QUIT
+
+Quits the application
+
+**Kind**: global variable
+
+## EDIT_UNDO
+
+Undoes the last edit operation
+
+**Kind**: global variable
+
+## EDIT_REDO
+
+Redoes the last undone edit operation
+
+**Kind**: global variable
+
+## EDIT_CUT
+
+Cuts the selected text to clipboard
+
+**Kind**: global variable
+
+## EDIT_COPY
+
+Copies the selected text to clipboard
+
+**Kind**: global variable
+
+## EDIT_PASTE
+
+Pastes text from clipboard
+
+**Kind**: global variable
+
+## EDIT_SELECT_ALL
+
+Selects all text in the current document
+
+**Kind**: global variable
+
+## EDIT_SELECT_LINE
+
+Selects the current line
+
+**Kind**: global variable
+
+## EDIT_SPLIT_SEL_INTO_LINES
+
+Splits selection into individual lines
+
+**Kind**: global variable
+
+## EDIT_ADD_CUR_TO_NEXT_LINE
+
+Adds cursor to the next line
+
+**Kind**: global variable
+
+## EDIT_ADD_CUR_TO_PREV_LINE
+
+Adds cursor to the previous line
+
+**Kind**: global variable
+
+## EDIT_INDENT
+
+Indents the selected text
+
+**Kind**: global variable
+
+## EDIT_UNINDENT
+
+Unindents the selected text
+
+**Kind**: global variable
+
+## EDIT_DUPLICATE
+
+Duplicates the selected text
+
+**Kind**: global variable
+
+## EDIT_DELETE_LINES
+
+Deletes the current line(s)
+
+**Kind**: global variable
+
+## EDIT_LINE_COMMENT
+
+Toggles line comment for current selection
+
+**Kind**: global variable
+
+## EDIT_BLOCK_COMMENT
+
+Toggles block comment for current selection
+
+**Kind**: global variable
+
+## EDIT_LINE_UP
+
+Moves current line up
+
+**Kind**: global variable
+
+## EDIT_LINE_DOWN
+
+Moves current line down
+
+**Kind**: global variable
+
+## EDIT_OPEN_LINE_ABOVE
+
+Opens a new line above current line
+
+**Kind**: global variable
+
+## EDIT_OPEN_LINE_BELOW
+
+Opens a new line below current line
+
+**Kind**: global variable
+
+## TOGGLE_CLOSE_BRACKETS
+
+Toggles auto close brackets
+
+**Kind**: global variable
+
+## EDIT_TYPOS_QUICK_FIX
+
+Shows the fixes for the Spelling & Grammar issue at the cursor.
+
+**Kind**: global variable
+
+## NAVIGATE_NEXT_TYPO
+
+Opens the fixes for the next Spelling & Grammar issue in the current file.
+
+**Kind**: global variable
+
+## NAVIGATE_PREV_TYPO
+
+Opens the fixes for the previous Spelling & Grammar issue in the current file.
+
+**Kind**: global variable
+
+## VIEW_TYPOS_SETTINGS
+
+Opens the Spelling & Grammar settings window.
+
+**Kind**: global variable
+
+## SHOW_CODE_HINTS
+
+Shows code hints
+
+**Kind**: global variable
+
+## EDIT_BEAUTIFY_CODE
+
+Beautifies the current code
+
+**Kind**: global variable
+
+## EDIT_BEAUTIFY_CODE_ON_SAVE
+
+Toggles code beautification on save
+
+**Kind**: global variable
+
+## CMD_FIND
+
+Opens find dialog
+
+**Kind**: global variable
+
+## CMD_FIND_IN_FILES
+
+Opens find in files dialog
+
+**Kind**: global variable
+
+## CMD_FIND_IN_SUBTREE
+
+Opens find in subtree dialog
+
+**Kind**: global variable
+
+## CMD_FIND_NEXT
+
+Finds next match
+
+**Kind**: global variable
+
+## CMD_FIND_PREVIOUS
+
+Finds previous match
+
+**Kind**: global variable
+
+## CMD_FIND_ALL_AND_SELECT
+
+Finds all matches and selects them
+
+**Kind**: global variable
+
+## CMD_ADD_NEXT_MATCH
+
+Adds next match to selection
+
+**Kind**: global variable
+
+## CMD_SKIP_CURRENT_MATCH
+
+Skips current match
+
+**Kind**: global variable
+
+## CMD_REPLACE
+
+Replaces current match
+
+**Kind**: global variable
+
+## CMD_REPLACE_IN_FILES
+
+Opens replace in files dialog
+
+**Kind**: global variable
+
+## CMD_REPLACE_IN_SUBTREE
+
+Opens replace in subtree dialog
+
+**Kind**: global variable
+
+## CMD_FIND_ALL_REFERENCES
+
+Opens find references panel
+
+**Kind**: global variable
+
+## CMD_THEMES_OPEN_SETTINGS
+
+Opens theme settings
+
+**Kind**: global variable
+
+## VIEW_HIDE_SIDEBAR
+
+Toggles sidebar visibility
+
+**Kind**: global variable
+
+## VIEW_TOGGLE_DESIGN_MODE
+
+Toggles the design (full live-preview) mode — collapses/expands the editor
+
+**Kind**: global variable
+
+## VIEW_TOGGLE_LP_FULL_SCREEN
+
+Toggles live-preview full screen (design mode with the sidebar hidden)
+
+**Kind**: global variable
+
+## TOGGLE_TABBAR
+
+Toggles tabbar visibility
+
+**Kind**: global variable
+
+## TOGGLE_TABBAR_SMOOTH_SCROLL
+
+Toggles whether the tabbar animates when it scrolls to the active tab
+
+**Kind**: global variable
+
+## VIEW_ZOOM_IN
+
+Zooms in the editor view
+
+**Kind**: global variable
+
+## VIEW_ZOOM_OUT
+
+Zooms out the editor view
+
+**Kind**: global variable
+
+## VIEW_ZOOM_SUBMENU
+
+Submenu for zoom options
+
+**Kind**: global variable
+
+## OPEN_IN_SUBMENU
+
+Submenu for Open in project context menu
+
+**Kind**: global variable
+
+## OPEN_IN_SUBMENU_WS
+
+Submenu for Open in working set context menu
+
+**Kind**: global variable
+
+## OPEN_IN_SUBMENU_FILE_TABS
+
+Submenu for Open in file tab bar context menu
+
+**Kind**: global variable
+
+## VIEW_INCREASE_FONT_SIZE
+
+Increases editor font size
+
+**Kind**: global variable
+
+## VIEW_DECREASE_FONT_SIZE
+
+Decreases editor font size
+
+**Kind**: global variable
+
+## VIEW_RESTORE_FONT_SIZE
+
+Restores editor font size to default
+
+**Kind**: global variable
+
+## VIEW_SCROLL_LINE_UP
+
+Scrolls editor view up by one line
+
+**Kind**: global variable
+
+## VIEW_SCROLL_LINE_DOWN
+
+Scrolls editor view down by one line
+
+**Kind**: global variable
+
+## VIEW_TOGGLE_INSPECTION
+
+Toggles code inspection
+
+**Kind**: global variable
+
+## VIEW_TOGGLE_PROBLEMS
+
+Toggles problems panel visibility
+
+**Kind**: global variable
+
+## VIEW_TERMINAL
+
+Opens the terminal panel
+
+**Kind**: global variable
+
+## VIEW_ENABLE_AI
+
+Toggles whether AI features are enabled
+
+**Kind**: global variable
+
+## TOGGLE_LINE_NUMBERS
+
+Toggles line numbers visibility
+
+**Kind**: global variable
+
+## TOGGLE_ACTIVE_LINE
+
+Toggles active line highlight
+
+**Kind**: global variable
+
+## TOGGLE_WORD_WRAP
+
+Toggles word wrap
+
+**Kind**: global variable
+
+## TOGGLE_RULERS
+
+Toggles rulers visibility
+
+**Kind**: global variable
+
+## TOGGLE_INDENT_GUIDES
+
+Toggles indent guides visibility
+
+**Kind**: global variable
+
+## TOGGLE_SEARCH_AUTOHIDE
+
+Toggles search auto-hide behavior
+
+**Kind**: global variable
+
+## CMD_OPEN
+
+Opens a file
+
+**Kind**: global variable
+
+## CMD_ADD_TO_WORKINGSET_AND_OPEN
+
+Adds file to working set and opens it
+
+**Kind**: global variable
+
+## NAVIGATE_NEXT_DOC
+
+Goes to next document
+
+**Kind**: global variable
+
+## NAVIGATE_PREV_DOC
+
+Goes to previous document
+
+**Kind**: global variable
+
+## NAVIGATE_NEXT_DOC_LIST_ORDER
+
+Goes to next document in list order
+
+**Kind**: global variable
+
+## NAVIGATE_PREV_DOC_LIST_ORDER
+
+Goes to previous document in list order
+
+**Kind**: global variable
+
+## NAVIGATE_SHOW_IN_FILE_TREE
+
+Shows current file in file tree
+
+**Kind**: global variable
+
+## NAVIGATE_SHOW_IN_OS
+
+Shows current file in OS file explorer
+
+**Kind**: global variable
+
+## NAVIGATE_OPEN_IN_TERMINAL
+
+Shows current file in OS Terminal
+
+**Kind**: global variable
+
+## NAVIGATE_OPEN_IN_INTEGRATED_TERMINAL
+
+Opens integrated terminal at the selected file/folder path
+
+**Kind**: global variable
+
+## NAVIGATE_OPEN_IN_POWERSHELL
+
+Shows current file in open powershell in Windows os
+
+**Kind**: global variable
+
+## NAVIGATE_OPEN_IN_DEFAULT_APP
+
+Open current file in the default associated app in the os
+
+**Kind**: global variable
+
+## NAVIGATE_QUICK_OPEN
+
+Opens quick open dialog
+
+**Kind**: global variable
+
+## NAVIGATE_JUMPTO_DEFINITION
+
+Jumps to definition of symbol at cursor
+
+**Kind**: global variable
+
+## NAVIGATE_GOTO_DEFINITION
+
+Opens go to definition search
+
+**Kind**: global variable
+
+## NAVIGATE_GOTO_DEFINITION_PROJECT
+
+Opens go to definition in project search
+
+**Kind**: global variable
+
+## NAVIGATE_GOTO_LINE
+
+Opens go to line dialog
+
+**Kind**: global variable
+
+## NAVIGATE_GOTO_FIRST_PROBLEM
+
+Goes to first problem in current file
+
+**Kind**: global variable
+
+## NAVIGATE_GOTO_NEXT_PROBLEM
+
+Goes to next problem in current file
+
+**Kind**: global variable
+
+## NAVIGATE_GOTO_PREV_PROBLEM
+
+Goes to previous problem in current file
+
+**Kind**: global variable
+
+## TOGGLE_QUICK_EDIT
+
+Toggles quick edit widget
+
+**Kind**: global variable
+
+## TOGGLE_QUICK_DOCS
+
+Toggles quick docs widget
+
+**Kind**: global variable
+
+## QUICK_EDIT_NEXT_MATCH
+
+Goes to next match in quick edit
+
+**Kind**: global variable
+
+## QUICK_EDIT_PREV_MATCH
+
+Goes to previous match in quick edit
+
+**Kind**: global variable
+
+## CSS_QUICK_EDIT_NEW_RULE
+
+Creates new CSS rule in quick edit
+
+**Kind**: global variable
+
+## HELP_HOW_TO_USE_BRACKETS
+
+Opens how to use Brackets guide
+
+**Kind**: global variable
+
+## HELP_DOCS
+
+Opens documentation
+
+**Kind**: global variable
+
+## HELP_SUPPORT
+
+Opens support resources
+
+**Kind**: global variable
+
+## HELP_GET_PRO
+
+Opens Phoenix Pro page
+
+**Kind**: global variable
+
+## HELP_CANCEL_TRIAL
+
+Cancels Phoenix Pro trial
+
+**Kind**: global variable
+
+## HELP_DISABLE_OFF_HOURS
+
+Toggles the Pro off-hours offer (label uses server-vended brand name)
+
+**Kind**: global variable
+
+## HELP_VIEW_LICENSE
+
+Opens Phoenix License page
+
+**Kind**: global variable
+
+## HELP_MANAGE_LICENSES
+
+Manage Pro licenses
+
+**Kind**: global variable
+
+## HELP_SUGGEST
+
+Opens feature suggestion page
+
+**Kind**: global variable
+
+## HELP_REPORT_ISSUE
+
+Opens report issue page
+
+**Kind**: global variable
+
+## HELP_RELEASE_NOTES
+
+Opens release notes
+
+**Kind**: global variable
+
+## HELP_GET_INVOLVED
+
+Opens contributor guidelines
+
+**Kind**: global variable
+
+## HELP_SHOW_EXT_FOLDER
+
+Shows extensions folder in OS
+
+**Kind**: global variable
+
+## HELP_HOMEPAGE
+
+Opens project homepage
+
+**Kind**: global variable
+
+## HELP_YOUTUBE
+
+Opens YouTube channel
+
+**Kind**: global variable
+
+## HELP_TWITTER
+
+Opens Twitter page
+
+**Kind**: global variable
+
+## HELP_TOGGLE_SHORTCUTS_PANEL
+
+Toggles keyboard shortcuts panel
+
+**Kind**: global variable
+
+## HELP_CHECK_UPDATES
+
+Checks for updates
+
+**Kind**: global variable
+
+## HELP_AUTO_UPDATE
+
+Toggles auto update
+
+**Kind**: global variable
+
+## HELP_MIGRATE_DATA
+
+Migrates browser data from the legacy web origin
+
+**Kind**: global variable
+
+## CMD_WORKINGSET_SORT_BY_ADDED
+
+Sorts working set by order files were added
+
+**Kind**: global variable
+
+## CMD_WORKINGSET_SORT_BY_NAME
+
+Sorts working set by file name
+
+**Kind**: global variable
+
+## CMD_WORKINGSET_SORT_BY_TYPE
+
+Sorts working set by file type
+
+**Kind**: global variable
+
+## CMD_WORKING_SORT_TOGGLE_AUTO
+
+Toggles automatic working set sorting
+
+**Kind**: global variable
+
+## CMD_TOGGLE_SHOW_WORKING_SET
+
+Toggles working set visibility
+
+**Kind**: global variable
+
+## CMD_TOGGLE_SHOW_FILE_TABS
+
+Toggles file tabs visibility
+
+**Kind**: global variable
+
+## CMD_KEYBOARD_NAV_UI_OVERLAY
+
+Opens keyboard navigation UI overlay
+
+**Kind**: global variable
+
+## CMD_SPLITVIEW_NONE
+
+Removes split view
+
+**Kind**: global variable
+
+## CMD_SPLITVIEW_VERTICAL
+
+Splits view vertically
+
+**Kind**: global variable
+
+## CMD_SPLITVIEW_HORIZONTAL
+
+Splits view horizontally
+
+**Kind**: global variable
+
+## CMD_SWITCH_PANE_FOCUS
+
+Switches focus between split panes
+
+**Kind**: global variable
+
+## HELP_ABOUT
+
+Shows about dialog
+
+**Kind**: global variable
+
+## APP_RELOAD
+
+Reloads the application
+
+**Kind**: global variable
+
+## APP_RELOAD_WITHOUT_EXTS
+
+Reloads the application without extensions
+
+**Kind**: global variable
+
+## APP_ABORT_QUIT
+
+Aborts application quit
+
+**Kind**: global variable
+
+## APP_BEFORE_MENUPOPUP
+
+Handler before menu popup
+
+**Kind**: global variable
+
+## HIDE_SIDEBAR
+
+Hides the sidebar
+
+**Kind**: global variable
+
+## SHOW_SIDEBAR
+
+Shows the sidebar
+
+**Kind**: global variable
+
+## REINSTALL_CREDS
+
+Reinstalls credentials in keychain
+
+**Kind**: global variable
+
+## CMD_GIT_INIT
+
+Initializes a new git repository
+
+**Kind**: global variable
+
+## CMD_GIT_CLONE
+
+Clones a git repository
+
+**Kind**: global variable
+
+## CMD_GIT_CLONE_WITH_URL
+
+Clones a git repository with a specific URL
+
+**Kind**: global variable
+
+## CMD_GIT_SETTINGS_COMMAND_ID
+
+Opens git settings
+
+**Kind**: global variable
+
+## CMD_GIT_CLOSE_UNMODIFIED
+
+Closes unmodified files
+
+**Kind**: global variable
+
+## CMD_GIT_OPEN_CHANGED_FILES
+
+Opens all modified/untracked files
+
+**Kind**: global variable
+
+## CMD_GIT_CHECKOUT
+
+Checks out a branch or commit
+
+**Kind**: global variable
+
+## CMD_GIT_RESET_HARD
+
+Performs a hard reset
+
+**Kind**: global variable
+
+## CMD_GIT_RESET_SOFT
+
+Performs a soft reset
+
+**Kind**: global variable
+
+## CMD_GIT_RESET_MIXED
+
+Performs a mixed reset
+
+**Kind**: global variable
+
+## CMD_GIT_TOGGLE_PANEL
+
+Toggles the git panel
+
+**Kind**: global variable
+
+## CMD_CUSTOM_SNIPPETS_PANEL
+
+Toggles the custom snippets panel
+
+**Kind**: global variable
+
+## CMD_GIT_GOTO_NEXT_CHANGE
+
+Goes to next git change
+
+**Kind**: global variable
+
+## CMD_GIT_GOTO_PREVIOUS_CHANGE
+
+Goes to previous git change
+
+**Kind**: global variable
+
+## CMD_GIT_COMMIT_CURRENT
+
+Commits current file changes
+
+**Kind**: global variable
+
+## CMD_GIT_COMMIT_ALL
+
+Commits all changes
+
+**Kind**: global variable
+
+## CMD_GIT_FETCH
+
+Fetches from remote
+
+**Kind**: global variable
+
+## CMD_GIT_PULL
+
+Pulls from remote
+
+**Kind**: global variable
+
+## CMD_GIT_PUSH
+
+Pushes to remote
+
+**Kind**: global variable
+
+## CMD_GIT_REFRESH
+
+Refreshes git status
+
+**Kind**: global variable
+
+## CMD_GIT_TAG
+
+Creates a git tag
+
+**Kind**: global variable
+
+## CMD_GIT_DISCARD_ALL_CHANGES
+
+Discards all changes
+
+**Kind**: global variable
+
+## CMD_GIT_UNDO_LAST_COMMIT
+
+Undoes the last commit
+
+**Kind**: global variable
+
+## CMD_GIT_CHANGE_USERNAME
+
+Changes git username
+
+**Kind**: global variable
+
+## CMD_GIT_CHANGE_EMAIL
+
+Changes git email
+
+**Kind**: global variable
+
+## CMD_GIT_GERRIT_PUSH_REF
+
+Pushes to Gerrit code review
+
+**Kind**: global variable
+
+## CMD_GIT_AUTHORS_OF_SELECTION
+
+Shows authors of selected code
+
+**Kind**: global variable
+
+## CMD_GIT_AUTHORS_OF_FILE
+
+Shows authors of current file
+
+**Kind**: global variable
+
+## CMD_GIT_TOGGLE_UNTRACKED
+
+Toggles display of untracked files
+
+**Kind**: global variable
+
+## CMD_GIT_HISTORY_GLOBAL
+
+Toggles global history view in history panel
+
+**Kind**: global variable
+
+## CMD_GIT_HISTORY_FILE
+
+Toggles file history view in history panel
+
+**Kind**: global variable
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/command/Commands#import-)
+- [FILE_NEW_UNTITLED](https://docs.phcode.dev/api/API-Reference/command/Commands#file_new_untitled)
+- [FILE_NEW](https://docs.phcode.dev/api/API-Reference/command/Commands#file_new)
+- [FILE_NEW_PROJECT](https://docs.phcode.dev/api/API-Reference/command/Commands#file_new_project)
+- [FILE_NEW_FOLDER](https://docs.phcode.dev/api/API-Reference/command/Commands#file_new_folder)
+- [FILE_DUPLICATE](https://docs.phcode.dev/api/API-Reference/command/Commands#file_duplicate)
+- [FILE_DUPLICATE_FILE](https://docs.phcode.dev/api/API-Reference/command/Commands#file_duplicate_file)
+- [FILE_DOWNLOAD](https://docs.phcode.dev/api/API-Reference/command/Commands#file_download)
+- [FILE_DOWNLOAD_PROJECT](https://docs.phcode.dev/api/API-Reference/command/Commands#file_download_project)
+- [FILE_CUT](https://docs.phcode.dev/api/API-Reference/command/Commands#file_cut)
+- [FILE_COPY](https://docs.phcode.dev/api/API-Reference/command/Commands#file_copy)
+- [FILE_COPY_PATH](https://docs.phcode.dev/api/API-Reference/command/Commands#file_copy_path)
+- [FILE_PASTE](https://docs.phcode.dev/api/API-Reference/command/Commands#file_paste)
+- [FILE_OPEN](https://docs.phcode.dev/api/API-Reference/command/Commands#file_open)
+- [FILE_OPEN_FOLDER](https://docs.phcode.dev/api/API-Reference/command/Commands#file_open_folder)
+- [FILE_SAVE](https://docs.phcode.dev/api/API-Reference/command/Commands#file_save)
+- [FILE_SAVE_ALL](https://docs.phcode.dev/api/API-Reference/command/Commands#file_save_all)
+- [FILE_SAVE_AS](https://docs.phcode.dev/api/API-Reference/command/Commands#file_save_as)
+- [FILE_CLOSE](https://docs.phcode.dev/api/API-Reference/command/Commands#file_close)
+- [FILE_CLOSE_ALL](https://docs.phcode.dev/api/API-Reference/command/Commands#file_close_all)
+- [FILE_CLOSE_LIST](https://docs.phcode.dev/api/API-Reference/command/Commands#file_close_list)
+- [FILE_PIN](https://docs.phcode.dev/api/API-Reference/command/Commands#file_pin)
+- [FILE_REOPEN_CLOSED](https://docs.phcode.dev/api/API-Reference/command/Commands#file_reopen_closed)
+- [FILE_OPEN_DROPPED_FILES](https://docs.phcode.dev/api/API-Reference/command/Commands#file_open_dropped_files)
+- [FILE_LIVE_FILE_PREVIEW](https://docs.phcode.dev/api/API-Reference/command/Commands#file_live_file_preview)
+- [FILE_LIVE_FILE_PREVIEW_SETTINGS](https://docs.phcode.dev/api/API-Reference/command/Commands#file_live_file_preview_settings)
+- [TOGGLE_LIVE_PREVIEW_MB_MODE](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_live_preview_mb_mode)
+- [CMD_RELOAD_LIVE_PREVIEW](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_reload_live_preview)
+- [FILE_PROJECT_SETTINGS](https://docs.phcode.dev/api/API-Reference/command/Commands#file_project_settings)
+- [FILE_RENAME](https://docs.phcode.dev/api/API-Reference/command/Commands#file_rename)
+- [FILE_DELETE](https://docs.phcode.dev/api/API-Reference/command/Commands#file_delete)
+- [FILE_EXTENSION_MANAGER](https://docs.phcode.dev/api/API-Reference/command/Commands#file_extension_manager)
+- [FILE_REFRESH](https://docs.phcode.dev/api/API-Reference/command/Commands#file_refresh)
+- [FILE_SHOW_FOLDERS_FIRST](https://docs.phcode.dev/api/API-Reference/command/Commands#file_show_folders_first)
+- [FILE_OPEN_PREFERENCES](https://docs.phcode.dev/api/API-Reference/command/Commands#file_open_preferences)
+- [FILE_OPEN_KEYMAP](https://docs.phcode.dev/api/API-Reference/command/Commands#file_open_keymap)
+- [FILE_NEW_WINDOW](https://docs.phcode.dev/api/API-Reference/command/Commands#file_new_window)
+- [FILE_CLOSE_WINDOW](https://docs.phcode.dev/api/API-Reference/command/Commands#file_close_window)
+- [FILE_QUIT](https://docs.phcode.dev/api/API-Reference/command/Commands#file_quit)
+- [EDIT_UNDO](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_undo)
+- [EDIT_REDO](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_redo)
+- [EDIT_CUT](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_cut)
+- [EDIT_COPY](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_copy)
+- [EDIT_PASTE](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_paste)
+- [EDIT_SELECT_ALL](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_select_all)
+- [EDIT_SELECT_LINE](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_select_line)
+- [EDIT_SPLIT_SEL_INTO_LINES](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_split_sel_into_lines)
+- [EDIT_ADD_CUR_TO_NEXT_LINE](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_add_cur_to_next_line)
+- [EDIT_ADD_CUR_TO_PREV_LINE](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_add_cur_to_prev_line)
+- [EDIT_INDENT](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_indent)
+- [EDIT_UNINDENT](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_unindent)
+- [EDIT_DUPLICATE](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_duplicate)
+- [EDIT_DELETE_LINES](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_delete_lines)
+- [EDIT_LINE_COMMENT](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_line_comment)
+- [EDIT_BLOCK_COMMENT](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_block_comment)
+- [EDIT_LINE_UP](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_line_up)
+- [EDIT_LINE_DOWN](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_line_down)
+- [EDIT_OPEN_LINE_ABOVE](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_open_line_above)
+- [EDIT_OPEN_LINE_BELOW](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_open_line_below)
+- [TOGGLE_CLOSE_BRACKETS](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_close_brackets)
+- [EDIT_TYPOS_QUICK_FIX](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_typos_quick_fix)
+- [NAVIGATE_NEXT_TYPO](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_next_typo)
+- [NAVIGATE_PREV_TYPO](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_prev_typo)
+- [VIEW_TYPOS_SETTINGS](https://docs.phcode.dev/api/API-Reference/command/Commands#view_typos_settings)
+- [SHOW_CODE_HINTS](https://docs.phcode.dev/api/API-Reference/command/Commands#show_code_hints)
+- [EDIT_BEAUTIFY_CODE](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_beautify_code)
+- [EDIT_BEAUTIFY_CODE_ON_SAVE](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_beautify_code_on_save)
+- [CMD_FIND](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_find)
+- [CMD_FIND_IN_FILES](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_find_in_files)
+- [CMD_FIND_IN_SUBTREE](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_find_in_subtree)
+- [CMD_FIND_NEXT](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_find_next)
+- [CMD_FIND_PREVIOUS](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_find_previous)
+- [CMD_FIND_ALL_AND_SELECT](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_find_all_and_select)
+- [CMD_ADD_NEXT_MATCH](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_add_next_match)
+- [CMD_SKIP_CURRENT_MATCH](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_skip_current_match)
+- [CMD_REPLACE](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_replace)
+- [CMD_REPLACE_IN_FILES](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_replace_in_files)
+- [CMD_REPLACE_IN_SUBTREE](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_replace_in_subtree)
+- [CMD_FIND_ALL_REFERENCES](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_find_all_references)
+- [CMD_THEMES_OPEN_SETTINGS](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_themes_open_settings)
+- [VIEW_HIDE_SIDEBAR](https://docs.phcode.dev/api/API-Reference/command/Commands#view_hide_sidebar)
+- [VIEW_TOGGLE_DESIGN_MODE](https://docs.phcode.dev/api/API-Reference/command/Commands#view_toggle_design_mode)
+- [VIEW_TOGGLE_LP_FULL_SCREEN](https://docs.phcode.dev/api/API-Reference/command/Commands#view_toggle_lp_full_screen)
+- [TOGGLE_TABBAR](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_tabbar)
+- [TOGGLE_TABBAR_SMOOTH_SCROLL](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_tabbar_smooth_scroll)
+- [VIEW_ZOOM_IN](https://docs.phcode.dev/api/API-Reference/command/Commands#view_zoom_in)
+- [VIEW_ZOOM_OUT](https://docs.phcode.dev/api/API-Reference/command/Commands#view_zoom_out)
+- [VIEW_ZOOM_SUBMENU](https://docs.phcode.dev/api/API-Reference/command/Commands#view_zoom_submenu)
+- [OPEN_IN_SUBMENU](https://docs.phcode.dev/api/API-Reference/command/Commands#open_in_submenu)
+- [OPEN_IN_SUBMENU_WS](https://docs.phcode.dev/api/API-Reference/command/Commands#open_in_submenu_ws)
+- [OPEN_IN_SUBMENU_FILE_TABS](https://docs.phcode.dev/api/API-Reference/command/Commands#open_in_submenu_file_tabs)
+- [VIEW_INCREASE_FONT_SIZE](https://docs.phcode.dev/api/API-Reference/command/Commands#view_increase_font_size)
+- [VIEW_DECREASE_FONT_SIZE](https://docs.phcode.dev/api/API-Reference/command/Commands#view_decrease_font_size)
+- [VIEW_RESTORE_FONT_SIZE](https://docs.phcode.dev/api/API-Reference/command/Commands#view_restore_font_size)
+- [VIEW_SCROLL_LINE_UP](https://docs.phcode.dev/api/API-Reference/command/Commands#view_scroll_line_up)
+- [VIEW_SCROLL_LINE_DOWN](https://docs.phcode.dev/api/API-Reference/command/Commands#view_scroll_line_down)
+- [VIEW_TOGGLE_INSPECTION](https://docs.phcode.dev/api/API-Reference/command/Commands#view_toggle_inspection)
+- [VIEW_TOGGLE_PROBLEMS](https://docs.phcode.dev/api/API-Reference/command/Commands#view_toggle_problems)
+- [VIEW_TERMINAL](https://docs.phcode.dev/api/API-Reference/command/Commands#view_terminal)
+- [VIEW_ENABLE_AI](https://docs.phcode.dev/api/API-Reference/command/Commands#view_enable_ai)
+- [TOGGLE_LINE_NUMBERS](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_line_numbers)
+- [TOGGLE_ACTIVE_LINE](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_active_line)
+- [TOGGLE_WORD_WRAP](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_word_wrap)
+- [TOGGLE_RULERS](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_rulers)
+- [TOGGLE_INDENT_GUIDES](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_indent_guides)
+- [TOGGLE_SEARCH_AUTOHIDE](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_search_autohide)
+- [CMD_OPEN](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_open)
+- [CMD_ADD_TO_WORKINGSET_AND_OPEN](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_add_to_workingset_and_open)
+- [NAVIGATE_NEXT_DOC](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_next_doc)
+- [NAVIGATE_PREV_DOC](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_prev_doc)
+- [NAVIGATE_NEXT_DOC_LIST_ORDER](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_next_doc_list_order)
+- [NAVIGATE_PREV_DOC_LIST_ORDER](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_prev_doc_list_order)
+- [NAVIGATE_SHOW_IN_FILE_TREE](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_show_in_file_tree)
+- [NAVIGATE_SHOW_IN_OS](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_show_in_os)
+- [NAVIGATE_OPEN_IN_TERMINAL](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_open_in_terminal)
+- [NAVIGATE_OPEN_IN_INTEGRATED_TERMINAL](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_open_in_integrated_terminal)
+- [NAVIGATE_OPEN_IN_POWERSHELL](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_open_in_powershell)
+- [NAVIGATE_OPEN_IN_DEFAULT_APP](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_open_in_default_app)
+- [NAVIGATE_QUICK_OPEN](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_quick_open)
+- [NAVIGATE_JUMPTO_DEFINITION](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_jumpto_definition)
+- [NAVIGATE_GOTO_DEFINITION](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_goto_definition)
+- [NAVIGATE_GOTO_DEFINITION_PROJECT](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_goto_definition_project)
+- [NAVIGATE_GOTO_LINE](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_goto_line)
+- [NAVIGATE_GOTO_FIRST_PROBLEM](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_goto_first_problem)
+- [NAVIGATE_GOTO_NEXT_PROBLEM](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_goto_next_problem)
+- [NAVIGATE_GOTO_PREV_PROBLEM](https://docs.phcode.dev/api/API-Reference/command/Commands#navigate_goto_prev_problem)
+- [TOGGLE_QUICK_EDIT](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_quick_edit)
+- [TOGGLE_QUICK_DOCS](https://docs.phcode.dev/api/API-Reference/command/Commands#toggle_quick_docs)
+- [QUICK_EDIT_NEXT_MATCH](https://docs.phcode.dev/api/API-Reference/command/Commands#quick_edit_next_match)
+- [QUICK_EDIT_PREV_MATCH](https://docs.phcode.dev/api/API-Reference/command/Commands#quick_edit_prev_match)
+- [CSS_QUICK_EDIT_NEW_RULE](https://docs.phcode.dev/api/API-Reference/command/Commands#css_quick_edit_new_rule)
+- [HELP_HOW_TO_USE_BRACKETS](https://docs.phcode.dev/api/API-Reference/command/Commands#help_how_to_use_brackets)
+- [HELP_DOCS](https://docs.phcode.dev/api/API-Reference/command/Commands#help_docs)
+- [HELP_SUPPORT](https://docs.phcode.dev/api/API-Reference/command/Commands#help_support)
+- [HELP_GET_PRO](https://docs.phcode.dev/api/API-Reference/command/Commands#help_get_pro)
+- [HELP_CANCEL_TRIAL](https://docs.phcode.dev/api/API-Reference/command/Commands#help_cancel_trial)
+- [HELP_DISABLE_OFF_HOURS](https://docs.phcode.dev/api/API-Reference/command/Commands#help_disable_off_hours)
+- [HELP_VIEW_LICENSE](https://docs.phcode.dev/api/API-Reference/command/Commands#help_view_license)
+- [HELP_MANAGE_LICENSES](https://docs.phcode.dev/api/API-Reference/command/Commands#help_manage_licenses)
+- [HELP_SUGGEST](https://docs.phcode.dev/api/API-Reference/command/Commands#help_suggest)
+- [HELP_REPORT_ISSUE](https://docs.phcode.dev/api/API-Reference/command/Commands#help_report_issue)
+- [HELP_RELEASE_NOTES](https://docs.phcode.dev/api/API-Reference/command/Commands#help_release_notes)
+- [HELP_GET_INVOLVED](https://docs.phcode.dev/api/API-Reference/command/Commands#help_get_involved)
+- [HELP_SHOW_EXT_FOLDER](https://docs.phcode.dev/api/API-Reference/command/Commands#help_show_ext_folder)
+- [HELP_HOMEPAGE](https://docs.phcode.dev/api/API-Reference/command/Commands#help_homepage)
+- [HELP_YOUTUBE](https://docs.phcode.dev/api/API-Reference/command/Commands#help_youtube)
+- [HELP_TWITTER](https://docs.phcode.dev/api/API-Reference/command/Commands#help_twitter)
+- [HELP_TOGGLE_SHORTCUTS_PANEL](https://docs.phcode.dev/api/API-Reference/command/Commands#help_toggle_shortcuts_panel)
+- [HELP_CHECK_UPDATES](https://docs.phcode.dev/api/API-Reference/command/Commands#help_check_updates)
+- [HELP_AUTO_UPDATE](https://docs.phcode.dev/api/API-Reference/command/Commands#help_auto_update)
+- [HELP_MIGRATE_DATA](https://docs.phcode.dev/api/API-Reference/command/Commands#help_migrate_data)
+- [CMD_WORKINGSET_SORT_BY_ADDED](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_workingset_sort_by_added)
+- [CMD_WORKINGSET_SORT_BY_NAME](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_workingset_sort_by_name)
+- [CMD_WORKINGSET_SORT_BY_TYPE](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_workingset_sort_by_type)
+- [CMD_WORKING_SORT_TOGGLE_AUTO](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_working_sort_toggle_auto)
+- [CMD_TOGGLE_SHOW_WORKING_SET](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_toggle_show_working_set)
+- [CMD_TOGGLE_SHOW_FILE_TABS](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_toggle_show_file_tabs)
+- [CMD_KEYBOARD_NAV_UI_OVERLAY](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_keyboard_nav_ui_overlay)
+- [CMD_SPLITVIEW_NONE](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_splitview_none)
+- [CMD_SPLITVIEW_VERTICAL](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_splitview_vertical)
+- [CMD_SPLITVIEW_HORIZONTAL](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_splitview_horizontal)
+- [CMD_SWITCH_PANE_FOCUS](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_switch_pane_focus)
+- [HELP_ABOUT](https://docs.phcode.dev/api/API-Reference/command/Commands#help_about)
+- [APP_RELOAD](https://docs.phcode.dev/api/API-Reference/command/Commands#app_reload)
+- [APP_RELOAD_WITHOUT_EXTS](https://docs.phcode.dev/api/API-Reference/command/Commands#app_reload_without_exts)
+- [APP_ABORT_QUIT](https://docs.phcode.dev/api/API-Reference/command/Commands#app_abort_quit)
+- [APP_BEFORE_MENUPOPUP](https://docs.phcode.dev/api/API-Reference/command/Commands#app_before_menupopup)
+- [HIDE_SIDEBAR](https://docs.phcode.dev/api/API-Reference/command/Commands#hide_sidebar)
+- [SHOW_SIDEBAR](https://docs.phcode.dev/api/API-Reference/command/Commands#show_sidebar)
+- [REINSTALL_CREDS](https://docs.phcode.dev/api/API-Reference/command/Commands#reinstall_creds)
+- [CMD_GIT_INIT](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_init)
+- [CMD_GIT_CLONE](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_clone)
+- [CMD_GIT_CLONE_WITH_URL](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_clone_with_url)
+- [CMD_GIT_SETTINGS_COMMAND_ID](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_settings_command_id)
+- [CMD_GIT_CLOSE_UNMODIFIED](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_close_unmodified)
+- [CMD_GIT_OPEN_CHANGED_FILES](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_open_changed_files)
+- [CMD_GIT_CHECKOUT](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_checkout)
+- [CMD_GIT_RESET_HARD](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_reset_hard)
+- [CMD_GIT_RESET_SOFT](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_reset_soft)
+- [CMD_GIT_RESET_MIXED](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_reset_mixed)
+- [CMD_GIT_TOGGLE_PANEL](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_toggle_panel)
+- [CMD_CUSTOM_SNIPPETS_PANEL](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_custom_snippets_panel)
+- [CMD_GIT_GOTO_NEXT_CHANGE](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_goto_next_change)
+- [CMD_GIT_GOTO_PREVIOUS_CHANGE](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_goto_previous_change)
+- [CMD_GIT_COMMIT_CURRENT](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_commit_current)
+- [CMD_GIT_COMMIT_ALL](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_commit_all)
+- [CMD_GIT_FETCH](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_fetch)
+- [CMD_GIT_PULL](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_pull)
+- [CMD_GIT_PUSH](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_push)
+- [CMD_GIT_REFRESH](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_refresh)
+- [CMD_GIT_TAG](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_tag)
+- [CMD_GIT_DISCARD_ALL_CHANGES](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_discard_all_changes)
+- [CMD_GIT_UNDO_LAST_COMMIT](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_undo_last_commit)
+- [CMD_GIT_CHANGE_USERNAME](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_change_username)
+- [CMD_GIT_CHANGE_EMAIL](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_change_email)
+- [CMD_GIT_GERRIT_PUSH_REF](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_gerrit_push_ref)
+- [CMD_GIT_AUTHORS_OF_SELECTION](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_authors_of_selection)
+- [CMD_GIT_AUTHORS_OF_FILE](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_authors_of_file)
+- [CMD_GIT_TOGGLE_UNTRACKED](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_toggle_untracked)
+- [CMD_GIT_HISTORY_GLOBAL](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_history_global)
+- [CMD_GIT_HISTORY_FILE](https://docs.phcode.dev/api/API-Reference/command/Commands#cmd_git_history_file)

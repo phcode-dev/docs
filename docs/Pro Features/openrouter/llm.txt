@@ -1,0 +1,246 @@
+# Use DeepSeek in Visual AI with OpenRouter
+
+[Open the original page](https://docs.phcode.dev/docs/Pro%20Features/openrouter)
+
+Ask DeepSeek about a file in the [Phoenix Code desktop app](https://docs.phcode.dev/docs/intro). In **Phoenix Pro** and **Community (free)**, **Visual AI with Claude Code** can send file contents to DeepSeek through OpenRouter. Start with the practice files below.
+
+You can [set DeepSeek once for all projects](https://docs.phcode.dev/docs/Pro%20Features/openrouter?scope=all#all-projects) or try it in one folder. Either way, you only need to add OpenRouter once in **AI Settings**.
+
+Create an [OpenRouter API key](https://openrouter.ai/settings/keys) with a small spending limit. OpenRouter bills requests separately from a Claude subscription. [Community chat limits](https://docs.phcode.dev/docs/Pro%20Features/ai-usage#free-account-limits) still apply.
+
+[Check which model answered](https://docs.phcode.dev/docs/Pro%20Features/openrouter#verify) · [Troubleshooting FAQ](https://docs.phcode.dev/docs/Pro%20Features/openrouter#troubleshooting) · [Use Codex CLI instead](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex)
+
+## 1. Open a practice project
+
+1. [Download Trail Notes](https://docs.phcode.dev/tutorials/trail-notes.zip) and extract the ZIP.
+2. In Phoenix Code, choose [**File → Open Folder**](https://docs.phcode.dev/docs/quick-start-project#open-folder). Select the folder containing `index.html`, `ridge.svg` and `example.html`.
+3. In **Files**, open **index.html**. Look for the heading **Sunday walks**.
+
+If the preview fills the window, click **Switch to Code Editor** above it.
+
+## 2. Choose where to use DeepSeek
+
+Choose **one** option. Keep your API key out of both files. You'll enter it in **AI Settings** in step 3.
+
+**This project**
+
+### Try DeepSeek in Trail Notes
+
+This sets the model for you in this folder. The video starts with opening Trail Notes.
+
+1. In **Files**, right-click the space below the files. Choose **New Folder**, type `.claude` with the leading dot and press **Enter**.
+2. Right-click **.claude** and choose **New File**. Name it `settings.local.json` and press **Enter**.
+3. Paste the JSON below and choose **File → Save File**. If the file already exists, change only the `model` entry.
+
+.claude/settings.local.json
+
+```json
+{
+  "model": "deepseek/deepseek-v4.1-flash"
+}
+```
+
+If you use Git, add `.claude/settings.local.json` to the project's `.gitignore`.
+
+**Check where the file belongs**
+
+[![The Files panel shows settings.local.json inside .claude. The editor contains only the model ID.](https://docs.phcode.dev/assets/images/openrouter-model-file-693f669a67d8087d708420dccf6e4525.png)](https://docs.phcode.dev/tutorials/media/openrouter-model-file.png)
+
+[Open Trail Notes, create .claude/settings.local.json in the Files panel and save the DeepSeek model ID for Visual AI.](https://docs.phcode.dev/tutorials/media/openrouter-setup.mp4)
+
+[Open video](https://docs.phcode.dev/videos/openrouter-setup)
+
+**All projects**
+
+### Set DeepSeek as your default for all projects
+
+Your [Claude Code user settings](https://code.claude.com/docs/en/settings) apply across projects on this computer, **including Claude Code outside Phoenix Code**. The video shows the Linux file picker.
+
+1. Copy the path below, then choose **File → Open Files…** in Phoenix Code.
+
+   **Windows**
+
+   Paste this path in **File name** and click **Open**.
+
+   User settings
+
+   ```text
+   %USERPROFILE%\.claude\settings.json
+   ```
+
+   **macOS**
+
+   Press **Cmd+Shift+G**, paste this path and press **Return**. Click **Open**.
+
+   User settings
+
+   ```text
+   ~/.claude/settings.json
+   ```
+
+   **Linux**
+
+   Press **Ctrl+L**, paste this path and click **Open**.
+
+   User settings
+
+   ```text
+   ~/.claude/settings.json
+   ```
+
+2. Back up your settings file if you have one. Look for `"model"`.
+
+   **What if the file or model entry is missing?**
+
+   If you set [`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/en/env-vars), use `settings.json` in that folder instead.
+
+   **Missing file?** Choose **File → New File** and paste the JSON below. Use **File → Save As…** to save it as `settings.json` in your home folder’s `.claude` folder. Create that folder if needed.
+
+   settings.json
+
+   ```json
+   {
+     "model": "deepseek/deepseek-v4.1-flash"
+   }
+   ```
+
+   **Missing model?** If the file contains just `{}`, replace it with the example. If it already contains other settings, insert only the `"model"` line just after the opening `{` and add a comma at the end of that line.
+
+   [![The saved settings.json in Phoenix Code shows the DeepSeek model ID above the existing theme setting.](https://docs.phcode.dev/assets/images/openrouter-user-settings-8adf9f20f2618d611cc522838fc0514f.png)](https://docs.phcode.dev/tutorials/media/openrouter-user-settings.png)
+
+3. If you already had a `"model"` entry, replace only the value between the quotes with this ID. Keep your API key in **AI Settings**.
+
+   Model ID
+
+   ```text
+   deepseek/deepseek-v4.1-flash
+   ```
+
+4. Choose **File → Save File**. Close the settings file and return to **index.html**.
+
+[Open \~/.claude/settings.json in Phoenix Code, replace the model with the DeepSeek ID and save without changing the other settings.](https://docs.phcode.dev/tutorials/media/openrouter-default.mp4)
+
+[Open video](https://docs.phcode.dev/videos/visual-ai-default-model)
+
+## 3. Connect OpenRouter
+
+Already using OpenRouter in Visual AI? Skip to [the first question](https://docs.phcode.dev/docs/Pro%20Features/openrouter#test).
+
+The **Active Provider** applies to new Visual AI and Claude Code sessions started from the AI panel across projects, even when you set the model for just one folder. Note your current provider so you can [switch back](https://docs.phcode.dev/docs/Pro%20Features/openrouter#reset).
+
+**Already using an Anthropic API key on this computer?**
+
+If you set `ANTHROPIC_API_KEY`, [check OpenRouter’s instructions](https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration) before you continue. Start Phoenix Code with that variable empty to avoid sending your Anthropic key to OpenRouter.
+
+1. Open **index.html** again. Click the **AI tab** beside **Files** at the top left. [Sign in to Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/ai-setup#step-1-sign-in-to-phoenix-code) if asked.
+2. Click **AI Settings** below the assistant choices, or the **gear** in an open chat.
+3. Choose **Claude Code → + Add Provider**. Enter `OpenRouter` for **Name** and paste your key into **API Key**.
+4. Set **Base URL** to `https://openrouter.ai/api`. Leave **API Timeout (ms)** blank.
+5. Click **Save Provider**. Scroll up, select **OpenRouter** under **Active Provider** and click **Done**.
+
+[Find AI Settings, add OpenRouter on the Claude Code tab and select it as the active provider for Visual AI.](https://docs.phcode.dev/tutorials/media/openrouter-claude.mp4)
+
+[Open video](https://docs.phcode.dev/videos/openrouter-claude)
+
+**Check the Claude Code form**
+
+[![The Claude Code form with a masked sample key, a Base URL ending in /api and the Save Provider button.](https://docs.phcode.dev/assets/images/openrouter-claude-provider-4d7b2c73d9fd5edfc9f272123ccde991.png)](https://docs.phcode.dev/tutorials/media/openrouter-claude-provider.png)
+
+## 4. Ask Visual AI to read a file
+
+1. Under **Work with**, choose **Visual AI with Claude Code** to start a new chat.
+2. Move the pointer over the panel header. Click the [model name](https://docs.phcode.dev/docs/Pro%20Features/ai-models#choosing-a-model) at the top left and choose **Default**. Claude Code uses the project's model if it has one, then falls back to your user setting.
+3. Note the time. Paste this question into chat and press **Enter**. If prompted, allow Visual AI to read the file.
+
+```text
+Read index.html. Reply with just the exact text inside the h1 element. Use Read only. Do not edit any files.
+```
+
+Look for **Read index.html** followed by **Sunday walks**. That tells you the assistant read the file. The chat can still say **Claude** when DeepSeek answers.
+
+The video replays our chat and shows the matching OpenRouter log at **0:17**.
+
+[Ask Visual AI for the heading in index.html, then open the Claude Code request in OpenRouter Logs and verify the DeepSeek model ID.](https://docs.phcode.dev/tutorials/media/openrouter-check.mp4)
+
+[Open video](https://docs.phcode.dev/videos/openrouter-check)
+
+## 5. Confirm that DeepSeek answered
+
+1. Open [OpenRouter Logs](https://openrouter.ai/logs) and select **Generations** in the workspace where you created the key.
+2. Find the time you sent the question under **Date**. Look for **Claude Code** under **App**. Filter by your test key if needed.
+3. Click the latest matching row. Under **Overview**, look for `deepseek/deepseek-v4.1-flash` beside **Model ID**.
+
+[![OpenRouter logged DeepSeek V4.1 Flash under Model and Claude Code under App for the Trail Notes reply.](https://docs.phcode.dev/assets/images/openrouter-claude-log-d1ed544ff9aa9b64cdbf9c5bb7fb72af.png)](https://docs.phcode.dev/tutorials/media/openrouter-claude-log.png)
+
+Our test produced two rows. One was for reading the file and the other was for the reply. Both showed **DeepSeek V4.1 Flash** under **Model**. The **Provider** column names the service that ran the model.
+
+Chose **All projects**? To check your default, extract Trail Notes into a second folder and open it. Repeat the question in a new chat without adding a settings file. The new log entry should show the same model. If it differs, [check for a project override](https://docs.phcode.dev/docs/Pro%20Features/openrouter#project-override).
+
+Ready to make a change? [Build a page that switches from morning to evening](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit).
+
+## Troubleshooting FAQ
+
+After a fix, move the pointer over the chat header and click [**New** (plus)](https://docs.phcode.dev/docs/Pro%20Features/ai-chatting#new-back-and-home). Repeat the [read-only test](https://docs.phcode.dev/docs/Pro%20Features/openrouter#test) once. Look for **Sunday walks**, then [check the model in OpenRouter](https://docs.phcode.dev/docs/Pro%20Features/openrouter#verify).
+
+**Where are the AI tab and Sign In button?**
+
+Choose **View → Show Sidebar**. If **Files** appears without **AI**, save your work, choose [View → Enable AI](https://docs.phcode.dev/docs/Pro%20Features/ai-disable) and confirm the restart. **Sign In** is beside **See a demo**.
+
+[![Phoenix Code with Trail Notes open. AI is beside Files at the top left and the blue Sign In button is below the demo.](https://docs.phcode.dev/assets/images/openrouter-signin-ee212719f425651ec7b0b4ba16a93714.png)](https://docs.phcode.dev/tutorials/media/openrouter-signin.png)
+
+**Why is there no request in OpenRouter Logs?**
+
+1. In [Logs](https://openrouter.ai/logs), check the workspace and time range. Clear any filters. **Generations** shows completed requests. **Upstream Requests** can also show failed attempts to reach a provider.
+2. In **AI Settings → Claude Code**, select **OpenRouter** under **Active Provider** and click **Done**. Saving a provider alone leaves the previous one selected.
+3. If you see a Claude sign-in prompt, check that you made this change on the **Claude Code** tab. The [Phoenix Code sign-in](https://docs.phcode.dev/docs/Pro%20Features/ai-setup#step-1-sign-in-to-phoenix-code) is separate and still required.
+
+**The chat says Claude. Did DeepSeek answer?**
+
+Check **Model ID** in the [matching log entry](https://docs.phcode.dev/docs/Pro%20Features/openrouter#verify). If it says `deepseek/deepseek-v4.1-flash`, the setup worked. **Claude Code** is the app that sent the request.
+
+If another model answered, choose **Default** in the chat’s model menu. Check that you saved the [model setting](https://docs.phcode.dev/docs/Pro%20Features/openrouter#model) in the right folder. A file ending in `.json.txt` won’t work.
+
+**Why does one project still use a different model?**
+
+A `model` entry in the project's `.claude/settings.local.json` or `.claude/settings.json` takes priority over your [default for all projects](https://docs.phcode.dev/docs/Pro%20Features/openrouter?scope=all#all-projects). To use your default again, remove just the `model` entry you added to the local file, fix any leftover comma and save. Keep shared team settings intact.
+
+Start a new chat, choose **Default** and [check the next reply](https://docs.phcode.dev/docs/Pro%20Features/openrouter#verify). To keep a different model for one folder, leave its local setting in place.
+
+**Why do I get a 404 or see /v1/v1/messages?**
+
+In **AI Settings → Claude Code**, click **Edit** beside OpenRouter. Set **Base URL** to `https://openrouter.ai/api`. Claude Code adds `/v1/messages` itself. Click **Save Provider**, check that **OpenRouter** is active and click **Done**.
+
+**What does my OpenRouter error code mean?**
+
+- **401 — Key rejected.** Check [OpenRouter Keys](https://openrouter.ai/settings/keys) for a disabled or expired key. In **AI Settings**, click **Edit** beside OpenRouter on the tab you set up. Enter a valid key, click **Save Provider**, select **OpenRouter** under **Active Provider** and click **Done**.
+- **402 — Insufficient credits.** Check the OpenRouter balance for the workspace that owns the key. A Phoenix Pro subscription doesn’t include OpenRouter credits.
+- **403 — Request blocked.** Read the message to see whether a spending limit, a workspace rule or another restriction blocked the request. If you see a reset time, wait until then.
+- **429 — Too many requests.** Wait for the time shown, if any, before trying again.
+- **502 — Provider error.** The model may be temporarily unavailable. Try the small test question again later.
+
+For other codes, see [OpenRouter’s error guide](https://openrouter.ai/docs/api/reference/errors-and-debugging).
+
+**Why can’t I type another message?**
+
+If **New** appears below an error, fix the error first, then click **New**. If the bar above the message box says you reached a [Community chat limit](https://docs.phcode.dev/docs/Pro%20Features/ai-usage#free-account-limits), wait for that limit to reset. Adding OpenRouter credits won’t reset it.
+
+**Can I use the same key with Claude Code CLI?**
+
+Yes. In **Phoenix Pro**, open **AI → Command-line tools → Claude Code CLI**. New sessions use the same provider. Type `/status` to check the session, then [check the request in OpenRouter Logs](https://docs.phcode.dev/docs/Pro%20Features/openrouter#verify).
+
+**What should I share if I still need help?**
+
+In [Phoenix Code support discussions](https://github.com/phcode-dev/phoenix/discussions), include your operating system, Phoenix Code version, the assistant you chose and the step that failed. Mention the error code and whether a matching request appeared in OpenRouter Logs.
+
+Leave out API keys, account details, private file paths and project contents. Share only the relevant error text, with private details removed.
+
+### Switch back to your previous provider
+
+Close the test session. In **AI Settings → Claude Code**, restore your previous **Active Provider** and click **Done**. In the file you changed in [step 2](https://docs.phcode.dev/docs/Pro%20Features/openrouter#model), restore the previous `model` entry or remove the one you added. If you chose **All projects**, this also restores the default for your other projects. Start a new chat. Delete the test key in OpenRouter when you’re finished with it.
+
+- [1. Open a practice project](https://docs.phcode.dev/docs/Pro%20Features/openrouter#practice)
+- [2. Choose where to use DeepSeek](https://docs.phcode.dev/docs/Pro%20Features/openrouter#model)
+- [3. Connect OpenRouter](https://docs.phcode.dev/docs/Pro%20Features/openrouter#open-settings)
+- [4. Ask Visual AI to read a file](https://docs.phcode.dev/docs/Pro%20Features/openrouter#test)
+- [5. Confirm that DeepSeek answered](https://docs.phcode.dev/docs/Pro%20Features/openrouter#verify)
+- [Troubleshooting FAQ](https://docs.phcode.dev/docs/Pro%20Features/openrouter#troubleshooting)

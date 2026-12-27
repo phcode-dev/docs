@@ -1,0 +1,96 @@
+# ThemeManager
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/view/ThemeManager)
+
+### Import :
+
+```js
+const ThemeManager = brackets.getModule("view/ThemeManager")
+```
+
+## EVENT_THEME_CHANGE : `string`
+
+Event when theme is changed
+
+**Kind**: global constant
+
+## EVENT_THEME_LOADED : `string`
+
+Event when theme is loaded
+
+**Kind**: global constant
+
+## getCurrentTheme() ⇒ `Theme`
+
+Get current theme object that is loaded in the editor.
+
+**Kind**: global function\
+**Returns**: `Theme` - the current theme instance
+
+## getAllThemes() ⇒ `Array.<Theme>`
+
+Gets all available themes
+
+**Kind**: global function\
+**Returns**: `Array.<Theme>` - collection of all available themes
+
+## refresh(force)
+
+Refresh current theme in the editor
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| force | `boolean` | Forces a reload of the current theme. It reloads the theme file. |
+
+## loadFile(fileName, options) ⇒ `$.Promise`
+
+Loads a theme from a file.
+
+**Kind**: global function\
+**Returns**: `$.Promise` - promise object resolved with the theme to be loaded from fileName
+
+| Param | Type | Description |
+| - | - | - |
+| fileName | `string` | is the full path to the file to be opened |
+| options | `Object` | is an optional parameter to specify metadata for the theme. |
+
+## loadPackage(themePackage) ⇒ `$.Promise`
+
+Loads a theme from an extension package.
+
+**Kind**: global function\
+**Returns**: `$.Promise` - promise object resolved with the theme to be loaded from the pacakge
+
+| Param | Type | Description |
+| - | - | - |
+| themePackage | `Object` | is a package from the extension manager for the theme to be loaded. |
+
+## isOSInDarkTheme()
+
+Detects if the os settings is set to dark theme or not
+
+**Kind**: global function
+
+## setCurrentTheme(themeID) ⇒ `boolean`
+
+Sets the current theme for the given theme id if present.
+
+**Kind**: global function\
+**Returns**: `boolean` - true if the theme was applied, else false
+
+| Param | Type |
+| - | - |
+| themeID | `string` |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/view/ThemeManager#import-)
+- [EVENT_THEME_CHANGE : `string`](https://docs.phcode.dev/api/API-Reference/view/ThemeManager#event_theme_change--string)
+- [EVENT_THEME_LOADED : `string`](https://docs.phcode.dev/api/API-Reference/view/ThemeManager#event_theme_loaded--string)
+- [getCurrentTheme() ⇒ `Theme`](https://docs.phcode.dev/api/API-Reference/view/ThemeManager#getcurrenttheme--theme)
+- [getAllThemes() ⇒ `Array.<Theme>`](https://docs.phcode.dev/api/API-Reference/view/ThemeManager#getallthemes--arraytheme)
+- [refresh(force)](https://docs.phcode.dev/api/API-Reference/view/ThemeManager#refreshforce)
+- [loadFile(fileName, options) ⇒ `$.Promise`](https://docs.phcode.dev/api/API-Reference/view/ThemeManager#loadfilefilename-options--promise)
+- [loadPackage(themePackage) ⇒ `$.Promise`](https://docs.phcode.dev/api/API-Reference/view/ThemeManager#loadpackagethemepackage--promise)
+- [isOSInDarkTheme()](https://docs.phcode.dev/api/API-Reference/view/ThemeManager#isosindarktheme)
+- [setCurrentTheme(themeID) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/ThemeManager#setcurrentthemethemeid--boolean)

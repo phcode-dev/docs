@@ -1,0 +1,17 @@
+# Remove EXIF GPS coordinates from a JPEG copy
+
+[Open the original page](https://docs.phcode.dev/videos/jpg-remove-gps)
+
+22 seconds · On-screen instructions
+
+[Remove EXIF GPS coordinates from a JPEG copy](https://docs.phcode.dev/tutorials/media/jpg-remove-gps.mp4)
+
+ExifTool is installed and the terminal is open in the folder with workshop.jpg. The coordinates are fictional. The commands create and inspect a separate sharing copy.
+
+[Get the commands and phone instructions for removing photo locations](https://docs.phcode.dev/blog/remove-location-data-from-photos#verify-the-exact-jpeg-you-will-send)
+
+**Read the video’s on-screen instructions**
+
+1. Read the coordinates in workshop.jpg.
+2. Write sharing.jpg with its EXIF GPS group removed.
+3. Check the copy. Only its filename is printed.

@@ -1,0 +1,26 @@
+# Combine two photos into a PDF on iPhone
+
+[Open the original page](https://docs.phcode.dev/videos/jpg-to-pdf-iphone)
+
+20 seconds · On-screen instructions
+
+[Combine two photos into a PDF on iPhone](https://docs.phcode.dev/tutorials/media/jpg-to-pdf-iphone.mp4)
+
+The two workshop JPGs are already in Your pages. Safari runs on an iPhone 17 Pro simulator with a local copy of the published converter. The finished PDF is saved to Downloads.
+
+[Read the steps for combining photos on iPhone](https://docs.phcode.dev/blog/combine-photos-into-one-pdf?device=iphone#page-order-video)
+
+**Read the video’s on-screen instructions**
+
+1. Hold the lower photo.
+2. Drag it up and release.
+3. It’s now page 1.
+4. Tap Create PDF.
+5. Tap Download PDF.
+6. Swipe up to check page 2.
+7. Tap More (···).
+8. Tap Share.
+9. Swipe up for more actions.
+10. Tap Save to Files.
+11. Choose a folder and tap Save.
+12. Saved in Downloads as images.pdf.

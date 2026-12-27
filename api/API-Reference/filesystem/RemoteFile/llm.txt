@@ -1,0 +1,131 @@
+# RemoteFile
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile)
+
+### Import :
+
+```js
+const RemoteFile = brackets.getModule("filesystem/RemoteFile")
+```
+
+## RemoteFile
+
+**Kind**: global class
+
+- [RemoteFile](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile)
+
+  - [new RemoteFile(fullPath, fileSystem)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#new_RemoteFile_new)
+  - [.toString()](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile+toString)
+  - [.stat(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile+stat)
+  - [.read(\[options\], callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile+read)
+  - [.write(data, \[options\], \[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile+write)
+  - [.exists(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile+exists)
+  - [.unlink(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile+unlink)
+  - [.rename(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile+rename)
+  - [.moveToTrash(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile+moveToTrash)
+
+### new RemoteFile(fullPath, fileSystem)
+
+Model for a RemoteFile.
+
+This class should *not* be instantiated directly. Use FileSystem.getFileForPath
+
+See the FileSystem class for more details.
+
+| Param | Type | Description |
+| - | - | - |
+| fullPath | `string` | The full path for this File. |
+| fileSystem | `FileSystem` | The file system associated with this File. |
+
+### remoteFile.toString()
+
+Helpful toString for debugging and equality check purposes
+
+**Kind**: instance method of [`RemoteFile`](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile)
+
+### remoteFile.stat(callback)
+
+Returns the stats for the remote entry.
+
+**Kind**: instance method of [`RemoteFile`](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile)
+
+| Param | Type | Description |
+| - | - | - |
+| callback | `function` | Callback with a FileSystemError string or FileSystemStats object. |
+
+### remoteFile.read(\[options], callback)
+
+Reads a remote file.
+
+**Kind**: instance method of [`RemoteFile`](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile)
+
+| Param | Type | Description |
+| - | - | - |
+| \[options] | `Object` | Currently unused. |
+| callback | `function` | Callback that is passed the FileSystemError string or the file's contents and its stats. |
+
+### remoteFile.write(data, \[options], \[callback])
+
+Write a file.
+
+**Kind**: instance method of [`RemoteFile`](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile)
+
+| Param | Type | Description |
+| - | - | - |
+| data | `string` | Data to write. |
+| \[options] | `object` | Currently unused. |
+| \[callback] | `function` | Callback that is passed the FileSystemError string or the file's new stats. |
+
+### remoteFile.exists(callback)
+
+Check if the remote file exists or not
+
+**Kind**: instance method of [`RemoteFile`](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile)
+
+| Param | Type |
+| - | - |
+| callback | `function` |
+
+### remoteFile.unlink(callback)
+
+Unlink the remote file
+
+**Kind**: instance method of [`RemoteFile`](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile)
+
+| Param | Type |
+| - | - |
+| callback | `function` |
+
+### remoteFile.rename(callback)
+
+Rename the remote file
+
+**Kind**: instance method of [`RemoteFile`](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile)
+
+| Param | Type |
+| - | - |
+| callback | `function` |
+
+### remoteFile.moveToTrash(callback)
+
+Move the remote file to trash
+
+**Kind**: instance method of [`RemoteFile`](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#RemoteFile)
+
+| Param | Type |
+| - | - |
+| callback | `function` |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#import-)
+
+- [RemoteFile](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#remotefile)
+
+  - [new RemoteFile(fullPath, fileSystem)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#new-remotefilefullpath-filesystem)
+  - [remoteFile.toString()](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#remotefiletostring)
+  - [remoteFile.stat(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#remotefilestatcallback)
+  - [remoteFile.read(\[options\], callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#remotefilereadoptions-callback)
+  - [remoteFile.write(data, \[options\], \[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#remotefilewritedata-options-callback)
+  - [remoteFile.exists(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#remotefileexistscallback)
+  - [remoteFile.unlink(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#remotefileunlinkcallback)
+  - [remoteFile.rename(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#remotefilerenamecallback)
+  - [remoteFile.moveToTrash(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile#remotefilemovetotrashcallback)

@@ -1,0 +1,37 @@
+# Getting started with AI
+
+[Open the original page](https://docs.phcode.dev/docs/Pro%20Features/ai-chat)
+
+[Open a project](https://docs.phcode.dev/docs/quick-start-project#open-folder) in the [Phoenix Code desktop app](https://docs.phcode.dev/docs/intro). At the top left, click the **AI tab** beside **Files**. You only need to set up one assistant.
+
+## Which assistant should I choose?
+
+- **Want to change a page and see the result?** [Set up Claude Code](https://docs.phcode.dev/docs/Pro%20Features/ai-setup) for **Visual AI**. This built-in chat lets you review and undo edits in the panel.
+- **Already use ChatGPT?** [Set up Codex](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex) to ask about your project or edit files from a terminal. You can sign in with your ChatGPT account.
+- **Already use a command line?** [Open Claude Code CLI or Codex CLI](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#opening-a-cli). Each tool has its own prompts and permissions. You can switch sessions in the panel header.
+
+**[Phoenix Pro](https://phcode.dev/pricing)** connects both command-line tools to the editor and removes Phoenix Code’s Visual AI chat limits. **Community (free)** includes Visual AI with [daily and monthly limits](https://docs.phcode.dev/docs/Pro%20Features/ai-usage#free-account-limits). You can run either command-line tool separately in the bottom Terminal. Your provider’s limits and charges still apply.
+
+## Try a first request
+
+Open a file and type a question in [Visual AI chat](https://docs.phcode.dev/docs/Pro%20Features/ai-chatting#sending-messages). For example, try **What does this file do? Explain it without editing any files.**
+
+When you’re ready to make a change, [try editing a heading or a CSS rule](https://docs.phcode.dev/docs/Pro%20Features/ai-ask#asking-about-an-element). In the video, Visual AI adds a section for guest reviews to a restaurant website.
+
+[Watch video](https://docs-images.phcode.dev/videos/ai/ai-hero.mp4)
+
+## Where to go next
+
+- To share a guide with an AI assistant, open its [Markdown copy](https://docs.phcode.dev/docs/Pro%20Features/ai-chat/llm.txt) by adding `/llm.txt` to the page address. Leave out anything from `?` or `#` onwards. You can also share the [index of all guides](https://docs.phcode.dev/llms.txt).
+- [Chat about a project](https://docs.phcode.dev/docs/Pro%20Features/ai-chatting), attach a file or [compare design options in chat](https://docs.phcode.dev/docs/Pro%20Features/ai-chatting#interactive-replies).
+- [Choose a permission mode](https://docs.phcode.dev/docs/Pro%20Features/ai-permissions) or [review and undo a Visual AI edit](https://docs.phcode.dev/docs/Pro%20Features/ai-review).
+- [Find photos for your page](https://docs.phcode.dev/docs/Pro%20Features/ai-images).
+- [Manage command-line sessions](https://docs.phcode.dev/docs/Pro%20Features/ai-cli) and check which project is connected.
+- Use DeepSeek through OpenRouter in [Visual AI](https://docs.phcode.dev/docs/Pro%20Features/openrouter) or [Codex CLI](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex).
+- [Build a day and night switch](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit) and review your first AI edit.
+- [Check usage and cost](https://docs.phcode.dev/docs/Pro%20Features/ai-usage) or [change your model or provider](https://docs.phcode.dev/docs/Pro%20Features/ai-models).
+- [Turn AI off or back on](https://docs.phcode.dev/docs/Pro%20Features/ai-disable).
+
+* [Which assistant should I choose?](https://docs.phcode.dev/docs/Pro%20Features/ai-chat#three-ways-to-work)
+* [Try a first request](https://docs.phcode.dev/docs/Pro%20Features/ai-chat#what-you-can-do)
+* [Where to go next](https://docs.phcode.dev/docs/Pro%20Features/ai-chat#in-this-section)

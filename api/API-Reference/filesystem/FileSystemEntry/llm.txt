@@ -1,0 +1,142 @@
+# FileSystemEntry
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry)
+
+### Import :
+
+```js
+const FileSystemEntry = brackets.getModule("filesystem/FileSystemEntry")
+```
+
+## FileSystemEntry
+
+**Kind**: global class
+
+- [FileSystemEntry](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)
+
+  - [new FileSystemEntry(path, fileSystem)](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#new_FileSystemEntry_new)
+  - [.toString()](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry+toString)
+  - [.exists(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry+exists)
+  - [.existsAsync()](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry+existsAsync)
+  - [.stat(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry+stat)
+  - [.statAsync()](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry+statAsync) ⇒ `Promise.<FileSystemStats>`
+  - [.rename(newFullPath, \[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry+rename)
+  - [.unlinkAsync()](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry+unlinkAsync) ⇒ `Promise.<void>`
+  - [.unlink(\[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry+unlink)
+  - [.moveToTrash(\[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry+moveToTrash)
+  - [.visit(visitor, \[options\], \[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry+visit)
+
+### new FileSystemEntry(path, fileSystem)
+
+Model for a file system entry. This is the base class for File and Directory, and is never used directly.
+
+See the File, Directory, and FileSystem classes for more details.
+
+| Param | Type | Description |
+| - | - | - |
+| path | `string` | The path for this entry. |
+| fileSystem | `FileSystem` | The file system associated with this entry. |
+
+### fileSystemEntry.toString()
+
+Helpful toString for debugging purposes
+
+**Kind**: instance method of [`FileSystemEntry`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)
+
+### fileSystemEntry.exists(callback)
+
+Check to see if the entry exists on disk. Note that there will NOT be an error returned if the file does not exist on the disk; in that case the error parameter will be null and the boolean will be false. The error parameter will only be truthy when an unexpected error was encountered during the test, in which case the state of the entry should be considered unknown.
+
+**Kind**: instance method of [`FileSystemEntry`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)
+
+| Param | Type | Description |
+| - | - | - |
+| callback | `function` | Callback with a FileSystemError string or a boolean indicating whether or not the file exists. |
+
+### fileSystemEntry.existsAsync()
+
+Async version of exists API. Returns true or false if the entry exists. or error rejects.
+
+**Kind**: instance method of [`FileSystemEntry`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)
+
+### fileSystemEntry.stat(callback)
+
+Returns the stats for the entry.
+
+**Kind**: instance method of [`FileSystemEntry`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)
+
+| Param | Type | Description |
+| - | - | - |
+| callback | `function` | Callback with a FileSystemError string or FileSystemStats object. |
+
+### fileSystemEntry.statAsync() ⇒ `Promise.<FileSystemStats>`
+
+Returns a promise that resolves to the stats for the entry.
+
+**Kind**: instance method of [`FileSystemEntry`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)
+
+### fileSystemEntry.rename(newFullPath, \[callback])
+
+Rename this entry.
+
+**Kind**: instance method of [`FileSystemEntry`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)
+
+| Param | Type | Description |
+| - | - | - |
+| newFullPath | `string` | New path & name for this entry. |
+| \[callback] | `function` | Callback with a single FileSystemError string parameter. |
+
+### fileSystemEntry.unlinkAsync() ⇒ `Promise.<void>`
+
+Permanently deletes this entry. For directories, this will delete the directory and all of its contents. For a reversible delete, see `moveToTrash()`.
+
+**Kind**: instance method of [`FileSystemEntry`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)\
+**Returns**: `Promise.<void>` - A promise that resolves when the delete is successful or rejects with an error.
+
+### fileSystemEntry.unlink(\[callback])
+
+Permanently delete this entry. For Directories, this will delete the directory and all of its contents. For reversible delete, see moveToTrash().
+
+**Kind**: instance method of [`FileSystemEntry`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)
+
+| Param | Type | Description |
+| - | - | - |
+| \[callback] | `function` | Callback with a single FileSystemError string parameter. |
+
+### fileSystemEntry.moveToTrash(\[callback])
+
+Move this entry to the trash. If the underlying file system doesn't support move to trash, the item is permanently deleted.
+
+**Kind**: instance method of [`FileSystemEntry`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)
+
+| Param | Type | Description |
+| - | - | - |
+| \[callback] | `function` | Callback with a single FileSystemError string parameter. |
+
+### fileSystemEntry.visit(visitor, \[options], \[callback])
+
+Visit this entry and its descendents with the supplied visitor function. Correctly handles symbolic link cycles and options can be provided to limit search depth and total number of entries visited. No particular traversal order is guaranteed; instead of relying on such an order, it is preferable to use the visit function to build a list of visited entries, sort those entries as desired, and then process them. Whenever possible, deep filesystem traversals should use this method. Will not visit all files/dirs that are not shown in the file tree by default, unless the visitHiddenTree option is specified.
+
+**Kind**: instance method of [`FileSystemEntry`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#FileSystemEntry)
+
+| Param | Type | Description |
+| - | - | - |
+| visitor | `function` | A visitor function (can be async), which is applied to this entry and all descendent FileSystemEntry objects. It can have two args, the first one is the entry being visited, the second is an array of sibling entries that share the same parent dir as the given entry. If the function returns false (or promise that resolved to false)for a particular Directory entry, that directory's descendents will not be visited. |
+| \[options] | `Object` | |
+| \[callback] | `function` | Callback with single FileSystemError string parameter. |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#import-)
+
+- [FileSystemEntry](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementry)
+
+  - [new FileSystemEntry(path, fileSystem)](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#new-filesystementrypath-filesystem)
+  - [fileSystemEntry.toString()](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementrytostring)
+  - [fileSystemEntry.exists(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementryexistscallback)
+  - [fileSystemEntry.existsAsync()](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementryexistsasync)
+  - [fileSystemEntry.stat(callback)](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementrystatcallback)
+  - [fileSystemEntry.statAsync() ⇒ `Promise.<FileSystemStats>`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementrystatasync--promisefilesystemstats)
+  - [fileSystemEntry.rename(newFullPath, \[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementryrenamenewfullpath-callback)
+  - [fileSystemEntry.unlinkAsync() ⇒ `Promise.<void>`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementryunlinkasync--promisevoid)
+  - [fileSystemEntry.unlink(\[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementryunlinkcallback)
+  - [fileSystemEntry.moveToTrash(\[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementrymovetotrashcallback)
+  - [fileSystemEntry.visit(visitor, \[options\], \[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry#filesystementryvisitvisitor-options-callback)

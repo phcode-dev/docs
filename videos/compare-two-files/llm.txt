@@ -1,0 +1,19 @@
+# Compare two files side by side in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/compare-two-files)
+
+14 seconds · On-screen instructions
+
+[Watch how to open old.css and new.css in separate panes and compare line 2](https://docs.phcode.dev/tutorials/media/compare-files.mp4)
+
+The compare-css folder is open with old.css in the editor. Phoenix Pro and Community (free) both support split panes.
+
+[Get the practice files and compare them](https://docs.phcode.dev/docs/file-management#compare-two-files)
+
+**Read the video’s on-screen instructions**
+
+1. With old.css open, click View.
+2. Choose Vertical Split.
+3. Click inside the empty right pane.
+4. Double-click new.css in the file list.
+5. Compare line 2. Navy changed to teal.

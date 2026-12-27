@@ -1,0 +1,154 @@
+# PluginPanelView
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView)
+
+### Import :
+
+```js
+const PluginPanelView = brackets.getModule("view/PluginPanelView")
+```
+
+## Panel
+
+**Kind**: global class
+
+- [Panel](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)
+
+  - [new Panel($panel, id, $toolbarIcon, \[minWidth\], \[initialSize\])](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#new_Panel_new)
+  - [.$panel](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel+$panel) : `jQueryObject`
+  - [.isVisible()](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel+isVisible) ⇒ `boolean`
+  - [.registerCanBeShownHandler(canShowHandlerFn)](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel+registerCanBeShownHandler) ⇒ `boolean`
+  - [.canBeShown()](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel+canBeShown) ⇒ `boolean`
+  - [.registerOnCloseRequestedHandler(handler)](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel+registerOnCloseRequestedHandler)
+  - [.requestClose()](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel+requestClose) ⇒ `Promise.<boolean>`
+  - [.show()](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel+show)
+  - [.hide()](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel+hide)
+  - [.setVisible(visible)](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel+setVisible)
+  - [.getPanelType()](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel+getPanelType) ⇒ `string`
+
+### new Panel($panel, id, $toolbarIcon, \[minWidth], \[initialSize])
+
+Represents a panel below the editor area (a child of ".content").
+
+| Param | Type | Description |
+| - | - | - |
+| $panel | `jQueryObject` | The entire panel, including any chrome, already in the DOM. |
+| id | `string` | Unique id for this panel. Use package-style naming, e.g. "myextension.panelname". will overwrite an existing panel id if present. |
+| $toolbarIcon | `jQueryObject` | An icon that should be present in main-toolbar to associate this panel to. The panel will be shown only if the icon is visible on the toolbar and the user clicks on the icon. |
+| \[minWidth] | `number` | Minimum width of panel in px. |
+| \[initialSize] | `number` | Optional Initial size of panel in px. If not given, panel will use minsize or current size. |
+
+### panel.$panel : `jQueryObject`
+
+Dom node holding the rendered panel
+
+**Kind**: instance property of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)
+
+### panel.isVisible() ⇒ `boolean`
+
+Determines if the panel is visible
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)\
+**Returns**: `boolean` - true if visible, false if not
+
+### panel.registerCanBeShownHandler(canShowHandlerFn) ⇒ `boolean`
+
+Registers a call back function that will be called just before panel is shown. The handler should return true if the panel can be shown, else return false and the panel will not be shown.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)\
+**Returns**: `boolean` - true if visible, false if not
+
+| Param | Type | Description |
+| - | - | - |
+| canShowHandlerFn | `function` \| `null` | function that should return true of false if the panel can be shown/not. or null to clear the handler. |
+
+### panel.canBeShown() ⇒ `boolean`
+
+Returns true if th panel can be shown, else false.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)
+
+### panel.registerOnCloseRequestedHandler(handler)
+
+Registers an async handler that is called before the panel is closed via user interaction. The handler should return `true` to allow the close, or `false` to prevent it.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)
+
+| Param | Type | Description |
+| - | - | - |
+| handler | `function` \| `null` | An async function returning a boolean, or null to clear the handler. |
+
+### panel.requestClose() ⇒ `Promise.<boolean>`
+
+Requests the panel to hide, invoking the registered onCloseRequested handler first (if any). If the handler returns false, the panel stays open. If it returns true or no handler is registered, `hide()` is called.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)\
+**Returns**: `Promise.<boolean>` - Resolves to true if the panel was hidden, false if prevented.
+
+### panel.show()
+
+Shows the panel
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)
+
+### panel.hide()
+
+Hides the panel
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)
+
+### panel.setVisible(visible)
+
+Sets the panel's visibility state
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)
+
+| Param | Type | Description |
+| - | - | - |
+| visible | `boolean` | true to show, false to hide |
+
+### panel.getPanelType() ⇒ `string`
+
+gets the Panel's type
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#Panel)
+
+## EVENT_PANEL_HIDDEN : `string`
+
+Event when panel is hidden
+
+**Kind**: global constant
+
+## EVENT_PANEL_SHOWN : `string`
+
+Event when panel is shown
+
+**Kind**: global constant
+
+## PANEL_TYPE_PLUGIN_PANEL : `string`
+
+type for plugin panel
+
+**Kind**: global constant
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#import-)
+
+- [Panel](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panel)
+
+  - [new Panel($panel, id, $toolbarIcon, \[minWidth\], \[initialSize\])](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#new-panelpanel-id-toolbaricon-minwidth-initialsize)
+  - [panel.$panel : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panelpanel--jqueryobject)
+  - [panel.isVisible() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panelisvisible--boolean)
+  - [panel.registerCanBeShownHandler(canShowHandlerFn) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panelregistercanbeshownhandlercanshowhandlerfn--boolean)
+  - [panel.canBeShown() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panelcanbeshown--boolean)
+  - [panel.registerOnCloseRequestedHandler(handler)](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panelregisteroncloserequestedhandlerhandler)
+  - [panel.requestClose() ⇒ `Promise.<boolean>`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panelrequestclose--promiseboolean)
+  - [panel.show()](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panelshow)
+  - [panel.hide()](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panelhide)
+  - [panel.setVisible(visible)](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panelsetvisiblevisible)
+  - [panel.getPanelType() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panelgetpaneltype--string)
+
+- [EVENT_PANEL_HIDDEN : `string`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#event_panel_hidden--string)
+
+- [EVENT_PANEL_SHOWN : `string`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#event_panel_shown--string)
+
+- [PANEL_TYPE_PLUGIN_PANEL : `string`](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView#panel_type_plugin_panel--string)

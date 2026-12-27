@@ -1,0 +1,17 @@
+# One post tagged with "Images"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/images)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [How to Convert WebP to JPG and Choose the Background Color](https://docs.phcode.dev/blog/convert-webp-to-jpg-background)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+A logo can float over any page color as a transparent WebP. A JPG needs a color in every pixel. If an upload form requires JPG, choose the background **before adding the file**. These two images came from the same WebP. Only the background setting changed.

@@ -1,0 +1,73 @@
+# How to bold one word or letter in HTML
+
+[Open the original page](https://docs.phcode.dev/blog/how-to-bold-text-in-html)
+
+December 2, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Want just one word to stand out? In Phoenix Pro, select the word in Live Preview and click **B**. In Community (free), wrap the word in HTML tags, as in `<b>walks</b>`. Both methods give you “favorite **walks**, quiet views” with the comma and the rest of the sentence in regular type.
+
+## Open the paragraph you want to edit
+
+You can use your own HTML page. To follow the screenshots, [download the Trail Notes practice website](https://docs.phcode.dev/tutorials/first-website.zip) and extract the ZIP. Open the extracted `first-website` folder in Phoenix Code using the **folder with a plus** at the top left and **Open Folder…**.
+
+Double-click `index.html` in the file list. If Live Preview is closed, click the **lightning bolt** on the right. If prompted, choose **Trust & Execute Preview** for the practice folder. Look for the paragraph beginning **“Welcome to Trail Notes.”** beneath the heading **“A little time outside.”**
+
+## Make part of a paragraph bold
+
+**Phoenix Pro**
+
+### Select the word in Design Mode
+
+1. Click the **maximize icon** in the preview toolbar to enter **Design Mode**. If the **pen button** is gray, click it to turn on **Edit Mode**. The pen turns orange.
+
+2. Click the paragraph to select it, then double-click its text. The formatting toolbar appears above or below the paragraph.
+
+3. Drag across just the five letters in **walks**. Leave the comma outside the selection. Click **B**, the first button on the formatting toolbar.
+
+   [![Phoenix Pro shows the formatting toolbar above the paragraph. Only the word walks is selected, and the comma is outside the highlight.](https://docs.phcode.dev/tutorials/media/bold-text-pro-selection.png)](https://docs.phcode.dev/tutorials/media/bold-text-pro-selection.png)
+
+4. Press **Enter** to finish editing. With `index.html` active, click the **floppy-disk icon** beside the file list to save the change. Click the orange pen to see the result without editing outlines.
+
+[Select walks in the Trail Notes preview, click Bold, and check the saved paragraph](https://docs.phcode.dev/tutorials/media/bold-one-word-pro.mp4)
+
+[Open video](https://docs.phcode.dev/videos/bold-one-word-phoenix-pro)
+
+For **one letter**, place the cursor just before it while editing the paragraph. Hold **Shift** and press **Right Arrow** once to select it. Click **B**, press **Enter**, and save as before.
+
+**Community (free)**
+
+### Wrap the word in HTML tags
+
+1. Keep the code editor and Live Preview side by side. If the preview fills the workspace, click its **restore icon**. Open the **small down arrow beside the pen** and choose **Highlight Mode**.
+
+2. Click the **“Welcome to Trail Notes.”** paragraph in the preview. Phoenix Code takes you to its `<p>` line in `index.html`.
+
+3. In the code, double-click `walks` to select just that word. Leave the comma outside the selection. Copy this snippet and paste it over the selected word.
+
+   ```html
+   <b>walks</b>
+   ```
+
+4. Save `index.html` with **Ctrl+S** (Windows/Linux) or **Cmd+S** (macOS). Choose **Preview Mode** from the arrow beside the pen. You should see **walks** in bold and the surrounding words in regular type.
+
+[Find the Trail Notes paragraph in Highlight Mode, wrap walks in bold tags, and check the preview](https://docs.phcode.dev/tutorials/media/bold-one-word-community.mp4)
+
+[Open video](https://docs.phcode.dev/videos/bold-one-word-html-community)
+
+For **one letter**, put the tags around that letter alone. For example, `<b>W</b>elcome` makes only the first letter of “Welcome” bold.
+
+[![The saved Trail Notes paragraph reads “favorite walks, quiet views” with only walks in bold.](https://docs.phcode.dev/tutorials/media/bold-text-result.png)](https://docs.phcode.dev/tutorials/media/bold-text-result.png)
+
+## Why did the whole paragraph turn bold?
+
+In Pro, clicking **B** with no text selected formats the whole paragraph. Undo the change, double-click the paragraph, and check which letters are highlighted before clicking **B** again. In HTML, check the position of `</b>`. Everything between `<b>` and `</b>` gets the formatting.
+
+## When should I use `<strong>`?
+
+Use `<strong>` when the words carry importance or urgency. For example, `<strong>Trail closed</strong> after heavy rain.` marks “Trail closed” as a warning. Use `<b>` to draw attention to an ordinary word, as you did with “walks.” [Read the HTML definition of `<strong>`](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-strong-element).

@@ -1,0 +1,25 @@
+# Replace commas with line breaks in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/replace-commas-with-line-breaks)
+
+25 seconds · On-screen instructions
+
+[Select both commas in colors.txt, press Enter, and save one color per line](https://docs.phcode.dev/tutorials/media/replace-commas-with-line-breaks.mp4)
+
+The plain text file colors.txt is already open with red,green,blue on one line. You can follow along in Phoenix Pro or Community (free).
+
+[Follow the steps to replace commas with line breaks](https://docs.phcode.dev/docs/tutorials/find-and-replace#replace-commas-with-line-breaks)
+
+**Read the video’s on-screen instructions**
+
+1. Click just before the first comma.
+2. Hold Shift and press Right Arrow.
+3. Open the Find menu.
+4. Click the words Select All Occurrences.
+5. The menu closes. Both commas are selected.
+6. Press Enter to put each color on its own line.
+7. Save with Ctrl+S or Cmd+S on Mac.
+8. What if you click the keyboard icon?
+9. Change Keyboard Shortcut opens.
+10. Click Cancel to return to your file.
+11. The file is saved with one color per line.

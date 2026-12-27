@@ -1,0 +1,133 @@
+# 24 posts tagged with "Tools"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/tools)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [Is It Safe to Upload Documents to Online PDF Converters?](https://docs.phcode.dev/blog/are-online-pdf-converters-safe)
+
+December 15, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+For a passport scan or payslip, use a tool that makes the PDF on your device when you can. If a converter uploads the file, the provider receives a copy. Before you select a document, check where the service processes it and how long it keeps both the original and the PDF.
+
+## [How to Combine Multiple Photos into One PDF on Any Device](https://docs.phcode.dev/blog/combine-photos-into-one-pdf)
+
+December 15, 2026 · 7 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+If an upload form asks for one PDF and you have several JPG photos, give each photo its own page. In this example, the workshop registration sheet goes first and the materials list goes second. You can do this on a phone or computer without an account.
+
+## [How to Prepare Document Photos for Online Applications](https://docs.phcode.dev/blog/prepare-documents-for-online-applications)
+
+December 15, 2026 · 10 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Before photographing anything, look at the upload field. Does it ask for one PDF of the whole document, or separate files for the front and back? Write down the accepted format, maximum size per file and any instructions about colour, dimensions or scans. Those details determine what to make.
+
+## [What Your Photos Reveal and How to Remove Location Data Before Sharing](https://docs.phcode.dev/blog/remove-location-data-from-photos)
+
+December 15, 2026 · 7 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+A close-up of a worksheet might reveal where you took it even if the picture shows nothing beyond the paper. A camera can write latitude and longitude into the JPEG when it saves the image. To share the picture without those coordinates, make a copy and inspect the file you are about to send.
+
+## [How to Create Your First HTML File](https://docs.phcode.dev/blog/how-to-create-an-html-file)
+
+December 2, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+You can make a web page with one file on your computer. You’ll create `index.html`, write a notice for a Saturday book swap, and open it in Chrome. You can try it before you have a website or a hosting account.
+
+Use the [Phoenix Code desktop app](https://docs.phcode.dev/docs/intro) to write and save the file. The steps work in both Phoenix Pro and Community (free).
+
+## [How to Turn a PDF Page Into a Clickable Preview in HTML](https://docs.phcode.dev/blog/clickable-pdf-preview-html)
+
+November 21, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Show the first page of a PDF as a small picture on your website. When a visitor clicks the picture or the words below it, they get the complete document.
+
+Try the café menu on your phone or computer. The preview shows **Breakfast & lunch**. Tap it to find **Drinks & sweets** on page two. [Open the finished café page](https://docs.phcode.dev/tutorials/pdf-menu-preview/cafe-menu.html).
+
+## [Convert a Word document to Markdown and check the headings and table](https://docs.phcode.dev/blog/convert-word-to-markdown)
+
+November 21, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Pandoc can turn a Word document into a Markdown file you can use in a GitHub README. One command creates the file. Opening it in a preview lets you check that your headings and table cells survived.
+
+Try it with a walk plan. One meeting point is **Gate A | East car park**. Markdown uses that same vertical bar to separate table cells, so that address gives you an easy way to check your result.
+
+## [How to Change All Caps to Sentence Case on a Website](https://docs.phcode.dev/blog/change-all-caps-website-text)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+You change a heading to “Meet at the NASA exhibit,” save the file, and the page still shows **MEET AT THE NASA EXHIBIT**. Open the HTML and look between the heading tags. If the words are uppercase there, edit the text. If they already look right there, check the CSS.
+
+## [How to Change an SVG Icon’s Fill and Stroke Colors](https://docs.phcode.dev/blog/change-svg-fill-and-stroke)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+To change the color inside an SVG shape, edit its `fill`. To change the line around it, edit its `stroke`. Try both on the trail marker below. You’ll start with an orange circle and a white border, then save a green circle with a dark border. The white arrow in the middle keeps its color.
+
+## [How to Compare Two JSON Files and Read the Differences](https://docs.phcode.dev/blog/compare-two-json-files)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Did a setting change, or did someone just rearrange the file? Open the old version in **Original JSON** and the new version in **Changed JSON**, then click **Compare JSON**. Phoenix Code compares the values and shows the location of each difference. Spaces, indentation, and the order of keys in an object can change without showing up as edits.
+
+You can use your own two files or paste the examples below. The free [JSON Compare & Diff tool](https://phcode.dev/tools/json-compare.html) runs in your browser.

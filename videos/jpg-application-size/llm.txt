@@ -1,0 +1,22 @@
+# Make a smaller PDF for an upload field
+
+[Open the original page](https://docs.phcode.dev/videos/jpg-application-size)
+
+26 seconds · On-screen instructions
+
+[Make a smaller PDF for an upload field](https://docs.phcode.dev/tutorials/media/jpg-application-size.mp4)
+
+A 1,400-pixel-wide workshop form is already open in Image Resizer. Both PDFs use Fit to image and contain just this form. Firefox opens the resized PDF.
+
+[Read the steps for preparing an application upload](https://docs.phcode.dev/blog/prepare-documents-for-online-applications#resize-the-original-photos)
+
+**Read the video’s on-screen instructions**
+
+1. Choose Fit whole image.
+2. Set the width to 1,000 pixels. Leave the height on Auto.
+3. Select Resize images and download the smaller JPEG.
+4. With the smaller JPG selected, choose Create PDF.
+5. Download the rebuilt PDF.
+6. Compare the saved PDFs in bytes.
+7. The size fell from 140,343 to 98,498 bytes.
+8. Open the smaller PDF and zoom in to check the text.

@@ -1,0 +1,18 @@
+# Link CSS to HTML in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/link-css-to-html)
+
+10 seconds · On-screen instructions
+
+[Watch the Plant swap page change as you link styles.css to index.html](https://docs.phcode.dev/tutorials/media/link-css.mp4)
+
+The Plant swap project is open in Phoenix Code. Live Preview shows index.html and the link from the guide is on the clipboard. The steps are the same in Pro and Community (free).
+
+[Copy the stylesheet link](https://docs.phcode.dev/docs/tutorials/link-css-to-html#add-the-link)
+
+**Read the video’s on-screen instructions**
+
+1. Click the blank line below the title.
+2. Paste the link to styles.css.
+3. Click Save File.
+4. Look for a teal heading in Live Preview.

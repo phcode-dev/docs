@@ -1,0 +1,21 @@
+# Drag photos into PDF page order
+
+[Open the original page](https://docs.phcode.dev/videos/jpg-page-order)
+
+17 seconds · On-screen instructions
+
+[Drag photos into PDF page order](https://docs.phcode.dev/tutorials/media/jpg-page-order.mp4)
+
+The registration sheet and materials list are already selected in reverse order. The video uses Fit to image and ends in the downloaded PDF in Firefox.
+
+[Read the steps for combining photos into one PDF](https://docs.phcode.dev/blog/combine-photos-into-one-pdf?device=computer#page-order-video)
+
+**Read the video’s on-screen instructions**
+
+1. Hold the registration sheet by its thumbnail.
+2. Drag it above the materials list, then release.
+3. Check that registration is page 1 and materials is page 2.
+4. Select Create PDF.
+5. Select Download PDF to save both pages.
+6. Open the downloaded PDF in Firefox.
+7. Turn to page 2 and check for the materials list.

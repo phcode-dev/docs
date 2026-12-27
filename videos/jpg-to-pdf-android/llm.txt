@@ -1,0 +1,23 @@
+# Combine two photos into a PDF on Android
+
+[Open the original page](https://docs.phcode.dev/videos/jpg-to-pdf-android)
+
+22 seconds · On-screen instructions
+
+[Combine two photos into a PDF on Android](https://docs.phcode.dev/tutorials/media/jpg-to-pdf-android.mp4)
+
+Two workshop photos are saved on the device. In Chrome on an Android 15 emulator, Browse opens Files to select the original JPGs. The finished PDF opens in the Android PDF viewer.
+
+[Read the steps for combining photos on Android](https://docs.phcode.dev/blog/combine-photos-into-one-pdf?device=android#page-order-video)
+
+**Read the video’s on-screen instructions**
+
+1. Tap Choose JPG files.
+2. Tap More options (⋮).
+3. Tap Browse to open Files.
+4. Hold the materials list. Tap the registration sheet.
+5. Tap Select.
+6. Hold the registration photo. Drag it to Page 1.
+7. Tap Create PDF.
+8. Tap Download PDF.
+9. Swipe up to page 2. Look for “Materials list.”

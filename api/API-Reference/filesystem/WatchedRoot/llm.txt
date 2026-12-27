@@ -1,0 +1,89 @@
+# WatchedRoot
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot)
+
+### Import :
+
+```js
+const WatchedRoot = brackets.getModule("filesystem/WatchedRoot")
+```
+
+## WatchedRoot
+
+**Kind**: global class
+
+- [WatchedRoot](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot)
+
+  - [new WatchedRoot(entry, filter, filterGitIgnore)](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#new_WatchedRoot_new)
+
+  - *instance*
+
+    - [.entry](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot+entry) : `File` | `Directory`
+    - [.filter](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot+filter) : `function`
+    - [.filterGitIgnore](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot+filterGitIgnore) : `string` | `Array.<string>`
+    - [.status](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot+status) : `number`
+
+  - *static*
+
+    - [.INACTIVE](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot.INACTIVE) : `number`
+    - [.STARTING](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot.STARTING) : `number`
+    - [.ACTIVE](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot.ACTIVE) : `number`
+
+### new WatchedRoot(entry, filter, filterGitIgnore)
+
+Represents file or directory structure watched by the FileSystem. If the entry is a directory, all children (that pass the supplied filter function) are also watched. A WatchedRoot object begins and ends its life in the INACTIVE state. While in the process of starting up watchers, the WatchedRoot is in the STARTING state. When watchers are ready, the WatchedRoot enters the ACTIVE state.
+
+See the FileSystem class for more details.
+
+| Param | Type |
+| - | - |
+| entry | `File` \| `Directory` |
+| filter | `function` |
+| filterGitIgnore | `string` \| `Array.<string>` |
+
+### watchedRoot.entry : `File` | `Directory`
+
+**Kind**: instance property of [`WatchedRoot`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot)
+
+### watchedRoot.filter : `function`
+
+**Kind**: instance property of [`WatchedRoot`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot)
+
+### watchedRoot.filterGitIgnore : `string` | `Array.<string>`
+
+**Kind**: instance property of [`WatchedRoot`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot)
+
+### watchedRoot.status : `number`
+
+**Kind**: instance property of [`WatchedRoot`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot)
+
+### WatchedRoot.INACTIVE : `number`
+
+WatchedRoot inactive
+
+**Kind**: static constant of [`WatchedRoot`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot)
+
+### WatchedRoot.STARTING : `number`
+
+WatchedRoot starting
+
+**Kind**: static constant of [`WatchedRoot`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot)
+
+### WatchedRoot.ACTIVE : `number`
+
+WatchedRoot active
+
+**Kind**: static constant of [`WatchedRoot`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#WatchedRoot)
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#import-)
+
+- [WatchedRoot](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#watchedroot)
+
+  - [new WatchedRoot(entry, filter, filterGitIgnore)](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#new-watchedrootentry-filter-filtergitignore)
+  - [watchedRoot.entry : `File` | `Directory`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#watchedrootentry--file--directory)
+  - [watchedRoot.filter : `function`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#watchedrootfilter--function)
+  - [watchedRoot.filterGitIgnore : `string` | `Array.<string>`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#watchedrootfiltergitignore--string--arraystring)
+  - [watchedRoot.status : `number`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#watchedrootstatus--number)
+  - [WatchedRoot.INACTIVE : `number`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#watchedrootinactive--number)
+  - [WatchedRoot.STARTING : `number`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#watchedrootstarting--number)
+  - [WatchedRoot.ACTIVE : `number`](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot#watchedrootactive--number)

@@ -1,0 +1,27 @@
+# Replace an existing image in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/add-image-phoenix-pro)
+
+30 seconds · On-screen instructions
+
+[Phoenix Pro walkthrough: choose a photo from your device and set its description in first-website](https://docs.phcode.dev/tutorials/media/pro-add-image-complete.mp4)
+
+Start with the first-website practice project open in Design Mode. The Linux file picker uses Select. On your computer, the button may say Open.
+
+[Read the full tutorial and get the practice website](https://docs.phcode.dev/docs/tutorials/add-images?edition=pro)
+
+**Read the video’s on-screen instructions**
+
+1. In Design Mode, click the pen to edit.
+2. Click the hills to open Image Gallery.
+3. Click Select from device.
+4. Choose photo.jpg, then click Select.
+5. If asked, enter images and click OK.
+6. Click your new photo.
+7. Click × to close Image Gallery.
+8. Click img to open Element Properties.
+9. Scroll down to Attributes.
+10. For alt, type Sunlit forest path.
+11. Press Enter to apply it.
+12. Click Save File in the left toolbar.
+13. Turn off the pen to check the photo.

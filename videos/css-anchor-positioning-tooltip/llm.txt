@@ -1,0 +1,21 @@
+# Make a CSS tooltip follow its button in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/css-anchor-positioning-tooltip)
+
+25 seconds · On-screen instructions
+
+[Watch the Trail grade tooltip follow its button in Phoenix Code Live Preview](https://docs.phcode.dev/tutorials/media/css-anchor-tooltip.mp4)
+
+The trail-tooltip project is open to index.html in Preview Mode, with the CSS from the article copied. Follow the same steps in Phoenix Pro or Community (free).
+
+[Get the CSS for the tooltip](https://docs.phcode.dev/blog/css-anchor-positioning-tooltip#attach-the-tooltip-to-the-button)
+
+**Read the video’s on-screen instructions**
+
+1. Hover over Trail grade. The hint starts too far left.
+2. Paste the anchor rules below the comment.
+3. Choose File → Save File.
+4. Hover again. The left edges line up.
+5. Select the 2 in the button’s margin-left rule.
+6. Type 4 and save. The hint moves with the button.
+7. Move the pointer onto the hint to keep reading.

@@ -1,0 +1,20 @@
+# Choose PNG-to-PDF page settings
+
+[Open the original page](https://docs.phcode.dev/videos/png-to-pdf-page-settings)
+
+11 seconds · On-screen instructions
+
+[PNG to PDF settings walkthrough: change from Fit to image to A4, set margins and transparency, then create and download](https://docs.phcode.dev/tutorials/media/png-to-pdf-settings.mp4)
+
+This walkthrough starts with the landscape parrot sample already added. To follow along, choose Try an example in the converter and remove the coastal picture. Choose the paper, margins and transparent-area setting from the menus, then download the PDF. The ending shows that file in Chrome's PDF viewer.
+
+[Read the PNG-to-PDF quality guide](https://docs.phcode.dev/blog/how-to-convert-png-to-pdf-without-losing-quality)
+
+**Read the video’s on-screen instructions**
+
+1. Choose A4; keep Automatic orientation.
+2. Add 10 mm margins.
+3. Keep transparent image areas.
+4. Create the PDF.
+5. Download the finished file.
+6. Downloaded PDF in Chrome: A4 landscape.

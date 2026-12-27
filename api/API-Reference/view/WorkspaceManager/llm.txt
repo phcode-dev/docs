@@ -1,0 +1,281 @@
+# WorkspaceManager
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager)
+
+### Import :
+
+```js
+const WorkspaceManager = brackets.getModule("view/WorkspaceManager")
+```
+
+## view/WorkspaceManager
+
+Manages layout of panels surrounding the editor area, and size of the editor area (but not its contents).
+
+Updates panel sizes when the window is resized. Maintains the max resizing limits for panels, based on currently available window size.
+
+Events: `workspaceUpdateLayout` When workspace size changes for any reason (including panel show/hide panel resize, or the window resize). The 2nd arg is the available workspace height. The 3rd arg is a refreshHint flag for internal use (passed in to recomputeLayout)
+
+- [view/WorkspaceManager](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+  - *static*
+
+    - [.PANEL_TYPE_BOTTOM_PANEL](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager.PANEL_TYPE_BOTTOM_PANEL) : `string`
+    - [.PANEL_TYPE_PLUGIN_PANEL](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager.PANEL_TYPE_PLUGIN_PANEL) : `string`
+
+  - *inner*
+
+    - [.$bottomPanelContainer](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..$bottomPanelContainer) : `jQueryObject`
+    - [.$statusBarPanelToggle](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..$statusBarPanelToggle) : `jQueryObject`
+    - [.\_statusBarToggleInProgress](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager.._statusBarToggleInProgress) : `boolean`
+    - [.EVENT_WORKSPACE_UPDATE_LAYOUT](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..EVENT_WORKSPACE_UPDATE_LAYOUT)
+    - [.EVENT_WORKSPACE_PANEL_SHOWN](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..EVENT_WORKSPACE_PANEL_SHOWN)
+    - [.EVENT_WORKSPACE_PANEL_HIDDEN](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..EVENT_WORKSPACE_PANEL_HIDDEN)
+    - [.EVENT_WORKSPACE_DESIGN_MODE_CHANGE](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..EVENT_WORKSPACE_DESIGN_MODE_CHANGE)
+    - [.EVENT_WORKSPACE_LP_FULL_SCREEN_CHANGE](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..EVENT_WORKSPACE_LP_FULL_SCREEN_CHANGE)
+    - [.createBottomPanel(id, $panel, \[minSize\], \[title\], \[options\])](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..createBottomPanel) ⇒ `Panel`
+    - [.destroyBottomPanel(id)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..destroyBottomPanel)
+    - [.createPluginPanel(id, $panel, \[minSize\], $toolbarIcon, \[initialSize\])](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..createPluginPanel) ⇒ `Panel`
+    - [.getAllPanelIDs()](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..getAllPanelIDs) ⇒ `Array`
+    - [.getPanelForID(panelID)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..getPanelForID) ⇒ `Object`
+    - [.recomputeLayout(refreshHint)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..recomputeLayout)
+    - [.isPanelVisible(panelID)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..isPanelVisible) ⇒ `boolean`
+    - [.setPluginPanelWidth(width)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..setPluginPanelWidth)
+    - [.isInDesignMode()](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..isInDesignMode) ⇒ `boolean`
+    - [.setDesignMode(active)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..setDesignMode)
+    - [.isInLPFullScreen()](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..isInLPFullScreen) ⇒ `boolean`
+    - [.setLPFullScreen(active)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..setLPFullScreen)
+    - [.addEscapeKeyEventHandler(consumerName, eventHandler)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..addEscapeKeyEventHandler) ⇒ `boolean`
+    - [.removeEscapeKeyEventHandler(consumerName)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager..removeEscapeKeyEventHandler) ⇒ `boolean`
+
+### view/WorkspaceManager.PANEL_TYPE_BOTTOM_PANEL : `string`
+
+Constant representing the type of bottom panel
+
+**Kind**: static property of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.PANEL_TYPE_PLUGIN_PANEL : `string`
+
+Constant representing the type of plugin panel
+
+**Kind**: static property of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.$bottomPanelContainer : `jQueryObject`
+
+The single container wrapping all bottom panels
+
+**Kind**: inner property of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.$statusBarPanelToggle : `jQueryObject`
+
+Chevron toggle in the status bar
+
+**Kind**: inner property of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.\_statusBarToggleInProgress : `boolean`
+
+True while the status bar toggle button is handling a click
+
+**Kind**: inner property of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.EVENT_WORKSPACE_UPDATE_LAYOUT
+
+Event triggered when the workspace layout updates.
+
+**Kind**: inner constant of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.EVENT_WORKSPACE_PANEL_SHOWN
+
+Event triggered when a panel is shown.
+
+**Kind**: inner constant of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.EVENT_WORKSPACE_PANEL_HIDDEN
+
+Event triggered when a panel is hidden.
+
+**Kind**: inner constant of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.EVENT_WORKSPACE_DESIGN_MODE_CHANGE
+
+Event triggered when design mode (editor collapsed, full live preview) is entered or exited. Payload: `(active: boolean)`.
+
+**Kind**: inner constant of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.EVENT_WORKSPACE_LP_FULL_SCREEN_CHANGE
+
+Event triggered when live-preview full screen (design mode with the sidebar hidden) is entered or exited. Payload: `(active: boolean)`.
+
+**Kind**: inner constant of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.createBottomPanel(id, $panel, \[minSize], \[title], \[options]) ⇒ `Panel`
+
+Creates a new resizable panel beneath the editor area and above the status bar footer. Panel is initially invisible. The panel's size & visibility are automatically saved & restored as a view-state preference.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | Unique id for this panel. Use package-style naming, e.g. "myextension.feature.panelname" |
+| $panel | `jQueryObject` | DOM content to use as the panel. Need not be in the document yet. Must have an id attribute, for use as a preferences key. |
+| \[minSize] | `number` | @deprecated No longer used. Pass `undefined`. |
+| \[title] | `string` | Display title shown in the bottom panel tab bar. |
+| \[options] | `Object` | Optional settings: - `iconSvg` (string): Path to an SVG icon for the panel tab (e.g. "styles/images/icon.svg"). If omitted, a generic default icon is used. |
+
+### view/WorkspaceManager.destroyBottomPanel(id)
+
+Destroys a bottom panel, removing it from internal registries, the tab bar, and the DOM. After calling this, the panel ID is no longer valid and the Panel instance should not be reused.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | The panel ID that was passed to createBottomPanel. |
+
+### view/WorkspaceManager.createPluginPanel(id, $panel, \[minSize], $toolbarIcon, \[initialSize]) ⇒ `Panel`
+
+Creates a new resizable plugin panel associated with the given toolbar icon. Panel is initially invisible. The panel's size & visibility are automatically saved & restored. Only one panel can be associated with a toolbar icon.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | Unique id for this panel. Use package-style naming, e.g. "myextension.panelname". will overwrite an existing panel id if present. |
+| $panel | `jQueryObject` | DOM content to use as the panel. Need not be in the document yet. Must have an id attribute, for use as a preferences key. |
+| \[minSize] | `number` | Minimum height of panel in px. |
+| $toolbarIcon | `jQueryObject` | An icon that should be present in main-toolbar to associate this panel to. The panel will be shown only if the icon is visible on the toolbar and the user clicks on the icon. |
+| \[initialSize] | `number` | Optional Initial size of panel in px. If not given, panel will use minsize or current size. |
+
+### view/WorkspaceManager.getAllPanelIDs() ⇒ `Array`
+
+Returns an array of all panel ID's
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)\
+**Returns**: `Array` - List of ID's of all bottom panels
+
+### view/WorkspaceManager.getPanelForID(panelID) ⇒ `Object`
+
+Gets the Panel interface for the given ID. Can return undefined if no panel with the ID is found.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)\
+**Returns**: `Object` - Panel object for the ID or undefined
+
+| Param | Type |
+| - | - |
+| panelID | `string` |
+
+### view/WorkspaceManager.recomputeLayout(refreshHint)
+
+Called when an external widget has appeared and needs some of the space occupied by the mainview manager
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+| Param | Type | Description |
+| - | - | - |
+| refreshHint | `boolean` | true to refresh the editor, false if not |
+
+### view/WorkspaceManager.isPanelVisible(panelID) ⇒ `boolean`
+
+Responsible to check if the panel is visible or not. Returns true if visible else false.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+| Param |
+| - |
+| panelID |
+
+### view/WorkspaceManager.setPluginPanelWidth(width)
+
+Programmatically sets the plugin panel content width to the given value in pixels. The total toolbar width is adjusted to account for the plugin icons bar. If the requested width doesn't fit, the sidebar is progressively shrunk (and collapsed if necessary) before clamping. No-op if no panel is currently visible.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+| Param | Type | Description |
+| - | - | - |
+| width | `number` | Desired content width in pixels |
+
+### view/WorkspaceManager.isInDesignMode() ⇒ `boolean`
+
+Returns true while the workspace is in design mode (editor collapsed and live preview expanded to fill the editor area).
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.setDesignMode(active)
+
+Sets the design-mode flag and fires EVENT_WORKSPACE_DESIGN_MODE_CHANGE when the value actually changes. Intended to be called by the control bar; other callers should use the dedicated toggle command instead.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+| Param | Type |
+| - | - |
+| active | `boolean` |
+
+### view/WorkspaceManager.isInLPFullScreen() ⇒ `boolean`
+
+Returns true while live preview is expanded to full screen, meaning design mode with the sidebar hidden so live preview owns everything to the right of the central control bar.
+
+Full screen is a superset of design mode, so `isInDesignMode()` is true here too. Use `isInDesignMode()` if you only care that the editor is collapsed; use this only when the sidebar state matters.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+### view/WorkspaceManager.setLPFullScreen(active)
+
+Sets the live-preview full-screen flag and fires EVENT_WORKSPACE_LP_FULL_SCREEN_CHANGE when the value actually changes. Intended to be called by the control bar; other callers should use the dedicated toggle command instead.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)
+
+| Param | Type |
+| - | - |
+| active | `boolean` |
+
+### view/WorkspaceManager.addEscapeKeyEventHandler(consumerName, eventHandler) ⇒ `boolean`
+
+If any widgets related to the editor needs to handle the escape key event, add it here. returning true from the registered handler will prevent primary escape key toggle panel behavior of phoenix. Note that returning true will no stop the event bubbling, that has to be controlled with the event parameter forwarded to the handler.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)\
+**Returns**: `boolean` - true if added
+
+| Param | Type | Description |
+| - | - | - |
+| consumerName | `string` | a unique name for your consumer |
+| eventHandler | `function` | If the eventHandler returns true for this callback, the escape key event will not lead to panel toggle default behavior. |
+
+### view/WorkspaceManager.removeEscapeKeyEventHandler(consumerName) ⇒ `boolean`
+
+Removing the escape key event consumer.
+
+**Kind**: inner method of [`view/WorkspaceManager`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#module_view/WorkspaceManager)\
+**Returns**: `boolean` - true if removed
+
+| Param | Type | Description |
+| - | - | - |
+| consumerName | `string` | used to register the consumer. |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#import-)
+
+- [view/WorkspaceManager](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanager)
+
+  - [view/WorkspaceManager.PANEL_TYPE_BOTTOM_PANEL : `string`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerpanel_type_bottom_panel--string)
+  - [view/WorkspaceManager.PANEL_TYPE_PLUGIN_PANEL : `string`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerpanel_type_plugin_panel--string)
+  - [view/WorkspaceManager.$bottomPanelContainer : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerbottompanelcontainer--jqueryobject)
+  - [view/WorkspaceManager.$statusBarPanelToggle : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerstatusbarpaneltoggle--jqueryobject)
+  - [view/WorkspaceManager.\_statusBarToggleInProgress : `boolean`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanager_statusbartoggleinprogress--boolean)
+  - [view/WorkspaceManager.EVENT_WORKSPACE_UPDATE_LAYOUT](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerevent_workspace_update_layout)
+  - [view/WorkspaceManager.EVENT_WORKSPACE_PANEL_SHOWN](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerevent_workspace_panel_shown)
+  - [view/WorkspaceManager.EVENT_WORKSPACE_PANEL_HIDDEN](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerevent_workspace_panel_hidden)
+  - [view/WorkspaceManager.EVENT_WORKSPACE_DESIGN_MODE_CHANGE](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerevent_workspace_design_mode_change)
+  - [view/WorkspaceManager.EVENT_WORKSPACE_LP_FULL_SCREEN_CHANGE](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerevent_workspace_lp_full_screen_change)
+  - [view/WorkspaceManager.createBottomPanel(id, $panel, \[minSize\], \[title\], \[options\]) ⇒ `Panel`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagercreatebottompanelid-panel-minsize-title-options--panel)
+  - [view/WorkspaceManager.destroyBottomPanel(id)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerdestroybottompanelid)
+  - [view/WorkspaceManager.createPluginPanel(id, $panel, \[minSize\], $toolbarIcon, \[initialSize\]) ⇒ `Panel`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagercreatepluginpanelid-panel-minsize-toolbaricon-initialsize--panel)
+  - [view/WorkspaceManager.getAllPanelIDs() ⇒ `Array`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagergetallpanelids--array)
+  - [view/WorkspaceManager.getPanelForID(panelID) ⇒ `Object`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagergetpanelforidpanelid--object)
+  - [view/WorkspaceManager.recomputeLayout(refreshHint)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerrecomputelayoutrefreshhint)
+  - [view/WorkspaceManager.isPanelVisible(panelID) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerispanelvisiblepanelid--boolean)
+  - [view/WorkspaceManager.setPluginPanelWidth(width)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagersetpluginpanelwidthwidth)
+  - [view/WorkspaceManager.isInDesignMode() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerisindesignmode--boolean)
+  - [view/WorkspaceManager.setDesignMode(active)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagersetdesignmodeactive)
+  - [view/WorkspaceManager.isInLPFullScreen() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerisinlpfullscreen--boolean)
+  - [view/WorkspaceManager.setLPFullScreen(active)](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagersetlpfullscreenactive)
+  - [view/WorkspaceManager.addEscapeKeyEventHandler(consumerName, eventHandler) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanageraddescapekeyeventhandlerconsumername-eventhandler--boolean)
+  - [view/WorkspaceManager.removeEscapeKeyEventHandler(consumerName) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager#viewworkspacemanagerremoveescapekeyeventhandlerconsumername--boolean)

@@ -1,0 +1,22 @@
+# Edit a CSS button rule with Ask AI in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/edit-css-with-visual-ai)
+
+24 seconds · On-screen instructions
+
+[Edit a CSS button rule with Ask AI in Phoenix Code](https://docs.phcode.dev/tutorials/media/edit-css-with-visual-ai.mp4)
+
+The restaurant site’s styles.css file is open. Selecting code works in both Phoenix Pro and Community with Visual AI set up.
+
+[Follow the steps for selecting code in Community](https://docs.phcode.dev/docs/Pro%20Features/ai-ask?edition=community#edit-a-css-rule)
+
+**Read the video’s on-screen instructions**
+
+1. In styles.css, find the .button rule.
+2. Drag to select the rule and both braces.
+3. Click Ask AI beside the blue selection.
+4. Check the attached lines from styles.css.
+5. Ask for rounder corners and a soft shadow.
+6. Press Enter to send the request.
+7. In the editor, check the new border-radius.
+8. Find the new box-shadow line in the same rule.

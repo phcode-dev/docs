@@ -1,0 +1,23 @@
+# Make a same-page anchor link in Phoenix Code Community
+
+[Open the original page](https://docs.phcode.dev/videos/same-page-link-phoenix-community)
+
+22 seconds · On-screen instructions
+
+[Connect the café menu link to the Opening hours heading in the Community code editor](https://docs.phcode.dev/tutorials/media/anchor-community.mp4)
+
+The café-hours practice menu is open to index.html in Phoenix Code. The file list is collapsed to give the preview more space. The recording starts with the code editor and Live Preview side by side.
+
+[Follow the Community steps and copy the HTML](https://docs.phcode.dev/docs/tutorials/link-to-section?edition=community#community-set-link)
+
+**Read the video’s on-screen instructions**
+
+1. Open the mode menu and choose Highlight Mode.
+2. In the link, select href="#" in the editor.
+3. Replace it with href="#opening-hours".
+4. Scroll the preview. Click the green Opening hours heading.
+5. Select just the opening h2 tag in the editor.
+6. Add id="opening-hours" to the opening tag.
+7. Save the file. Choose Preview Mode.
+8. Scroll back to the top and click Opening hours.
+9. Check the green heading and both sets of hours.

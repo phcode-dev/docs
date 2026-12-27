@@ -1,0 +1,196 @@
+# Markdown Editor
+
+[Open the original page](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor)
+
+Open a Markdown file (`.md`) in **Community (free)** or **Phoenix Pro** to see the formatted document in **Live Preview**. The preview updates as you type and displays code blocks and Mermaid diagrams. Both editions can [print the formatted document](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#theme-search-and-print) on supported platforms. **Phoenix Pro** also lets you [edit the formatted text directly in the preview](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#editing-markdown-pro).
+
+![Markdown Live Preview](https://docs.phcode.dev/assets/images/markdown-preview-61539cdd0c30736b4f8c7c5088b12912.png "A Markdown file open in the editor with its rendered Live Preview alongside")
+
+## Scroll and Cursor Sync
+
+The editor and preview stay in sync as you work. When you scroll or move your cursor in the editor, the preview follows along to show the same section. Clicking a line in the preview scrolls the editor to the matching line and briefly highlights it, so you can see where you landed. Scrolling in either view keeps the other in step.
+
+You can turn sync on or off using the **cursor sync toggle** *(link icon)* in the preview toolbar.
+
+[Watch video](https://docs-images.phcode.dev/videos/markdown/toggle-cursor-sync.mp4)
+
+## Print a Markdown file
+
+1. Open the `.md` file you want to print. In **Community (free)** and **Phoenix Pro**, click the **lightning bolt** on the right if Live Preview is closed.
+2. Click **Print** (the printer icon) in the toolbar above the formatted document. The print dialog shows a light version of the document, even when the preview uses a dark theme.
+3. Choose a printer and confirm. To keep a PDF, choose **Save as PDF** if your print dialog offers it.
+
+[![Markdown reader toolbar with the Print tooltip above the document. The printer sits between the theme and cursor sync buttons.](https://docs.phcode.dev/tutorials/media/markdown-reader-print.png)](https://docs.phcode.dev/tutorials/media/markdown-reader-print.png)
+
+If the printer icon is missing in the Mac desktop app, open the same file in [Phoenix Code in Chrome or Edge](https://web.phcode.dev/). To set paper size, margins, and page breaks for a README in your browser, follow [Convert Markdown to PDF with page breaks](https://docs.phcode.dev/blog/convert-markdown-to-pdf-with-page-breaks).
+
+### Change the theme or find text
+
+The **sun or moon** in the preview toolbar switches between light and dark themes. To find text in the document, press **Ctrl+F** on Windows or Linux, or **Cmd+F** on macOS.
+
+![Theme toggle button in the markdown toolbar with tooltip](https://docs.phcode.dev/assets/images/markdown-theme-toggle-dedf458a2f30b1ec49a46e79dffb751b.png "The theme toggle in the markdown toolbar")
+
+## Viewing Images
+
+Click an image in the preview to see it full size. Press `Esc`, or click anywhere, to go back to the document. While [editing](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#editing-markdown-pro), double-click the image instead, or click the **expand** button at its top-right corner.
+
+![An image opened full size](https://docs.phcode.dev/assets/images/markdown-image-lightbox-06e4fe09b5126929d54080f4ac299545.png "An image from the document, opened full size over the preview")
+
+## Editing Markdown (Pro)
+
+Pro Feature
+
+[Upgrade to Phoenix Code Pro](https://phcode.dev/pricing) to access this feature.
+
+With **Phoenix Pro**, you can go beyond just viewing. Edit your Markdown directly in the Live Preview with a full rich text editor — format text, build tables, drop in images, add links, use slash commands to insert blocks, and much more. Every change syncs back to your source code instantly.
+
+[Watch video](https://docs-images.phcode.dev/website/videos/markdown-pro-dialog.mp4)
+
+### What you can do
+
+Open any `.md` file and you get a beautiful WYSIWYG editor that stays perfectly in sync with the source.
+
+- **[Type the way you read](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#text-formatting)** — bold, headings, lists, blockquotes, and tables work like in any modern document editor.
+- **[Slash menu](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#slash-menu)** (`/`) inserts blocks, images, tables, and more without remembering syntax.
+- **[Tables](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#table-editing)** with right-click row/column controls and easy copy/paste.
+- **[Drop or paste images](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#images)** straight into your document.
+- **[Side-by-side sync](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#scroll-and-cursor-sync)** — your source view and rich view scroll, select, and edit together.
+
+### Enabling Edit Mode
+
+To start editing, click the **Edit** button on the right side of the markdown toolbar. The toolbar expands to show formatting options, and you can start making changes right away.
+
+To go back to the read-only view, click **Reader** in the same place.
+
+![Edit button in the markdown toolbar](https://docs.phcode.dev/assets/images/markdown-edit-button-c7617e36423b479db1329cc9047b3b09.png "The Edit button in the markdown toolbar")
+
+> By default, markdown files open in Edit mode for **Phoenix Code Pro** users.
+
+### Text Formatting
+
+Select the text you want to format and click a formatting button, or use the keyboard shortcut. If no text is selected, the formatting applies to the word at your cursor.
+
+- **Bold** (`Ctrl/Cmd + B`)
+- **Italic** (`Ctrl/Cmd + I`)
+- **Underline** (`Ctrl/Cmd + U`)
+- **Strikethrough** (`Ctrl/Cmd + Shift + X`)
+- **Inline Code** (`Ctrl/Cmd + E`)
+
+You can also select text and use the **floating format bar** that appears near your selection.
+
+![Floating format bar above selected text](https://docs.phcode.dev/assets/images/markdown-format-bar-4e9463570a7dbde89055cf7fa37387ff.png "The floating format bar appears near your selection")
+
+### Blocks and Lists
+
+The toolbar lets you change the current block type using a **block type dropdown** (Paragraph, Heading 1 through Heading 5) and insert different types of content:
+
+- **Bullet list**, **Numbered list**, **Task list** (checklist with checkboxes)
+- **Blockquote**, **Divider** (horizontal line)
+- **Code block** with an optional language picker
+- **Table** (see [Table Editing](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#table-editing))
+- **Mermaid diagram** with a syntax editor and live rendered preview
+
+![Markdown toolbar with block type dropdown and block insertion buttons](https://docs.phcode.dev/assets/images/markdown-blocks-lists-05f6e56c1c32777650d6bac292ffdfcb.png "The markdown toolbar in Edit mode")
+
+### Slash Menu
+
+Type `/` at the start of an empty line to open the **Slash Menu**. This gives you a quick way to insert any block type without reaching for the toolbar.
+
+![Slash menu showing block type options](https://docs.phcode.dev/assets/images/markdown-slash-menu-489e1dcbdb1f213ecdaabb3e5ccb0aed.png "The Slash Menu with block type options")
+
+Start typing to filter the list. Use the arrow keys to navigate and press `Enter` to insert.
+
+> The Slash Menu shows your most-used items first.
+
+#### Markdown Shortcuts
+
+You can also use standard Markdown shortcuts as you type:
+
+- `#` through `#####` for headings
+- `-` or `*` for bullet lists
+- `1.` for numbered lists
+- `- [ ]` for task lists
+- `>` for blockquotes
+- ` ``` ` for code blocks
+- `---` for dividers
+
+### Table Editing
+
+For a table on an HTML web page, follow [Add a table to an HTML page](https://docs.phcode.dev/docs/tutorials/add-html-table).
+
+When you insert a table, you can edit it directly in the preview. Click any cell to start typing in it. Use `Tab` to move to the next cell.
+
+Right-click a cell to open a context menu with options to:
+
+- Insert or delete rows
+- Insert or delete columns
+- Copy, cut, and paste rows or columns
+- Delete the entire table
+
+You can also click the **+ New row** button below the table to add a row.
+
+[Watch video](https://docs-images.phcode.dev/videos/markdown/markdown-editor-table.mp4)
+
+### Images
+
+Paste images into Markdown like you would in a document editor.
+
+Normally, adding images to Markdown means saving the image, uploading it somewhere, copying the URL, and then pasting that URL into your file. Phoenix Code removes that extra work.
+
+You can add images by pasting from your clipboard, uploading from your computer, or using an existing image URL.
+
+- **Paste from clipboard** — copy an image or screenshot and paste it directly into the editor
+- **Upload from your computer** — pick an image file from your device
+- **From a URL** — enter the image URL and alt text in a dialog
+
+When you paste an image or upload one from your computer, Phoenix Code can upload it to the Phoenix CDN and insert the Markdown image link automatically. The first time you do this, Phoenix Code will ask for confirmation before using the CDN.
+
+The **Upload from Computer** and **Image URL** options are available from the **Image** button in the toolbar or through the [Slash Menu](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#slash-menu). Clipboard images can be pasted directly into the editor using **Ctrl+V** or **Cmd+V**.
+
+![Image button dropdown with Image URL and Upload from Computer options](https://docs.phcode.dev/assets/images/markdown-image-options-4c255a61d000ea632a1432bc33e9535c.png "The Image button dropdown")
+
+![Paste images](https://user-cdn.phcode.site/images/15f0c966-ed26-4c5c-a26e-886bacb305e7.png)
+
+Click an image in the editor to see a popover with **Edit** and **Delete** buttons.
+
+### Links
+
+To add a link, select some text and click the **Link** button in the toolbar (or press `Ctrl/Cmd + K`). Enter the URL in the floating input that appears and press `Enter`.
+
+Click an existing link to see a popover showing the URL, with options to **Edit** or **Remove** the link.
+
+[Watch video](https://docs-images.phcode.dev/videos/markdown/markdown-editor-links.mp4)
+
+### Keyboard Shortcuts
+
+| Action | Shortcut |
+| - | - |
+| Bold | `Ctrl/Cmd + B` |
+| Italic | `Ctrl/Cmd + I` |
+| Underline | `Ctrl/Cmd + U` |
+| Strikethrough | `Ctrl/Cmd + Shift + X` |
+| Inline Code | `Ctrl/Cmd + E` |
+| Link | `Ctrl/Cmd + K` |
+| Undo | `Ctrl/Cmd + Z` |
+| Redo | `Ctrl/Cmd + Y` or `Ctrl/Cmd + Shift + Z` |
+| Search | `Ctrl/Cmd + F` |
+| Select All | `Ctrl/Cmd + A` |
+
+- [Scroll and Cursor Sync](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#scroll-and-cursor-sync)
+
+- [Print a Markdown file](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#theme-search-and-print)
+  - [Change the theme or find text](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#change-the-theme-or-find-text)
+
+- [Viewing Images](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#viewing-images)
+
+- [Editing Markdown (Pro)](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#editing-markdown-pro)
+
+  - [What you can do](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#what-you-can-do)
+  - [Enabling Edit Mode](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#enabling-edit-mode)
+  - [Text Formatting](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#text-formatting)
+  - [Blocks and Lists](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#blocks-and-lists)
+  - [Slash Menu](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#slash-menu)
+  - [Table Editing](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#table-editing)
+  - [Images](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#images)
+  - [Links](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#links)
+  - [Keyboard Shortcuts](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor#keyboard-shortcuts)

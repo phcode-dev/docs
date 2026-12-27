@@ -1,0 +1,21 @@
+# Sort open files and project folders in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/sort-files)
+
+20 seconds · On-screen instructions
+
+[Watch the open files change order and the images folder move below contact.html in the file tree](https://docs.phcode.dev/tutorials/media/sort-files.mp4)
+
+The first-website folder is open. The recording starts with contact.html, about.html and styles.css opened in that order, Working Files visible and Sort Folders First checked.
+
+[Try both sorts with the practice website](https://docs.phcode.dev/docs/file-management#sorting-files-and-folders)
+
+**Read the video’s on-screen instructions**
+
+1. Open Configure Working Files.
+2. Choose Sort by Name.
+3. Open files are now in A to Z order.
+4. Now choose Sort by Added.
+5. You opened styles.css last.
+6. Uncheck Sort Folders First.
+7. Find images below contact.html.

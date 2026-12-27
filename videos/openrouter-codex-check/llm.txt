@@ -1,0 +1,19 @@
+# Check which model answered Codex in OpenRouter Logs
+
+[Open the original page](https://docs.phcode.dev/videos/openrouter-codex-check)
+
+12 seconds · On-screen instructions
+
+[Find a Codex request by time and app in OpenRouter Logs, then open the row to confirm that DeepSeek V4.1 Flash answered.](https://docs.phcode.dev/tutorials/media/openrouter-codex-check.mp4)
+
+Send the test question through Codex CLI first. This recording shows the log from our Trail Notes test. Codex is the app. Under Overview, the Model ID is deepseek/deepseek-v4.1-flash. The provider that runs the model may vary.
+
+[Check the model used for your Codex reply](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex?edition=pro#verify)
+
+**Read the video’s on-screen instructions**
+
+1. In OpenRouter, click Logs.
+2. In Generations, match the time.
+3. Look for Codex under App.
+4. Open the latest matching reply.
+5. Check Model ID under Overview.

@@ -1,0 +1,23 @@
+# Read a Python traceback and fix a NameError in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/python-traceback)
+
+25 seconds · On-screen instructions
+
+[Watch how to find line 2 in hello.py, fix the undefined variable and run the file again](https://docs.phcode.dev/tutorials/media/python-traceback.mp4)
+
+The recording starts with hello.py saved and the integrated terminal open on Linux. Line 1 stores "Sam" in name. Line 2 tries to print student. On Windows, use py hello.py to run the file.
+
+[Try the same error in hello.py](https://docs.phcode.dev/docs/tutorials/run-python#debug-a-python-traceback)
+
+**Read the video’s on-screen instructions**
+
+1. Run python3 hello.py in Terminal.
+2. NameError: student is undefined.
+3. Find hello.py, line 2.
+4. In Navigate, choose Go to Line.
+5. Type 2 after the colon. Press Enter.
+6. Replace student with name.
+7. Click Save File.
+8. Run python3 hello.py again.
+9. Check the output for Hello Sam.

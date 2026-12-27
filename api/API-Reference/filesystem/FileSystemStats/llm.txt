@@ -1,0 +1,60 @@
+# FileSystemStats
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats)
+
+### Import :
+
+```js
+const FileSystemStats = brackets.getModule("filesystem/FileSystemStats")
+```
+
+## FileSystemStats
+
+**Kind**: global class
+
+### new FileSystemStats(options)
+
+The FileSystemStats represents a particular FileSystemEntry's stats.
+
+| Param | Type |
+| - | - |
+| options | `Object` |
+
+## isFile : `boolean`
+
+Whether or not this is a stats object for a file
+
+**Kind**: global variable
+
+## isDirectory : `boolean`
+
+Whether or not this is a stats object for a directory
+
+**Kind**: global variable
+
+## mtime : `Date`
+
+Modification time for a file
+
+**Kind**: global variable
+
+## size : `Number`
+
+Size in bytes of a file
+
+**Kind**: global variable
+
+## realPath : `string`
+
+The canonical path of this file or directory ONLY if it is a symbolic link, and null otherwise.
+
+**Kind**: global variable
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats#import-)
+- [FileSystemStats](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats#filesystemstats)
+  - [new FileSystemStats(options)](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats#new-filesystemstatsoptions)
+- [isFile : `boolean`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats#isfile--boolean)
+- [isDirectory : `boolean`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats#isdirectory--boolean)
+- [mtime : `Date`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats#mtime--date)
+- [size : `Number`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats#size--number)
+- [realPath : `string`](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats#realpath--string)

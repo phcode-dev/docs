@@ -1,0 +1,69 @@
+# DefaultDialogs
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs)
+
+### Import :
+
+```js
+const DefaultDialogs = brackets.getModule("widgets/DefaultDialogs")
+```
+
+## DefaultDialogs
+
+Constants representing dialog IDs These IDs are used to identify different types of dialogs
+
+- [DefaultDialogs](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs)
+
+  - [.DIALOG_ID_ERROR](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs.DIALOG_ID_ERROR) : `string`
+  - [.DIALOG_ID_INFO](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs.DIALOG_ID_INFO) : `string`
+  - [.DIALOG_ID_SAVE_CLOSE](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs.DIALOG_ID_SAVE_CLOSE) : `string`
+  - [.DIALOG_ID_EXT_CHANGED](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs.DIALOG_ID_EXT_CHANGED) : `string`
+  - [.DIALOG_ID_EXT_DELETED](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs.DIALOG_ID_EXT_DELETED) : `string`
+  - [.DIALOG_ID_CHANGE_EXTENSIONS](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs.DIALOG_ID_CHANGE_EXTENSIONS) : `string`
+
+### DefaultDialogs.DIALOG_ID_ERROR : `string`
+
+ID for error dialog
+
+**Kind**: static constant of [`DefaultDialogs`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs)
+
+### DefaultDialogs.DIALOG_ID_INFO : `string`
+
+ID for information dialog (currently uses the same template as DIALOG_ID_ERROR)
+
+**Kind**: static constant of [`DefaultDialogs`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs)
+
+### DefaultDialogs.DIALOG_ID_SAVE_CLOSE : `string`
+
+ID for save and close dialog
+
+**Kind**: static constant of [`DefaultDialogs`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs)
+
+### DefaultDialogs.DIALOG_ID_EXT_CHANGED : `string`
+
+ID for `external change detected` dialog
+
+**Kind**: static constant of [`DefaultDialogs`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs)
+
+### DefaultDialogs.DIALOG_ID_EXT_DELETED : `string`
+
+ID for `external deletion detected` dialog
+
+**Kind**: static constant of [`DefaultDialogs`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs)
+
+### DefaultDialogs.DIALOG_ID_CHANGE_EXTENSIONS : `string`
+
+ID for `change extensions` dialog
+
+**Kind**: static constant of [`DefaultDialogs`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#module_DefaultDialogs)
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#import-)
+
+- [DefaultDialogs](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#defaultdialogs)
+
+  - [DefaultDialogs.DIALOG_ID_ERROR : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#defaultdialogsdialog_id_error--string)
+  - [DefaultDialogs.DIALOG_ID_INFO : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#defaultdialogsdialog_id_info--string)
+  - [DefaultDialogs.DIALOG_ID_SAVE_CLOSE : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#defaultdialogsdialog_id_save_close--string)
+  - [DefaultDialogs.DIALOG_ID_EXT_CHANGED : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#defaultdialogsdialog_id_ext_changed--string)
+  - [DefaultDialogs.DIALOG_ID_EXT_DELETED : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#defaultdialogsdialog_id_ext_deleted--string)
+  - [DefaultDialogs.DIALOG_ID_CHANGE_EXTENSIONS : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs#defaultdialogsdialog_id_change_extensions--string)

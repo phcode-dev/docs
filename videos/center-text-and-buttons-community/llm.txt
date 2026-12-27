@@ -1,0 +1,20 @@
+# Center text and buttons with CSS in Phoenix Code Community
+
+[Open the original page](https://docs.phcode.dev/videos/center-text-and-buttons-community)
+
+16 seconds · On-screen instructions
+
+[Watch the heading and both buttons move in Live Preview when you paste the CSS](https://docs.phcode.dev/tutorials/media/center-buttons-community.mp4)
+
+The Tea and Coffee project is open with both files in tabs and Live Preview beside the editor. The CSS from the guide is on the clipboard.
+
+[Copy the centering CSS](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons?edition=community#community-center)
+
+**Read the video’s on-screen instructions**
+
+1. Open styles.css.
+2. Click below the centering comment.
+3. Paste the h1 and .actions rules.
+4. Check the heading and both buttons.
+5. Click Save File.
+6. Return to index.html to check the result.

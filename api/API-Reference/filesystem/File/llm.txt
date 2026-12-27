@@ -1,0 +1,66 @@
+# File
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/File)
+
+### Import :
+
+```js
+const File = brackets.getModule("filesystem/File")
+```
+
+## File
+
+**Kind**: global class
+
+- [File](https://docs.phcode.dev/api/API-Reference/filesystem/File#File)
+
+  - [new File(fullPath, fileSystem)](https://docs.phcode.dev/api/API-Reference/filesystem/File#new_File_new)
+  - [.read(options, callback)](https://docs.phcode.dev/api/API-Reference/filesystem/File#File+read)
+  - [.write(data, \[options\], \[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/File#File+write)
+
+### new File(fullPath, fileSystem)
+
+Model for a File.
+
+This class should *not* be instantiated directly. Use FileSystem.getFileForPath, FileSystem.resolve, or Directory.getContents to create an instance of this class.
+
+See the FileSystem class for more details.
+
+| Param | Type | Description |
+| - | - | - |
+| fullPath | `string` | The full path for this File. |
+| fileSystem | `FileSystem` | The file system associated with this File. |
+
+### file.read(options, callback)
+
+Read a file.
+
+**Kind**: instance method of [`File`](https://docs.phcode.dev/api/API-Reference/filesystem/File#File)
+
+| Param | Type | Description |
+| - | - | - |
+| options | `Object` | |
+| \[options.encoding] | `string` | 'one of format supported here: <https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/encoding>' |
+| \[options.ignoreFileSizeLimits] | `boolean` | by default max file size that can be read is 16MB. |
+| \[options.doNotCache] | `boolean` | will not cache if enabled. Auto-enabled if ignoreFileSizeLimits = true |
+| callback | `function` | Callback that is passed the FileSystemError string or the file's contents and its stats. |
+
+### file.write(data, \[options], \[callback])
+
+Write a file.
+
+**Kind**: instance method of [`File`](https://docs.phcode.dev/api/API-Reference/filesystem/File#File)
+
+| Param | Type | Description |
+| - | - | - |
+| data | `string` | Data to write. |
+| \[options] | `Object` | properties {encoding: 'one of format supported here: [https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/encoding'}](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/encoding'%7D) |
+| \[callback] | `function` | Callback that is passed the FileSystemError string or the file's new stats. |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/filesystem/File#import-)
+
+- [File](https://docs.phcode.dev/api/API-Reference/filesystem/File#file)
+
+  - [new File(fullPath, fileSystem)](https://docs.phcode.dev/api/API-Reference/filesystem/File#new-filefullpath-filesystem)
+  - [file.read(options, callback)](https://docs.phcode.dev/api/API-Reference/filesystem/File#filereadoptions-callback)
+  - [file.write(data, \[options\], \[callback\])](https://docs.phcode.dev/api/API-Reference/filesystem/File#filewritedata-options-callback)

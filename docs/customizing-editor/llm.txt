@@ -1,0 +1,235 @@
+# Customizing the Editor
+
+[Open the original page](https://docs.phcode.dev/docs/customizing-editor)
+
+In **Phoenix Pro** and **Community (free)**, open **View → Themes…** to [change the editor background](https://docs.phcode.dev/docs/customizing-editor#switching-the-theme) or [adjust the font and text size](https://docs.phcode.dev/docs/customizing-editor#font). Your website keeps its own colors and fonts.
+
+## Themes
+
+Choose **System Default** to follow your computer’s light or dark appearance, or pick a theme to keep the editor light or dark.
+
+### Change the editor background color
+
+1. Open a file so you can see how the colors look with your code.
+2. Choose **View → Themes…** above the editor.
+3. In **Current Theme**, select **Phoenix Dark Neo** for a dark background or **Phoenix Light Neo** for a light one. The editor previews the colors immediately.
+4. Click **Done** to keep the theme or **Cancel** to go back.
+
+[![Themes Settings with Phoenix Dark Neo selected under Current Theme and Done in the lower right corner.](https://docs.phcode.dev/assets/images/editor-current-theme-8181e00154caa6c865b56e7bd594ab3a.png)](https://docs.phcode.dev/tutorials/media/editor-current-theme.png)
+
+For more colors, click **Get More...** beside **Current Theme** to [browse community themes](https://docs.phcode.dev/docs/extensions).
+
+[See how to choose Phoenix Dark Neo and check the text cursor](https://docs.phcode.dev/tutorials/media/change-editor-theme.mp4)
+
+[Open video](https://docs.phcode.dev/videos/change-editor-theme)
+
+### Can I change the text cursor color?
+
+The blinking line where you type is the **text cursor** (also called the **caret** or **insertion point**). Its color comes from the editor theme. **Themes Settings** has no separate cursor color picker.
+
+If the cursor is hard to see, [switch themes](https://docs.phcode.dev/docs/customizing-editor#switching-the-theme), click **Done**, then click inside a line of code. **Phoenix Dark Neo** uses a light cursor and **Phoenix Light Neo** uses a dark one.
+
+In this example, the light line between the **k** and **s** in **walks** shows where the next letter will go.
+
+[A light text cursor between the k and s in Coastal walks on a dark editor background.](https://docs.phcode.dev/tutorials/media/editor-dark-cursor.png)
+
+### Use Theme Scrollbars
+
+Select **Use Theme Scrollbars** below **Current Theme** to use the theme’s scrollbar style. [See the checkbox in Themes Settings](https://docs.phcode.dev/assets/files/themes-settings-theme-36806d853065f560f3336d8d64b3462c.png).
+
+- **On** (default): scrollbars use colors from the active theme.
+- **Off**: scrollbars use your operating system's default style.
+
+## Change the editor font and font size
+
+1. Open a file so you can check how the code looks.
+2. Choose **View → Themes…** in the menu above the editor.
+3. To make the code larger, replace the value in **Font Size** with `16px`. Include the `px`.
+4. To change the typeface, enter an installed font in **Font Family**, for example `'Fira Code', monospace`. Leave this field alone if you only want larger text.
+5. Click **Done** at the bottom right. Check the text in your open file.
+
+[Watch how to set the editor to 16px and use an installed font](https://docs.phcode.dev/tutorials/media/editor-font.mp4)
+
+[Open video](https://docs.phcode.dev/videos/change-editor-font)
+
+[![Themes Settings with Font Size set to 16px, Font Family set to Fira Code with a monospace fallback, and Done at the bottom right](https://docs.phcode.dev/assets/images/editor-font-done-3c998819ac94e3c56422ebe5965099c0.png)](https://docs.phcode.dev/assets/files/editor-font-done-3c998819ac94e3c56422ebe5965099c0.png)
+
+If you want visitors to see a different font on your page, follow [Edit text and change fonts on a website](https://docs.phcode.dev/docs/tutorials/edit-text-fonts).
+
+### Font Size
+
+The default size is `12px`. In **View → Themes…**, use `1px` to `72px` or `0.1em` to `7.2em` and click **Done**. Decimals such as `12.5px` also work.
+
+Keyboard shortcuts to resize the editor text:
+
+| Action | Windows / Linux | macOS |
+| - | - | - |
+| Increase font size | `Ctrl + Shift + +` | `Cmd + Shift + +` |
+| Decrease font size | `Ctrl + Shift + -` | `Cmd + Shift + -` |
+| Restore default | `Ctrl + Shift + (` | `Cmd + Shift + (` |
+
+note
+
+The shortcuts above change only the editor text size. To zoom the entire interface at once, use these:
+
+| Action | Windows / Linux | macOS |
+| - | - | - |
+| Zoom in | `Ctrl + +` | `Cmd + +` |
+| Zoom out | `Ctrl + -` | `Cmd + -` |
+
+The current zoom level is shown next to **Zoom In** under `View > Zoom UI and Fonts`.
+
+### Font Family
+
+In **View → Themes…**, enter one font name or a comma-separated list in **Font Family**, then click **Done**. Put single quotes around a name with spaces. Phoenix Code uses the first available font in the list.
+
+```text
+'Fira Code', 'JetBrains Mono', monospace
+```
+
+**Still seeing the same font?** Check that the name matches the font installed on your computer. In the example, if neither Fira Code nor JetBrains Mono is installed, you'll see your system's default monospace font.
+
+## Line Height
+
+The **Line Height** feature lets you customize the vertical spacing between lines of text in the editor.
+
+### Adjusting Line Height
+
+To adjust line height:
+
+1. Click on `View` in the menu bar.
+2. Navigate to the `Themes...` option.
+3. Use the Line Height slider to set a value between 1 and 3. The default is 1.5.
+
+![Line Height slider in Themes Settings](https://docs.phcode.dev/assets/images/themes-settings-line-height-19fc715ce5632a4fcb08ebcd78598900.png "Go to View > Themes... to adjust line height")
+
+Adjustments apply instantly, updating the editor dynamically.
+
+### Modifying Line Height via Preferences
+
+You can also modify the line height by updating the `themes.editorLineHeight` property in the preferences file. [Click Here](https://docs.phcode.dev/docs/editing-text#editing-preferences) to read on how to edit the preferences.
+
+## Scroll Sensitivity
+
+**Scroll Sensitivity** sets a multiplier for mouse-wheel scroll speed in the editor. Increase it if scrolling feels too slow, decrease it if scrolling feels too fast.
+
+### Adjusting Scroll Sensitivity
+
+1. Click `View` in the menu bar.
+2. Select `Themes...`.
+3. Use the **Scroll Sensitivity** slider to set a value between `0.1` and `10`. The default is `1` (normal speed).
+
+![Scroll Sensitivity slider in Themes Settings](https://docs.phcode.dev/assets/images/themes-settings-scroll-sensitivity-c79a1bcf395d79dc3c603733ce5e8279.png "Go to View > Themes... to adjust scroll sensitivity")
+
+The new value applies immediately.
+
+### Modifying Scroll Sensitivity via Preferences
+
+Set the `mouseWheelScrollSensitivity` property in the preferences file. Accepts any number from `0.1` to `10`. [Click Here](https://docs.phcode.dev/docs/editing-text#editing-preferences) to read on how to edit the preferences.
+
+## Indent Guide Lines
+
+To change what the **Tab** key inserts, see [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection). The guide lines below are a visual aid.
+
+![Indent Guide Lines Image](https://docs.phcode.dev/assets/images/indent-display-6b6313994236e9d96a00e1c77684d83a.png "The vertical lines are Indent Guide Lines") **Indent Guide Lines** are vertical lines that help visually align code blocks and indicate indentation levels. They assist in understanding code hierarchy and nested structures, improving overall readability.
+
+### Enabling/Disabling Indent Guide Lines
+
+![Indent Guide Lines Enable Image](https://docs.phcode.dev/assets/images/indent-lines-70d9e82eca5f62913c73453579959fb3.png "Click on View menu and toggle Indent Guide Lines option")
+
+To enable or disable Indent Guide Lines, go to `View > Indent Guide Lines`.
+
+### Editor Preferences for Indent Guides
+
+You can customize indent guide behavior in the editor preferences with the following options:
+
+[Click here](https://docs.phcode.dev/docs/editing-text#editing-preferences) to read on how to edit the preferences.
+
+**editor.indentGuides**: Set to `true` to display indent guide lines; set to `false` to hide them. **editor.indentHideFirst**: Set to `true` to hide the first indent guide line; set to `false` to display it.
+
+## Editor Rulers
+
+Add vertical column rulers to the editor to keep track of line lengths. By default, a single ruler is set at the 120-character position.
+
+### Enabling and Disabling Rulers
+
+Toggle the visibility of rulers through the `View > Rulers` menu option.
+
+![Rulers checked in the View menu](https://github.com/phcode-dev/phoenix/assets/5336369/bb68fafa-395c-4da6-8aa2-a617918286ce)
+
+### Adding Multiple Rulers
+
+To add multiple rulers, edit the preferences file. [Click Here](https://docs.phcode.dev/docs/editing-text#editing-preferences) to read on how to edit the preferences.
+
+Add the following entries to the JSON configuration:
+
+```js
+{
+    // existing json items
+    "editor.rulers": [20, 40],
+    "editor.rulerColors": ["green", "#f34d5a"],
+}
+```
+
+The green ruler marks column 20 and the red ruler marks column 40.
+
+![Green and red rulers at columns 20 and 40 in the preferences file](https://github.com/phcode-dev/phoenix/assets/5336369/71b8b04c-d2ca-47b8-84bb-53cd0fb4593c)
+
+#### Configuration Options
+
+1. `editor.rulers` : Specifies an array of column numbers where vertical rulers will appear.
+2. `editor.rulerColors` : An optional array to set colors for each ruler, corresponding to the positions listed in `editor.rulers`.
+
+#### Q: How do I add different rulers for each project?
+
+To set up different rulers for individual projects, create a `.phcode.json` file in the root directory of each project. Include the same ruler configurations as shown in the example above.
+
+## No-Distractions Mode
+
+**No-Distractions Mode** helps you focus by minimizing visual clutter and hiding non-essential interface elements, creating a clean, minimalist editing environment.
+
+### Activating No-Distractions Mode
+
+#### **Using Editor Interface** :
+
+Toggle between `No-Distractions` Mode and `Normal` Mode through `View > Menu` option.
+
+![No Distractions Mode Image](https://docs.phcode.dev/assets/images/no-distractions-55a29450d30f7cd7c911ef741ee35278.png "Click on View tab in menu bar and select No Distractions")
+
+#### **Using Keyboard** :
+
+Press `Shift + F11` to toggle between `No-Distractions` Mode and `Normal` Mode.
+
+- [Themes](https://docs.phcode.dev/docs/customizing-editor#themes)
+
+  - [Change the editor background color](https://docs.phcode.dev/docs/customizing-editor#switching-the-theme)
+  - [Can I change the text cursor color?](https://docs.phcode.dev/docs/customizing-editor#cursor-color)
+  - [Use Theme Scrollbars](https://docs.phcode.dev/docs/customizing-editor#use-theme-scrollbars)
+
+- [Change the editor font and font size](https://docs.phcode.dev/docs/customizing-editor#font)
+
+  - [Font Size](https://docs.phcode.dev/docs/customizing-editor#font-size)
+  - [Font Family](https://docs.phcode.dev/docs/customizing-editor#font-family)
+
+- [Line Height](https://docs.phcode.dev/docs/customizing-editor#line-height)
+
+  - [Adjusting Line Height](https://docs.phcode.dev/docs/customizing-editor#adjusting-line-height)
+  - [Modifying Line Height via Preferences](https://docs.phcode.dev/docs/customizing-editor#modifying-line-height-via-preferences)
+
+- [Scroll Sensitivity](https://docs.phcode.dev/docs/customizing-editor#scroll-sensitivity)
+
+  - [Adjusting Scroll Sensitivity](https://docs.phcode.dev/docs/customizing-editor#adjusting-scroll-sensitivity)
+  - [Modifying Scroll Sensitivity via Preferences](https://docs.phcode.dev/docs/customizing-editor#modifying-scroll-sensitivity-via-preferences)
+
+- [Indent Guide Lines](https://docs.phcode.dev/docs/customizing-editor#indent-guide-lines)
+
+  - [Enabling/Disabling Indent Guide Lines](https://docs.phcode.dev/docs/customizing-editor#enablingdisabling-indent-guide-lines)
+  - [Editor Preferences for Indent Guides](https://docs.phcode.dev/docs/customizing-editor#editor-preferences-for-indent-guides)
+
+- [Editor Rulers](https://docs.phcode.dev/docs/customizing-editor#editor-rulers)
+
+  - [Enabling and Disabling Rulers](https://docs.phcode.dev/docs/customizing-editor#enabling-and-disabling-rulers)
+  - [Adding Multiple Rulers](https://docs.phcode.dev/docs/customizing-editor#adding-multiple-rulers)
+
+- [No-Distractions Mode](https://docs.phcode.dev/docs/customizing-editor#no-distractions-mode)
+  - [Activating No-Distractions Mode](https://docs.phcode.dev/docs/customizing-editor#activating-no-distractions-mode)

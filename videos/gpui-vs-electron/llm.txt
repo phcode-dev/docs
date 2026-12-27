@@ -1,0 +1,19 @@
+# Watch GPUI and Electron play the same Brick Breaker rally
+
+[Open the original page](https://docs.phcode.dev/videos/gpui-vs-electron)
+
+30 seconds · On-screen instructions
+
+[Compare Brick Breaker gameplay and in-game FPS on Linux, macOS and Windows](https://docs.phcode.dev/tutorials/media/gpui-vs-electron.mp4)
+
+GPUI plays on the left and Electron on the right. Each game draws its live update rate beside the score. The video runs at 30 frames per second.
+
+[See the startup, memory and frame-rate results](https://docs.phcode.dev/blog/gpui-vs-electron)
+
+**Read the video’s on-screen instructions**
+
+1. Radeon Linux laptop. GPUI plays on the left and Electron on the right. Each game displays its FPS beside the score.
+2. Hosted Apple silicon Mac. Both games move the ball at roughly 60 updates per second.
+3. Hosted Windows with software graphics. Watch the two live FPS counters as the paddles follow the ball.
+4. Hosted Ubuntu with software graphics. Both games continue the same rally.
+5. Memory during play on the Radeon laptop was 82 MiB for GPUI and 644 MiB for Electron. The card also lists the three hosted desktops.

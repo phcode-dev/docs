@@ -1,0 +1,448 @@
+# MainViewManager
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/view/MainViewManager)
+
+### Import :
+
+```js
+const MainViewManager = brackets.getModule("view/MainViewManager")
+```
+
+## view/MainViewManager
+
+MainViewManager manages the arrangement of all open panes as well as provides the controller logic behind all views in the MainView (e.g. ensuring that a file doesn't appear in 2 lists)
+
+Each pane contains one or more views wich are created by a view factory and inserted into a pane list. There may be several panes managed by the MainViewManager with each pane containing a list of views. The panes are always visible and the layout is determined by the MainViewManager and the user.
+
+Currently we support only 2 panes.
+
+All of the WorkingSet APIs take a paneId Argument. This can be an actual pane Id, ALL_PANES (in most cases) or ACTIVE_PANE. ALL_PANES may not be supported for some APIs. See the API for details.
+
+This module dispatches several events:
+
+- activePaneChange - When the active pane changes. There will always be an active pane. (e, newPaneId:string, oldPaneId:string)
+- currentFileChange -- When the user has switched to another pane, file, document. When the user closes a view and there are no other views to show the current file will be null. (e, newFile:File, newPaneId:string, oldFile:File, oldPaneId:string)
+- paneLayoutChange -- When Orientation changes. (e, orientation:string)
+- paneCreate -- When a pane is created (e, paneId:string)
+- paneDestroy -- When a pane is destroyed (e, paneId:string)
+
+To listen for working set changes, you must listen to *all* of these events:
+
+- workingSetAdd -- When a file is added to the working set (e, fileAdded:File, index:number, paneId:string)
+- workingSetAddList -- When multiple files are added to the working set (e, fileAdded:Array."File", paneId:string)
+- workingSetMove - When a File has moved to a different working set (e, File:FILE, sourcePaneId:string, destinationPaneId:string)
+- workingSetRemove -- When a file is removed from the working set (e, fileRemoved:File, suppressRedraw:boolean, paneId:string)
+- workingSetRemoveList -- When multiple files are removed from the working set (e, filesRemoved:Array."File", paneId:string)
+- workingSetSort -- When a pane's view array is reordered without additions or removals. Also fired when a file is pinned or unpinned, as pinned files are kept at the front of the working set. (e, paneId:string)
+- workingSetUpdate -- When changes happen due to system events such as a file being deleted. listeners should discard all working set info and rebuilt it from the pane by calling getWorkingSet() (e, paneId:string)
+- \_workingSetDisableAutoSort -- When the working set is reordered by manually dragging a file. (e, paneId:string) For Internal Use Only.
+
+To listen for events, do something like this: (see EventDispatcher for details on this pattern) `MainViewManager.on("eventname", handler);`
+
+- [view/MainViewManager](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+  - [.EVENT_CURRENT_FILE_CHANGE](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..EVENT_CURRENT_FILE_CHANGE) : `string`
+  - [.ALL_PANES](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..ALL_PANES)
+  - [.ACTIVE_PANE](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..ACTIVE_PANE)
+  - [.isExclusiveToPane(File)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..isExclusiveToPane) ⇒ `Object`
+  - [.getActivePaneId()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getActivePaneId) ⇒ `string`
+  - [.focusActivePane()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..focusActivePane)
+  - [.setActivePaneId(paneId)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..setActivePaneId)
+  - [.getCurrentlyViewedFile(paneId)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getCurrentlyViewedFile) ⇒ `File`
+  - [.getCurrentlyViewedEditor(paneId)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getCurrentlyViewedEditor) ⇒ `Editor`
+  - [.getAllViewedEditors()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getAllViewedEditors) ⇒ `Object`
+  - [.getCurrentlyViewedPath(paneId)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getCurrentlyViewedPath) ⇒ `string`
+  - [.cacheScrollState(paneId)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..cacheScrollState)
+  - [.restoreAdjustedScrollState(paneId, heightDelta)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..restoreAdjustedScrollState)
+  - [.getWorkingSet(paneId)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getWorkingSet) ⇒ `Array.<File>`
+  - [.getAllOpenFiles()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getAllOpenFiles) ⇒ `array.<File>`
+  - [.getPaneIdList()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getPaneIdList) ⇒ `array.<string>`
+  - [.getWorkingSetSize(paneId)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getWorkingSetSize) ⇒ `number`
+  - [.getPaneTitle(paneId)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getPaneTitle) ⇒ `string`
+  - [.getPaneCount()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getPaneCount) ⇒ `number`
+  - [.findInAllWorkingSets(fullPath)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..findInAllWorkingSets) ⇒ `Object`
+  - [.findInOpenPane(fullPath)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..findInOpenPane) ⇒ `Object`
+  - [.findInWorkingSet(paneId, fullPath)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..findInWorkingSet) ⇒ `number`
+  - [.findInWorkingSetByAddedOrder(paneId, fullPath)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..findInWorkingSetByAddedOrder) ⇒ `number`
+  - [.findInWorkingSetByMRUOrder(paneId, fullPath)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..findInWorkingSetByMRUOrder) ⇒ `number`
+  - [.addToWorkingSet(paneId, file, \[index\], \[forceRedraw\])](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..addToWorkingSet)
+  - [.addListToWorkingSet(paneId, fileList)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..addListToWorkingSet)
+  - [.switchPaneFocus()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..switchPaneFocus)
+  - [.setFilePinned(paneId, file, pinned)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..setFilePinned) ⇒ `boolean`
+  - [.isPathPinned(paneId, fullPath)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..isPathPinned) ⇒ `boolean`
+  - [.traverseToNextViewByMRU(direction)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..traverseToNextViewByMRU) ⇒ `Object`
+  - [.traverseToNextViewInListOrder(direction)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..traverseToNextViewInListOrder) ⇒ `Object`
+  - [.beginTraversal()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..beginTraversal)
+  - [.endTraversal()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..endTraversal)
+  - [.setLayoutScheme(rows, columns)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..setLayoutScheme)
+  - [.getLayoutScheme()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager..getLayoutScheme) ⇒ `Object`
+
+### view/MainViewManager.EVENT_CURRENT_FILE_CHANGE : `string`
+
+Event current file change
+
+**Kind**: inner constant of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+### view/MainViewManager.ALL_PANES
+
+Special paneId shortcut that can be used to specify that all panes should be targeted by the API. Not all APIs support this constnant. Check the API documentation before use.
+
+**Kind**: inner constant of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+### view/MainViewManager.ACTIVE_PANE
+
+Special paneId shortcut that can be used to specify that the API should target the focused pane only. All APIs support this shortcut.
+
+**Kind**: inner constant of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+### view/MainViewManager.isExclusiveToPane(File) ⇒ `Object`
+
+Checks whether a file is listed exclusively in the provided pane
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+| Param | Type | Description |
+| - | - | - |
+| File | `File` | the file |
+
+### view/MainViewManager.getActivePaneId() ⇒ `string`
+
+Retrieves the currently active Pane Id
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `string` - Active Pane's ID.
+
+### view/MainViewManager.focusActivePane()
+
+Focuses the current pane. If the current pane has a current view, then the pane will focus the view.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+### view/MainViewManager.setActivePaneId(paneId)
+
+Switch active pane to the specified pane id (or ACTIVE_PANE/ALL_PANES, in which case this call does nothing).
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | the id of the pane to activate |
+
+### view/MainViewManager.getCurrentlyViewedFile(paneId) ⇒ `File`
+
+Retrieves the currently viewed file of the specified paneId
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `File` - File object of the currently viewed file, or null if there isn't one or there's no such pane
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | the id of the pane in which to retrieve the currently viewed file |
+
+### view/MainViewManager.getCurrentlyViewedEditor(paneId) ⇒ `Editor`
+
+Retrieves the currently viewed editor of the specified paneId
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `Editor` - currently editor, or null if there isn't one or there's no such pane
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | the id of the pane in which to retrieve the currently viewed editor |
+
+### view/MainViewManager.getAllViewedEditors() ⇒ `Object`
+
+Gets an array of editors open in panes with their pane IDs. Can return an empty array if no editors are open.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `Object` - An array of objects, each containing an editor and its corresponding pane ID.
+
+### view/MainViewManager.getCurrentlyViewedPath(paneId) ⇒ `string`
+
+Retrieves the currently viewed path of the pane specified by paneId
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `string` - the path of the currently viewed file or null if there isn't one
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | the id of the pane in which to retrieve the currently viewed path |
+
+### view/MainViewManager.cacheScrollState(paneId)
+
+Caches the specified pane's current scroll state If there was already cached state for the specified pane, it is discarded and overwritten
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | id of the pane in which to cache the scroll state, ALL_PANES or ACTIVE_PANE |
+
+### view/MainViewManager.restoreAdjustedScrollState(paneId, heightDelta)
+
+Restores the scroll state from cache and applies the heightDelta The view implementation is responsible for applying or ignoring the heightDelta. This is used primarily when a modal bar opens to keep the editor from scrolling the current page out of view in order to maintain the appearance. The state is removed from the cache after calling this function.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | id of the pane in which to adjust the scroll state, ALL_PANES or ACTIVE_PANE |
+| heightDelta | `number` | delta H to apply to the scroll state |
+
+### view/MainViewManager.getWorkingSet(paneId) ⇒ `Array.<File>`
+
+Retrieves the WorkingSet for the given paneId not including temporary views
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | id of the pane in which to get the view list, ALL_PANES or ACTIVE_PANE |
+
+### view/MainViewManager.getAllOpenFiles() ⇒ `array.<File>`
+
+Retrieves the list of all open files including temporary views
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `array.<File>` - the list of all open files in all open panes
+
+### view/MainViewManager.getPaneIdList() ⇒ `array.<string>`
+
+Retrieves the list of all open pane ids
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `array.<string>` - the list of all open panes
+
+### view/MainViewManager.getWorkingSetSize(paneId) ⇒ `number`
+
+Retrieves the size of the selected pane's view list
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `number` - the number of items in the specified pane
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | id of the pane in which to get the workingset size. Can use `ALL_PANES` or `ACTIVE_PANE` |
+
+### view/MainViewManager.getPaneTitle(paneId) ⇒ `string`
+
+Retrieves the title to display in the workingset view
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `string` - title
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | id of the pane in which to get the title |
+
+### view/MainViewManager.getPaneCount() ⇒ `number`
+
+Retrieves the number of panes
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+### view/MainViewManager.findInAllWorkingSets(fullPath) ⇒ `Object`
+
+Finds all instances of the specified file in all working sets. If there is a temporary view of the file, it is not part of the result set
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `Object` - an array of paneId/index records
+
+| Param | Type | Description |
+| - | - | - |
+| fullPath | `string` | path of the file to find views of |
+
+### view/MainViewManager.findInOpenPane(fullPath) ⇒ `Object`
+
+Returns the pane IDs and editors (if present) of the given file in any open and viewable pane. If the same file is open in multiple panes, all matching panes will be returned. If not found in any panes, an empty array will be returned.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `Object` - An array of objects, each containing the pane ID and the corresponding editor, if present.
+
+| Param | Type | Description |
+| - | - | - |
+| fullPath | `string` | The full path of the file to search for. |
+
+### view/MainViewManager.findInWorkingSet(paneId, fullPath) ⇒ `number`
+
+Gets the index of the file matching fullPath in the workingset
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `number` - index, -1 if not found.
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | id of the pane in which to search or ALL_PANES or ACTIVE_PANE |
+| fullPath | `string` | full path of the file to search for |
+
+### view/MainViewManager.findInWorkingSetByAddedOrder(paneId, fullPath) ⇒ `number`
+
+Gets the index of the file matching fullPath in the added order workingset
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `number` - index, -1 if not found.
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | id of the pane in which to search or ALL_PANES or ACTIVE_PANE |
+| fullPath | `string` | full path of the file to search for |
+
+### view/MainViewManager.findInWorkingSetByMRUOrder(paneId, fullPath) ⇒ `number`
+
+Gets the index of the file matching fullPath in the MRU order workingset
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `number` - index, -1 if not found.
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | id of the pane in which to search or ALL_PANES or ACTIVE_PANE |
+| fullPath | `string` | full path of the file to search for |
+
+### view/MainViewManager.addToWorkingSet(paneId, file, \[index], \[forceRedraw])
+
+Adds the given file to the end of the workingset, if it is not already there. This API does not create a view of the file, it just adds it to the working set Views of files in the working set are persisted and are not destroyed until the user closes the file using FILE_CLOSE; Views are created using FILE_OPEN and, when opened, are made the current view. If a File is already opened then the file is just made current and its view is shown.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | The id of the pane in which to add the file object to or ACTIVE_PANE |
+| file | `File` | The File object to add to the workingset |
+| \[index] | `number` | Position to add to list (defaults to last); -1 is ignored |
+| \[forceRedraw] | `boolean` | If true, a workingset change notification is always sent (useful if suppressRedraw was used with removeView() earlier) |
+
+### view/MainViewManager.addListToWorkingSet(paneId, fileList)
+
+Adds the given file list to the end of the workingset.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | The id of the pane in which to add the file object to or ACTIVE_PANE |
+| fileList | `Array.<File>` | Array of files to add to the pane |
+
+### view/MainViewManager.switchPaneFocus()
+
+Switch between panes
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+### view/MainViewManager.setFilePinned(paneId, file, pinned) ⇒ `boolean`
+
+Pins or unpins a file in a pane. Pinned files are kept at the front of the working set, in the order the user arranged them, and the bulk close commands (close others, close all...) leave them alone. Pinning a file that is only being previewed (not in the working set yet) adds it to the working set first. Fires `workingSetSort` for the pane when the pinned state changes.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `boolean` - true if the pinned state changed
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | the id of the pane the file is in or ACTIVE_PANE |
+| file | `File` | the file to pin or unpin |
+| pinned | `boolean` | true to pin, false to unpin |
+
+### view/MainViewManager.isPathPinned(paneId, fullPath) ⇒ `boolean`
+
+Whether the file is pinned in the given pane
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `boolean` - true if the file is pinned
+
+| Param | Type | Description |
+| - | - | - |
+| paneId | `string` | the id of the pane or ACTIVE_PANE |
+| fullPath | `string` | the full path of the file |
+
+### view/MainViewManager.traverseToNextViewByMRU(direction) ⇒ `Object`
+
+Get the next or previous file in the MRU list.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `Object` - The File object of the next item in the traversal order or null if there aren't any files to traverse. May return current file if there are no other files to traverse.
+
+| Param | Type | Description |
+| - | - | - |
+| direction | `number` | Must be 1 or -1 to traverse forward or backward |
+
+### view/MainViewManager.traverseToNextViewInListOrder(direction) ⇒ `Object`
+
+Get the next or previous file in list order.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `Object` - The File object of the next item in the traversal order or null if there aren't any files to traverse. May return current file if there are no other files to traverse.
+
+| Param | Type | Description |
+| - | - | - |
+| direction | `number` | Must be 1 or -1 to traverse forward or backward |
+
+### view/MainViewManager.beginTraversal()
+
+Indicates that traversal has begun. Can be called any number of times.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+### view/MainViewManager.endTraversal()
+
+Un-freezes the MRU list after one or more beginTraversal() calls. Whatever file is current is bumped to the front of the MRU list.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)
+
+### view/MainViewManager.setLayoutScheme(rows, columns)
+
+Changes the layout scheme
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Summay**: Rows or Columns may be 1 or 2 but both cannot be 2. 1x2, 2x1 or 1x1 are the legal values
+
+| Param | Type | Description |
+| - | - | - |
+| rows | `number` | (may be 1 or 2) |
+| columns | `number` | (may be 1 or 2) |
+
+### view/MainViewManager.getLayoutScheme() ⇒ `Object`
+
+Retrieves the current layout scheme.
+
+**Kind**: inner method of [`view/MainViewManager`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#module_view/MainViewManager)\
+**Returns**: `Object` - - An object containing the number of rows and columns in the layout.
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#import-)
+
+- [view/MainViewManager](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanager)
+
+  - [view/MainViewManager.EVENT_CURRENT_FILE_CHANGE : `string`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerevent_current_file_change--string)
+  - [view/MainViewManager.ALL_PANES](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerall_panes)
+  - [view/MainViewManager.ACTIVE_PANE](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanageractive_pane)
+  - [view/MainViewManager.isExclusiveToPane(File) ⇒ `Object`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerisexclusivetopanefile--object)
+  - [view/MainViewManager.getActivePaneId() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetactivepaneid--string)
+  - [view/MainViewManager.focusActivePane()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerfocusactivepane)
+  - [view/MainViewManager.setActivePaneId(paneId)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagersetactivepaneidpaneid)
+  - [view/MainViewManager.getCurrentlyViewedFile(paneId) ⇒ `File`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetcurrentlyviewedfilepaneid--file)
+  - [view/MainViewManager.getCurrentlyViewedEditor(paneId) ⇒ `Editor`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetcurrentlyviewededitorpaneid--editor)
+  - [view/MainViewManager.getAllViewedEditors() ⇒ `Object`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetallviewededitors--object)
+  - [view/MainViewManager.getCurrentlyViewedPath(paneId) ⇒ `string`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetcurrentlyviewedpathpaneid--string)
+  - [view/MainViewManager.cacheScrollState(paneId)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagercachescrollstatepaneid)
+  - [view/MainViewManager.restoreAdjustedScrollState(paneId, heightDelta)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerrestoreadjustedscrollstatepaneid-heightdelta)
+  - [view/MainViewManager.getWorkingSet(paneId) ⇒ `Array.<File>`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetworkingsetpaneid--arrayfile)
+  - [view/MainViewManager.getAllOpenFiles() ⇒ `array.<File>`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetallopenfiles--arrayfile)
+  - [view/MainViewManager.getPaneIdList() ⇒ `array.<string>`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetpaneidlist--arraystring)
+  - [view/MainViewManager.getWorkingSetSize(paneId) ⇒ `number`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetworkingsetsizepaneid--number)
+  - [view/MainViewManager.getPaneTitle(paneId) ⇒ `string`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetpanetitlepaneid--string)
+  - [view/MainViewManager.getPaneCount() ⇒ `number`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetpanecount--number)
+  - [view/MainViewManager.findInAllWorkingSets(fullPath) ⇒ `Object`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerfindinallworkingsetsfullpath--object)
+  - [view/MainViewManager.findInOpenPane(fullPath) ⇒ `Object`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerfindinopenpanefullpath--object)
+  - [view/MainViewManager.findInWorkingSet(paneId, fullPath) ⇒ `number`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerfindinworkingsetpaneid-fullpath--number)
+  - [view/MainViewManager.findInWorkingSetByAddedOrder(paneId, fullPath) ⇒ `number`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerfindinworkingsetbyaddedorderpaneid-fullpath--number)
+  - [view/MainViewManager.findInWorkingSetByMRUOrder(paneId, fullPath) ⇒ `number`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerfindinworkingsetbymruorderpaneid-fullpath--number)
+  - [view/MainViewManager.addToWorkingSet(paneId, file, \[index\], \[forceRedraw\])](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanageraddtoworkingsetpaneid-file-index-forceredraw)
+  - [view/MainViewManager.addListToWorkingSet(paneId, fileList)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanageraddlisttoworkingsetpaneid-filelist)
+  - [view/MainViewManager.switchPaneFocus()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerswitchpanefocus)
+  - [view/MainViewManager.setFilePinned(paneId, file, pinned) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagersetfilepinnedpaneid-file-pinned--boolean)
+  - [view/MainViewManager.isPathPinned(paneId, fullPath) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerispathpinnedpaneid-fullpath--boolean)
+  - [view/MainViewManager.traverseToNextViewByMRU(direction) ⇒ `Object`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagertraversetonextviewbymrudirection--object)
+  - [view/MainViewManager.traverseToNextViewInListOrder(direction) ⇒ `Object`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagertraversetonextviewinlistorderdirection--object)
+  - [view/MainViewManager.beginTraversal()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerbegintraversal)
+  - [view/MainViewManager.endTraversal()](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagerendtraversal)
+  - [view/MainViewManager.setLayoutScheme(rows, columns)](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagersetlayoutschemerows-columns)
+  - [view/MainViewManager.getLayoutScheme() ⇒ `Object`](https://docs.phcode.dev/api/API-Reference/view/MainViewManager#viewmainviewmanagergetlayoutscheme--object)

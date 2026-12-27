@@ -1,0 +1,51 @@
+# ValidationUtils
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/utils/ValidationUtils)
+
+### Import :
+
+```js
+const ValidationUtils = brackets.getModule("utils/ValidationUtils")
+```
+
+## isInteger(value) ⇒ `boolean`
+
+Used to validate whether type of unknown value is an integer.
+
+**Kind**: global function\
+**Returns**: `boolean` - true if value is a finite integer
+
+| Param | Type | Description |
+| - | - | - |
+| value | `*` | Value for which to validate its type |
+
+## isIntegerInRange(value, \[lowerLimit], \[upperLimit]) ⇒ `boolean`
+
+Used to validate whether type of unknown value is an integer, and, if so, is it within the option lower and upper limits.
+
+**Kind**: global function\
+**Returns**: `boolean` - true if value is an interger, and optionally in specified range.
+
+| Param | Type | Description |
+| - | - | - |
+| value | `*` | Value for which to validate its type |
+| \[lowerLimit] | `number` | Optional lower limit (inclusive) |
+| \[upperLimit] | `number` | Optional upper limit (inclusive) |
+
+## isWithinRange(value, \[lowerLimit], \[upperLimit]) ⇒ `boolean`
+
+Used to validate whether type of unknown value is a number (including decimals), and, if so, is it within the optional lower and upper limits.
+
+**Kind**: global function\
+**Returns**: `boolean` - true if value is a finite number, and optionally in specified range.
+
+| Param | Type | Description |
+| - | - | - |
+| value | `*` | Value for which to validate its type |
+| \[lowerLimit] | `number` | Optional lower limit (inclusive) |
+| \[upperLimit] | `number` | Optional upper limit (inclusive) |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/utils/ValidationUtils#import-)
+- [isInteger(value) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/utils/ValidationUtils#isintegervalue--boolean)
+- [isIntegerInRange(value, \[lowerLimit\], \[upperLimit\]) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/utils/ValidationUtils#isintegerinrangevalue-lowerlimit-upperlimit--boolean)
+- [isWithinRange(value, \[lowerLimit\], \[upperLimit\]) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/utils/ValidationUtils#iswithinrangevalue-lowerlimit-upperlimit--boolean)

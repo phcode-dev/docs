@@ -1,0 +1,55 @@
+# Archive
+
+[Open the original page](https://docs.phcode.dev/blog/archive)
+
+Archive
+
+### 2026
+
+- [January 18 - Phoenix Pro Release (January-2026, V-5.0) is now Live](https://docs.phcode.dev/blog/release-5.0)
+- [March 4 - Brackets Editor in 2026: Phoenix Code Picks Up Where It Left Off](https://docs.phcode.dev/blog/brackets-editor-phoenix-code)
+- [May 8 - Phoenix Code 5.1: AI, Design Mode & More](https://docs.phcode.dev/blog/release-5.1)
+- [August 5 - Phoenix Code 5.2: Styles Bar, Code Intelligence & More](https://docs.phcode.dev/blog/release-5.2)
+- [October 7 - Phoenix Code 5.5.11: Layers, Visual AI & ChatGPT Codex](https://docs.phcode.dev/blog/release-5.5)
+- [November 8 - PNG to PDF Quality: Pixels, Color and Print Size](https://docs.phcode.dev/blog/how-to-convert-png-to-pdf-without-losing-quality)
+- [November 8 - How to Convert PNG to PDF for Free Online](https://docs.phcode.dev/blog/how-to-convert-png-to-pdf-free-online)
+- [November 19 - Why Your HTML Preview Is Missing CSS, Images or JavaScript](https://docs.phcode.dev/blog/html-preview-missing-css-images-javascript)
+- [November 20 - Why a Unix timestamp shows 1970 in JavaScript](https://docs.phcode.dev/blog/unix-timestamp-seconds-or-milliseconds)
+- [November 20 - How to Test Your Website on Different Screen Sizes](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes)
+- [November 20 - Build a responsive CSS Grid sidebar that stacks on phones](https://docs.phcode.dev/blog/responsive-css-grid-sidebar)
+- [November 20 - How to Open an HTML File in Chrome](https://docs.phcode.dev/blog/open-an-html-file-in-chrome)
+- [November 20 - Make a Markdown table with aligned columns](https://docs.phcode.dev/blog/make-a-markdown-table)
+- [November 20 - How to Add a Favicon in HTML](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html)
+- [November 20 - How to Get a Hex Color From an Image and Use It in CSS](https://docs.phcode.dev/blog/get-hex-color-from-image)
+- [November 20 - Find and fix a trailing comma in JSON](https://docs.phcode.dev/blog/fix-trailing-comma-json)
+- [November 20 - How to Decode Base64 Text and Preview an Encoded Image](https://docs.phcode.dev/blog/decode-base64-text-and-images)
+- [November 20 - How to Convert WebP to JPG and Choose the Background Color](https://docs.phcode.dev/blog/convert-webp-to-jpg-background)
+- [November 20 - How to Convert Markdown to PDF with Page Breaks](https://docs.phcode.dev/blog/convert-markdown-to-pdf-with-page-breaks)
+- [November 20 - How to Compare Two JSON Files and Read the Differences](https://docs.phcode.dev/blog/compare-two-json-files)
+- [November 20 - How to Change an SVG Icon’s Fill and Stroke Colors](https://docs.phcode.dev/blog/change-svg-fill-and-stroke)
+- [November 20 - How to Change All Caps to Sentence Case on a Website](https://docs.phcode.dev/blog/change-all-caps-website-text)
+- [November 21 - Convert a Word document to Markdown and check the headings and table](https://docs.phcode.dev/blog/convert-word-to-markdown)
+- [November 21 - How to Turn a PDF Page Into a Clickable Preview in HTML](https://docs.phcode.dev/blog/clickable-pdf-preview-html)
+- [December 2 - How to bold one word or letter in HTML](https://docs.phcode.dev/blog/how-to-bold-text-in-html)
+- [December 2 - Position a tooltip below a button with CSS anchor positioning](https://docs.phcode.dev/blog/css-anchor-positioning-tooltip)
+- [December 2 - How to Create Your First HTML File](https://docs.phcode.dev/blog/how-to-create-an-html-file)
+- [December 4 - GPUI vs Electron: Which opens faster and uses less RAM?](https://docs.phcode.dev/blog/gpui-vs-electron)
+- [December 15 - What Your Photos Reveal and How to Remove Location Data Before Sharing](https://docs.phcode.dev/blog/remove-location-data-from-photos)
+- [December 15 - How to Prepare Document Photos for Online Applications](https://docs.phcode.dev/blog/prepare-documents-for-online-applications)
+- [December 15 - How to Combine Multiple Photos into One PDF on Any Device](https://docs.phcode.dev/blog/combine-photos-into-one-pdf)
+- [December 15 - Is It Safe to Upload Documents to Online PDF Converters?](https://docs.phcode.dev/blog/are-online-pdf-converters-safe)
+
+### 2025
+
+- [January 30 - Git It Release (January-2025, V-4.0) is now Live](https://docs.phcode.dev/blog/release-4.0)
+- [January 30 - Phoenix Code: The Legacy of Brackets - Continued](https://docs.phcode.dev/blog/Blog-Legacy)
+
+### 2024
+
+- [March 5 - Introducing Phoenix Code Desktop- Now on Windows, Mac & Linux](https://docs.phcode.dev/blog/welcome)
+- [March 26 - March-2024 Release (V-3.5) is now Live](https://docs.phcode.dev/blog/release-3.5)
+- [April 27 - April-2024 Release (V-3.6) is now Live](https://docs.phcode.dev/blog/release-3.6)
+- [May 26 - Little Things Release (May-2024, V-3.7) is now Live](https://docs.phcode.dev/blog/release-3.7)
+- [June 27 - Critical Update + HTML Helpers Release (June-2024, V-3.8) is now Live](https://docs.phcode.dev/blog/release-3.8)
+- [September 2 - HTML Workflows and stability Release (September-2024, V-3.9) is now Live](https://docs.phcode.dev/blog/release-3.9)
+- [November 24 - Editor Experience Release (November-2024, V-3.10) is now Live](https://docs.phcode.dev/blog/release-3.10)

@@ -1,0 +1,20 @@
+# Fix “No linter available for Text” in an HTML file
+
+[Open the original page](https://docs.phcode.dev/videos/fix-html-linter)
+
+17 seconds · On-screen instructions
+
+[Rename lint-check.txt to lint-check.html and see the duplicate ID in Problems](https://docs.phcode.dev/tutorials/media/fix-html-linter.mp4)
+
+The example page was saved as lint-check.txt. Lint Files on Save is on and the Problems panel is open. These steps work in Phoenix Pro and Community (free).
+
+[Check the file type and enable HTML linting](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint#no-linter-for-text)
+
+**Read the video’s on-screen instructions**
+
+1. The .txt file is read as plain text.
+2. Right-click lint-check.txt in your project.
+3. Choose Rename.
+4. Select the full name with Ctrl+A or Cmd+A.
+5. Type lint-check.html and press Enter.
+6. The HTML linter found a duplicate ID.

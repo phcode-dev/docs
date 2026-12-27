@@ -1,0 +1,200 @@
+# DropdownButton
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton)
+
+### Import :
+
+```js
+const DropdownButton = brackets.getModule("widgets/DropdownButton")
+```
+
+## EVENT_SELECTED : `string`
+
+Event triggered when an item is selected.
+
+**Kind**: global constant
+
+## EVENT_LIST_RENDERED : `string`
+
+Event triggered when the list is rendered.
+
+**Kind**: global constant
+
+## EVENT_DROPDOWN_SHOWN : `string`
+
+Event triggered when the dropdown is shown.
+
+**Kind**: global constant
+
+## EVENT_DROPDOWN_CLOSED : `string`
+
+Event triggered when the dropdown is closed.
+
+**Kind**: global constant
+
+## DropdownButton(label, items, \[itemRenderer], \[options])
+
+Creates a single dropdown-button instance. The DOM node is created but not attached to the document anywhere - clients should append `this.$button` to the appropriate location.
+
+DropdownButton dispatches the following events:
+
+- "select" - triggered when an option in the dropdown is clicked. Passed item object and index.
+
+**Kind**: global function
+
+| Param | Type | Default | Description |
+| - | - | - | - |
+| label | `string` | | The label to display on the button. |
+| items | `Array.<*>` | | Items in the dropdown list. Items can have any type/value. An item with the value `"---"` will be treated as a divider, which is not clickable, and `itemRenderer()` will not be called for it. |
+| \[itemRenderer] | `function` | | Optional function to convert a single item to HTML. If not provided, items are assumed to be plain text strings. The function receives the item and its index. |
+| \[options] | `Object` | | Additional options for the dropdown. |
+| \[options.enableFilter] | `boolean` | `false` | Set to `true` to enable filtering by typing. |
+| \[options.cssClasses] | `string` | | A space-separated list of CSS classes to apply to the button. |
+| \[options.customFilter] | `function` | | Optional. When `enableFilter` is enabled, this function is used as a custom filtering callback. It receives the user's search text, the text of the element being filtered, and the element's index. Return `true` to display the list item, or `false` to hide it. |
+
+- [DropdownButton(label, items, \[itemRenderer\], \[options\])](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+  - [.items](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+items) : `Array.<*>`
+  - [.itemsSearchFilterText](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+itemsSearchFilterText) : `null`
+  - [.$button](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+$button) : `jQueryObject`
+  - [.$dropdown](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+$dropdown) : `jQueryObject`
+  - [.dropdownExtraClasses](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+dropdownExtraClasses) : `string`
+  - [.setButtonLabel(label)](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+setButtonLabel)
+  - [.isOpen()](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+isOpen)
+  - [.itemRenderer(item, index)](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+itemRenderer) ⇒ `string` | `Object`
+  - [.refresh()](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+refresh)
+  - [.setChecked(index, checked)](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+setChecked)
+  - [.showDropdown()](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+showDropdown)
+  - [.filterDropdown(searchString)](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+filterDropdown)
+  - [.closeDropdown()](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+closeDropdown)
+  - [.toggleDropdown()](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton+toggleDropdown)
+
+### dropdownButton.items : `Array.<*>`
+
+Items in dropdown list - may be changed any time dropdown isn't open
+
+**Kind**: instance property of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+### dropdownButton.itemsSearchFilterText : `null`
+
+This is filter text corresponding to each items. it will be used to filter the items based on the keyboard key presses the user does to enter search filter in popup.
+
+**Kind**: instance property of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+### dropdownButton.$button : `jQueryObject`
+
+The clickable button. Available as soon as the DropdownButton is constructed.
+
+**Kind**: instance property of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+### dropdownButton.$dropdown : `jQueryObject`
+
+The dropdown element. Only non-null while open.
+
+**Kind**: instance property of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+### dropdownButton.dropdownExtraClasses : `string`
+
+Extra CSS class(es) to apply to $dropdown
+
+**Kind**: instance property of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+### dropdownButton.setButtonLabel(label)
+
+Update the button label.
+
+**Kind**: instance method of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+| Param | Type |
+| - | - |
+| label | `string` |
+
+### dropdownButton.isOpen()
+
+returns true if the dropdown is open
+
+**Kind**: instance method of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+### dropdownButton.itemRenderer(item, index) ⇒ `string` | `Object`
+
+Called for each item when rendering the dropdown.
+
+**Kind**: instance method of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)\
+**Returns**: `string` | `Object` - Formatted & escaped HTML, either as a simple string or as the 'html' field in an object that also conveys enabled state. Disabled items inherit gray text color and cannot be selected.
+
+| Param | Type | Description |
+| - | - | - |
+| item | `*` | from items array |
+| index | `number` | in items array |
+
+### dropdownButton.refresh()
+
+Refresh the dropdown list by removing and re-creating all list items. Call this after deleting/adding any item in the dropdown list.
+
+**Kind**: instance method of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+### dropdownButton.setChecked(index, checked)
+
+Check/Uncheck the list item of the given index.
+
+**Kind**: instance method of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+| Param | Type | Description |
+| - | - | - |
+| index | `number` | The index of the list item to be checked or unchecked |
+| checked | `boolean` | True if the list item is to be checked, false to get check mark removed. |
+
+### dropdownButton.showDropdown()
+
+Pops open the dropdown if currently closed. Does nothing if items.length == 0
+
+**Kind**: instance method of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+### dropdownButton.filterDropdown(searchString)
+
+hides all elements in popup that doesn't match the given search string, also shows the search bar in popup
+
+**Kind**: instance method of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+| Param |
+| - |
+| searchString |
+
+### dropdownButton.closeDropdown()
+
+Closes the dropdown if currently open
+
+**Kind**: instance method of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+### dropdownButton.toggleDropdown()
+
+Opens the dropdown if closed; closes it if open
+
+**Kind**: instance method of [`DropdownButton`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#DropdownButton)
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#import-)
+
+- [EVENT_SELECTED : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#event_selected--string)
+
+- [EVENT_LIST_RENDERED : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#event_list_rendered--string)
+
+- [EVENT_DROPDOWN_SHOWN : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#event_dropdown_shown--string)
+
+- [EVENT_DROPDOWN_CLOSED : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#event_dropdown_closed--string)
+
+- [DropdownButton(label, items, \[itemRenderer\], \[options\])](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonlabel-items-itemrenderer-options)
+
+  - [dropdownButton.items : `Array.<*>`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonitems--array)
+  - [dropdownButton.itemsSearchFilterText : `null`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonitemssearchfiltertext--null)
+  - [dropdownButton.$button : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonbutton--jqueryobject)
+  - [dropdownButton.$dropdown : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttondropdown--jqueryobject)
+  - [dropdownButton.dropdownExtraClasses : `string`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttondropdownextraclasses--string)
+  - [dropdownButton.setButtonLabel(label)](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonsetbuttonlabellabel)
+  - [dropdownButton.isOpen()](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonisopen)
+  - [dropdownButton.itemRenderer(item, index) ⇒ `string` | `Object`](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonitemrendereritem-index--string--object)
+  - [dropdownButton.refresh()](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonrefresh)
+  - [dropdownButton.setChecked(index, checked)](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonsetcheckedindex-checked)
+  - [dropdownButton.showDropdown()](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonshowdropdown)
+  - [dropdownButton.filterDropdown(searchString)](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonfilterdropdownsearchstring)
+  - [dropdownButton.closeDropdown()](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttonclosedropdown)
+  - [dropdownButton.toggleDropdown()](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton#dropdownbuttontoggledropdown)

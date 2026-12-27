@@ -1,0 +1,18 @@
+# Center an HTML table with CSS
+
+[Open the original page](https://docs.phcode.dev/videos/center-html-table)
+
+12 seconds · On-screen instructions
+
+[Center the Trail distances table in Phoenix Code with automatic side margins](https://docs.phcode.dev/tutorials/media/center-html-table.mp4)
+
+The Trail Notes table is already in about.html. The recording shows styles.css above Live Preview so you can see the table move as you edit the margin. The same CSS works in Phoenix Pro and Community (free).
+
+[See the CSS and follow the table centering steps](https://docs.phcode.dev/docs/tutorials/add-html-table#center-an-html-table)
+
+**Read the video’s on-screen instructions**
+
+1. Find .trail-table in styles.css.
+2. In margin, replace 0 with auto.
+3. Click Save File.
+4. Check for equal space on both sides.

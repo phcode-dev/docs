@@ -1,0 +1,24 @@
+# Center a heading and two buttons in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/center-text-and-buttons-pro)
+
+27 seconds · On-screen instructions
+
+[Watch the heading move first and both buttons move together in Design Mode](https://docs.phcode.dev/tutorials/media/center-buttons-pro.mp4)
+
+The Tea and Coffee practice page is open in Design Mode with Edit Mode on and Inline selected. The heading and buttons start at the left.
+
+[Follow the Design Mode steps](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons?edition=pro#pro-center-text)
+
+**Read the video’s on-screen instructions**
+
+1. Click the heading. Look for h1.
+2. Click T for Text style.
+3. Click Align center.
+4. Click the green box around both buttons.
+5. Open Layout in the Styles Bar.
+6. Change Display from Block to Flex.
+7. Click the middle dot in Placement.
+8. Set Gap to 12 px and press Enter.
+9. Close Layout and save with Ctrl+S.
+10. Turn off Edit Mode to check the result.

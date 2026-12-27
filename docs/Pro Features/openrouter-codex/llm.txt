@@ -1,0 +1,208 @@
+# Use DeepSeek with Codex CLI and OpenRouter
+
+[Open the original page](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex)
+
+Connect **Codex CLI** to OpenRouter in the **Phoenix Pro** AI panel. You’ll type requests in a terminal inside the editor. For the built-in chat, [use Visual AI](https://docs.phcode.dev/docs/Pro%20Features/openrouter) instead.
+
+**Phoenix Pro**
+
+**You only need to set this up once per Codex profile.** Phoenix Pro remembers the provider. Codex reads the model from one file in your home folder. You can leave your project folders unchanged.
+
+[Set the default model](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#config) · [Check a new project](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#test) · [Troubleshooting FAQ](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#troubleshooting)
+
+## 1. Prepare a test project
+
+Check your Codex profile first
+
+Changing `config.toml` affects **every Codex session** that uses that file. If you already use `OPENAI_API_KEY` for another service, a session outside Phoenix Code could send that key to OpenRouter. In that case, [use Visual AI](https://docs.phcode.dev/docs/Pro%20Features/openrouter) and keep your Codex settings unchanged.
+
+1. [Download Trail Notes](https://docs.phcode.dev/tutorials/trail-notes.zip) and extract the ZIP. In the [desktop app](https://docs.phcode.dev/docs/intro), choose **File → Open Folder** and select the folder containing `index.html`, `ridge.svg` and `example.html`.
+2. Open **index.html**. Click the **AI tab** beside **Files** at the top left. [Sign in to Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/ai-setup#step-1-sign-in-to-phoenix-code) if asked.
+3. Look under **Command-line tools**. If hidden, click **Use a CLI instead**. If **Codex CLI** says **Set up**, [install Codex CLI](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex?edition=pro#set-up-codex-cli) and return here. Stop any running Codex session before changing its settings.
+4. If you haven’t added OpenRouter for Codex yet, create a test key in [OpenRouter Keys](https://openrouter.ai/settings/keys). Set a small spending limit. OpenRouter bills these requests separately.
+
+## 2. Set DeepSeek as the default for all projects
+
+These settings also affect Codex outside Phoenix Code. [Check which key you use](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#codex) before you change them.
+
+1. Copy the path for your computer. In Phoenix Code, choose **File → Open Files…**. The video shows Linux.
+
+   **Windows**
+
+   Paste this path in **File name** and click **Open**.
+
+   User settings
+
+   ```text
+   %USERPROFILE%\.codex\config.toml
+   ```
+
+   **macOS**
+
+   Press **Cmd+Shift+G**, paste this path and press **Return**. Click **Open**.
+
+   User settings
+
+   ```text
+   ~/.codex/config.toml
+   ```
+
+   **Linux**
+
+   Press **Ctrl+L**, paste this path and click **Open**.
+
+   User settings
+
+   ```text
+   ~/.codex/config.toml
+   ```
+
+   **What if I can’t find config.toml?**
+
+   If you set [`CODEX_HOME`](https://developers.openai.com/codex/config-advanced/), open `config.toml` in that folder.
+
+   If the file doesn’t exist, choose **File → New File** and paste the example below. Choose **File → Save As…** and save it as `config.toml` in your Codex folder (usually `.codex` in your home folder). Create the folder if needed. Continue at step 3.
+
+2. Back up the file. If it’s empty or contains only a section like `[history]`, paste the example at the top. Leave a blank line before the original section.
+
+   **What if I already have a model or other settings?**
+
+   Keep your existing settings. Add or update `model_provider` and `model` above the first `[section]`. Then add the `[model_providers.openrouter]` section at the end of the file, or update it where it already appears. Each setting should appear only once in its section.
+
+   [![In Phoenix Code, the saved config.toml shows OpenRouter and DeepSeek above the original history section.](https://docs.phcode.dev/assets/images/openrouter-codex-settings-46e386d3870cf850d2f8e3dd2bba8dad.png)](https://docs.phcode.dev/tutorials/media/openrouter-codex-settings.png)
+
+   config.toml
+
+   ```toml
+   model_provider = "openrouter"
+   model = "deepseek/deepseek-v4.1-flash"
+
+   [model_providers.openrouter]
+   name = "OpenRouter"
+   base_url = "https://openrouter.ai/api/v1"
+   env_key = "OPENAI_API_KEY"
+   wire_api = "responses"
+   ```
+
+3. Leave `OPENAI_API_KEY` exactly as written. Phoenix Code uses that name to pass the saved key to Codex. Keep the key itself out of this file.
+
+4. Choose **File → Save File**. Close `config.toml` and return to **index.html**.
+
+[Open your Codex user settings in Phoenix Code, add DeepSeek and OpenRouter above the existing history section and save the default for new projects.](https://docs.phcode.dev/tutorials/media/openrouter-codex-default.mp4)
+
+[Open video](https://docs.phcode.dev/videos/openrouter-codex-default)
+
+## 3. Add OpenRouter in Phoenix Code
+
+1. Click **AI** beside **Files**, then **AI Settings** below the assistant choices. Choose **Codex** and note the current **Active Provider**. If OpenRouter is already listed, select it, click **Done** and [check your settings](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#test).
+2. Click **+ Add Provider**. Name it `OpenRouter` and paste your key into **API Key**.
+3. Set **Base URL** to `https://openrouter.ai/api/v1`. Include the final `/v1`.
+4. Click **Save Provider**. Select **OpenRouter** under **Active Provider** and click **Done**.
+
+[Open AI Settings in Phoenix Pro, add the OpenRouter API address for Codex and select the provider for a new Codex CLI session.](https://docs.phcode.dev/tutorials/media/openrouter-codex.mp4)
+
+[Open video](https://docs.phcode.dev/videos/openrouter-codex)
+
+**Check the Codex provider form**
+
+[![The Codex provider form with an example key hidden and the OpenRouter Base URL ending in /api/v1.](https://docs.phcode.dev/assets/images/openrouter-codex-provider-a029d99e8c0bd173027bd04bd57cca30.png)](https://docs.phcode.dev/tutorials/media/openrouter-codex-provider.png)
+
+## 4. Check your Codex settings
+
+Stay in Trail Notes for the first test. **To check another project**, choose **File → Open Folder** and open it. You can check the model without sending a message.
+
+1. In **AI**, choose **Command-line tools → Codex CLI**. Click **Use a CLI instead** if the choices are hidden. Start a fresh session.
+2. Type `/status`, press **Enter** and then press the **right arrow** to open **Configuration**.
+3. Look for `deepseek/deepseek-v4.1-flash` under **Model** and `openrouter` under **Model provider**.
+
+[![Codex Configuration lists deepseek/deepseek-v4.1-flash under Model and openrouter under Model provider.](https://docs.phcode.dev/assets/images/openrouter-codex-configuration-20e3bedb5bef09f9078cc52ee26a9656.png)](https://docs.phcode.dev/tutorials/media/openrouter-codex-configuration.png)
+
+Press **Esc**. If you’re using your own project, you’re ready to work. If the model is different, [check for a project override](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#wrong-model).
+
+**To test with Trail Notes**, note the time. Paste this question at the Codex prompt and press **Enter**.
+
+```text
+Read index.html. Reply with just the exact text inside the h1 element. Use Read only. Do not edit any files.
+```
+
+The reply should say **Sunday walks**. The green plug shows [Codex is connected to Phoenix Pro](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#connected-to-phoenix). Check the request in OpenRouter to see which model answered.
+
+## 5. Confirm that DeepSeek answered
+
+1. Open [OpenRouter Logs](https://openrouter.ai/logs) and select **Generations** in the workspace where you created the key.
+2. Find the time you sent the question under **Date**. Look for **Codex** under **App**. Filter by your test key if needed.
+3. Click the latest matching row. Under **Overview**, look for `deepseek/deepseek-v4.1-flash` beside **Model ID**.
+
+[![The OpenRouter log shows DeepSeek V4.1 Flash under Model and Codex under App for the Trail Notes test.](https://docs.phcode.dev/assets/images/openrouter-codex-log-488f0b3fe0879021f8160852a185f8fe.png)](https://docs.phcode.dev/tutorials/media/openrouter-codex-log.png)
+
+One question can produce several rows. In our test, **Model** showed **DeepSeek V4.1 Flash**. The **Provider** column names the service that ran the model.
+
+[Find a Codex request by time and app in OpenRouter Logs, then open the row to confirm that DeepSeek V4.1 Flash answered.](https://docs.phcode.dev/tutorials/media/openrouter-codex-check.mp4)
+
+[Open video](https://docs.phcode.dev/videos/openrouter-codex-check)
+
+Want to try an edit? [Copy the Trail Notes prompts](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#edit) into Codex. Review changes in your CLI session. The **Show diff** button in that walkthrough belongs to Visual AI.
+
+## Troubleshooting FAQ
+
+Save your work before restarting Codex. In the panel header, click [**New**](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#stopping-and-restarting) to end the current session. If Codex has already exited, click **Restart**. [Check `/status`](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#test) before sending the test question again.
+
+**Why does Codex ask me to sign in or say an environment variable is missing?**
+
+1. Check that you saved the [user configuration](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#config) in your Codex settings folder. A copy inside the project alone can leave Codex asking you to sign in.
+2. In **AI Settings → Codex**, choose **OpenRouter** under **Active Provider** and click **Done**.
+3. In `config.toml`, check that `model_provider = "openrouter"` points to `[model_providers.openrouter]`. Inside that section, use `env_key = "OPENAI_API_KEY"` exactly as shown. Keep the actual key in **AI Settings**.
+4. Start **Codex CLI** from the **AI** panel in Phoenix Pro so Phoenix Code can pass the saved key to Codex.
+
+**Codex won’t start after I edited config.toml. What should I check?**
+
+If the error mentions a duplicate key or table, look for a repeated setting or a second `[model_providers.openrouter]` section. Update the existing entries. Keep the top-level `model` and `model_provider` lines above the first section heading.
+
+If you’re unsure what changed, [restore your backup](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#reset) before trying again. If Codex still won’t open, see [Codex startup help](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex#if-codex-wont-start).
+
+**Why does /status show the wrong model or provider?**
+
+Open **Configuration** with the right arrow after typing `/status` and pressing **Enter**. Look for **Model** `deepseek/deepseek-v4.1-flash` and **Model provider** `openrouter`.
+
+Check that you edited the [configuration file for this profile](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#config). If only one project behaves differently, look for `model` or `model_provider` in that project's `.codex/config.toml`. In a trusted project, those entries [override your user settings](https://developers.openai.com/codex/config-basic/).
+
+**Why is there no request in Logs, or why do I get a 404?**
+
+In [OpenRouter Logs](https://openrouter.ai/logs), check the workspace, time range and filters. Look under **Upstream Requests** for failed attempts. If Codex stopped on a configuration error, it may never have sent a request.
+
+For a **404**, check that both addresses end in `/api/v1`. Codex adds `/responses` itself.
+
+1. Go to **AI Settings → Codex**. Click **Edit** beside OpenRouter. Set **Base URL** to `https://openrouter.ai/api/v1`, click **Save Provider**, then **Done**.
+2. Set `base_url` to the same address in [`config.toml`](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex#config) and save the file.
+
+**What does my OpenRouter error code mean?**
+
+- **401 — Key rejected.** Check [OpenRouter Keys](https://openrouter.ai/settings/keys) for a disabled or expired key. In **AI Settings**, click **Edit** beside OpenRouter on the tab you set up. Enter a valid key, click **Save Provider**, select **OpenRouter** under **Active Provider** and click **Done**.
+- **402 — Insufficient credits.** Check the OpenRouter balance for the workspace that owns the key. A Phoenix Pro subscription doesn’t include OpenRouter credits.
+- **403 — Request blocked.** Read the message to see whether a spending limit, a workspace rule or another restriction blocked the request. If you see a reset time, wait until then.
+- **429 — Too many requests.** Wait for the time shown, if any, before trying again.
+- **502 — Provider error.** The model may be temporarily unavailable. Try the small test question again later.
+
+For other codes, see [OpenRouter’s error guide](https://openrouter.ai/docs/api/reference/errors-and-debugging).
+
+**DeepSeek replies, but Codex can’t see my editor. Why?**
+
+The [plug in the Codex header](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#connected-to-phoenix) shows the editor connection. Click a red plug to see what failed. If you disconnected the session, click **Reconnect Phoenix**. Check that the session is still in the [right project](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#switching-projects).
+
+**What should I share if I still need help?**
+
+In [Phoenix Code support discussions](https://github.com/phcode-dev/phoenix/discussions), include your operating system, Phoenix Code version, the assistant you chose and the step that failed. Mention the error code and whether a matching request appeared in OpenRouter Logs.
+
+Leave out API keys, account details, private file paths and project contents. Share only the relevant error text, with private details removed.
+
+## Switch back to your previous provider
+
+Close the test session. Restore your backup of `config.toml` or remove only the settings you added. In **AI Settings → Codex**, restore your previous **Active Provider** and click **Done**. Start a new session. Delete the test key in OpenRouter when you’re finished with it.
+
+**Community (free)**
+
+### Which setup works in Community?
+
+[Connect DeepSeek to Visual AI](https://docs.phcode.dev/docs/Pro%20Features/openrouter) to work in the AI panel. Leave your Codex configuration unchanged. If you already tried Visual AI, see the [Visual AI troubleshooting FAQ](https://docs.phcode.dev/docs/Pro%20Features/openrouter#troubleshooting).
+
+In Community, **Open in Terminal** starts an [independent Codex session](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex?edition=community#codex-in-terminal). The connected Codex panel is a Phoenix Pro feature.

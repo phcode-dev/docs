@@ -1,0 +1,11 @@
+# One post tagged with "Desktop"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/desktop)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [GPUI vs Electron: Which opens faster and uses less RAM?](https://docs.phcode.dev/blog/gpui-vs-electron)
+
+December 4, 2026 · 6 min read
+
+Watch the ball on our M2 MacBook Air. Can you tell which Brick Breaker game was built with GPUI and which with Electron? Both updated **60 times a second**. The giveaway came when we reopened them. GPUI got its first chance to draw **221 milliseconds sooner**.

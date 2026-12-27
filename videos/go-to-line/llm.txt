@@ -1,0 +1,21 @@
+# Jump to a line and column in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/go-to-line)
+
+14 seconds · On-screen instructions
+
+[Watch Go to Line move the cursor to line 20, column 9 in index.html](https://docs.phcode.dev/tutorials/media/go-to-line.mp4)
+
+The recording starts with index.html from the Trail Notes practice website open in Phoenix Code on Linux. The heading starts on line 20.
+
+[Try Go to Line with the practice website](https://docs.phcode.dev/docs/editing-text#go-to-line)
+
+**Read the video’s on-screen instructions**
+
+1. In index.html, open Navigate.
+2. Choose Go to Line.
+3. Type 20 after the colon.
+4. Check that line 20 is highlighted.
+5. For column 9, add :9 to get :20:9.
+6. Press Enter to jump there.
+7. The cursor is just before the A.

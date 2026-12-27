@@ -1,0 +1,133 @@
+# 12 posts tagged with "HTML"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/html)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [How to Create Your First HTML File](https://docs.phcode.dev/blog/how-to-create-an-html-file)
+
+December 2, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+You can make a web page with one file on your computer. You’ll create `index.html`, write a notice for a Saturday book swap, and open it in Chrome. You can try it before you have a website or a hosting account.
+
+Use the [Phoenix Code desktop app](https://docs.phcode.dev/docs/intro) to write and save the file. The steps work in both Phoenix Pro and Community (free).
+
+## [Position a tooltip below a button with CSS anchor positioning](https://docs.phcode.dev/blog/css-anchor-positioning-tooltip)
+
+December 2, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Hover over **Trail grade** on a walking guide and a hint appears. It says “Expect two steep climbs.” You’ll use CSS anchor positioning to line up that hint with the button and keep them together when the button moves.
+
+You can follow the same steps in Phoenix Pro and Community (free). The practice page is a single HTML file. Use the desktop app or [open Phoenix Code in Chrome or Edge](https://web.phcode.dev/).
+
+## [How to bold one word or letter in HTML](https://docs.phcode.dev/blog/how-to-bold-text-in-html)
+
+December 2, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Want just one word to stand out? In Phoenix Pro, select the word in Live Preview and click **B**. In Community (free), wrap the word in HTML tags, as in `<b>walks</b>`. Both methods give you “favorite **walks**, quiet views” with the comma and the rest of the sentence in regular type.
+
+## [How to Turn a PDF Page Into a Clickable Preview in HTML](https://docs.phcode.dev/blog/clickable-pdf-preview-html)
+
+November 21, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Show the first page of a PDF as a small picture on your website. When a visitor clicks the picture or the words below it, they get the complete document.
+
+Try the café menu on your phone or computer. The preview shows **Breakfast & lunch**. Tap it to find **Drinks & sweets** on page two. [Open the finished café page](https://docs.phcode.dev/tutorials/pdf-menu-preview/cafe-menu.html).
+
+## [How to Change All Caps to Sentence Case on a Website](https://docs.phcode.dev/blog/change-all-caps-website-text)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+You change a heading to “Meet at the NASA exhibit,” save the file, and the page still shows **MEET AT THE NASA EXHIBIT**. Open the HTML and look between the heading tags. If the words are uppercase there, edit the text. If they already look right there, check the CSS.
+
+## [How to Change an SVG Icon’s Fill and Stroke Colors](https://docs.phcode.dev/blog/change-svg-fill-and-stroke)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+To change the color inside an SVG shape, edit its `fill`. To change the line around it, edit its `stroke`. Try both on the trail marker below. You’ll start with an orange circle and a white border, then save a green circle with a dark border. The white arrow in the middle keeps its color.
+
+## [How to Decode Base64 Text and Preview an Encoded Image](https://docs.phcode.dev/blog/decode-base64-text-and-images)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+If you have a Base64-encoded message, paste it into **Base64 Encoded** in the Phoenix decoder and click **Decode**. If you copied something starting with `data:image/png;base64,` from an HTML file, you have a picture. Here’s how to read the message and see the picture.
+
+## [How to Add a Favicon in HTML](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html)
+
+November 20, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+A favicon is the small picture beside a page title in a browser tab. If you already have an icon, one line in your HTML can put it on the tab. If you’re starting with a logo, you can make the icon and use it on every page of your site.
+
+## [How to Open an HTML File in Chrome](https://docs.phcode.dev/blog/open-an-html-file-in-chrome)
+
+November 20, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+In desktop Chrome, press **Ctrl+O** on Windows or Linux, or **Command+O** on a Mac. Select your `.html` file and click **Open**. Chrome displays the page directly from your computer, even before you publish it.
+
+## [Build a responsive CSS Grid sidebar that stacks on phones](https://docs.phcode.dev/blog/responsive-css-grid-sidebar)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+A walking guide needs room for a list of walks beside the route description. On a phone, people should be able to read the description without scrolling sideways. You can build both layouts in Phoenix’s free CSS Grid Generator and download a single HTML file that switches between them.
+
+You’ll make three blocks called **Trail notes**, **Walks**, and **Route details**. All you need is a browser.

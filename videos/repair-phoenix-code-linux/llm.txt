@@ -1,0 +1,21 @@
+# Repair the Phoenix Code AppImage on Ubuntu
+
+[Open the original page](https://docs.phcode.dev/videos/repair-phoenix-code-linux)
+
+20 seconds · On-screen instructions
+
+[Reinstall the Phoenix Code AppImage on Ubuntu and reopen a saved HTML file](https://docs.phcode.dev/tutorials/media/linux-startup-repair.mp4)
+
+This Ubuntu desktop already had Phoenix Code and a saved Garden Notes project. Follow the Terminal reinstall, then reopen Phoenix Code and check garden.html. The recording shortens the download and startup waits.
+
+[Follow the Linux repair steps](https://docs.phcode.dev/docs/startup-crash#linux)
+
+**Read the video’s on-screen instructions**
+
+1. Search for Terminal and click its icon.
+2. Paste the repair command and press Enter.
+3. Look for “Reinstalling Phoenix Code…”
+4. Wait for “Installation completed successfully.”
+5. Search for Phoenix Code and open it.
+6. Click a saved file in the project sidebar.
+7. Check that your saved work opens.

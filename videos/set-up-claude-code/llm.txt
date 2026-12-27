@@ -1,0 +1,24 @@
+# Set up Claude Code for Visual AI in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/set-up-claude-code)
+
+30 seconds · On-screen instructions
+
+[Set up Claude Code for Visual AI in Phoenix Code](https://docs.phcode.dev/tutorials/media/set-up-claude-code.mp4)
+
+Start in the left sidebar of the desktop app. The walkthrough combines a signed-out recording, examples of the setup controls and a restaurant demo. Private browser steps are skipped.
+
+[Follow the Claude Code setup steps](https://docs.phcode.dev/docs/Pro%20Features/ai-setup#step-1-sign-in-to-phoenix-code)
+
+**Read the video’s on-screen instructions**
+
+1. At the top left, click AI beside Files.
+2. Click Sign In. Finish in your browser.
+3. Back in AI, find Visual AI with Claude Code.
+4. Click Set up at the end of the row.
+5. Choose a terminal theme if asked.
+6. Choose Claude account with subscription.
+7. Press Enter and finish signing in.
+8. Type a request at the bottom of the AI panel.
+9. Press Enter to send it.
+10. Check the new section in Live Preview.

@@ -1,0 +1,20 @@
+# Repair Phoenix Code on a Mac with Finder
+
+[Open the original page](https://docs.phcode.dev/videos/repair-phoenix-code-mac)
+
+20 seconds · On-screen instructions
+
+[Drag Phoenix Code into Applications, confirm Replace, and reopen the installed Mac app](https://docs.phcode.dev/tutorials/media/mac-startup-repair.mp4)
+
+The Mac disk image is already open. Follow the pointer as Finder copies Phoenix Code into Applications, asks to replace the existing app, and opens the installed copy. The recording shortens the copy and startup waits.
+
+[Follow the Mac repair steps](https://docs.phcode.dev/docs/startup-crash#mac)
+
+**Read the video’s on-screen instructions**
+
+1. Drag Phoenix Code onto the Applications folder.
+2. When Finder asks, click Replace.
+3. Wait for Finder to finish copying.
+4. In Finder, choose Go → Applications.
+5. Double-click Phoenix Code in Applications.
+6. The repaired app opens.

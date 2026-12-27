@@ -1,0 +1,277 @@
+# Code Intelligence
+
+[Open the original page](https://docs.phcode.dev/docs/Features/Code%20Intelligence)
+
+**Phoenix Code** helps you write code faster with code hints, parameter hints, documentation popups, jump to definition, and live error checking. Most of it works out of the box with no setup.
+
+[Watch video](https://docs-images.phcode.dev/videos/code-intelligence/code-intelligence.mp4)
+
+This page explains what each feature does and how to tune it. For what you get in a specific language, see [JavaScript & TypeScript](https://docs.phcode.dev/docs/Features/js-ts-code-intelligence), [PHP](https://docs.phcode.dev/docs/Features/php-code-intelligence), [JSON](https://docs.phcode.dev/docs/Features/json-code-intelligence), and [Python](https://docs.phcode.dev/docs/Features/python-code-intelligence).
+
+## Code Hints
+
+As you type, a popup suggests what could come next: HTML tags, CSS properties and values, JavaScript symbols, JSON keys, file paths, and more.
+
+- Hints appear automatically as you type.
+- With hints enabled, choose **Edit → Show Code Hints** or press `Ctrl + Space` to open the list manually.
+- Use the arrow keys to pick one, then press `Enter` or `Tab` to insert it.
+- Press `Esc` to close the popup.
+
+![Code hints popup](https://docs.phcode.dev/assets/images/code-hints-2e2cd12c15b034023363b7fa33a5d3e7.png "Code hints appear as you type")
+
+### Turn off autocomplete (code hints)
+
+To dismiss the suggestion list once, press `Esc`. To disable code hints in **Phoenix Pro** or **Community (free)**, set `showCodeHints` to `false`. This stops automatic suggestions and also prevents **Edit → Show Code Hints** and `Ctrl + Space` from opening the list.
+
+1. Choose **File → Open Preferences File**. Edit **phcode.json** on the right. The file on the left, **defaultPreferences.json**, is read-only.
+
+2. Find `showCodeHints` in **phcode.json** and change its value to `false`. If it’s missing, keep your existing settings, add a comma after the last one and put `"showCodeHints": false` on the next line before the closing brace.
+
+   If the file is empty or contains only `{}`, use this complete example.
+
+   ```json
+   {
+     "showCodeHints": false
+   }
+   ```
+
+   This example keeps an existing font size. A comma after `"16px"` separates the two settings. Leave the last setting without a comma.
+
+   [![The editable phcode.json has a comma after the font size on line 2 and showCodeHints set to false on line 3.](https://docs.phcode.dev/assets/images/code-hints-preferences-c3ebfce85937cdf3339bcf5d65ef26b0.png)](https://docs.phcode.dev/tutorials/media/code-hints-preferences.png)
+
+3. Save **phcode.json** with **File → Save File** or press `Ctrl + S` (`Cmd + S` on Mac).
+
+4. Return to an HTML file and type `<` on a blank line inside `<body>`. The list should stay closed. Delete the test character.
+
+[See how to turn off the code hint list and check the result in an HTML file](https://docs.phcode.dev/tutorials/media/turn-off-code-hints.mp4)
+
+[Open video](https://docs.phcode.dev/videos/turn-off-code-hints)
+
+**To turn autocomplete back on**, change `false` to `true` and save **phcode.json**. If the list stays hidden in just one project, check its [project settings](https://docs.phcode.dev/docs/Features/Code%20Intelligence#settings-for-one-project).
+
+If you still see a box showing a function’s arguments, that’s a [parameter hint](https://docs.phcode.dev/docs/Features/Code%20Intelligence#parameter-hints). Its setting is `showParameterHints`.
+
+### Documentation Beside Hints
+
+For languages with full code intelligence, the selected hint shows a documentation popup next to the list, with a short description of the function, property, or symbol. This lets you confirm it is the right one before you insert it.
+
+![Documentation beside hints](https://docs.phcode.dev/assets/images/hint-docs-6720e08d772d8e8649c91799750f3261.png "Documentation popup beside the hint list")
+
+## Parameter Hints
+
+When you type inside a function call, right after `(` or `,`, a popup shows the function's parameters and highlights the one you are on. It follows your cursor as you move between arguments.
+
+With parameter hints enabled, choose **Edit → Show Parameter Hint** or press `Ctrl + Shift + Space`.
+
+To see how each argument matches a parameter, [pass two numbers to a JavaScript function](https://docs.phcode.dev/docs/tutorials/javascript-functions).
+
+![Parameter hints](https://docs.phcode.dev/assets/images/parameter-hints-7bc8938387b9254ffe7d47e13e686110.png "Parameter hints highlight the argument you are on")
+
+## Hover Info
+
+Hold your cursor over any symbol to see its type signature and documentation. The popup also has two buttons, **Go to Definition** and **Find Usages**.
+
+![Hover info](https://docs.phcode.dev/assets/images/hover-info-7cf05338fd44ef107e5e8dd19b78208c.png "Hover info with Go to Definition and Find Usages")
+
+## Jump to Definition and Find Usages
+
+Place your cursor on a symbol and press `Ctrl/Cmd + J` to go to where it is defined, even in another file. This is also in **Navigate > Go to Definition**.
+
+When a symbol has more than one definition, a **Select a definition** list opens at the cursor. Each row shows the file, line, and folder, and implementations are marked with a badge. Use the arrow keys and `Enter`, or click a row, to jump to it. Hover a row to see the code around it. Press `Esc` to close the list.
+
+![Definition picker](https://docs.phcode.dev/assets/images/definition-picker-d012310b97ff08db0119237c675a805f.png "Choosing between several definitions")
+
+Press `Shift + F12` to list every place the symbol is used across the project. This is also in **Find > Find Usages**.
+
+![Find usages](https://docs.phcode.dev/assets/images/find-usages-88097ecb375143556bd63ffcfbc40a24.png "The References panel lists every usage across the project")
+
+Both are in the right-click menu too.
+
+## Error Checking
+
+Phoenix Code checks your code as you type and shows problems in two places:
+
+- **Squiggly underlines** in the editor, under the exact code with the problem. Hover over the underline to read the message.
+- The **Problems panel** at the bottom of the window, listing every problem in the file with its line number. Click a row to jump to it.
+
+Problems come in three levels: **Error** (red), **Warning** (yellow), and **Info** (blue).
+
+Two kinds of problems also change how the code looks, so you can spot them at a glance:
+
+- **Unused code**, like a variable that is never read or an import that is never used, is drawn faded.
+- **Deprecated code**, like calling a function marked `@deprecated`, is drawn with a strikethrough.
+
+These still get their underline and their row in the Problems panel. The styling is an extra hint on top.
+
+![Error checking](https://docs.phcode.dev/assets/images/error-checking-96a6075c0b9603f8f642be1727129f90.png "Squiggly underlines in the editor and the Problems panel with Fix buttons")
+
+### Quick Fixes
+
+When a problem can be fixed automatically, a **Fix** button appears next to it in the Problems panel. Use **Fix All** to apply every fix in the file at once.
+
+## Language Support
+
+### Works Everywhere
+
+These hints work in the desktop app and in the browser:
+
+| Language or context | What you get |
+| - | - |
+| HTML | Tag names, attribute names and values |
+| HTML entities | Special characters like `&amp;` and `&nbsp;` |
+| CSS, LESS, SCSS | Property names and property values |
+| SVG | Tag and attribute hints |
+| JavaScript | Symbol completion |
+| URLs | File path completion inside `href`, `src`, and `url()` |
+| Preferences files | Hints for every setting name and value while editing Phoenix Code's own settings files |
+
+### Desktop App
+
+The desktop app also runs **language servers**. A language server understands your whole project, not just the open file, so you get context-aware completion, documentation popups, parameter hints, jump to definition, and project-wide error checking.
+
+| Language server | Languages | What you get |
+| - | - | - |
+| TypeScript | JavaScript, TypeScript, JSX, TSX | Type-aware completion, parameter hints, docs on hover, jump to definition, type errors, unused and deprecated detection. Respects your `jsconfig.json` or `tsconfig.json`. See [JavaScript & TypeScript](https://docs.phcode.dev/docs/Features/js-ts-code-intelligence). |
+| JSON | JSON | Schema-based key and value completion and validation for well-known config files. In `package.json`, dependencies with known security problems are flagged. See [JSON](https://docs.phcode.dev/docs/Features/json-code-intelligence). |
+| Intelephense | PHP | Completion, docs on hover, parameter hints, jump to definition, error checking. See [PHP](https://docs.phcode.dev/docs/Features/php-code-intelligence). |
+| Pyrefly and Ruff | Python | Type-aware completion, docs on hover, parameter hints, jump to definition, type checking with Pyrefly, and formatting with Ruff. See [Python](https://docs.phcode.dev/docs/Features/python-code-intelligence). |
+
+The PHP and Python language servers download and set themselves up the first time you open a PHP or Python file. There is nothing to install by hand.
+
+Language servers run on your own machine as background processes, so your code is not sent anywhere. Because they need those processes, they run in the desktop app only. In the browser, the hints in the table above still work.
+
+Extensions can add language servers for more languages. Each one gets its own on and off setting automatically, see [Language Servers](https://docs.phcode.dev/docs/Features/Code%20Intelligence#language-servers) below.
+
+JavaScript type checking
+
+By default, JavaScript files get completion, docs, and navigation, but not full type checking. This matches what other editors do. To also get type errors and unused variable warnings in plain `.js` files, add `"checkJs": true` to your project's `jsconfig.json`, or put a `// @ts-check` comment at the top of the file.
+
+## Settings
+
+Use [Editing Preferences](https://docs.phcode.dev/docs/editing-text#editing-preferences) to open and edit **phcode.json**. With code hints enabled, `Ctrl + Space` lists available settings as you edit the file.
+
+### General
+
+| Setting | Default | What it does |
+| - | - | - |
+| `showCodeHints` | `true` | The master switch. Set it to `false` to turn off all code hint popups. |
+| `showCodeHintDocs` | `true` | Set to `false` to hide the documentation popup shown beside code hints. |
+| `showParameterHints` | `true` | Set to `false` to turn off the parameter hint popup, including `Ctrl + Shift + Space`. |
+| `insertHintOnTab` | `true` | Set to `false` if you don't want `Tab` to insert the selected hint. `Enter` still works. |
+| `maxCodeHints` | `50` | How many suggestions the popup shows at once. |
+
+### Per-Language Hints
+
+Turn hints off for one language and keep the rest:
+
+| Setting | Default | What it controls |
+| - | - | - |
+| `codehint.TagHints` | `true` | HTML tag hints |
+| `codehint.AttrHints` | `true` | HTML attribute hints |
+| `codehint.SpecialCharHints` | `true` | HTML entity hints |
+| `codehint.CssPropHints` | `true` | CSS, LESS, and SCSS property and value hints |
+| `codehint.SVGHints` | `true` | SVG hints |
+| `codehint.JSHints` | `true` | JavaScript hints |
+| `codehint.UrlCodeHints` | `true` | File path and URL hints |
+| `codehint.PrefHints` | `true` | Hints in Phoenix Code settings files |
+
+### Language Servers
+
+Each language server has its own switch. Turning one off stops it right away, so completion, docs, parameter hints, jump to definition, and error checking for that language all stop, and any simpler built-in checker takes over. Turning it back on restarts the server. You don't need to restart the app.
+
+| Setting | Default | What it controls |
+| - | - | - |
+| `codeIntelligence.typescript` | `true` | JavaScript and TypeScript code intelligence |
+| `codeIntelligence.json` | `true` | JSON code intelligence |
+| `codeIntelligence.php` | `true` | PHP code intelligence. Set to `false` before you open a PHP file and the server is never downloaded. |
+| `codeIntelligence.python` | `true` | Python code intelligence. Set to `false` before you open a Python file and the server is never downloaded. |
+| `codeIntelligence.<id>` | `true` | Any language server added by an extension gets its own setting. Look for the `codeIntelligence.` prefix in the default preferences file to see what is available. |
+
+### Examples
+
+Turn off the popups but keep error checking:
+
+```json
+{
+    "showCodeHints": false,
+    "showParameterHints": false
+}
+```
+
+Keep the hints, but make them quieter:
+
+```json
+{
+    "showCodeHintDocs": false,
+    "maxCodeHints": 20
+}
+```
+
+### Settings for One Project
+
+To change a setting for a single project only, create a `.phcode.json` file in the project folder and put the same settings in it. Project settings win over your global ones.
+
+For example, to turn off JavaScript and TypeScript code intelligence in one project:
+
+```json
+{
+    "codeIntelligence.typescript": false
+}
+```
+
+## Troubleshooting
+
+### Q. Why don't I see any code hints?
+
+Check `showCodeHints` in **phcode.json** and in the project's **.phcode.json**. If it’s `false`, [turn code hints back on](https://docs.phcode.dev/docs/Features/Code%20Intelligence#turn-off-autocomplete). The project setting takes precedence.
+
+### Q. Why do HTML and CSS hints work, but JavaScript feels basic or JSON validation is missing?
+
+Those come from language servers, so they need the desktop app. If you are already on the desktop app, check that `codeIntelligence.typescript` and `codeIntelligence.json` are not set to `false`.
+
+### Q. Why don't I see parameter hints inside a function call?
+
+Check `showParameterHints`. Parameter hints come from a language server, so they also need the desktop app and that language's `codeIntelligence.*` setting turned on.
+
+### Q. Why are unused variables in my `.js` file not flagged?
+
+Plain JavaScript is not type-checked by default. Add `"checkJs": true` to `jsconfig.json`, or put a `// @ts-check` comment at the top of the file.
+
+### Q. How do I stop `Tab` from inserting a hint?
+
+Set `insertHintOnTab` to `false`. `Enter` still inserts the selected hint.
+
+- [Code Hints](https://docs.phcode.dev/docs/Features/Code%20Intelligence#code-hints)
+
+  - [Turn off autocomplete (code hints)](https://docs.phcode.dev/docs/Features/Code%20Intelligence#turn-off-autocomplete)
+  - [Documentation Beside Hints](https://docs.phcode.dev/docs/Features/Code%20Intelligence#documentation-beside-hints)
+
+- [Parameter Hints](https://docs.phcode.dev/docs/Features/Code%20Intelligence#parameter-hints)
+
+- [Hover Info](https://docs.phcode.dev/docs/Features/Code%20Intelligence#hover-info)
+
+- [Jump to Definition and Find Usages](https://docs.phcode.dev/docs/Features/Code%20Intelligence#jump-to-definition-and-find-usages)
+
+- [Error Checking](https://docs.phcode.dev/docs/Features/Code%20Intelligence#error-checking)
+  - [Quick Fixes](https://docs.phcode.dev/docs/Features/Code%20Intelligence#quick-fixes)
+
+- [Language Support](https://docs.phcode.dev/docs/Features/Code%20Intelligence#language-support)
+
+  - [Works Everywhere](https://docs.phcode.dev/docs/Features/Code%20Intelligence#works-everywhere)
+  - [Desktop App](https://docs.phcode.dev/docs/Features/Code%20Intelligence#desktop-app)
+
+- [Settings](https://docs.phcode.dev/docs/Features/Code%20Intelligence#settings)
+
+  - [General](https://docs.phcode.dev/docs/Features/Code%20Intelligence#general)
+  - [Per-Language Hints](https://docs.phcode.dev/docs/Features/Code%20Intelligence#per-language-hints)
+  - [Language Servers](https://docs.phcode.dev/docs/Features/Code%20Intelligence#language-servers)
+  - [Examples](https://docs.phcode.dev/docs/Features/Code%20Intelligence#examples)
+  - [Settings for One Project](https://docs.phcode.dev/docs/Features/Code%20Intelligence#settings-for-one-project)
+
+- [Troubleshooting](https://docs.phcode.dev/docs/Features/Code%20Intelligence#troubleshooting)
+
+  - [Q. Why don't I see any code hints?](https://docs.phcode.dev/docs/Features/Code%20Intelligence#q-why-dont-i-see-any-code-hints)
+  - [Q. Why do HTML and CSS hints work, but JavaScript feels basic or JSON validation is missing?](https://docs.phcode.dev/docs/Features/Code%20Intelligence#q-why-do-html-and-css-hints-work-but-javascript-feels-basic-or-json-validation-is-missing)
+  - [Q. Why don't I see parameter hints inside a function call?](https://docs.phcode.dev/docs/Features/Code%20Intelligence#q-why-dont-i-see-parameter-hints-inside-a-function-call)
+  - [Q. Why are unused variables in my `.js` file not flagged?](https://docs.phcode.dev/docs/Features/Code%20Intelligence#q-why-are-unused-variables-in-my-js-file-not-flagged)
+  - [Q. How do I stop `Tab` from inserting a hint?](https://docs.phcode.dev/docs/Features/Code%20Intelligence#q-how-do-i-stop-tab-from-inserting-a-hint)

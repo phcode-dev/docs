@@ -1,0 +1,80 @@
+# PopUpManager
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager)
+
+### Import :
+
+```js
+const PopUpManager = brackets.getModule("widgets/PopUpManager")
+```
+
+## AppInit
+
+Utilities for managing pop-ups.
+
+**Kind**: global variable
+
+## addPopUp($popUp, removeHandler, autoRemove, options)
+
+Add Esc key handling for a popup DOM element.
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| $popUp | `jQuery` | jQuery object for the DOM element pop-up |
+| removeHandler | `function` | Pop-up specific remove (e.g. display:none or DOM removal) |
+| autoRemove | `Boolean` | Specify true to indicate the PopUpManager should remove the popup from the \_popUps array when the popup is closed. Specify false when the popup is always persistant in the \_popUps array. |
+| options | `object` | |
+| \[options.popupManagesFocus] | `boolean` | set to true if the popup manages focus restore on close |
+| \[options.closeCurrentPopups] | `boolean` | set to true if you want to dismiss all exiting popups before adding this. Useful when this should be the only popup visible. |
+
+## removePopUp($popUp)
+
+Remove Esc key handling for a pop-up. Removes the pop-up from the DOM if the pop-up is currently visible and was not originally attached.
+
+**Kind**: global function
+
+| Param | Type |
+| - | - |
+| $popUp | `jQuery` |
+
+## \_filterDropdown($popup, searchString)
+
+hides all elements in popup that doesn't match the given search string, also shows the search bar in popup
+
+**Kind**: global function
+
+| Param |
+| - |
+| $popup |
+| searchString |
+
+## selectNextItem(direction, $popUp)
+
+Selects the next or previous item in the popup.
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| direction | `number` | +1 for next, -1 for prev |
+| $popUp | | |
+
+## listenToContextMenu(contextMenu)
+
+Context menus are also created in AppInit.htmlReady(), so they may not yet have been created when we get our AppInit.htmlReady() callback, so we provide this method to tell us when to start listening for their events
+
+**Kind**: global function
+
+| Param | Type |
+| - | - |
+| contextMenu | `ContextMenu` |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager#import-)
+- [AppInit](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager#appinit)
+- [addPopUp($popUp, removeHandler, autoRemove, options)](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager#addpopuppopup-removehandler-autoremove-options)
+- [removePopUp($popUp)](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager#removepopuppopup)
+- [\_filterDropdown($popup, searchString)](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager#_filterdropdownpopup-searchstring)
+- [selectNextItem(direction, $popUp)](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager#selectnextitemdirection-popup)
+- [listenToContextMenu(contextMenu)](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager#listentocontextmenucontextmenu)

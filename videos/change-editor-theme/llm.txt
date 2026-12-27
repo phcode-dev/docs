@@ -1,0 +1,19 @@
+# Change the editor background color in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/change-editor-theme)
+
+17 seconds · On-screen instructions
+
+[See how to choose Phoenix Dark Neo and check the text cursor](https://docs.phcode.dev/tutorials/media/change-editor-theme.mp4)
+
+A file is open in Phoenix Code. This example starts with a light background in Chrome on Linux. Phoenix Pro and Community (free) share the same theme controls.
+
+[See the editor theme settings](https://docs.phcode.dev/docs/customizing-editor#switching-the-theme)
+
+**Read the video’s on-screen instructions**
+
+1. Choose View → Themes.
+2. Press Tab to focus Current Theme.
+3. Use the arrow keys to pick Phoenix Dark Neo.
+4. Click Done to keep the theme.
+5. Click in the code to see the lighter cursor.

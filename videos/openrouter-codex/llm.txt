@@ -1,0 +1,25 @@
+# Add OpenRouter to the Codex tab in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/openrouter-codex)
+
+25 seconds · On-screen instructions
+
+[Open AI Settings in Phoenix Pro, add the OpenRouter API address for Codex and select the provider for a new Codex CLI session.](https://docs.phcode.dev/tutorials/media/openrouter-codex.mp4)
+
+The walkthrough shows the desktop AI tab and the Phoenix Code settings controls in a test window with a sample key. Follow the guide to check your Codex configuration before sending a message.
+
+[Set up the Codex provider in Phoenix Pro](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex?edition=pro#provider)
+
+**Read the video’s on-screen instructions**
+
+1. Click AI beside Files.
+2. Click AI Settings.
+3. Choose Codex.
+4. Click + Add Provider.
+5. Name it OpenRouter.
+6. Paste your key in API Key.
+7. End the URL with /api/v1.
+8. Click Save Provider.
+9. Set Active Provider to OpenRouter.
+10. Click Done.
+11. Open Codex CLI.

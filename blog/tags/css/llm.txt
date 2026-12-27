@@ -1,0 +1,83 @@
+# 6 posts tagged with "CSS"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/css)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [Position a tooltip below a button with CSS anchor positioning](https://docs.phcode.dev/blog/css-anchor-positioning-tooltip)
+
+December 2, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Hover over **Trail grade** on a walking guide and a hint appears. It says “Expect two steep climbs.” You’ll use CSS anchor positioning to line up that hint with the button and keep them together when the button moves.
+
+You can follow the same steps in Phoenix Pro and Community (free). The practice page is a single HTML file. Use the desktop app or [open Phoenix Code in Chrome or Edge](https://web.phcode.dev/).
+
+## [How to Change All Caps to Sentence Case on a Website](https://docs.phcode.dev/blog/change-all-caps-website-text)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+You change a heading to “Meet at the NASA exhibit,” save the file, and the page still shows **MEET AT THE NASA EXHIBIT**. Open the HTML and look between the heading tags. If the words are uppercase there, edit the text. If they already look right there, check the CSS.
+
+## [How to Get a Hex Color From an Image and Use It in CSS](https://docs.phcode.dev/blog/get-hex-color-from-image)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Suppose you want a label on your website to match the orange on a trail sign. Which orange should you copy, and will white lettering be readable on it? You can answer both questions using the picture itself. In this example the orange is `#FF8C42`. Dark text on it measures **7.75:1** for contrast.
+
+## [Build a responsive CSS Grid sidebar that stacks on phones](https://docs.phcode.dev/blog/responsive-css-grid-sidebar)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+A walking guide needs room for a list of walks beside the route description. On a phone, people should be able to read the description without scrolling sideways. You can build both layouts in Phoenix’s free CSS Grid Generator and download a single HTML file that switches between them.
+
+You’ll make three blocks called **Trail notes**, **Walks**, and **Route details**. All you need is a browser.
+
+## [How to Test Your Website on Different Screen Sizes](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes)
+
+November 20, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+The **Woodland loop** card below fits on a laptop and a tablet. On a phone, the distance disappears off the right edge. Try the three screen widths in the free Phoenix HTML Viewer, then add one line of CSS to bring **2 miles** back into view.
+
+## [Why Your HTML Preview Is Missing CSS, Images or JavaScript](https://docs.phcode.dev/blog/html-preview-missing-css-images-javascript)
+
+November 19, 2026 · 14 min read
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+An HTML file can link to CSS, images, and JavaScript without copying those files into it. If a preview is missing styles or images, first check the file paths and the preview permissions. If a button does nothing, check whether scripts are allowed. This guide also helps when CSS is not loading, HTML images are not showing, or JavaScript is not working in HTML.
+
+The examples below use [Phoenix HTML Viewer](https://phcode.dev/tools/html-viewer.html). HTML and CSS written inside the document work by default. Hosted files and JavaScript each need permission in the Viewer. The Viewer reads the HTML file you open; it does not import the files beside it.

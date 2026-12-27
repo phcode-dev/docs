@@ -1,0 +1,21 @@
+# Find console.log messages from Live Preview in Chrome
+
+[Open the original page](https://docs.phcode.dev/videos/live-preview-console)
+
+22 seconds · On-screen instructions
+
+[Open Live Preview in a new tab, filter the Chrome Console and find the message from index.html](https://docs.phcode.dev/tutorials/media/live-preview-console.mp4)
+
+The sample index.html already logs “Preview connected”. The recording uses Phoenix Code in Chrome on Linux with DevTools docked at the bottom. On a Mac, press Cmd+Option+J to open the Console.
+
+[Check JavaScript errors and console.log output](https://docs.phcode.dev/docs/Features/Live%20Preview#javascript-console)
+
+**Read the video’s on-screen instructions**
+
+1. Open Live Preview with the lightning bolt.
+2. Click the arrow beside index.html.
+3. Only continue if you trust this project.
+4. Press Ctrl+Shift+J in the Chrome preview.
+5. Click the Console’s Filter box.
+6. Type “Preview connected” in Filter.
+7. Check the message and its source file.

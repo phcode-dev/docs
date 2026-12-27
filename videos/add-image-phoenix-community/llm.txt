@@ -1,0 +1,20 @@
+# Replace an existing image in Phoenix Code Community
+
+[Open the original page](https://docs.phcode.dev/videos/add-image-phoenix-community)
+
+28 seconds · On-screen instructions
+
+[Community walkthrough: replace an image using Highlight Mode in first-website](https://docs.phcode.dev/tutorials/media/community-add-image.mp4)
+
+This walkthrough uses the free Community features. It starts with photo.jpg already copied into the first-website project’s images folder.
+
+[Read the full tutorial and get the practice website](https://docs.phcode.dev/docs/tutorials/add-images?edition=community)
+
+**Read the video’s on-screen instructions**
+
+1. Community: choose Highlight Mode beside the pen.
+2. Click the picture to find its existing image tag.
+3. Change only the src path to images/photo.jpg.
+4. Update the alt description. Keep the other attributes.
+5. Save with Ctrl+S on Windows/Linux or Cmd+S on Mac.
+6. Check your photo. Width and height are unchanged.

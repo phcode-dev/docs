@@ -1,0 +1,24 @@
+# Set DeepSeek as the default model for Codex CLI in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/openrouter-codex-default)
+
+26 seconds · On-screen instructions
+
+[Open your Codex user settings in Phoenix Code, add DeepSeek and OpenRouter above the existing history section and save the default for new projects.](https://docs.phcode.dev/tutorials/media/openrouter-codex-default.mp4)
+
+This Linux recording starts with a user config.toml that has a history section. The guide includes Windows and macOS paths and shows how to connect OpenRouter in Phoenix Pro.
+
+[Copy the Codex settings for your computer](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex?edition=pro#config)
+
+**Read the video’s on-screen instructions**
+
+1. Choose File → Open Files.
+2. On Linux, press Ctrl+L for the path.
+3. Enter \~/.codex/config.toml
+4. Click Open at the bottom right.
+5. Find the first section in config.toml.
+6. Paste the example above \[history].
+7. Check the provider and model.
+8. Keep OPENAI_API_KEY as written.
+9. Choose File → Save File.
+10. DeepSeek is now the default model.

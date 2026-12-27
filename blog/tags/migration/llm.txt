@@ -1,0 +1,17 @@
+# One post tagged with "Migration"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/migration)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [Brackets Editor in 2026: Phoenix Code Picks Up Where It Left Off](https://docs.phcode.dev/blog/brackets-editor-phoenix-code)
+
+March 4, 2026 · 6 min read
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Already have a website you built in Brackets? You can [open the same project folder in Phoenix Code](https://docs.phcode.dev/docs/quick-start-project#open-folder) and keep working on your HTML, CSS, and JavaScript files.

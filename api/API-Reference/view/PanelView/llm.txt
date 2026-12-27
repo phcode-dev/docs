@@ -1,0 +1,422 @@
+# PanelView
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/view/PanelView)
+
+### Import :
+
+```js
+const PanelView = brackets.getModule("view/PanelView")
+```
+
+## \_panelMap : `Object.<string, Panel>`
+
+Maps panel ID to Panel instance
+
+**Kind**: global variable
+
+## \_$container : `jQueryObject`
+
+The single container wrapping all bottom panels
+
+**Kind**: global variable
+
+## \_$tabBar : `jQueryObject`
+
+The tab bar inside the container
+
+**Kind**: global variable
+
+## \_$tabsOverflow : `jQueryObject`
+
+Scrollable area holding the tab elements
+
+**Kind**: global variable
+
+## \_openIds : `Array.<string>`
+
+Ordered list of currently open (tabbed) panel IDs
+
+**Kind**: global variable
+
+## \_activeId : `string` | `null`
+
+The panel ID of the currently visible (active) tab
+
+**Kind**: global variable
+
+## \_isMaximized : `boolean`
+
+Whether the bottom panel is currently maximized
+
+**Kind**: global variable
+
+## \_preMaximizeHeight : `number` | `null`
+
+The panel height before maximize, for restore
+
+**Kind**: global variable
+
+## \_$editorHolder : `jQueryObject`
+
+The editor holder element, passed from WorkspaceManager
+
+**Kind**: global variable
+
+## \_recomputeLayout : `function`
+
+recomputeLayout callback from WorkspaceManager
+
+**Kind**: global variable
+
+## \_defaultPanelId : `string` | `null`
+
+The default/quick-access panel ID
+
+**Kind**: global variable
+
+## \_$overflowBtn : `jQueryObject`
+
+Overflow dropdown button
+
+**Kind**: global variable
+
+## \_overflowDropdown : `DropdownButton.DropdownButton`
+
+**Kind**: global variable
+
+## EVENT_PANEL_HIDDEN : `string`
+
+Event when panel is hidden
+
+**Kind**: global constant
+
+## EVENT_PANEL_SHOWN : `string`
+
+Event when panel is shown
+
+**Kind**: global constant
+
+## PANEL_TYPE_BOTTOM_PANEL : `string`
+
+type for bottom panel
+
+**Kind**: global constant
+
+## MAXIMIZE_THRESHOLD : `number`
+
+Pixel threshold for detecting near-maximize state during resize. If the editor holder height is within this many pixels of zero, the panel is treated as maximized. Keeps the maximize icon responsive during drag without being overly sensitive.
+
+**Kind**: global constant
+
+## MIN_PANEL_HEIGHT : `number`
+
+Minimum panel height (matches Resizer minSize) used as a floor when computing a sensible restore height.
+
+**Kind**: global constant
+
+## PREF_BOTTOM_PANEL_MAXIMIZED
+
+Preference key for persisting the maximize state across reloads.
+
+**Kind**: global constant
+
+## Panel($panel, id, \[title], \[options])
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| $panel | `jQueryObject` | |
+| id | `string` | |
+| \[title] | `string` | |
+| \[options] | `Object` | |
+| \[options.iconSvg] | `string` | Path to an SVG icon (e.g. "styles/images/icon.svg"). |
+
+- [Panel($panel, id, \[title\], \[options\])](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+  - [.$panel](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+$panel) : `jQueryObject`
+  - [.isVisible()](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+isVisible) ⇒ `boolean`
+  - [.registerCanBeShownHandler(canShowHandlerFn)](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+registerCanBeShownHandler) ⇒ `boolean`
+  - [.canBeShown()](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+canBeShown) ⇒ `boolean`
+  - [.registerOnCloseRequestedHandler(handler)](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+registerOnCloseRequestedHandler)
+  - [.requestClose()](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+requestClose) ⇒ `Promise.<boolean>`
+  - [.show()](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+show)
+  - [.addToTabBar()](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+addToTabBar)
+  - [.hide()](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+hide)
+  - [.closeTab()](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+closeTab)
+  - [.focus()](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+focus) ⇒ `boolean`
+  - [.setVisible(visible)](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+setVisible)
+  - [.setTitle(newTitle)](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+setTitle)
+  - [.destroy()](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+destroy)
+  - [.getPanelType()](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel+getPanelType) ⇒ `string`
+
+### panel.$panel : `jQueryObject`
+
+Dom node holding the rendered panel
+
+**Kind**: instance property of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+### panel.isVisible() ⇒ `boolean`
+
+Determines if the panel is visible
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)\
+**Returns**: `boolean` - true if visible, false if not
+
+### panel.registerCanBeShownHandler(canShowHandlerFn) ⇒ `boolean`
+
+Registers a call back function that will be called just before panel is shown. The handler should return true if the panel can be shown, else return false and the panel will not be shown.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)\
+**Returns**: `boolean` - true if visible, false if not
+
+| Param | Type | Description |
+| - | - | - |
+| canShowHandlerFn | `function` \| `null` | function that should return true of false if the panel can be shown/not. or null to clear the handler. |
+
+### panel.canBeShown() ⇒ `boolean`
+
+Returns true if th panel can be shown, else false.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+### panel.registerOnCloseRequestedHandler(handler)
+
+Registers an async handler that is called before the panel is closed via user interaction (e.g. clicking the tab close button). The handler should return `true` to allow the close, or `false` to prevent it.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+| Param | Type | Description |
+| - | - | - |
+| handler | `function` \| `null` | An async function returning a boolean, or null to clear the handler. |
+
+### panel.requestClose() ⇒ `Promise.<boolean>`
+
+Requests this panel's tab to close, invoking the registered onCloseRequested handler first (if any). If the handler returns false, the tab stays open. Otherwise, `closeTab()` is called.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)\
+**Returns**: `Promise.<boolean>` - Resolves to true if the tab was closed, false if prevented.
+
+### panel.show()
+
+Shows the panel
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+### panel.addToTabBar()
+
+Adds the panel to the tab bar and open set without showing the container. Use this during startup to restore a panel's tab when the container was collapsed by the user — avoids forcing the bottom panel open.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+### panel.hide()
+
+Hides this panel: removes its tab from the tab bar, and if this was the active tab, collapses the bottom panel container. The panel stays registered — call show() to bring it back.
+
+For tab-bar UX where closing the active tab should switch to the next sibling tab (like clicking the X on a tab), use closeTab() instead. For permanent removal, use destroy().
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+### panel.closeTab()
+
+Closes this tab: removes its tab from the tab bar. If this was the active tab, switches to the next sibling tab; if no other tab is open, collapses the bottom panel container instead. The panel stays registered — call show() to bring it back.
+
+For a programmatic hide that always collapses (no auto-switch to a sibling tab), use hide(). For permanent removal, use destroy().
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+### panel.focus() ⇒ `boolean`
+
+Attempts to focus the panel. Override this in panels that support focus (e.g. terminal). The default implementation returns false.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)\
+**Returns**: `boolean` - true if the panel accepted focus, false otherwise
+
+### panel.setVisible(visible)
+
+Sets the panel's visibility state
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+| Param | Type | Description |
+| - | - | - |
+| visible | `boolean` | true to show, false to hide |
+
+### panel.setTitle(newTitle)
+
+Updates the display title shown in the tab bar for this panel.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+| Param | Type | Description |
+| - | - | - |
+| newTitle | `string` | The new title to display. |
+
+### panel.destroy()
+
+Destroys the panel, removing it from the tab bar, internal maps, and the DOM. After calling this, the Panel instance should not be reused.
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+### panel.getPanelType() ⇒ `string`
+
+gets the Panel's type
+
+**Kind**: instance method of [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel)
+
+## init($container, $tabBar, $tabsOverflow, $editorHolder, recomputeLayoutFn, defaultPanelId)
+
+Initializes the PanelView module with references to the bottom panel container DOM elements. Called by WorkspaceManager during htmlReady.
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| $container | `jQueryObject` | The bottom panel container element. |
+| $tabBar | `jQueryObject` | The tab bar element inside the container. |
+| $tabsOverflow | `jQueryObject` | The scrollable area holding tab elements. |
+| $editorHolder | `jQueryObject` | The editor holder element (for maximize height calculation). |
+| recomputeLayoutFn | `function` | Callback to trigger workspace layout recomputation. |
+| defaultPanelId | `string` | The ID of the default/quick-access panel. |
+
+## exitMaximizeOnResize()
+
+Exit maximize state without resizing (for external callers like drag-resize). Clears internal maximize state and resets the button icon.
+
+**Kind**: global function
+
+## enterMaximizeOnResize()
+
+Enter maximize state during a drag-resize that reaches the maximum height. No pre-maximize height is stored because the user arrived here via continuous dragging; a sensible default will be computed if they later click the Restore button.
+
+**Kind**: global function
+
+## restoreIfMaximized()
+
+Restore the container's CSS height to the pre-maximize value and clear maximize state. Must be called BEFORE Resizer.hide() so the Resizer reads the correct height. If not maximized, this is a no-op. When the saved height is near-max or unknown, a sensible default is used.
+
+**Kind**: global function
+
+## isMaximized() ⇒ `boolean`
+
+Returns true if the bottom panel is currently maximized.
+
+**Kind**: global function
+
+## collapseContainer()
+
+Collapse the bottom panel container (transient hide) without touching which panel is logically active. Fires EVENT_PANEL_HIDDEN with the default panel id as a "container collapsed" signal so toolbar icons and menu items that mirror container visibility deselect. No-op if the container is already hidden.
+
+**Kind**: global function
+
+## restoreContainer()
+
+Re-show the bottom panel container after a previous collapse, with the previously active panel still mounted. Fires EVENT_PANEL_SHOWN for the active panel id so toolbar icons / menu items that mirror visibility re-select. No-op if the container is already visible or there's no active panel to restore.
+
+**Kind**: global function
+
+## getOpenBottomPanelIDs() ⇒ `Array.<string>`
+
+Returns a copy of the currently open bottom panel IDs in tab order.
+
+**Kind**: global function
+
+## hideAllOpenPanels() ⇒ `Array.<string>`
+
+Hides every open bottom panel tab in a single batch
+
+**Kind**: global function\
+**Returns**: `Array.<string>` - The IDs of panels that were open (useful for restoring later).
+
+## getActiveBottomPanel() ⇒ [`Panel`](https://docs.phcode.dev/api/API-Reference/view/PanelView#Panel) | `null`
+
+Returns the currently active (visible) bottom panel, or null if none.
+
+**Kind**: global function
+
+## showNextPanel() ⇒ `boolean`
+
+Cycle to the next open bottom panel tab. If the container is hidden or no panels are open, does nothing and returns false.
+
+**Kind**: global function\
+**Returns**: `boolean` - true if a panel switch occurred
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/view/PanelView#import-)
+
+- [\_panelMap : `Object.<string, Panel>`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_panelmap--objectstring-panel)
+
+- [\_$container : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_container--jqueryobject)
+
+- [\_$tabBar : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_tabbar--jqueryobject)
+
+- [\_$tabsOverflow : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_tabsoverflow--jqueryobject)
+
+- [\_openIds : `Array.<string>`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_openids--arraystring)
+
+- [\_activeId : `string` | `null`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_activeid--string--null)
+
+- [\_isMaximized : `boolean`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_ismaximized--boolean)
+
+- [\_preMaximizeHeight : `number` | `null`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_premaximizeheight--number--null)
+
+- [\_$editorHolder : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_editorholder--jqueryobject)
+
+- [\_recomputeLayout : `function`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_recomputelayout--function)
+
+- [\_defaultPanelId : `string` | `null`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_defaultpanelid--string--null)
+
+- [\_$overflowBtn : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_overflowbtn--jqueryobject)
+
+- [\_overflowDropdown : `DropdownButton.DropdownButton`](https://docs.phcode.dev/api/API-Reference/view/PanelView#_overflowdropdown--dropdownbuttondropdownbutton)
+
+- [EVENT_PANEL_HIDDEN : `string`](https://docs.phcode.dev/api/API-Reference/view/PanelView#event_panel_hidden--string)
+
+- [EVENT_PANEL_SHOWN : `string`](https://docs.phcode.dev/api/API-Reference/view/PanelView#event_panel_shown--string)
+
+- [PANEL_TYPE_BOTTOM_PANEL : `string`](https://docs.phcode.dev/api/API-Reference/view/PanelView#panel_type_bottom_panel--string)
+
+- [MAXIMIZE_THRESHOLD : `number`](https://docs.phcode.dev/api/API-Reference/view/PanelView#maximize_threshold--number)
+
+- [MIN_PANEL_HEIGHT : `number`](https://docs.phcode.dev/api/API-Reference/view/PanelView#min_panel_height--number)
+
+- [PREF_BOTTOM_PANEL_MAXIMIZED](https://docs.phcode.dev/api/API-Reference/view/PanelView#pref_bottom_panel_maximized)
+
+- [Panel($panel, id, \[title\], \[options\])](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelpanel-id-title-options)
+
+  - [panel.$panel : `jQueryObject`](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelpanel--jqueryobject)
+  - [panel.isVisible() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelisvisible--boolean)
+  - [panel.registerCanBeShownHandler(canShowHandlerFn) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelregistercanbeshownhandlercanshowhandlerfn--boolean)
+  - [panel.canBeShown() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelcanbeshown--boolean)
+  - [panel.registerOnCloseRequestedHandler(handler)](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelregisteroncloserequestedhandlerhandler)
+  - [panel.requestClose() ⇒ `Promise.<boolean>`](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelrequestclose--promiseboolean)
+  - [panel.show()](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelshow)
+  - [panel.addToTabBar()](https://docs.phcode.dev/api/API-Reference/view/PanelView#paneladdtotabbar)
+  - [panel.hide()](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelhide)
+  - [panel.closeTab()](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelclosetab)
+  - [panel.focus() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelfocus--boolean)
+  - [panel.setVisible(visible)](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelsetvisiblevisible)
+  - [panel.setTitle(newTitle)](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelsettitlenewtitle)
+  - [panel.destroy()](https://docs.phcode.dev/api/API-Reference/view/PanelView#paneldestroy)
+  - [panel.getPanelType() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/view/PanelView#panelgetpaneltype--string)
+
+- [init($container, $tabBar, $tabsOverflow, $editorHolder, recomputeLayoutFn, defaultPanelId)](https://docs.phcode.dev/api/API-Reference/view/PanelView#initcontainer-tabbar-tabsoverflow-editorholder-recomputelayoutfn-defaultpanelid)
+
+- [exitMaximizeOnResize()](https://docs.phcode.dev/api/API-Reference/view/PanelView#exitmaximizeonresize)
+
+- [enterMaximizeOnResize()](https://docs.phcode.dev/api/API-Reference/view/PanelView#entermaximizeonresize)
+
+- [restoreIfMaximized()](https://docs.phcode.dev/api/API-Reference/view/PanelView#restoreifmaximized)
+
+- [isMaximized() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/PanelView#ismaximized--boolean)
+
+- [collapseContainer()](https://docs.phcode.dev/api/API-Reference/view/PanelView#collapsecontainer)
+
+- [restoreContainer()](https://docs.phcode.dev/api/API-Reference/view/PanelView#restorecontainer)
+
+- [getOpenBottomPanelIDs() ⇒ `Array.<string>`](https://docs.phcode.dev/api/API-Reference/view/PanelView#getopenbottompanelids--arraystring)
+
+- [hideAllOpenPanels() ⇒ `Array.<string>`](https://docs.phcode.dev/api/API-Reference/view/PanelView#hideallopenpanels--arraystring)
+
+- [getActiveBottomPanel() ⇒ `Panel` | `null`](https://docs.phcode.dev/api/API-Reference/view/PanelView#getactivebottompanel--panel--null)
+
+- [showNextPanel() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/PanelView#shownextpanel--boolean)

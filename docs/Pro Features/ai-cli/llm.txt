@@ -1,0 +1,113 @@
+# Use Claude Code CLI and Codex CLI
+
+[Open the original page](https://docs.phcode.dev/docs/Pro%20Features/ai-cli)
+
+In **Phoenix Pro**, you can use a command-line interface (CLI) in the **AI** panel. Each session runs in a terminal in your project folder. When connected, the CLI can see your active file, unsaved changes and Live Preview.
+
+First time here? [Set up Claude Code](https://docs.phcode.dev/docs/Pro%20Features/ai-setup) or [set up Codex](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex). If you’re using **Community (free)**, you can [run a CLI in the bottom Terminal](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#open-in-terminal).
+
+Using DeepSeek through OpenRouter? Follow the setup for [Claude Code](https://docs.phcode.dev/docs/Pro%20Features/openrouter) or [Codex CLI](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex).
+
+## Open a terminal in the AI panel
+
+1. Click **AI** beside **Files** at the top left. If you’re already in a session, click **Back** in the panel header.
+2. Look under **Command-line tools**. If the choices are hidden, click **Use a CLI instead**.
+3. Choose **Claude Code CLI** or **Codex CLI**. You can also select a session from the dropdown in the panel header.
+
+![Claude Code CLI and Codex CLI on the AI start screen](https://docs.phcode.dev/assets/images/ai-cli-rows-290a73e9042219e09b8a54670c8b8f26.png)
+
+Check the folder name before you trust a project. Codex may also ask you to review Phoenix Code’s hooks, which pass editor information to Codex. Approve them only if you recognize and trust them. You may see this prompt again after an update.
+
+The panel header shows which CLI is active. Type your request in the terminal and press **Enter**. Each tool uses its own sign-in by default. If you selected a provider in [AI Settings](https://docs.phcode.dev/docs/Pro%20Features/ai-models#settings), it uses that provider’s key and endpoint instead.
+
+![Claude Code CLI running inside the AI panel](https://docs.phcode.dev/assets/images/ai-cli-terminal-5202dda0c23e34c033a0c95f34b5ee93.png)
+
+[Watch video](https://docs-images.phcode.dev/videos/ai/ai-cli.mp4)
+
+### If you see Set up
+
+Phoenix Code includes Claude Code. If it can’t find a working copy, [check the Claude Code installation](https://docs.phcode.dev/docs/Pro%20Features/ai-setup#if-claude-code-is-not-found). For Codex, [install it or locate an existing copy](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex?edition=pro#set-up-codex-cli).
+
+### Community (free)
+
+Choose a CLI and click **Open in Terminal** to run an installed copy in the bottom panel. It runs independently of the editor. Name the file you want help with in your prompt. The session controls and connection icon below apply to **Phoenix Pro**.
+
+### Run several sessions
+
+Both CLIs can keep running while you use Visual AI or another sidebar tab. When a task finishes in the background, click **View chat** in the notification to return to it.
+
+You can run more than one session of the same CLI, for example one per task. Click **+ Add CLI session** above the rows and pick a CLI. The new session gets its own row, named like **Claude Code CLI 2**. Click the row to start it.
+
+![Several CLI sessions](https://docs.phcode.dev/assets/images/ai-cli-sessions-5dcb52e067b19f8f7b2ca62bf5d452c7.png "An added Claude Code CLI session, with its row menu open")
+
+Click the **three-dot** button on a row to rename the session, stop it, or remove its row. Removing a running session stops it too. The sessions are also listed by name in the dropdown in the panel header, and the [Ask AI](https://docs.phcode.dev/docs/Pro%20Features/ai-ask#sending-to-a-cli) dialog sends to the one you are looking at.
+
+> Added sessions and their names last until you close Phoenix Code.
+
+## Connected to Phoenix
+
+The **plug** icon in the header shows the connection. Green means the CLI is connected. Click it to see what the CLI can access or to disconnect for this session.
+
+![Phoenix connection](https://docs.phcode.dev/assets/images/ai-cli-connection-8de0795bb2b70e5dddba34f1e593190f.png "The Phoenix connection popover")
+
+Each prompt includes the active file, the names of files with unsaved changes and information about Live Preview when it’s open. You may see the CLI call `phoenix-editor` tools in the terminal.
+
+- **Inspect a page.** The CLI can take screenshots, run JavaScript in the preview and resize it. It can ask you to pick an element in Live Preview or answer a question in the panel.
+- **Work with your code.** It can search unsaved text, check lint errors, open files and move the cursor. It can also change editor settings, show notifications and save photos from Unsplash.
+- **Save files.** Before the CLI uses its file tools to read or edit a file, Phoenix Code saves any unsaved changes to that file. Shell commands skip this step. After an edit, the open file updates. If you typed in it during the edit, Phoenix Code asks which version to keep.
+
+The connection lasts for this session. Setting it up leaves your project and the CLI’s configuration unchanged.
+
+Click **Disconnect Phoenix** to run the CLI on its own for the rest of the session, and **Reconnect Phoenix** to connect it again. To start CLIs without the connection, turn off **Connect Claude Code to Phoenix** or **Connect Codex to Phoenix** in [AI Settings](https://docs.phcode.dev/docs/Pro%20Features/ai-models#settings).
+
+> The connection shows **Paused** when a different project is open than the one the CLI started in. See [Switching Projects](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#switching-projects).
+
+If the plug is red, click it to see why the connection failed. You may need a newer CLI, or Codex may already have a server named `phoenix-editor` in its configuration. After you resolve the issue, start a new session.
+
+## Stopping and Restarting
+
+The header has three controls for the session:
+
+- **Back**: Returns to the start screen. The CLI keeps running, and the row shows a green dot. Click the row to come back.
+- **New**: Ends the session and starts a fresh one in the current project.
+- **Stop**: Ends the session and returns to the start screen.
+
+![Stop confirmation](https://docs.phcode.dev/assets/images/ai-cli-stop-dialog-a19aa5960ed8731ecd741b2aeaed4af8.png "Stopping a CLI session")
+
+New and Stop ask you to confirm while the CLI is running, because they also end whatever task it is working on. If the CLI exits on its own, for example after `/exit`, a banner at the bottom of the terminal offers **Restart**.
+
+> CLI sessions are not saved. They end when you close Phoenix Code, and the panel has no history for them.
+
+## Switching Projects
+
+A CLI session stays in the project it started in. When you open another project, a banner over the terminal says so, with two choices:
+
+- **Switch to "NewProject"**: Restarts the CLI in the new project.
+- **Stay on "OldProject"**: Keeps the session where it is. The Phoenix connection is paused until you return to that project.
+
+## Sending from Ask AI
+
+When the panel is showing a CLI, the [Ask AI](https://docs.phcode.dev/docs/Pro%20Features/ai-ask) dialog transfers your question into the CLI's prompt instead of the chat. See [Sending to a CLI](https://docs.phcode.dev/docs/Pro%20Features/ai-ask#sending-to-a-cli).
+
+## Permissions and undo
+
+- Review permission requests in the terminal. The CLI controls its own permissions and model selection. The [Visual AI permission modes](https://docs.phcode.dev/docs/Pro%20Features/ai-permissions) apply only to chat.
+- Save a copy of your work or [commit it to Git](https://docs.phcode.dev/docs/Features/git) before asking a CLI to edit files. Phoenix Code’s Visual AI diff cards, **Undo** and restore points are unavailable for CLI edits.
+- The [usage card](https://docs.phcode.dev/docs/Pro%20Features/ai-usage#the-usage-card) includes API usage for sessions started with the connection on, unless you set up the CLI’s own usage reporting. Codex costs are estimates.
+- Right-click in the terminal for **Copy** and **Paste**. `Ctrl+C` or `Cmd+C` copies selected text. With no selection, it interrupts the CLI. Press `Shift+Esc` to move focus back to the editor and use Phoenix Code shortcuts.
+
+* [Open a terminal in the AI panel](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#opening-a-cli)
+
+  - [If you see Set up](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#setting-up-a-cli)
+  - [Community (free)](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#open-in-terminal)
+  - [Run several sessions](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#running-several-sessions)
+
+* [Connected to Phoenix](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#connected-to-phoenix)
+
+* [Stopping and Restarting](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#stopping-and-restarting)
+
+* [Switching Projects](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#switching-projects)
+
+* [Sending from Ask AI](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#sending-from-ask-ai)
+
+* [Permissions and undo](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#differences-from-visual-ai)

@@ -1,0 +1,57 @@
+# JSONUtils
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/language/JSONUtils)
+
+### Import :
+
+```js
+const JSONUtils = brackets.getModule("language/JSONUtils")
+```
+
+## regexAllowedChars : `RegExp`
+
+Reg-ex to match colon, comma, opening bracket of an array and white-space.
+
+**Kind**: global variable
+
+## TOKEN_KEY : `number`
+
+Enumeration for Token Key
+
+**Kind**: global constant
+
+## TOKEN_VALUE : `number`
+
+Enumeration for Token value
+
+**Kind**: global constant
+
+## stripQuotes(string) ⇒ `String`
+
+Removes the quotes around a string
+
+**Kind**: global function
+
+| Param | Type |
+| - | - |
+| string | `String` |
+
+## getContextInfo(editor, constPos, requireParent, requireNextToken) ⇒ `Object`
+
+Returns context info at a given position in editor
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| editor | `Editor` | |
+| constPos | `Object` | Position of cursor in the editor |
+| requireParent | `Boolean` | If true will look for parent key name |
+| requireNextToken | `Boolean` | if true we can replace the next token of a value. |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/language/JSONUtils#import-)
+- [regexAllowedChars : `RegExp`](https://docs.phcode.dev/api/API-Reference/language/JSONUtils#regexallowedchars--regexp)
+- [TOKEN_KEY : `number`](https://docs.phcode.dev/api/API-Reference/language/JSONUtils#token_key--number)
+- [TOKEN_VALUE : `number`](https://docs.phcode.dev/api/API-Reference/language/JSONUtils#token_value--number)
+- [stripQuotes(string) ⇒ `String`](https://docs.phcode.dev/api/API-Reference/language/JSONUtils#stripquotesstring--string)
+- [getContextInfo(editor, constPos, requireParent, requireNextToken) ⇒ `Object`](https://docs.phcode.dev/api/API-Reference/language/JSONUtils#getcontextinfoeditor-constpos-requireparent-requirenexttoken--object)

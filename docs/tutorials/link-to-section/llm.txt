@@ -1,0 +1,122 @@
+# Link to a section on the same page in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/docs/tutorials/link-to-section)
+
+Give visitors a way to jump from **Opening hours** at the top of a café menu to the hours at the bottom. [Try a jump on this page](https://docs.phcode.dev/docs/tutorials/link-to-section#test-your-link).
+
+If you already have the practice menu open, [compare the three ways to make the link](https://docs.phcode.dev/docs/tutorials/link-to-section#compare-methods).
+
+## 1. Open the practice café menu
+
+1. [Download the Alder Street Café practice project](https://docs.phcode.dev/assets/files/cafe-hours-1061f03dc6a06324cb41d494a0ed155a.zip). On Windows, right-click the ZIP and choose **Extract All**. On macOS, double-click the ZIP. On Linux, use your file manager’s **Extract** action.
+2. In Phoenix Code, click the **folder with a plus** at the top left and choose **Open Folder…**. Select the extracted `cafe-hours` folder that contains `index.html`, `styles.css`, and `breakfast.jpg`. Use the desktop app on Windows, macOS, or Linux, or the web app in Chrome or Edge. If Chrome asks to view the files in **cafe-hours**, choose **Allow**. [More about opening a folder](https://docs.phcode.dev/docs/quick-start-project#open-folder).
+3. Double-click **index.html** in the file list. If the preview is closed, click the **lightning bolt** on the right. If prompted for this practice folder, choose **Trust & Execute Preview**.
+
+Look for **Opening hours** at the top right of the menu. That’s the link you’ll change.
+
+## 2. Choose how to make the link
+
+Pick one method. Each one makes the same **Opening hours** link jump to the same green hours box.
+
+### Use the preview or edit the HTML
+
+Choose your edition. In Chrome, if the first save asks **Save changes to cafe-hours?**, choose **Save changes**.
+
+**Phoenix Pro**
+
+#### Set the link destination
+
+1. In the preview toolbar, click the **maximize icon** to enter **Design Mode**. Click the **pen** if it’s gray. An orange pen means **Edit Mode** is on.
+2. Click **Opening hours** at the top right of the café menu. A blue toolbar appears beside the selected link. Click its **chain icon** to open **Edit Hyperlink**.
+3. In the URL field, replace `#` with `#opening-hours` and press **Enter**. The `#` tells the browser to look for a destination on this page.
+
+[![The Opening hours link is selected in Design Mode and the URL field contains #opening-hours.](https://docs.phcode.dev/assets/images/anchor-pro-link-719692710c6bbb73d0bdcb6fbfb706de.png)](https://docs.phcode.dev/tutorials/media/anchor-pro-link.png)
+
+#### Name the destination heading
+
+1. Scroll down **inside the preview**. Click the words **Opening hours** in the green panel. Look for **h2** in the blue toolbar. If you see **section**, click the heading text itself.
+2. Click **h2** on the left of the toolbar to open **Element Properties**. In the **ID** field, type `opening-hours` and press **Enter**. The field has its own **#** label. Type only the name.
+3. Press **Esc** to close the panel. Click the **Save File icon** in the narrow strip to the left of the preview to save **index.html**. Click the orange pen to turn off editing.
+
+[![The h2 Element Properties panel shows opening-hours in the ID field beside the green café heading.](https://docs.phcode.dev/assets/images/anchor-pro-id-2f9cde4531831ba8f2be304aa959ab9b.png)](https://docs.phcode.dev/tutorials/media/anchor-pro-id.png)
+
+[Connect the café menu link to the Opening hours heading in Phoenix Pro](https://docs.phcode.dev/tutorials/media/anchor-pro.mp4)
+
+[Open video](https://docs.phcode.dev/videos/same-page-link-phoenix-pro)
+
+**Community (free)**
+
+#### Change the link in index.html
+
+1. Keep the code editor and Live Preview side by side. If the preview fills the app, click the **restore icon** in its toolbar. Click the **small arrow beside the pen** and choose **Highlight Mode**. This lets you click a heading in the preview to find its HTML.
+
+2. Near the top of **index.html**, find the link between `<header>` and `</header>`. It reads `<a href="#">Opening hours</a>`. Select just `href="#"` and replace it with `href="#opening-hours"`. Compare your line with the example below.
+
+   ```html
+   <a href="#opening-hours">Opening hours</a>
+   ```
+
+[![The editor shows href="#opening-hours" beside the link at the top of the café preview.](https://docs.phcode.dev/assets/images/anchor-community-link-632e3a2996c4afc4daeeeea3bd66912e.png)](https://docs.phcode.dev/tutorials/media/anchor-community-link.png)
+
+#### Give the heading its matching ID
+
+1. Scroll down **inside the preview** and click **Opening hours** in the green panel. The editor moves to `<h2>Opening hours</h2>`.
+
+2. Select just the opening `<h2>` and replace it with `<h2 id="opening-hours">`. Keep the heading text and closing `</h2>` as shown below.
+
+   ```html
+   <h2 id="opening-hours">Opening hours</h2>
+   ```
+
+3. Click **File → Save File** or the **Save File icon** beside the editor. You can also press **Ctrl+S** on Windows or Linux, or **Cmd+S** on macOS. Open the small arrow beside the preview pen and choose **Preview Mode** to try the link as a visitor.
+
+[![The editor shows id="opening-hours" on the h2 tag beside the corresponding green heading in Live Preview.](https://docs.phcode.dev/assets/images/anchor-community-id-c4f6881113147e155fbac05770daedde.png)](https://docs.phcode.dev/tutorials/media/anchor-community-id.png)
+
+[Connect the café menu link to the Opening hours heading in the Community code editor](https://docs.phcode.dev/tutorials/media/anchor-community.mp4)
+
+[Open video](https://docs.phcode.dev/videos/same-page-link-phoenix-community)
+
+After saving, [try the link](https://docs.phcode.dev/docs/tutorials/link-to-section#test-your-link).
+
+### Use Ask AI in the desktop app
+
+You can use Ask AI in **Phoenix Pro** or **Community (free)** when you’re signed in and have a chat available. [Set up Visual AI](https://docs.phcode.dev/docs/Pro%20Features/ai-setup) if this is your first chat.
+
+1. Click the **Ask AI sparkle button** at the top of **Live Preview**. Choose **Select element**, then click **Opening hours** at the top of the menu. A little picture of the link appears in the dialog.
+
+2. In the **Ask AI** box, type this.
+
+   ```text
+   Make this link go to the hours at the bottom of the menu.
+   ```
+
+3. Click the paper-plane button, **Send to Visual AI**. Ask AI saves the change when it finishes.
+
+[![The Ask AI dialog is open over the café menu. The Opening hours link is visible at the top right and attached to the request in the dialog.](https://docs.phcode.dev/assets/images/anchor-desktop-ai-prompt-fa18c0e39b71e9f90ad9b41577b45f8b.png)](https://docs.phcode.dev/tutorials/media/anchor-desktop-ai-prompt.png)
+
+[Ask AI to make the Opening hours link go to the café hours, then try it](https://docs.phcode.dev/tutorials/media/anchor-desktop-ai.mp4)
+
+[Open video](https://docs.phcode.dev/videos/same-page-link-desktop-ask-ai)
+
+## 3. Try the link
+
+Click **Opening hours** at the top of the preview. The menu should scroll to the green box showing **Monday to Friday, 8 am – 4 pm**, and **Saturday and Sunday, 9 am – 2 pm**.
+
+[![The green Opening hours box shows the weekday and weekend hours below the lunch menu.](https://docs.phcode.dev/assets/images/anchor-desktop-ai-result-ed8338135b0d9c6c559ee14dfdc2b032.png)](https://docs.phcode.dev/tutorials/media/anchor-desktop-ai-result.png)
+
+**What if it doesn’t work?**
+
+- **Ask AI says “Not sent.”** Open the sidebar’s **AI** tab and choose **Visual AI with Claude Code**. Click **Send to Visual AI** again. Your draft stays in the box.
+- **Ask AI shows a plan.** If it says it will connect the link to the café hours, choose **Approve** and let it finish.
+- **Clicking selects the link.** Click the orange pen in the preview toolbar to turn editing off, then try **Opening hours** again.
+- **The whole menu fits on screen.** Make the preview shorter so there’s room to scroll, then try the link again.
+
+To try it with a keyboard, open the saved **index.html** in a browser. Press **Tab** to focus **Opening hours**, then press **Enter** to follow it.
+
+If you edited the HTML and the link takes you back to the top, check the two values in **index.html**. The link needs `href="#opening-hours"` and the heading needs `id="opening-hours"`. Match the spelling and give that ID to just one element. Save the file and try again.
+
+This kind of link is called a **same-page anchor link**, or *Sprungmarke* in German. On your own page, a link to `#desserts` can take visitors to a section with `id="desserts"`. To send visitors to a separate file, follow [Link to another page](https://docs.phcode.dev/docs/tutorials/link-pages).
+
+- [1. Open the practice café menu](https://docs.phcode.dev/docs/tutorials/link-to-section#1-open-the-practice-caf%C3%A9-menu)
+- [2. Choose how to make the link](https://docs.phcode.dev/docs/tutorials/link-to-section#compare-methods)
+- [3. Try the link](https://docs.phcode.dev/docs/tutorials/link-to-section#test-your-link)

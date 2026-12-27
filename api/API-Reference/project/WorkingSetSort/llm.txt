@@ -1,0 +1,136 @@
+# WorkingSetSort
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort)
+
+### Import :
+
+```js
+const WorkingSetSort = brackets.getModule("project/WorkingSetSort")
+```
+
+## Sort
+
+**Kind**: global class
+
+- [Sort](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort)
+
+  - [new Sort(commandID, compareFn, events)](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#new_Sort_new)
+  - [.getCommandID()](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort+getCommandID) ⇒ `string`
+  - [.getCompareFn()](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort+getCompareFn) ⇒ `function`
+  - [.getEvents()](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort+getEvents) ⇒ `string`
+  - [.setChecked(value)](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort+setChecked)
+  - [.execute()](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort+execute)
+  - [.sort()](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort+sort)
+
+### new Sort(commandID, compareFn, events)
+
+| Param | Type | Description |
+| - | - | - |
+| commandID | `string` | A valid command identifier. |
+| compareFn | `function` | A valid sort function (see register for a longer explanation). |
+| events | `string` | Space-separated WorkingSetSort possible events ending with ".sort". |
+
+### sort.getCommandID() ⇒ `string`
+
+The Command ID
+
+**Kind**: instance method of [`Sort`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort)
+
+### sort.getCompareFn() ⇒ `function`
+
+The compare function
+
+**Kind**: instance method of [`Sort`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort)
+
+### sort.getEvents() ⇒ `string`
+
+Gets the event that this sort object is listening to
+
+**Kind**: instance method of [`Sort`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort)
+
+### sort.setChecked(value)
+
+Checks/Unchecks the command which will show a check in the menu
+
+**Kind**: instance method of [`Sort`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort)
+
+| Param | Type |
+| - | - |
+| value | `boolean` |
+
+### sort.execute()
+
+Performs the sort and makes it the current sort method.
+
+**Kind**: instance method of [`Sort`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort)
+
+### sort.sort()
+
+Only performs the working set sort if this is the current sort.
+
+**Kind**: instance method of [`Sort`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort)
+
+## Commands
+
+Manages the workingSetList sort methods.
+
+**Kind**: global variable
+
+## get(command) ⇒ [`Sort`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort)
+
+Retrieves a Sort object by id
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| command | `string` \| `Command` | A command ID or a command object. |
+
+## getAutomatic() ⇒ `boolean`
+
+**Kind**: global function\
+**Returns**: `boolean` - Enabled state of Automatic Sort.
+
+## setAutomatic(enable)
+
+Enables/Disables Automatic Sort depending on the value.
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| enable | `boolean` | True to enable, false to disable. |
+
+## register(command, compareFn, events) ⇒ [`Sort`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#Sort)
+
+Registers a working set sort method.
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| command | `string` \| `Command` | A command ID or a command object |
+| compareFn | `function` | The function that will be used inside JavaScript's sort function. The return a value should be >0 (sort a to a lower index than b), =0 (leaves a and b unchanged with respect to each other) or < 0 (sort b to a lower index than a) and must always returns the same value when given a specific pair of elements a and b as its two arguments. Documentation at: <https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Global_Objects/Array/sort> |
+| events | `string` | One or more space-separated event types that DocumentManger uses. Each event passed will trigger the automatic sort. If no events are passed, the automatic sort will be disabled for that sort method. |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#import-)
+
+- [Sort](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#sort)
+
+  - [new Sort(commandID, compareFn, events)](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#new-sortcommandid-comparefn-events)
+  - [sort.getCommandID() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#sortgetcommandid--string)
+  - [sort.getCompareFn() ⇒ `function`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#sortgetcomparefn--function)
+  - [sort.getEvents() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#sortgetevents--string)
+  - [sort.setChecked(value)](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#sortsetcheckedvalue)
+  - [sort.execute()](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#sortexecute)
+  - [sort.sort()](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#sortsort)
+
+- [Commands](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#commands)
+
+- [get(command) ⇒ `Sort`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#getcommand--sort)
+
+- [getAutomatic() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#getautomatic--boolean)
+
+- [setAutomatic(enable)](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#setautomaticenable)
+
+- [register(command, compareFn, events) ⇒ `Sort`](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort#registercommand-comparefn-events--sort)

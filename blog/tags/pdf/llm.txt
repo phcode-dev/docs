@@ -1,0 +1,83 @@
+# 6 posts tagged with "PDF"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/pdf)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [Is It Safe to Upload Documents to Online PDF Converters?](https://docs.phcode.dev/blog/are-online-pdf-converters-safe)
+
+December 15, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+For a passport scan or payslip, use a tool that makes the PDF on your device when you can. If a converter uploads the file, the provider receives a copy. Before you select a document, check where the service processes it and how long it keeps both the original and the PDF.
+
+## [How to Combine Multiple Photos into One PDF on Any Device](https://docs.phcode.dev/blog/combine-photos-into-one-pdf)
+
+December 15, 2026 · 7 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+If an upload form asks for one PDF and you have several JPG photos, give each photo its own page. In this example, the workshop registration sheet goes first and the materials list goes second. You can do this on a phone or computer without an account.
+
+## [How to Prepare Document Photos for Online Applications](https://docs.phcode.dev/blog/prepare-documents-for-online-applications)
+
+December 15, 2026 · 10 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Before photographing anything, look at the upload field. Does it ask for one PDF of the whole document, or separate files for the front and back? Write down the accepted format, maximum size per file and any instructions about colour, dimensions or scans. Those details determine what to make.
+
+## [How to Convert Markdown to PDF with Page Breaks](https://docs.phcode.dev/blog/convert-markdown-to-pdf-with-page-breaks)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+To convert a Markdown file to PDF, open it in the [Phoenix Code Markdown to PDF Converter](https://phcode.dev/tools/markdown-to-pdf.html), choose **Save as PDF**, then save from your browser’s print dialog. If you want a section to start on a new page, you can mark that spot in the Markdown.
+
+Try it with a short project README. The finished handout has a file table and a CSS example on page one, followed by a checklist on page two. You can do this in a browser without installing an editor or extension.
+
+## [How to Convert PNG to PDF for Free Online](https://docs.phcode.dev/blog/how-to-convert-png-to-pdf-free-online)
+
+November 8, 2026 · 7 min read
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+You can turn a PNG screenshot, scanned page or diagram into a PDF without installing software. The [Phoenix Code PNG to PDF converter](https://phcode.dev/tools/png-to-pdf.html) combines still PNG images into one file, with one image per page. Conversion runs locally in your browser, and the downloaded PDF has no watermark. No account or subscription is required.
+
+This guide walks through choosing images, arranging pages and saving the result. For color, resolution and printing details, see [what PNG-to-PDF conversion preserves](https://docs.phcode.dev/blog/how-to-convert-png-to-pdf-without-losing-quality).
+
+## [PNG to PDF Quality: Pixels, Color and Print Size](https://docs.phcode.dev/blog/how-to-convert-png-to-pdf-without-losing-quality)
+
+November 8, 2026 · 8 min read
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Converting a PNG to PDF can preserve image detail, but “no quality loss” needs a precise meaning. Pixel dimensions, color profiles, bit depth and print size are different properties. Preserving one does not guarantee that all the others stay unchanged.
+
+The [Phoenix Code PNG to PDF converter](https://phcode.dev/tools/png-to-pdf.html) preserves original PNG pixel values, dimensions and bit depth, including 16-bit images. It uses lossless compression and copies supported embedded color profiles into the PDF. **Fit to image** also uses stored print resolution. PDF readers, screens and printers can still affect how colors look, so check the downloaded file and keep your source PNGs.

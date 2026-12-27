@@ -1,0 +1,99 @@
+# Authors
+
+[Open the original page](https://docs.phcode.dev/blog/authors)
+
+- [![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+  ## [Arun Bose](https://github.com/abose)
+
+  13
+
+  Co-Founder, Phoenix Code
+
+- [![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+  ## [Charly P Abraham](https://github.com/charlypa)
+
+  40
+
+  Co-Founder, Phoenix Code
+
+- [![Devansh Agarwal](https://github.com/devvaannsh.png)](https://github.com/devvaannsh)
+
+  ## [Devansh Agarwal](https://github.com/devvaannsh)
+
+  7
+
+  Founding Engineer, Phoenix Code
+
+- [![Krrish Parmar](https://github.com/Electrofist.png)](https://github.com/Electrofist)
+
+  ## [Krrish Parmar](https://github.com/Electrofist)
+
+  3
+
+  Designer, Phoenix Code
+
+- [![Ansu Ann Koshy](https://github.com/AnsuKoshy.png)](https://github.com/AnsuKoshy)
+
+  ## [Ansu Ann Koshy](https://github.com/AnsuKoshy)
+
+  3
+
+  Product Growth, Phoenix Code
+
+- [![Kiran Bose](https://github.com/kiranbose.png)](https://github.com/kiranbose)
+
+  ## [Kiran Bose](https://github.com/kiranbose)
+
+  3
+
+  Community Contributor
+
+- [![Mathew Dennis](https://github.com/mathewdennis1.png)](https://github.com/mathewdennis1)
+
+  ## [Mathew Dennis](https://github.com/mathewdennis1)
+
+  1
+
+  Quality Control & Social Media
+
+- [![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+  ## [Phoenix Code Bot](https://github.com/phoenixide)
+
+  12
+
+  Our little elf who keeps the whole place together
+
+- [![Andrew Young](https://github.com/ayoung5555.png)](https://github.com/ayoung5555)
+
+  ## [Andrew Young](https://github.com/ayoung5555)
+
+  1
+
+  Community Contributor
+
+- [![Faizan Bhagat](https://github.com/faizanbhagat.png)](https://github.com/faizanbhagat)
+
+  ## [Faizan Bhagat](https://github.com/faizanbhagat)
+
+  1
+
+  Community Contributor
+
+- [![Jozsef](https://github.com/jozsefk9.png)](https://github.com/jozsefk9)
+
+  ## [Jozsef](https://github.com/jozsefk9)
+
+  1
+
+  Community Contributor
+
+- [![acemi1](https://github.com/acemi1.png)](https://github.com/acemi1)
+
+  ## [acemi1](https://github.com/acemi1)
+
+  1
+
+  Community Contributor

@@ -1,0 +1,22 @@
+# Bold one word with HTML in Phoenix Code Community
+
+[Open the original page](https://docs.phcode.dev/videos/bold-one-word-html-community)
+
+24 seconds · On-screen instructions
+
+[Find the Trail Notes paragraph in Highlight Mode, wrap walks in bold tags, and check the preview](https://docs.phcode.dev/tutorials/media/bold-one-word-community.mp4)
+
+The Trail Notes practice project is open to index.html beside Live Preview. The code snippet from the article is on the clipboard. This recording uses features available in Community (free).
+
+[Get the HTML snippet and follow the Community steps](https://docs.phcode.dev/blog/how-to-bold-text-in-html?edition=community#community-bold-text)
+
+**Read the video’s on-screen instructions**
+
+1. Open the arrow beside the pen.
+2. Choose Highlight Mode.
+3. Click the paragraph to find its HTML.
+4. Double-click walks in the code. Leave the comma.
+5. Paste the word and both bold tags together.
+6. Save index.html with Ctrl+S or Cmd+S.
+7. Switch back to Preview Mode.
+8. Only walks is bold. The comma stays regular.

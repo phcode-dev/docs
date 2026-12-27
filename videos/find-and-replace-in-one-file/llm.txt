@@ -1,0 +1,22 @@
+# Find and replace text in one file in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/find-and-replace-in-one-file)
+
+26 seconds · On-screen instructions
+
+[Find and replace a heading in one file](https://docs.phcode.dev/tutorials/media/find-replace-one-file.mp4)
+
+Start with the first-website practice project open. In index.html, change the heading “A little time outside.” to “My weekend walks.” The steps work in Phoenix Pro and Community (free).
+
+[Try replacing a heading in the practice file](https://docs.phcode.dev/docs/tutorials/find-and-replace)
+
+**Read the video’s on-screen instructions**
+
+1. Double-click index.html in the file list.
+2. Open Find, then choose Replace.
+3. Type the words you want to change.
+4. Enter the new text in Replace with.
+5. Check the highlighted match. Here there is one.
+6. Click Replace to change this match.
+7. Press Esc, then choose File > Save File.
+8. Saved. The heading now reads: My weekend walks.

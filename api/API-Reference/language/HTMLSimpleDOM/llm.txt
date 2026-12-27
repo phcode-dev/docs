@@ -1,0 +1,142 @@
+# HTMLSimpleDOM
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM)
+
+### Import :
+
+```js
+const HTMLSimpleDOM = brackets.getModule("language/HTMLSimpleDOM")
+```
+
+## SimpleNode
+
+**Kind**: global class
+
+- [SimpleNode](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode)
+
+  - [new SimpleNode(properties)](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#new_SimpleNode_new)
+  - [.update()](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode+update)
+  - [.updateAttributeSignature()](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode+updateAttributeSignature)
+  - [.isElement()](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode+isElement) ⇒ `bool`
+  - [.isText()](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode+isText) ⇒ `bool`
+
+### new SimpleNode(properties)
+
+A SimpleNode represents one node in a SimpleDOM tree. Each node can have any set of properties on it, though there are a couple of assumptions made. Elements will have `children` and `attributes` properties. Text nodes will have a `content` property. All Elements will have a `tagID` and text nodes *can* have one.
+
+| Param | Type | Description |
+| - | - | - |
+| properties | `Object` | the properties provided will be set on the new object. |
+
+### simpleNode.update()
+
+Updates signatures used to optimize the number of comparisons done during diffing. This is important to call if you change:
+
+- children
+- child node attributes
+- text content of a text node
+- child node text
+
+**Kind**: instance method of [`SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode)
+
+### simpleNode.updateAttributeSignature()
+
+Updates the signature of this node's attributes. Call this after making attribute changes.
+
+**Kind**: instance method of [`SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode)
+
+### simpleNode.isElement() ⇒ `bool`
+
+Is this node an element node?
+
+**Kind**: instance method of [`SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode)\
+**Returns**: `bool` - true if it is an element
+
+### simpleNode.isText() ⇒ `bool`
+
+Is this node a text node?
+
+**Kind**: instance method of [`SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode)\
+**Returns**: `bool` - true if it is text
+
+## Builder
+
+**Kind**: global class
+
+- [Builder](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#Builder)
+
+  - [new Builder(text, startOffset, startOffsetPos)](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#new_Builder_new)
+  - [.getID](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#Builder+getID) ⇒ `int`
+  - [.build(strict, markCache)](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#Builder+build) ⇒ [`SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode)
+  - [.getNewID()](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#Builder+getNewID) ⇒ `int`
+
+### new Builder(text, startOffset, startOffsetPos)
+
+A Builder creates a SimpleDOM tree of SimpleNode objects representing the "important" contents of an HTML document. It does not include things like comments. The nodes include information about their position in the text provided.
+
+| Param | Type | Description |
+| - | - | - |
+| text | `string` | The text to parse |
+| startOffset | `int` | starting offset in the text |
+| startOffsetPos | `Object` | line/ch position in the text |
+
+### builder.getID ⇒ `int`
+
+Returns the best tag ID for the new tag object given. The default implementation just calls `getNewID` and returns a unique ID.
+
+**Kind**: instance property of [`Builder`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#Builder)\
+**Returns**: `int` - unique tag ID
+
+| Param | Type | Description |
+| - | - | - |
+| newTag | `Object` | tag object to potentially inspect to choose an ID |
+
+### builder.build(strict, markCache) ⇒ [`SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode)
+
+Builds the SimpleDOM.
+
+**Kind**: instance method of [`Builder`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#Builder)\
+**Returns**: [`SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode) - root of tree or null if parsing failed
+
+| Param | Type | Description |
+| - | - | - |
+| strict | `bool` | if errors are detected, halt and return null |
+| markCache | `Object` | a cache that can be used in ID generation (is passed to `getID`) |
+
+### builder.getNewID() ⇒ `int`
+
+Returns a new tag ID.
+
+**Kind**: instance method of [`Builder`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#Builder)\
+**Returns**: `int` - unique tag ID
+
+## build(text, strict) ⇒ [`SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode)
+
+Builds a SimpleDOM from the text provided. If `strict` mode is true, parsing will halt as soon as any error is seen and null will be returned.
+
+**Kind**: global function\
+**Returns**: [`SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#SimpleNode) - root of tree or null if strict failed
+
+| Param | Type | Description |
+| - | - | - |
+| text | `string` | Text of document to parse |
+| strict | `bool` | True for strict parsing |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#import-)
+
+- [SimpleNode](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#simplenode)
+
+  - [new SimpleNode(properties)](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#new-simplenodeproperties)
+  - [simpleNode.update()](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#simplenodeupdate)
+  - [simpleNode.updateAttributeSignature()](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#simplenodeupdateattributesignature)
+  - [simpleNode.isElement() ⇒ `bool`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#simplenodeiselement--bool)
+  - [simpleNode.isText() ⇒ `bool`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#simplenodeistext--bool)
+
+- [Builder](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#builder)
+
+  - [new Builder(text, startOffset, startOffsetPos)](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#new-buildertext-startoffset-startoffsetpos)
+  - [builder.getID ⇒ `int`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#buildergetid--int)
+  - [builder.build(strict, markCache) ⇒ `SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#builderbuildstrict-markcache--simplenode)
+  - [builder.getNewID() ⇒ `int`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#buildergetnewid--int)
+
+- [build(text, strict) ⇒ `SimpleNode`](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM#buildtext-strict--simplenode)

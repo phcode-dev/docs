@@ -1,0 +1,17 @@
+# One post tagged with "Photography"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/photography)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [What Your Photos Reveal and How to Remove Location Data Before Sharing](https://docs.phcode.dev/blog/remove-location-data-from-photos)
+
+December 15, 2026 · 7 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+A close-up of a worksheet might reveal where you took it even if the picture shows nothing beyond the paper. A camera can write latitude and longitude into the JPEG when it saves the image. To share the picture without those coordinates, make a copy and inspect the file you are about to send.

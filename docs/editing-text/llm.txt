@@ -1,0 +1,225 @@
+# Editing Text
+
+[Open the original page](https://docs.phcode.dev/docs/editing-text)
+
+Use [Go to Line](https://docs.phcode.dev/docs/editing-text#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](https://docs.phcode.dev/docs/editing-text#multi-cursor). To change what the **Tab** key inserts, see [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection).
+
+Looking for a setting in `phcode.json`? [Open the editor preferences](https://docs.phcode.dev/docs/editing-text#open-the-preferences-file).
+
+## Go to a line number or column
+
+If an error points to `index.html:20:9`, open **index.html** and jump to **line 20, column 9**. **Go to Line** works in the current file in both Phoenix Pro and Community (free).
+
+1. Click the filename in the sidebar. Check the name on the active editor tab.
+2. Choose **Navigate → Go to Line**. A field opens above the code with a colon already in it.
+3. Type `20` after the colon. When the field reads `:20`, the editor highlights line 20.
+4. If you also have a column number, add `:9` so the field reads `:20:9`. Press **Enter** to put the cursor there. With just `:20`, the cursor goes to the start of the line.
+
+**Try it with the video.** [Download the practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip), extract the ZIP and use [Open Folder](https://docs.phcode.dev/docs/quick-start-project#open-folder) to open `first-website`. In `index.html`, `:20:9` puts the cursor just before the **A** in **A little time outside.**
+
+[Watch Go to Line move the cursor to line 20, column 9 in index.html](https://docs.phcode.dev/tutorials/media/go-to-line.mp4)
+
+[Open video](https://docs.phcode.dev/videos/go-to-line)
+
+**Keyboard shortcut.** In the desktop app, press `Ctrl+G` on Windows or Linux, or `Cmd+L` on macOS. If your shortcut differs, check the keys beside **Go to Line** in the **Navigate** menu.
+
+To cancel a jump, press **Esc** while the field is open. If you can't see the numbers beside your code, turn on **View → Line Numbers**.
+
+## Multi Cursor
+
+Using **Multi-Cursor**, you can place multiple cursors in different locations, allowing you to edit text simultaneously. This feature is especially useful for making quick, consistent changes across multiple lines or sections of a file.
+
+### Creating multiple cursors
+
+#### **Using Mouse** :
+
+Hold the `Alt` key on Windows/Linux (`Option` key on macOS) and `Click` on the desired locations to place additional cursors. To quickly place cursors across multiple lines, drag the mouse while holding the same key.
+
+[Watch video](https://docs-images.phcode.dev/videos/editing-text/multi_cursor.mp4)
+
+#### **Using Keyboard** :
+
+If you want the cursor to be placed in the line above, use `Alt + Shift + Up Arrow` on Windows/Linux and `Option + Shift + Up Arrow` on MacOS. If you want the cursor to be placed in the line below, use `Alt + Shift + Down Arrow` on Windows/Linux and `Option + Shift + Down Arrow` on MacOS.
+
+### Switching back to single cursor
+
+To revert back to a single cursor, just press the `Esc` key.
+
+## Quick Docs
+
+**Quick Docs** provides immediate access to documentation for code elements directly within the editor.
+
+### Accessing Quick Docs
+
+1. Right click on the element you want details about.
+2. A context menu will appear, click on **Quick Docs** or simply press `F1` to bring up Quick Docs directly.
+
+![Quick Docs Image](https://docs.phcode.dev/assets/images/quick-docs-f23cc8636c9a7f8aaec899a6196ed91d.png "Right click on the element and select Quick Docs option")
+
+## Auto Rename Tag
+
+The **Auto Rename Tag** feature updates matching tags automatically when you rename one. It works with HTML, XHTML, HTM, XML, SVG, PHP, and JSP files.
+
+### How It Works
+
+When you rename an opening or closing tag, the corresponding tag updates instantly.
+
+[Watch video](https://docs-images.phcode.dev/videos/editing-text/auto-rename-tag.mp4)
+
+### Enabling/Disabling Auto Rename Tag feature
+
+#### Toggle the Feature
+
+To enable or disable the **Auto Rename Tag** feature, go to `Edit` > `Auto Rename HTML Tags`.
+
+![Auto Rename Tag Disable Image](https://docs.phcode.dev/assets/images/auto-rename-tag-be192184dd67f581688f906ca00eddaf.png "Click on Edit & toggle Auto Rename HTML Tags option")
+
+*The **Auto Rename HTML Tags** feature is enabled by default.*
+
+#### Temporary Disabling
+
+To temporarily disable tag synchronization for the current tag: Press `ESC`.
+
+To re-enable synchronization: Move your cursor out of the tag and then back into the tag.
+
+[Watch video](https://docs-images.phcode.dev/videos/editing-text/auto-rename-temp-disable.mp4)
+
+## Insert and Overwrite Mode
+
+Users can toggle between **Insert Mode** and **Overwrite Mode** for different text input behaviors.
+
+*Insert Mode is enabled by default when you begin typing in a file.*
+
+### Understanding Insert Mode
+
+When in **Insert Mode**, any text you type is inserted at the current cursor position, pushing the existing text to the right.
+
+[Watch video](https://docs-images.phcode.dev/videos/editing-text/insert-mode-video.mp4)
+
+### Understanding Overwrite Mode
+
+**Overwrite Mode** replaces the existing text at the cursor position with the new text you type. Instead of pushing text to the right, it overwrites the characters directly under the cursor.
+
+[Watch video](https://docs-images.phcode.dev/videos/editing-text/overwrite-mode-video.mp4)
+
+### Toggle between Insert Mode & Overwrite Mode
+
+#### **Using Editor Interface**
+
+Click on the `INS(OVR)` button on the status bar to toggle between Insert Mode and Overwrite Mode. `INS` represents Insert Mode. `OVR` represents Overwrite Mode.
+
+Insert/Overwrite Mode Image
+
+#### **Using Keyboard**
+
+Press the `Ins` or the Insert key to toggle between Insert Mode and Overwrite Mode.
+
+## Tabs and spaces
+
+In **Phoenix Pro** and **Community (free)**, open a file and look at the bottom right of the code editor. The status bar tells you what pressing **Tab** will insert at the start of a line.
+
+### Use four spaces for Python
+
+1. Open your `.py` file. If the status bar says **Auto**, click it once to switch to **Fixed**. If it already says **Fixed**, leave it there.
+2. Look at the label beside the number. If it says **Tab Size**, click the words **Tab Size** once. The label changes to **Spaces**.
+3. Click the **number** beside **Spaces**, type `4`, and press **Enter**.
+4. Check for **Spaces: 4 Fixed**. Put the cursor at the start of an empty line and press **Tab** once to insert four spaces.
+
+[The editor status bar reads Python and Spaces: 4 Fixed](https://docs.phcode.dev/tutorials/media/python-indent-spaces.png)
+
+[Python's style guide](https://peps.python.org/pep-0008/#indentation) recommends four spaces per level. Changing this setting leaves existing lines untouched. If Python reports `TabError`, [fix the indentation on the affected lines](https://docs.phcode.dev/docs/editing-text#python-tab-error).
+
+### Insert a tab character instead
+
+If your project uses tabs, switch to **Fixed**, then click **Spaces** so it reads **Tab Size**. Click the number, enter the width you want, and press **Enter**.
+
+[The editor status bar reads Python and Tab Size: 4 Fixed](https://docs.phcode.dev/tutorials/media/python-indent-tabs.png)
+
+With **Tab Size: 4**, pressing **Tab** at the start of a line inserts one tab character. The number controls how wide it looks.
+
+### Fix a Python TabError
+
+If Python reports **inconsistent use of tabs and spaces in indentation**, two lines can look aligned but start with different characters.
+
+1. Check how the rest of the block is indented. In the bottom-right status bar, [set **Spaces: 4 Fixed**](https://docs.phcode.dev/docs/editing-text#toggle-between-auto-mode--fixed-mode) or, if the project uses tabs, [switch to **Tab Size**](https://docs.phcode.dev/docs/editing-text#tab-characters).
+2. Go to the line in the error message. Delete just the spaces and tabs before the first character. Press **Tab** once for each level of indentation. Repeat for any other lines in the block that mix the two styles.
+3. Save the file and [run it again](https://docs.phcode.dev/docs/tutorials/run-python#4-run-your-program). Check that the error is gone and that the statements run in the intended block.
+
+Fix the indentation before using **Beautify Code**. The [Python formatter](https://docs.phcode.dev/docs/Features/python-code-intelligence#formatting-with-ruff) can stop at a syntax error, and its default settings can turn tabs back into spaces.
+
+### Follow each file's indentation
+
+Click **Fixed** to return to **Auto**. Phoenix Code checks the indentation in the current file. Use **Auto** when switching between projects that use different styles. **Fixed** keeps your chosen settings across files, so switch back when you're finished.
+
+In the German interface, the indentation (*Einzug*) controls are **Leerzeichen** (spaces), **Tab-Schrittweite** (tab size), and **Fest** (fixed).
+
+### Reformat existing lines
+
+For a supported file such as HTML or CSS, right-click in the editor and choose [Beautify Code](https://docs.phcode.dev/docs/Features/beautify-code#modifying-indentation-with-beautify-code). Review the changes before saving, since formatting can also change line breaks and spacing elsewhere in the file.
+
+[Watch video](https://docs-images.phcode.dev/videos/editing-text/beautify_format.mp4)
+
+## Editor preferences and settings
+
+To [change the editor font or background](https://docs.phcode.dev/docs/customizing-editor), choose **View → Themes…**. To [change what the Tab key inserts](https://docs.phcode.dev/docs/editing-text#auto-space-detection), use the bottom bar. Both settings are available without editing a file.
+
+### Open the preferences file
+
+In **Phoenix Pro** and **Community (free)**, choose **File → Open Preferences File**. Two files open side by side.
+
+[![File menu with Open Preferences File highlighted just above Keyboard Shortcuts.](https://docs.phcode.dev/tutorials/media/open-preferences-menu.png)](https://docs.phcode.dev/tutorials/media/open-preferences-menu.png)
+
+### Which file can I edit?
+
+**Edit `phcode.json` on the right.** The left file, `defaultPreferences.json`, is read-only. Use it to look up setting names and their default values.
+
+[![The read-only defaults on the left and the editable phcode.json on the right with font size, code hints and word wrap settings.](https://docs.phcode.dev/assets/images/editor-preferences-ae17d73ddb0aa7085793ff914c966e58.png)](https://docs.phcode.dev/tutorials/media/editor-preferences.png)
+
+### Change a preference in phcode.json
+
+If the setting already appears on the right, change its value in place. Otherwise, add just that setting inside the braces. Keep the other settings. Separate entries with commas and leave the last entry without a comma.
+
+For example, to make the code larger, find `"fonts.fontSize": "12px"` on the right. Select just `12px` and type `16px`. Keep the quotes. If the setting is missing, add `"fonts.fontSize": "16px"` inside the braces.
+
+With **phcode.json** active, choose **File → Save File**. Click your original file's tab. Its text should now look larger. You can change the value back the same way.
+
+[Open Preferences File, change the editor font size from 12px to 16px and return to index.html](https://docs.phcode.dev/tutorials/media/edit-preferences.mp4)
+
+[Open video](https://docs.phcode.dev/videos/edit-preferences)
+
+For another example, see [how to turn off autocomplete and check the result](https://docs.phcode.dev/docs/Features/Code%20Intelligence#turn-off-autocomplete).
+
+- [Go to a line number or column](https://docs.phcode.dev/docs/editing-text#go-to-line)
+
+- [Multi Cursor](https://docs.phcode.dev/docs/editing-text#multi-cursor)
+
+  - [Creating multiple cursors](https://docs.phcode.dev/docs/editing-text#creating-multiple-cursors)
+  - [Switching back to single cursor](https://docs.phcode.dev/docs/editing-text#switching-back-to-single-cursor)
+
+- [Quick Docs](https://docs.phcode.dev/docs/editing-text#quick-docs)
+  - [Accessing Quick Docs](https://docs.phcode.dev/docs/editing-text#accessing-quick-docs)
+
+- [Auto Rename Tag](https://docs.phcode.dev/docs/editing-text#auto-rename-tag)
+
+  - [How It Works](https://docs.phcode.dev/docs/editing-text#how-it-works)
+  - [Enabling/Disabling Auto Rename Tag feature](https://docs.phcode.dev/docs/editing-text#enablingdisabling-auto-rename-tag-feature)
+
+- [Insert and Overwrite Mode](https://docs.phcode.dev/docs/editing-text#insert-and-overwrite-mode)
+
+  - [Understanding Insert Mode](https://docs.phcode.dev/docs/editing-text#understanding-insert-mode)
+  - [Understanding Overwrite Mode](https://docs.phcode.dev/docs/editing-text#understanding-overwrite-mode)
+  - [Toggle between Insert Mode & Overwrite Mode](https://docs.phcode.dev/docs/editing-text#toggle-between-insert-mode--overwrite-mode)
+
+- [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection)
+
+  - [Use four spaces for Python](https://docs.phcode.dev/docs/editing-text#toggle-between-auto-mode--fixed-mode)
+  - [Insert a tab character instead](https://docs.phcode.dev/docs/editing-text#tab-characters)
+  - [Fix a Python TabError](https://docs.phcode.dev/docs/editing-text#python-tab-error)
+  - [Follow each file's indentation](https://docs.phcode.dev/docs/editing-text#automatic-and-fixed-modes)
+  - [Reformat existing lines](https://docs.phcode.dev/docs/editing-text#quick-tips)
+
+- [Editor preferences and settings](https://docs.phcode.dev/docs/editing-text#editing-preferences)
+
+  - [Open the preferences file](https://docs.phcode.dev/docs/editing-text#open-the-preferences-file)
+  - [Which file can I edit?](https://docs.phcode.dev/docs/editing-text#understanding-the-preferences-layout)
+  - [Change a preference in phcode.json](https://docs.phcode.dev/docs/editing-text#modifying-preferences)

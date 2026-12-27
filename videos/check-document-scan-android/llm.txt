@@ -1,0 +1,22 @@
+# Check a scanned PDF on Android
+
+[Open the original page](https://docs.phcode.dev/videos/check-document-scan-android)
+
+21 seconds · On-screen instructions
+
+[Check a scanned PDF on Android](https://docs.phcode.dev/tutorials/media/check-document-scan-android.mp4)
+
+The two PDFs are already in Downloads on an Android emulator. Follow the taps in Drive PDF Viewer and compare the top right of each page. The first scan cuts off the year.
+
+[Read how to scan and check a document on Android](https://docs.phcode.dev/blog/prepare-documents-for-online-applications?device=android#check-your-scan)
+
+**Read the video’s on-screen instructions**
+
+1. In Downloads, tap First-scan.pdf.
+2. Double-tap the date at the top right.
+3. Drag to see the right edge.
+4. The year is missing after 12 March. This scan needs a wider crop.
+5. Tap Back to return to Downloads.
+6. Open the corrected copy, Rescan.pdf.
+7. Double-tap the date again.
+8. The full date is 12 March 2027. Check the other edges too.

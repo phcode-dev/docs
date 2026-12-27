@@ -1,0 +1,65 @@
+# Preferences
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences)
+
+### Import :
+
+```js
+const Preferences = brackets.getModule("JSUtils/Preferences")
+```
+
+## Preferences
+
+**Kind**: global class
+
+- [Preferences](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#Preferences)
+
+  - [new Preferences(\[prefs\])](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#new_Preferences_new)
+  - [.getExcludedDirectories()](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#Preferences+getExcludedDirectories) ⇒ `RegExp`
+  - [.getExcludedFiles()](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#Preferences+getExcludedFiles) ⇒ `RegExp`
+  - [.getMaxFileCount()](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#Preferences+getMaxFileCount) ⇒ `number`
+  - [.getMaxFileSize()](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#Preferences+getMaxFileSize) ⇒ `number`
+
+### new Preferences(\[prefs])
+
+Constructor to create a default preference object.
+
+| Param | Type | Description |
+| - | - | - |
+| \[prefs] | `Object` | preference object |
+
+### preferences.getExcludedDirectories() ⇒ `RegExp`
+
+Get the regular expression for excluded directories.
+
+**Kind**: instance method of [`Preferences`](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#Preferences)\
+**Returns**: `RegExp` - Regular expression matching the directories that should be excluded. Returns null if no directories are excluded.
+
+### preferences.getExcludedFiles() ⇒ `RegExp`
+
+Get the regular expression for excluded files.
+
+**Kind**: instance method of [`Preferences`](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#Preferences)\
+**Returns**: `RegExp` - Regular expression matching the files that should be excluded. Returns null if no files are excluded.
+
+### preferences.getMaxFileCount() ⇒ `number`
+
+Get the maximum number of files that will be analyzed.
+
+**Kind**: instance method of [`Preferences`](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#Preferences)
+
+### preferences.getMaxFileSize() ⇒ `number`
+
+Get the maximum size of a file that will be analyzed. Files that are larger will be ignored.
+
+**Kind**: instance method of [`Preferences`](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#Preferences)
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#import-)
+
+- [Preferences](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#preferences)
+
+  - [new Preferences(\[prefs\])](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#new-preferencesprefs)
+  - [preferences.getExcludedDirectories() ⇒ `RegExp`](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#preferencesgetexcludeddirectories--regexp)
+  - [preferences.getExcludedFiles() ⇒ `RegExp`](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#preferencesgetexcludedfiles--regexp)
+  - [preferences.getMaxFileCount() ⇒ `number`](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#preferencesgetmaxfilecount--number)
+  - [preferences.getMaxFileSize() ⇒ `number`](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences#preferencesgetmaxfilesize--number)

@@ -1,0 +1,20 @@
+# Copy a photo into a Phoenix Code project on Linux
+
+[Open the original page](https://docs.phcode.dev/videos/copy-file-to-project)
+
+15 seconds · On-screen instructions
+
+[Watch how to copy photo.jpg into first-website’s images folder in Files on Linux](https://docs.phcode.dev/tutorials/media/copy-file-to-project.mp4)
+
+Open the extracted Practice folder in Files on Ubuntu. The photo starts beside the first-website folder.
+
+[Download the practice files and follow the Linux steps](https://docs.phcode.dev/docs/file-management?os=linux#copy-file-to-project)
+
+**Read the video’s on-screen instructions**
+
+1. Select photo.jpg in Files.
+2. Press Ctrl + C to copy.
+3. Double-click first-website.
+4. Double-click images.
+5. Press Ctrl + V to paste.
+6. Check for photo.jpg and trail.svg.

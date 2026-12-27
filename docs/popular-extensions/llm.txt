@@ -1,0 +1,83 @@
+# Popular Extensions
+
+[Open the original page](https://docs.phcode.dev/docs/popular-extensions)
+
+A curated list of community extensions worth checking out. Install any of them from the [Extension Manager](https://docs.phcode.dev/docs/extensions).
+
+## Minimap
+
+Created by: [Zorgzerg](https://github.com/zorgzerg)
+
+This extension adds a minimap preview of your code on the side of your editor, making it easier to navigate and get an overview of your code structure.
+
+For more details, visit the [GitHub repository](https://github.com/zorgzerg/brackets-minimap) of the extension.
+
+`Minimap` in action :-
+
+![Minimap](https://docs.phcode.dev/assets/images/minimap-0f5bc4e16371590e00a86db9fd97f112.png)
+
+## Show Whitespace
+
+Created by: [Dennis Kehrig](https://github.com/DennisKehrig)
+
+This extension allows users to visualize spaces and tabs, making code more readable and helping maintain formatting consistency.
+
+For more details, visit the [GitHub repository](https://github.com/DennisKehrig/brackets-show-whitespace) of the extension.
+
+`Show Whitespace` in action :-
+
+![Show Whitespace](https://docs.phcode.dev/assets/images/Show-Whitespace-7af1837294998ace257ae52aeeebb935.png)
+
+## 1-2-3
+
+Created by: [Michal Jeřábek](https://github.com/michaljerabek)
+
+This extension generates number sequences directly in your editor, making it easy to create ordered lists or numbered markers with minimal effort.
+
+For more details, visit the [GitHub repository](https://github.com/michaljerabek/1-2-3) of the extension.
+
+`1-2-3` in action :-
+
+![1-2-3](https://docs.phcode.dev/assets/images/1-2-3-2baddde7c9b006e7c84dfaf449d2f2c9.gif)
+
+## Remove Comments
+
+Created by: [Pluto](https://github.com/devvaannsh)
+
+This extension allows you to remove unwanted comments from your code. You can delete all comments at once or only those within a selected section.
+
+For more details, visit the [GitHub repository](https://github.com/devvaannsh/Remove-Comments) of the extension.
+
+`Remove Comments` in action :-
+
+[Watch video](https://docs-images.phcode.dev/videos/popular-extensions/Remove-Comments.mp4)
+
+## How to save automatically when you switch apps
+
+To automatically save files in **Phoenix Pro** or **Community (free)**, install **Autosave Files on Window Blur**. “Window blur” means Phoenix Code loses focus, for example when you switch to your browser. Switching tabs inside Phoenix Code or pausing while you type leaves your changes unsaved.
+
+1. Choose **File → Extension Manager…**. In **Available**, search for `autosave`.
+2. Find [Autosave Files on Window Blur by Marty Penner](https://github.com/martypenner/brackets-autosave-files-on-window-blur). Click **Install** on that row. **Autosave every edit!** is a different extension.
+3. When you see **Installation successful!**, click **Close**, then **Done**. Autosave starts automatically.
+
+### Did the automatic save work?
+
+1. Open a saved practice file and change a word. In the video, we change `teal` to `navy` in `new.css`.
+2. Look for a small dot (**●**) to the left of the filename on the tab. It means you have unsaved changes.
+3. Without saving, switch to any other open app. Press **Alt+Tab** on Windows or Linux, or **Cmd+Tab** on macOS.
+4. Press the same shortcut again to return to Phoenix Code. Your edit should still be there and the dot should be gone.
+
+[Install autosave and watch the unsaved dot disappear when you switch apps](https://docs.phcode.dev/tutorials/media/enable-autosave.mp4)
+
+[Open video](https://docs.phcode.dev/videos/enable-autosave)
+
+**To turn autosave off or back on**, choose **Edit → Enable Autosave On Window Blur** near the bottom of the menu. Repeat the test after changing it. With autosave off, the dot stays until you save.
+
+If the dot stays when you expect a save, choose **File → Save File** to keep your work. Check that the extension appears under [Installed](https://docs.phcode.dev/docs/extensions) and that you can save the file manually.
+
+- [Minimap](https://docs.phcode.dev/docs/popular-extensions#minimap)
+- [Show Whitespace](https://docs.phcode.dev/docs/popular-extensions#show-whitespace)
+- [1-2-3](https://docs.phcode.dev/docs/popular-extensions#1-2-3)
+- [Remove Comments](https://docs.phcode.dev/docs/popular-extensions#remove-comments)
+- [How to save automatically when you switch apps](https://docs.phcode.dev/docs/popular-extensions#autosave-files-on-window-blur)
+  - [Did the automatic save work?](https://docs.phcode.dev/docs/popular-extensions#check-that-autosave-works)

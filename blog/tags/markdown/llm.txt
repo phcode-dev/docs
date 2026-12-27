@@ -1,0 +1,47 @@
+# 3 posts tagged with "Markdown"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/markdown)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [Convert a Word document to Markdown and check the headings and table](https://docs.phcode.dev/blog/convert-word-to-markdown)
+
+November 21, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Pandoc can turn a Word document into a Markdown file you can use in a GitHub README. One command creates the file. Opening it in a preview lets you check that your headings and table cells survived.
+
+Try it with a walk plan. One meeting point is **Gate A | East car park**. Markdown uses that same vertical bar to separate table cells, so that address gives you an easy way to check your result.
+
+## [How to Convert Markdown to PDF with Page Breaks](https://docs.phcode.dev/blog/convert-markdown-to-pdf-with-page-breaks)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+To convert a Markdown file to PDF, open it in the [Phoenix Code Markdown to PDF Converter](https://phcode.dev/tools/markdown-to-pdf.html), choose **Save as PDF**, then save from your browser’s print dialog. If you want a section to start on a new page, you can mark that spot in the Markdown.
+
+Try it with a short project README. The finished handout has a file table and a CSS example on page one, followed by a checklist on page two. You can do this in a browser without installing an editor or extension.
+
+## [Make a Markdown table with aligned columns](https://docs.phcode.dev/blog/make-a-markdown-table)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+A Markdown table starts with a heading row and a row of dashes. A vertical bar, also called a pipe (`|`), separates the cells. For a numeric column, put a colon after its dashes (`---:`) to line up the values on the right.
+
+Try it with a walking club’s README. The table needs to keep distances in one column and show the meeting point **Gate A | East car park** in a single cell.

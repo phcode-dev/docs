@@ -2,113 +2,115 @@
 
 > Official user guides and tutorials for Phoenix Code, a code editor for building websites, with Live Preview and visual editing features.
 
-The tutorials distinguish the free Community edition from Phoenix Pro. Pro offers visual editing; Community guides explain how to locate and edit the HTML. Check the edition and platform requirements on each page.
+Check the edition and platform requirements in each guide. Phoenix Pro includes visual editing. Community guides explain how to locate and edit the HTML.
 
-Links below open the complete documentation pages, including screenshots, videos, code examples, and both edition tabs. This index is regenerated from the current public documentation on every site build.
+Each link opens a Markdown copy with a link to the original page. Append /llm.txt to a page URL to read its text.
 
 ## Tutorials
 
-- [Tutorials](https://docs.phcode.dev/docs/tutorials): Follow a small project from your first photo and page link to a website you can share. Includes Community and Phoenix Pro instructions.
-- [Add an image in Phoenix Code](https://docs.phcode.dev/docs/tutorials/add-images): Add a photo in Phoenix Code using Pro's Image Gallery or free Community Highlight Mode. Follow screenshots, videos, and a downloadable practice website.
-- [Link to another page](https://docs.phcode.dev/docs/tutorials/link-pages): Make a Contact me link open another page of your website. Follow the Community or Phoenix Pro steps using a small practice project.
-- [Share your website](https://docs.phcode.dev/docs/tutorials/share-website): Send someone a link to your website or a ZIP of its files. Step-by-step instructions for Community and Phoenix Pro.
-- [How to use Bootstrap in Phoenix Code](https://docs.phcode.dev/docs/tutorials/bootstrap): Download a Bootstrap 5 starter page, change a button in Phoenix Code and use Live Preview to see two columns stack on a phone screen.
-- [How to run a Python file in Phoenix Code](https://docs.phcode.dev/docs/tutorials/run-python): Install Python 3 and run a Python file in Phoenix Code on Windows, macOS or Linux. Learn to read a traceback, find the failing line and fix a NameError.
-- [Find and replace text in one file](https://docs.phcode.dev/docs/tutorials/find-and-replace): Find and replace text or special characters in one file in Phoenix Code. Split a list at commas or replace line breaks with commas to join the lines.
-- [Replace text across files](https://docs.phcode.dev/docs/tutorials/replace-in-files): Find text across your project with the magnifying glass, then use Replace in Files in Phoenix Code to review, replace, and save your changes.
-- [Put an image next to text in Phoenix Code](https://docs.phcode.dev/docs/tutorials/image-text-layout): Put an image next to text using Phoenix Pro's Layout controls or CSS in Community. Follow the steps with a practice project, screenshots, and a short video.
-- [Edit text and change fonts in Phoenix Code](https://docs.phcode.dev/docs/tutorials/edit-text-fonts): Edit a heading, change its font and size, or change the color of one word in HTML. Follow along in Phoenix Pro or Community with the Trail Notes practice website.
-- [Upload your website with SFTP](https://docs.phcode.dev/docs/tutorials/upload-website-sftp): Use FileZilla Client to upload a Phoenix Code website to your web host, open it in a browser, and publish one small edit. Follow along on Windows, macOS, or Linux.
-- [Add a table to an HTML page](https://docs.phcode.dev/docs/tutorials/add-html-table): Add an HTML table in Phoenix Pro or Community (free), edit rows, and center the table with CSS. Check your changes in Live Preview.
-- [Link to a section on the same page in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-to-section): Make the Opening hours link jump to the café hours. Ask AI in plain English, use Phoenix Pro’s visual tools, or edit the HTML in Community.
-- [Center text and buttons in a div in Phoenix Code](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons): Center text and buttons in a div with Phoenix Pro or Community, then move the whole group to the middle of the page in Design Mode or with CSS.
-- [How to link CSS to HTML in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-css-to-html): Connect styles.css to index.html with a link tag, check the result in Live Preview and fix paths when your HTML and CSS are in different folders.
-- [How to pass arguments to a JavaScript function](https://docs.phcode.dev/docs/tutorials/javascript-functions): Learn the difference between JavaScript function parameters and arguments. Add two numbers, change a value and check the score in Phoenix Code’s Live Preview.
+- [Tutorials](https://docs.phcode.dev/docs/tutorials/llm.txt): Follow a small project from your first photo and page link to a website you can share. Includes Community and Phoenix Pro instructions.
+- [Add an image in Phoenix Code](https://docs.phcode.dev/docs/tutorials/add-images/llm.txt): Add a photo in Phoenix Code using Pro's Image Gallery or free Community Highlight Mode. Follow screenshots, videos, and a downloadable practice website.
+- [Link to another page](https://docs.phcode.dev/docs/tutorials/link-pages/llm.txt): Make a Contact me link open another page of your website. Follow the Community or Phoenix Pro steps using a small practice project.
+- [Share your website](https://docs.phcode.dev/docs/tutorials/share-website/llm.txt): Send someone a link to your website or a ZIP of its files. Step-by-step instructions for Community and Phoenix Pro.
+- [How to use Bootstrap in Phoenix Code](https://docs.phcode.dev/docs/tutorials/bootstrap/llm.txt): Download a Bootstrap 5 starter page, change a button in Phoenix Code and use Live Preview to see two columns stack on a phone screen.
+- [How to run a Python file in Phoenix Code](https://docs.phcode.dev/docs/tutorials/run-python/llm.txt): Install Python 3 and run a Python file in Phoenix Code on Windows, macOS or Linux. Learn to read a traceback, find the failing line and fix a NameError.
+- [Find and replace text in one file](https://docs.phcode.dev/docs/tutorials/find-and-replace/llm.txt): Find and replace text or special characters in one file in Phoenix Code. Split a list at commas or replace line breaks with commas to join the lines.
+- [Replace text across files](https://docs.phcode.dev/docs/tutorials/replace-in-files/llm.txt): Find text across your project with the magnifying glass, then use Replace in Files in Phoenix Code to review, replace, and save your changes.
+- [Put an image next to text in Phoenix Code](https://docs.phcode.dev/docs/tutorials/image-text-layout/llm.txt): Put an image next to text using Phoenix Pro's Layout controls or CSS in Community. Follow the steps with a practice project, screenshots, and a short video.
+- [Edit text and change fonts in Phoenix Code](https://docs.phcode.dev/docs/tutorials/edit-text-fonts/llm.txt): Edit a heading, change its font and size, or change the color of one word in HTML. Follow along in Phoenix Pro or Community with the Trail Notes practice website.
+- [Upload your website with SFTP](https://docs.phcode.dev/docs/tutorials/upload-website-sftp/llm.txt): Use FileZilla Client to upload a Phoenix Code website to your web host, open it in a browser, and publish one small edit. Follow along on Windows, macOS, or Linux.
+- [Add a table to an HTML page](https://docs.phcode.dev/docs/tutorials/add-html-table/llm.txt): Add an HTML table in Phoenix Pro or Community (free), edit rows, and center the table with CSS. Check your changes in Live Preview.
+- [Link to a section on the same page in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-to-section/llm.txt): Make the Opening hours link jump to the café hours. Ask AI in plain English, use Phoenix Pro’s visual tools, or edit the HTML in Community.
+- [Center text and buttons in a div in Phoenix Code](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons/llm.txt): Center text and buttons in a div with Phoenix Pro or Community, then move the whole group to the middle of the page in Design Mode or with CSS.
+- [How to link CSS to HTML in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-css-to-html/llm.txt): Connect styles.css to index.html with a link tag, check the result in Live Preview and fix paths when your HTML and CSS are in different folders.
+- [How to pass arguments to a JavaScript function](https://docs.phcode.dev/docs/tutorials/javascript-functions/llm.txt): Learn the difference between JavaScript function parameters and arguments. Add two numbers, change a value and check the score in Phoenix Code’s Live Preview.
 
 ## Getting Started
 
-- [What is Phoenix Code?](https://docs.phcode.dev/docs/what-is-phoenix-code): Edit HTML, CSS and JavaScript and see your changes in Live Preview. Open an existing website, try a sample page or compare Phoenix Pro and Community.
-- [Phoenix Code Installation Guide](https://docs.phcode.dev/docs/intro): Install or uninstall the Phoenix Code desktop app on Windows, macOS, or Linux. Learn how to remove the app and keep your saved projects and settings.
-- [Open a website folder and save your first edit](https://docs.phcode.dev/docs/quick-start-project): Open a website folder on Windows, macOS or Linux. Edit a heading on the page in Phoenix Pro or in HTML in Community, then save your work.
-- [Phoenix Code won’t open or crashes on startup](https://docs.phcode.dev/docs/startup-crash): Get the Phoenix Code desktop editor running again on Windows, macOS, or Linux. Copy a startup error, repair the app, and reopen your saved project.
+- [What is Phoenix Code?](https://docs.phcode.dev/docs/what-is-phoenix-code/llm.txt): Edit HTML, CSS and JavaScript and see your changes in Live Preview. Open an existing website, try a sample page or compare Phoenix Pro and Community.
+- [Phoenix Code Installation Guide](https://docs.phcode.dev/docs/intro/llm.txt): Install or uninstall the Phoenix Code desktop app on Windows, macOS, or Linux. Learn how to remove the app and keep your saved projects and settings.
+- [Open a website folder and save your first edit](https://docs.phcode.dev/docs/quick-start-project/llm.txt): Open a website folder on Windows, macOS or Linux. Edit a heading on the page in Phoenix Pro or in HTML in Community, then save your work.
+- [Phoenix Code won’t open or crashes on startup](https://docs.phcode.dev/docs/startup-crash/llm.txt): Get the Phoenix Code desktop editor running again on Windows, macOS, or Linux. Copy a startup error, repair the app, and reopen your saved project.
 
 ## Live Preview
 
-- [Live Preview](https://docs.phcode.dev/docs/Features/Live%20Preview): Preview HTML and CSS in Phoenix Code, use the Live Preview toolbar, and open the JavaScript console in Chrome to see messages and errors from your page.
-- [Design Mode](https://docs.phcode.dev/docs/design-mode): Expand Live Preview in Phoenix Code, bring the code editor back and learn when to use Edit Mode to change the page.
-- [Live Preview Edit](https://docs.phcode.dev/docs/Pro%20Features/live-preview-edit): Use Edit Mode in Phoenix Pro to select an element in Live Preview, edit text and insert new elements. See how the changes update your HTML.
-- [Styles Bar](https://docs.phcode.dev/docs/Pro%20Features/styles-bar): Change fonts, text styles and background colors in Phoenix Pro with the Styles Bar. Choose where to save your CSS changes.
-- [Layers Panel](https://docs.phcode.dev/docs/Pro%20Features/layers-panel): Find an element in the Layers panel, select it in Live Preview, move it in the HTML tree and edit its properties and CSS in Phoenix Pro.
-- [Device Preview](https://docs.phcode.dev/docs/Pro%20Features/device-preview): Test your website at phone, tablet and desktop widths in Phoenix Pro. Use the width ruler and CSS breakpoints to check a responsive layout.
-- [Measurements](https://docs.phcode.dev/docs/Pro%20Features/measurements): Turn on Show Measurements in Phoenix Pro to see the pixel positions of a selected element’s edges in Live Preview.
-- [Image Gallery](https://docs.phcode.dev/docs/Pro%20Features/image-gallery): Use the Image Gallery in Phoenix Pro to choose a photo from your device, pick a project folder and set the image size in Live Preview.
-- [Markdown Editor](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor): Preview and print Markdown in Phoenix Code Community or Pro. Phoenix Pro also lets you edit the formatted document directly in Live Preview.
-- [PHP Live Preview Setup](https://docs.phcode.dev/docs/Features/Live%20Preview/php-live-preview): This page covers running PHP pages in the Live Preview. For PHP editing features like completions and error checking, see PHP Code Intelligence.
-- [Custom Live Preview Server](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings): Phoenix Code now allows you to integrate your custom development server directly into the editor, enabling a Live Preview of your project as it would appear when served by your server. This is especially useful for dynamic projects that…
+- [Live Preview](https://docs.phcode.dev/docs/Features/Live%20Preview/llm.txt): Preview HTML and CSS in Phoenix Code, use the Live Preview toolbar, and open the JavaScript console in Chrome to see messages and errors from your page.
+- [Design Mode](https://docs.phcode.dev/docs/design-mode/llm.txt): Expand Live Preview in Phoenix Code, bring the code editor back and learn when to use Edit Mode to change the page.
+- [Live Preview Edit](https://docs.phcode.dev/docs/Pro%20Features/live-preview-edit/llm.txt): Use Edit Mode in Phoenix Pro to select an element in Live Preview, edit text and insert new elements. See how the changes update your HTML.
+- [Styles Bar](https://docs.phcode.dev/docs/Pro%20Features/styles-bar/llm.txt): Change fonts, text styles and background colors in Phoenix Pro with the Styles Bar. Choose where to save your CSS changes.
+- [Layers Panel](https://docs.phcode.dev/docs/Pro%20Features/layers-panel/llm.txt): Find an element in the Layers panel, select it in Live Preview, move it in the HTML tree and edit its properties and CSS in Phoenix Pro.
+- [Device Preview](https://docs.phcode.dev/docs/Pro%20Features/device-preview/llm.txt): Test your website at phone, tablet and desktop widths in Phoenix Pro. Use the width ruler and CSS breakpoints to check a responsive layout.
+- [Measurements](https://docs.phcode.dev/docs/Pro%20Features/measurements/llm.txt): Turn on Show Measurements in Phoenix Pro to see the pixel positions of a selected element’s edges in Live Preview.
+- [Image Gallery](https://docs.phcode.dev/docs/Pro%20Features/image-gallery/llm.txt): Use the Image Gallery in Phoenix Pro to choose a photo from your device, pick a project folder and set the image size in Live Preview.
+- [Markdown Editor](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor/llm.txt): Preview and print Markdown in Phoenix Code Community or Pro. Phoenix Pro also lets you edit the formatted document directly in Live Preview.
+- [PHP Live Preview Setup](https://docs.phcode.dev/docs/Features/Live%20Preview/php-live-preview/llm.txt): This page covers running PHP pages in the Live Preview. For PHP editing features like completions and error checking, see PHP Code Intelligence.
+- [Custom Live Preview Server](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings/llm.txt): Phoenix Code now allows you to integrate your custom development server directly into the editor, enabling a Live Preview of your project as it would appear when served by your server. This is especially useful for dynamic projects that…
 
 ## AI
 
-- [Getting started with AI](https://docs.phcode.dev/docs/Pro%20Features/ai-chat): Choose Visual AI with Claude Code or Codex in the Phoenix Code desktop app. Compare the Pro and Community options and try your first request.
-- [Set up Claude Code in Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/ai-setup): Sign in to Visual AI with your Claude account or an API key. Try a change on a practice website and check the result in Live Preview.
-- [Set up Codex in Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex): Install Codex CLI in Phoenix Pro, sign in with ChatGPT and check the editor connection. In Community, run Codex in the Terminal.
-- [Use DeepSeek in Visual AI with OpenRouter](https://docs.phcode.dev/docs/Pro%20Features/openrouter): Use DeepSeek in Phoenix Code Visual AI through OpenRouter. Set it once for all projects or try it in one folder, then check which model answered.
-- [Use DeepSeek with Codex CLI and OpenRouter](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex): Set up DeepSeek once for all your Codex CLI projects in Phoenix Pro. Open config.toml, connect OpenRouter and check which model answered.
-- [Build a day and night switch with Visual AI](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit): Try two AI edits on a practice HTML page. Add a day and night switch, review the changed lines and test both buttons in Phoenix Code Live Preview.
-- [Chatting](https://docs.phcode.dev/docs/Pro%20Features/ai-chatting): Start a chat in Phoenix Code, attach a screenshot, add context from your project and follow the changes the AI makes to your files.
-- [Permission Modes](https://docs.phcode.dev/docs/Pro%20Features/ai-permissions): The permission mode decides how much the AI can do without asking you. The current mode is shown at the bottom left of the panel. Click it to pick another one, or press Shift + Tab in the message box to cycle through them.
-- [Reviewing and Undoing Changes](https://docs.phcode.dev/docs/Pro%20Features/ai-review): Review AI edits in Phoenix Code, compare added and removed lines with Show diff, preview the result and restore earlier versions of your files.
-- [Use Ask AI in Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/ai-ask): Pick a heading in Phoenix Pro’s Live Preview or select CSS in the code editor. Ask Visual AI for a change, check the result and undo it if needed.
-- [Use Claude Code CLI and Codex CLI](https://docs.phcode.dev/docs/Pro%20Features/ai-cli): Run Claude Code CLI or Codex CLI in Phoenix Pro. Check the editor connection, manage permissions, switch projects and stop or restart a session.
-- [Image Search](https://docs.phcode.dev/docs/Pro%20Features/ai-images): Ask the AI for pictures and it searches Unsplash for you. The results appear in the chat, and the AI can put the photo you want on the page, either linked from Unsplash or downloaded into your project.
-- [Usage and Cost](https://docs.phcode.dev/docs/Pro%20Features/ai-usage): Phoenix Code keeps track of the tokens the AI uses and what they would cost at API list prices. Nothing here is billed by Phoenix Code. With a Claude subscription the cost is included in your plan, and with an API key your provider…
-- [Models and Providers](https://docs.phcode.dev/docs/Pro%20Features/ai-models): Choose an AI model in Phoenix Code, manage the provider for your chat and connect a custom provider for Claude Code or Codex CLI.
-- [Turning AI Off](https://docs.phcode.dev/docs/Pro%20Features/ai-disable): If you don't want AI in your editor, you can switch it off completely. Go to View \> Enable AI and unselect it. Phoenix Code asks you to confirm with the Disable AI and Restart button, then restarts right away to apply the change. You…
+- [Getting started with AI](https://docs.phcode.dev/docs/Pro%20Features/ai-chat/llm.txt): Choose Visual AI with Claude Code or Codex in the Phoenix Code desktop app. Compare the Pro and Community options and try your first request.
+- [Set up Claude Code in Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/ai-setup/llm.txt): Sign in to Visual AI with your Claude account or an API key. Try a change on a practice website and check the result in Live Preview.
+- [Set up Codex in Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex/llm.txt): Install Codex CLI in Phoenix Pro, sign in with ChatGPT and check the editor connection. In Community, run Codex in the Terminal.
+- [Use DeepSeek in Visual AI with OpenRouter](https://docs.phcode.dev/docs/Pro%20Features/openrouter/llm.txt): Use DeepSeek in Phoenix Code Visual AI through OpenRouter. Set it once for all projects or try it in one folder, then check which model answered.
+- [Use DeepSeek with Codex CLI and OpenRouter](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex/llm.txt): Set up DeepSeek once for all your Codex CLI projects in Phoenix Pro. Open config.toml, connect OpenRouter and check which model answered.
+- [Build a day and night switch with Visual AI](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit/llm.txt): Try two AI edits on a practice HTML page. Add a day and night switch, review the changed lines and test both buttons in Phoenix Code Live Preview.
+- [Chatting](https://docs.phcode.dev/docs/Pro%20Features/ai-chatting/llm.txt): Start a chat in Phoenix Code, attach a screenshot, add context from your project and follow the changes the AI makes to your files.
+- [Permission Modes](https://docs.phcode.dev/docs/Pro%20Features/ai-permissions/llm.txt): The permission mode decides how much the AI can do without asking you. The current mode is shown at the bottom left of the panel. Click it to pick another one, or press Shift + Tab in the message box to cycle through them.
+- [Reviewing and Undoing Changes](https://docs.phcode.dev/docs/Pro%20Features/ai-review/llm.txt): Review AI edits in Phoenix Code, compare added and removed lines with Show diff, preview the result and restore earlier versions of your files.
+- [Use Ask AI in Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/ai-ask/llm.txt): Pick a heading in Phoenix Pro’s Live Preview or select CSS in the code editor. Ask Visual AI for a change, check the result and undo it if needed.
+- [Use Claude Code CLI and Codex CLI](https://docs.phcode.dev/docs/Pro%20Features/ai-cli/llm.txt): Run Claude Code CLI or Codex CLI in Phoenix Pro. Check the editor connection, manage permissions, switch projects and stop or restart a session.
+- [Image Search](https://docs.phcode.dev/docs/Pro%20Features/ai-images/llm.txt): Ask the AI for pictures and it searches Unsplash for you. The results appear in the chat, and the AI can put the photo you want on the page, either linked from Unsplash or downloaded into your project.
+- [Usage and Cost](https://docs.phcode.dev/docs/Pro%20Features/ai-usage/llm.txt): Phoenix Code keeps track of the tokens the AI uses and what they would cost at API list prices. Nothing here is billed by Phoenix Code. With a Claude subscription the cost is included in your plan, and with an API key your provider…
+- [Models and Providers](https://docs.phcode.dev/docs/Pro%20Features/ai-models/llm.txt): Choose an AI model in Phoenix Code, manage the provider for your chat and connect a custom provider for Claude Code or Codex CLI.
+- [Turning AI Off](https://docs.phcode.dev/docs/Pro%20Features/ai-disable/llm.txt): If you don't want AI in your editor, you can switch it off completely. Go to View \> Enable AI and unselect it. Phoenix Code asks you to confirm with the Disable AI and Restart button, then restarts right away to apply the change. You…
 
 ## Editing & Code
 
-- [Editing Text](https://docs.phcode.dev/docs/editing-text): Jump to a line, use multiple cursors, change indentation and edit your Phoenix Code preferences in phcode.json.
-- [Editing Colors](https://docs.phcode.dev/docs/editing-colors): Change the text color of an input, preview a CSS color and use the inline color editor or color hints in Phoenix Code.
-- [Quick Edit](https://docs.phcode.dev/docs/Features/quick-edit): The Quick Edit feature in Phoenix Code allows you to edit CSS files directly within HTML files. This integration helps you focus on one file at a time, reducing distractions. Using Quick Edit with the Live Preview function provides…
-- [Syntax Highlighting](https://docs.phcode.dev/docs/Features/syntax-highlighting): Syntax highlighting improves code readability by coloring different syntax elements in your code. This feature helps you quickly identify keywords, variables, and other code components, aiding in error detection and code comprehension.
-- [Emmet](https://docs.phcode.dev/docs/Features/emmet): Emmet helps you quickly expand shorthand abbreviations into full code blocks. When you type an Emmet-compatible abbreviation, Phoenix Code displays a code hint with the abbreviation text and a small Emmet icon on the right, indicating…
-- [Custom Snippets](https://docs.phcode.dev/docs/Features/custom-snippets): Custom Snippets let you create your own reusable code hints. You can define short abbreviations that expand into full code snippets when selected from the code hints that appear as you type. In the code hint, Phoenix Code displays a…
-- [Doc Comments](https://docs.phcode.dev/docs/Features/doc-comments): Phoenix Code can write documentation comments for your functions and classes. Type / on the line above a function and accept the hint that appears. Phoenix Code reads the function's signature and generates a comment with all its…
-- [Beautify Code](https://docs.phcode.dev/docs/Features/beautify-code): The Beautify Code feature ensures your code is consistently formatted, improving readability and maintainability. It automatically aligns your code with your preferred style, taking into account indentation, spacing, and other…
+- [Editing Text](https://docs.phcode.dev/docs/editing-text/llm.txt): Jump to a line, use multiple cursors, change indentation and edit your Phoenix Code preferences in phcode.json.
+- [Editing Colors](https://docs.phcode.dev/docs/editing-colors/llm.txt): Change the text color of an input, preview a CSS color and use the inline color editor or color hints in Phoenix Code.
+- [Quick Edit](https://docs.phcode.dev/docs/Features/quick-edit/llm.txt): The Quick Edit feature in Phoenix Code allows you to edit CSS files directly within HTML files. This integration helps you focus on one file at a time, reducing distractions. Using Quick Edit with the Live Preview function provides…
+- [Syntax Highlighting](https://docs.phcode.dev/docs/Features/syntax-highlighting/llm.txt): Syntax highlighting improves code readability by coloring different syntax elements in your code. This feature helps you quickly identify keywords, variables, and other code components, aiding in error detection and code comprehension.
+- [Emmet](https://docs.phcode.dev/docs/Features/emmet/llm.txt): Emmet helps you quickly expand shorthand abbreviations into full code blocks. When you type an Emmet-compatible abbreviation, Phoenix Code displays a code hint with the abbreviation text and a small Emmet icon on the right, indicating…
+- [Custom Snippets](https://docs.phcode.dev/docs/Features/custom-snippets/llm.txt): Custom Snippets let you create your own reusable code hints. You can define short abbreviations that expand into full code snippets when selected from the code hints that appear as you type. In the code hint, Phoenix Code displays a…
+- [Doc Comments](https://docs.phcode.dev/docs/Features/doc-comments/llm.txt): Phoenix Code can write documentation comments for your functions and classes. Type / on the line above a function and accept the hint that appears. Phoenix Code reads the function's signature and generates a comment with all its…
+- [Beautify Code](https://docs.phcode.dev/docs/Features/beautify-code/llm.txt): The Beautify Code feature ensures your code is consistently formatted, improving readability and maintainability. It automatically aligns your code with your preferred style, taking into account indentation, spacing, and other…
 
 ## Workspace
 
-- [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management): Open a mapped network drive on Windows, copy files into a Phoenix Code project, sort Working Files, compare files side by side and recover unsaved work.
-- [Find In Files](https://docs.phcode.dev/docs/Features/find-in-files): Use the magnifying glass in Phoenix Code to find words across your project, preview matching lines, and open the file you need. Includes folder and file-type filters.
-- [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor): Change the editor background color, font and text size in Phoenix Code. See how the theme affects the blinking text cursor.
-- [Change a keyboard shortcut in Phoenix Code](https://docs.phcode.dev/docs/Features/keyboard-shortcuts): Assign a keyboard shortcut in Phoenix Code, check which command already uses a key combination, and remove a shortcut or reset all custom keys.
-- [Terminal](https://docs.phcode.dev/docs/Features/terminal): Open a terminal in your project folder, switch shells and tabs, and check Arabic and English output in the Phoenix Code desktop app.
-- [Git](https://docs.phcode.dev/docs/Features/git): Clone a repository in Phoenix Code, check the Git diff for a changed file, commit your work and push it to a remote branch.
-- [Video & Audio Preview](https://docs.phcode.dev/docs/Features/video-audio-preview): Phoenix Code plays video and audio files right in the editor. Click a media file in the file tree and it opens with playback controls, no setup needed.
+- [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management/llm.txt): Open a mapped network drive on Windows, copy files into a Phoenix Code project, sort Working Files, compare files side by side and recover unsaved work.
+- [Find In Files](https://docs.phcode.dev/docs/Features/find-in-files/llm.txt): Use the magnifying glass in Phoenix Code to find words across your project, preview matching lines, and open the file you need. Includes folder and file-type filters.
+- [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor/llm.txt): Change the editor background color, font and text size in Phoenix Code. See how the theme affects the blinking text cursor.
+- [Change a keyboard shortcut in Phoenix Code](https://docs.phcode.dev/docs/Features/keyboard-shortcuts/llm.txt): Assign a keyboard shortcut in Phoenix Code, check which command already uses a key combination, and remove a shortcut or reset all custom keys.
+- [Terminal](https://docs.phcode.dev/docs/Features/terminal/llm.txt): Open a terminal in your project folder, switch shells and tabs, and check Arabic and English output in the Phoenix Code desktop app.
+- [Git](https://docs.phcode.dev/docs/Features/git/llm.txt): Clone a repository in Phoenix Code, check the Git diff for a changed file, commit your work and push it to a remote branch.
+- [Video & Audio Preview](https://docs.phcode.dev/docs/Features/video-audio-preview/llm.txt): Phoenix Code plays video and audio files right in the editor. Click a media file in the file tree and it opens with playback controls, no setup needed.
 
 ## Code Quality
 
-- [Check HTML for errors with the HTML linter](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint): Enable HTML linting on save in Phoenix Code, fix a duplicate ID in the Problems panel and find out why a file is treated as plain text.
-- [ESLint for Javascript Problems](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint): Check JavaScript and JSX files with ESLint in the Phoenix Code desktop app. Find errors in the Problems panel and configure linting.
+- [Check HTML for errors with the HTML linter](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint/llm.txt): Enable HTML linting on save in Phoenix Code, fix a duplicate ID in the Problems panel and find out why a file is treated as plain text.
+- [ESLint for Javascript Problems](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint/llm.txt): Check JavaScript and JSX files with ESLint in the Phoenix Code desktop app. Find errors in the Problems panel and configure linting.
 
 ## Code Intelligence
 
-- [Code Intelligence](https://docs.phcode.dev/docs/Features/Code%20Intelligence): Turn off autocomplete in Phoenix Code, bring back code hints, and control parameter hints, documentation popups and error checking.
-- [JavaScript & TypeScript](https://docs.phcode.dev/docs/Features/js-ts-code-intelligence): Phoenix Code ships full code intelligence for JavaScript, TypeScript, JSX, and TSX, powered by the TypeScript language server. It understands your whole project, so completions, navigation, and error checking work across files. It is on…
-- [PHP](https://docs.phcode.dev/docs/Features/php-code-intelligence): Phoenix Code supports full code intelligence for PHP: completions with documentation, parameter hints, hover info, Go to Definition, Find Usages, and error checking in the Problems panel.
-- [JSON](https://docs.phcode.dev/docs/Features/json-code-intelligence): Phoenix Code has code intelligence for JSON files, with extra features for package.json. Hints, hover info, and error checking work as described in Code Intelligence.
-- [Python](https://docs.phcode.dev/docs/Features/python-code-intelligence): Phoenix Code supports full code intelligence for Python: completions with documentation, parameter hints, hover info, Go to Definition, Find Usages, and type error checking with quick fixes in the Problems panel.
+- [Code Intelligence](https://docs.phcode.dev/docs/Features/Code%20Intelligence/llm.txt): Turn off autocomplete in Phoenix Code, bring back code hints, and control parameter hints, documentation popups and error checking.
+- [JavaScript & TypeScript](https://docs.phcode.dev/docs/Features/js-ts-code-intelligence/llm.txt): Phoenix Code ships full code intelligence for JavaScript, TypeScript, JSX, and TSX, powered by the TypeScript language server. It understands your whole project, so completions, navigation, and error checking work across files. It is on…
+- [PHP](https://docs.phcode.dev/docs/Features/php-code-intelligence/llm.txt): Phoenix Code supports full code intelligence for PHP: completions with documentation, parameter hints, hover info, Go to Definition, Find Usages, and error checking in the Problems panel.
+- [JSON](https://docs.phcode.dev/docs/Features/json-code-intelligence/llm.txt): Phoenix Code has code intelligence for JSON files, with extra features for package.json. Hints, hover info, and error checking work as described in Code Intelligence.
+- [Python](https://docs.phcode.dev/docs/Features/python-code-intelligence/llm.txt): Phoenix Code supports full code intelligence for Python: completions with documentation, parameter hints, hover info, Go to Definition, Find Usages, and type error checking with quick fixes in the Problems panel.
 
 ## Extensions & Themes
 
-- [Extensions](https://docs.phcode.dev/docs/extensions): Phoenix Pro and Community (free) use the same Extension Manager to add features, themes, and language support.
-- [Popular Extensions](https://docs.phcode.dev/docs/popular-extensions): Save files automatically when you switch apps, add a minimap or remove comments with community extensions in Phoenix Code.
+- [Extensions](https://docs.phcode.dev/docs/extensions/llm.txt): Phoenix Pro and Community (free) use the same Extension Manager to add features, themes, and language support.
+- [Popular Extensions](https://docs.phcode.dev/docs/popular-extensions/llm.txt): Save files automatically when you switch apps, add a minimap or remove comments with community extensions in Phoenix Code.
 
 ## Schools & Workplaces
 
-- [Phoenix Pro for Education (Free)](https://docs.phcode.dev/docs/phoenix-pro-school): Get free Phoenix Pro access with a school email or request a volume license. Find activation steps for classrooms and shared computers.
-- [AI Control For School And Work](https://docs.phcode.dev/docs/control-ai): Disable the Phoenix Code AI panel on school or work computers, allow selected users and check which desktop accounts have access.
-- [Managing App Updates](https://docs.phcode.dev/docs/managed-updates): Control automatic updates in the Phoenix Code desktop app or configure an update server for managed devices.
+- [Phoenix Pro for Education (Free)](https://docs.phcode.dev/docs/phoenix-pro-school/llm.txt): Get free Phoenix Pro access with a school email or request a volume license. Find activation steps for classrooms and shared computers.
+- [AI Control For School And Work](https://docs.phcode.dev/docs/control-ai/llm.txt): Disable the Phoenix Code AI panel on school or work computers, allow selected users and check which desktop accounts have access.
+- [Managing App Updates](https://docs.phcode.dev/docs/managed-updates/llm.txt): Control automatic updates in the Phoenix Code desktop app or configure an update server for managed devices.
 
 ## Optional
 
-- [Extension developer documentation](https://docs.phcode.dev/api/llms.txt): A separate index of extension and theme development guides, UI recipes, and API reference pages.
+- [Extension developer documentation](https://docs.phcode.dev/api/llms.txt): Themes, extensions and the JavaScript API reference.
+- [Blog articles](https://docs.phcode.dev/blog/llms.txt)
+- [Videos and transcripts](https://docs.phcode.dev/videos/llms.txt)

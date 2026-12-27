@@ -1,0 +1,19 @@
+# Try JPG to PDF without choosing a personal photo
+
+[Open the original page](https://docs.phcode.dev/videos/jpg-private-copy)
+
+16 seconds · On-screen instructions
+
+[Try JPG to PDF without choosing a personal photo](https://docs.phcode.dev/tutorials/media/jpg-private-copy.mp4)
+
+Start on Phoenix Code’s JPG to PDF page. Find the privacy shield above the file buttons, try the two sample photos, and check both pages of the downloaded PDF.
+
+[Read how to convert a photo to PDF on your device](https://docs.phcode.dev/blog/are-online-pdf-converters-safe#make-a-pdf-without-uploading-the-photo)
+
+**Read the video’s on-screen instructions**
+
+1. Look for “Your files stay on your device.”
+2. Select Try an example to use the sample photos.
+3. Under Your pages, select Create PDF.
+4. Select Download PDF to save your copy.
+5. Open the downloaded PDF and check each page.

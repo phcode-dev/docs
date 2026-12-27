@@ -1,0 +1,164 @@
+# SidebarTabs
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs)
+
+### Import :
+
+```js
+const SidebarTabs = brackets.getModule("view/SidebarTabs")
+```
+
+## view/SidebarTabs
+
+SidebarTabs manages multiple tab panes within the sidebar. It inserts a `#navTabBar` element after `#mainNavBar` and provides an API for registering tabs, associating DOM content with tabs, and switching between them.
+
+Existing sidebar children that are not explicitly associated with a tab via `addToTab` are treated as belonging to the default "Files" tab. This means extensions that add DOM nodes to the sidebar will continue to work without any code changes.
+
+Tab switching works purely by toggling the `.sidebar-tab-hidden` CSS class (`display: none !important`). No DOM reparenting or detaching occurs, so cached jQuery/DOM references held by extensions remain valid.
+
+- [view/SidebarTabs](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+  - [.SIDEBAR_TAB_FILES](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..SIDEBAR_TAB_FILES) : `string`
+  - [.AI_TAB_GOOD_WIDTH](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..AI_TAB_GOOD_WIDTH) : `number`
+  - [.PREF_AI_WIDTH_SET_INITIAL](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..PREF_AI_WIDTH_SET_INITIAL)
+  - [.EVENT_TAB_ADDED](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..EVENT_TAB_ADDED) : `string`
+  - [.EVENT_TAB_REMOVED](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..EVENT_TAB_REMOVED) : `string`
+  - [.EVENT_TAB_CHANGED](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..EVENT_TAB_CHANGED) : `string`
+  - [.addTab(id, label, iconClass, \[options\])](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..addTab)
+  - [.addToTab(tabId, $content)](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..addToTab)
+  - [.removeFromTab(tabId, $content)](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..removeFromTab)
+  - [.removeTab(id)](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..removeTab) ⇒ `boolean`
+  - [.setActiveTab(id)](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..setActiveTab)
+  - [.getActiveTab()](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..getActiveTab) ⇒ `string`
+  - [.TabDescriptor](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs..TabDescriptor) ⇒ `Array.<TabDescriptor>`
+
+### view/SidebarTabs.SIDEBAR_TAB_FILES : `string`
+
+The built-in Files tab id.
+
+**Kind**: inner constant of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+### view/SidebarTabs.AI_TAB_GOOD_WIDTH : `number`
+
+Preferred sidebar width (px) when a non-files tab (e.g. AI) is first activated. Applied once if the current width is narrower.
+
+**Kind**: inner constant of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+### view/SidebarTabs.PREF_AI_WIDTH_SET_INITIAL
+
+Preference key used to track whether the initial width bump has been applied.
+
+**Kind**: inner constant of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+### view/SidebarTabs.EVENT_TAB_ADDED : `string`
+
+Fired when a new tab is registered via `addTab`.
+
+**Kind**: inner constant of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+### view/SidebarTabs.EVENT_TAB_REMOVED : `string`
+
+Fired when a tab is removed via `removeTab`.
+
+**Kind**: inner constant of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+### view/SidebarTabs.EVENT_TAB_CHANGED : `string`
+
+Fired when the active tab changes via `setActiveTab`.
+
+**Kind**: inner constant of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+### view/SidebarTabs.addTab(id, label, iconClass, \[options])
+
+Register a new sidebar tab.
+
+**Kind**: inner method of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+| Param | Type | Default | Description |
+| - | - | - | - |
+| id | `string` | | Unique tab identifier |
+| label | `string` | | Display text shown in the tab bar |
+| iconClass | `string` | | FontAwesome (or other) icon class string |
+| \[options] | `Object` | | |
+| \[options.priority] | `number` | `100` | Lower values appear further left |
+
+### view/SidebarTabs.addToTab(tabId, $content)
+
+Associate a DOM node (or jQuery element) with a tab. If the node is not already a child of `#sidebar`, it is appended. If the tab is not the currently active tab, the node is immediately hidden.
+
+**Kind**: inner method of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+| Param | Type | Description |
+| - | - | - |
+| tabId | `string` | The tab to associate with |
+| $content | `jQuery` \| `Element` | DOM node or jQuery wrapper |
+
+### view/SidebarTabs.removeFromTab(tabId, $content)
+
+Remove a DOM node's association with a tab. If the node was appended by `addToTab` (was not originally in the sidebar) and is no longer associated with any tab, it is also removed from the DOM.
+
+**Kind**: inner method of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+| Param | Type | Description |
+| - | - | - |
+| tabId | `string` | The tab to disassociate from |
+| $content | `jQuery` \| `Element` | DOM node or jQuery wrapper |
+
+### view/SidebarTabs.removeTab(id) ⇒ `boolean`
+
+Remove a tab entirely. Only succeeds if all content has been removed via `removeFromTab` first. Returns false if content still exists.
+
+**Kind**: inner method of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)\
+**Returns**: `boolean` - true if removed, false if content still associated
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | The tab id to remove |
+
+### view/SidebarTabs.setActiveTab(id)
+
+Switch the active sidebar tab. Shows nodes associated with the target tab, hides all others.
+
+**Kind**: inner method of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | The tab id to activate |
+
+### view/SidebarTabs.getActiveTab() ⇒ `string`
+
+Get the currently active tab id.
+
+**Kind**: inner method of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)
+
+### view/SidebarTabs.TabDescriptor ⇒ `Array.<TabDescriptor>`
+
+Get an array of all registered tab descriptors.
+
+**Kind**: inner typedef of [`view/SidebarTabs`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#module_view/SidebarTabs)\
+**Properties**
+
+| Name | Type | Description |
+| - | - | - |
+| id | `string` | Unique tab identifier |
+| label | `string` | Display text shown in the tab bar |
+| iconClass | `string` | Icon class string |
+| priority | `number` | Sort priority (lower = further left) |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#import-)
+
+- [view/SidebarTabs](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabs)
+
+  - [view/SidebarTabs.SIDEBAR_TAB_FILES : `string`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabssidebar_tab_files--string)
+  - [view/SidebarTabs.AI_TAB_GOOD_WIDTH : `number`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabsai_tab_good_width--number)
+  - [view/SidebarTabs.PREF_AI_WIDTH_SET_INITIAL](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabspref_ai_width_set_initial)
+  - [view/SidebarTabs.EVENT_TAB_ADDED : `string`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabsevent_tab_added--string)
+  - [view/SidebarTabs.EVENT_TAB_REMOVED : `string`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabsevent_tab_removed--string)
+  - [view/SidebarTabs.EVENT_TAB_CHANGED : `string`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabsevent_tab_changed--string)
+  - [view/SidebarTabs.addTab(id, label, iconClass, \[options\])](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabsaddtabid-label-iconclass-options)
+  - [view/SidebarTabs.addToTab(tabId, $content)](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabsaddtotabtabid-content)
+  - [view/SidebarTabs.removeFromTab(tabId, $content)](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabsremovefromtabtabid-content)
+  - [view/SidebarTabs.removeTab(id) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabsremovetabid--boolean)
+  - [view/SidebarTabs.setActiveTab(id)](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabssetactivetabid)
+  - [view/SidebarTabs.getActiveTab() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabsgetactivetab--string)
+  - [view/SidebarTabs.TabDescriptor ⇒ `Array.<TabDescriptor>`](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs#viewsidebartabstabdescriptor--arraytabdescriptor)

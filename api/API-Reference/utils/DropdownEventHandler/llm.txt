@@ -1,0 +1,79 @@
+# DropdownEventHandler
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler)
+
+### Import :
+
+```js
+const DropdownEventHandler = brackets.getModule("utils/DropdownEventHandler")
+```
+
+## DropdownEventHandler
+
+**Kind**: global class
+
+- [DropdownEventHandler](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#DropdownEventHandler)
+
+  - [new DropdownEventHandler($list, selectionCallback, closeCallback, keyDownCallback)](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#new_DropdownEventHandler_new)
+  - [.open()](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#DropdownEventHandler+open)
+  - [.close()](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#DropdownEventHandler+close)
+  - [.reRegisterMouseHandlers($list)](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#DropdownEventHandler+reRegisterMouseHandlers)
+
+### new DropdownEventHandler($list, selectionCallback, closeCallback, keyDownCallback)
+
+Object to handle events for a dropdown list.
+
+DropdownEventHandler handles these events:
+
+Mouse:
+
+- click - execute selection callback and dismiss list
+- mouseover - highlight item
+- mouseleave - remove mouse highlighting
+
+Keyboard:
+
+- Enter - execute selection callback and dismiss list
+- Esc - dismiss list
+- Up/Down - change selection
+- PageUp/Down - change selection
+
+Items whose "a" has the .disabled class do not respond to selection.
+
+| Param | Type | Description |
+| - | - | - |
+| $list | `jQueryObject` | associated list object |
+| selectionCallback | `function` | function called when list item is selected. |
+| closeCallback | `function` | function called when list item is selected. |
+| keyDownCallback | `function` | function called when list item is selected. |
+
+### dropdownEventHandler.open()
+
+Public open method
+
+**Kind**: instance method of [`DropdownEventHandler`](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#DropdownEventHandler)
+
+### dropdownEventHandler.close()
+
+Public close method
+
+**Kind**: instance method of [`DropdownEventHandler`](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#DropdownEventHandler)
+
+### dropdownEventHandler.reRegisterMouseHandlers($list)
+
+Re-register mouse event handlers
+
+**Kind**: instance method of [`DropdownEventHandler`](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#DropdownEventHandler)
+
+| Param | Type | Description |
+| - | - | - |
+| $list | `jQueryObject` | newly updated list object |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#import-)
+
+- [DropdownEventHandler](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#dropdowneventhandler)
+
+  - [new DropdownEventHandler($list, selectionCallback, closeCallback, keyDownCallback)](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#new-dropdowneventhandlerlist-selectioncallback-closecallback-keydowncallback)
+  - [dropdownEventHandler.open()](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#dropdowneventhandleropen)
+  - [dropdownEventHandler.close()](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#dropdowneventhandlerclose)
+  - [dropdownEventHandler.reRegisterMouseHandlers($list)](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler#dropdowneventhandlerreregistermousehandlerslist)

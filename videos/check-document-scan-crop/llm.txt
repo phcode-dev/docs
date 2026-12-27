@@ -1,0 +1,21 @@
+# Check a scanned PDF in Files on iPhone
+
+[Open the original page](https://docs.phcode.dev/videos/check-document-scan-crop)
+
+21 seconds · On-screen instructions
+
+[Check a scanned PDF in Files on iPhone](https://docs.phcode.dev/tutorials/media/check-document-scan-crop.mp4)
+
+Start with two PDFs saved in Files on an iPhone simulator. Use Quick Look to check the top right of the first scan, then open the second copy to see the missing year.
+
+[Read how to scan and check a document on iPhone or iPad](https://docs.phcode.dev/blog/prepare-documents-for-online-applications?device=iphone#check-your-scan)
+
+**Read the video’s on-screen instructions**
+
+1. In Files, touch and hold First scan.
+2. Tap Quick Look to open the PDF.
+3. The top right says 12 March. The year is missing.
+4. Tap × to close the first PDF.
+5. Touch and hold the second file, Rescan.
+6. Tap Quick Look again.
+7. The full date is 12 March 2027. Check the other edges too.

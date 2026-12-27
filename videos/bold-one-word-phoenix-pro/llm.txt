@@ -1,0 +1,21 @@
+# Bold one word in Phoenix Pro Design Mode
+
+[Open the original page](https://docs.phcode.dev/videos/bold-one-word-phoenix-pro)
+
+22 seconds · On-screen instructions
+
+[Select walks in the Trail Notes preview, click Bold, and check the saved paragraph](https://docs.phcode.dev/tutorials/media/bold-one-word-pro.mp4)
+
+The Trail Notes practice project is open to index.html in Design Mode. Watch the selection end just before the comma as you apply bold to walks.
+
+[Follow the Phoenix Pro steps and get the practice website](https://docs.phcode.dev/blog/how-to-bold-text-in-html?edition=pro#pro-bold-text)
+
+**Read the video’s on-screen instructions**
+
+1. Turn on Edit Mode with the pen.
+2. Click the paragraph. Then double-click its text.
+3. Drag across walks. Leave the comma outside.
+4. Click B to make the selected word bold.
+5. Press Enter, then save index.html.
+6. Turn off the pen to check the result.
+7. Only walks is bold. The comma stays regular.

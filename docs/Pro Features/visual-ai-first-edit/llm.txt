@@ -1,0 +1,82 @@
+# Build a day and night switch with Visual AI
+
+[Open the original page](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit)
+
+[Try the example](https://docs.phcode.dev/tutorials/trail-notes/example.html). Click **Evening walk** to see the moon rise and the time change to **6 pm**. You’ll build that switch, then move just the evening walk to **7 pm**.
+
+In **Phoenix Pro** and **Community (free)**, you can use your current Visual AI model. The video replays two edits made by [DeepSeek through OpenRouter](https://docs.phcode.dev/docs/Pro%20Features/openrouter). Your design may look different.
+
+## 1. Open Trail Notes
+
+Already have the original **Sunday walks** page open? [Skip to the first prompt](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#edit).
+
+1. [Download Trail Notes](https://docs.phcode.dev/tutorials/trail-notes.zip) and extract the ZIP.
+2. In the [desktop app](https://docs.phcode.dev/docs/intro), choose **File → Open Folder**. Select the folder containing `index.html`, `ridge.svg` and `example.html`.
+3. Open **index.html**. Click the **lightning bolt** on the right to open **Live Preview**. You should see **Sunday walks** and **Next walk at 9 am**.
+
+[See a heading become an interactive trail card. Use Show diff to check a two-line edit, then test the morning and evening buttons in Live Preview.](https://docs.phcode.dev/tutorials/media/openrouter-edit.mp4)
+
+[Open video](https://docs.phcode.dev/videos/phoenix-ai-trail-card)
+
+## 2. Add the day and night switch
+
+Click the **AI tab** beside **Files**. Choose **Visual AI with Claude Code**. If you’re already using Codex CLI, stay at the Codex prompt and review the edits there.
+
+Paste this request and press **Enter**.
+
+```text
+Edit only index.html. Turn Sunday walks into a trail card. Show ridge.svg and 9 am in the morning. Add an Evening walk button that changes the picture to ridge.svg#evening and the time to 6 pm. Let me switch back with a Morning walk button. Use a time element with a datetime value. Keep the styles and script in this file.
+```
+
+1. If asked for permission, check that the assistant wants to edit **index.html**. Leave **example.html** unchanged.
+2. On the **Edit index.html** card, click **Show diff** to see what changed. Save **index.html** and click **Reload Page** above the preview to run the new script.
+3. Click **Evening walk**. Look for the moon and **6 pm**. Click **Morning walk** to return to **9 am**.
+
+If clicking selects the button instead of running it, use the **pen** above the preview to switch to **Preview Mode**.
+
+## 3. Change just the evening time
+
+Send a second request in the same chat.
+
+```text
+In index.html only, change the evening walk from 6 pm to 7 pm, including the time element’s machine-readable value. Keep the morning time at 9 am. Do not change anything else. Use only Read and Edit.
+```
+
+Click **Show diff** on the new edit card. In the example, the two green lines show **7 pm** for readers and `19:00` in the HTML. Check that the morning values still say **9 am** and `09:00`.
+
+[![The Visual AI edit card shows the old evening time in red and 19:00 and 7 pm in green. The morning values are unchanged.](https://docs.phcode.dev/assets/images/openrouter-review-edit-fa98ca4eeaa82ccd740777179236485f.png)](https://docs.phcode.dev/tutorials/media/openrouter-review-edit.png)
+
+Save **index.html**, reload the preview and test both buttons again. The morning walk should still start at **9 am** and the evening walk should now start at **7 pm**.
+
+Using OpenRouter? Check which model made the edit in [Visual AI](https://docs.phcode.dev/docs/Pro%20Features/openrouter#verify) or [Codex CLI](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex?edition=pro#verify).
+
+## Troubleshooting FAQ
+
+**Why do I see the wrong page or a missing picture?**
+
+Check the folder in **Files**. Keep `index.html`, `ridge.svg` and `example.html` together. Open **index.html**. Before your first edit, it should show **Sunday walks** and **Next walk at 9 am**.
+
+If the files are missing or you’ve already edited the project, [extract a fresh copy](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#practice) into a different folder.
+
+**Why did the assistant give me a plan or an explanation instead of editing?**
+
+Check which request you sent. The setup question asks the assistant to read the heading and leave the files alone. Send the [first edit request](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#edit) to change `index.html`.
+
+In Visual AI, look for a [permission request](https://docs.phcode.dev/docs/Pro%20Features/ai-permissions#approving-actions) or a [plan](https://docs.phcode.dev/docs/Pro%20Features/ai-permissions#plan-mode). Review it before approving anything. In Codex, check the terminal for a prompt.
+
+**Why does Live Preview still show the old page?**
+
+Open **index.html** in **Files**. Check the **Edit index.html** card in Visual AI or review the change in Codex. Save the file and click **Reload Page** in Live Preview. Make sure you’re viewing **index.html**. The finished example in **example.html** stays unchanged.
+
+If the button gets selected when you click it, switch to **Preview Mode** using the **pen** above the preview.
+
+**Both walk times changed. How do I undo the last edit?**
+
+In Visual AI, review the latest **files changed** card and use [Undo](https://docs.phcode.dev/docs/Pro%20Features/ai-review#undo-and-restore) before starting a new chat. Save a copy of any edits you made yourself first. Repeat the [second request](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#change-time) and check that the morning time stays at **9 am**.
+
+If the request failed before you got a reply, try the [Visual AI FAQ](https://docs.phcode.dev/docs/Pro%20Features/openrouter#troubleshooting) or the [Codex CLI FAQ](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex?edition=pro#troubleshooting).
+
+- [1. Open Trail Notes](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#practice)
+- [2. Add the day and night switch](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#edit)
+- [3. Change just the evening time](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#change-time)
+- [Troubleshooting FAQ](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#troubleshooting)

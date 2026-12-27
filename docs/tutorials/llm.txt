@@ -1,0 +1,50 @@
+# Tutorials
+
+[Open the original page](https://docs.phcode.dev/docs/tutorials)
+
+Pick something you want to do and follow the steps. Each guide gives you a small example to work on and shows you how to check the result.
+
+## Start with a small website
+
+[Download the practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip). It contains a home page, an About page, a Contact page, and a sample picture. New to Phoenix Code? [Open the folder and save your first edit](https://docs.phcode.dev/docs/quick-start-project#open-folder).
+
+1. **[Add your own photo](https://docs.phcode.dev/docs/tutorials/add-images).** Open the website and replace the sample picture with one from your computer.
+2. **[Link to another page](https://docs.phcode.dev/docs/tutorials/link-pages).** Make a “Contact me” link that opens the Contact page.
+3. **[Share your website](https://docs.phcode.dev/docs/tutorials/share-website).** Send someone a link to view it or a ZIP they can edit.
+
+You can [look at the practice website](https://docs.phcode.dev/tutorials/first-website/index.html) before downloading it.
+
+The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choose **Community (free)** to follow the steps with the code editor and preview side by side. Your choice is remembered as you move between guides. You can complete all three projects with Community.
+
+## Try something else
+
+- **[Link CSS to HTML](https://docs.phcode.dev/docs/tutorials/link-css-to-html).** Turn a plain page into a Plant swap invitation using a separate stylesheet.
+- **[Pass arguments to a JavaScript function](https://docs.phcode.dev/docs/tutorials/javascript-functions).** Change one number and see a team’s score go from 5 to 10 in Live Preview.
+- **[Center text and buttons](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons).** Center a heading and move two buttons to the middle of a box with the Styles Bar or CSS.
+- **[Link to a section on the same page](https://docs.phcode.dev/docs/tutorials/link-to-section).** Make the Opening hours link on a café menu jump down to its weekday and weekend hours.
+- **[Add a table to an HTML page](https://docs.phcode.dev/docs/tutorials/add-html-table).** Insert a table in [Phoenix Pro's Design Mode](https://docs.phcode.dev/docs/tutorials/add-html-table?edition=pro#pro-insert-table) or [edit the HTML in Community](https://docs.phcode.dev/docs/tutorials/add-html-table?edition=community#community-insert-table), then add a second trail.
+- **[Upload your website with SFTP](https://docs.phcode.dev/docs/tutorials/upload-website-sftp).** Put the practice site on your own web host with FileZilla, then change one heading and check it online.
+- **[Put an image next to text](https://docs.phcode.dev/docs/tutorials/image-text-layout):** arrange a photo and text with Flexbox, then check that they stack neatly on a phone. Includes its own practice project.
+- **[Build a page with Bootstrap](https://docs.phcode.dev/docs/tutorials/bootstrap):** open a ready-made page, change its button color, and try it at a phone-sized width.
+- **[Run your first Python program](https://docs.phcode.dev/docs/tutorials/run-python):** create a file and make it print a message in the desktop app.
+
+## Work with text
+
+- **[Compare two files](https://docs.phcode.dev/docs/file-management#compare-two-files).** Open two stylesheets side by side or use Git to find the exact lines that changed.
+- **[Edit text and change fonts](https://docs.phcode.dev/docs/tutorials/edit-text-fonts):** change a heading, choose its font, and adjust its size using Pro's visual controls or Community's HTML and CSS steps.
+- **[Find in Files](https://docs.phcode.dev/docs/Features/find-in-files):** search across your project and open a matching line.
+- **[Find and replace text in one file](https://docs.phcode.dev/docs/tutorials/find-and-replace):** change a word or phrase in the file you have open.
+- **[Replace text across files](https://docs.phcode.dev/docs/tutorials/replace-in-files):** review matches and apply selected changes across your project.
+
+## Get help with the editor
+
+- [Change the editor font and size](https://docs.phcode.dev/docs/customizing-editor#font)
+- [Enable autosave when you switch apps](https://docs.phcode.dev/docs/popular-extensions#autosave-files-on-window-blur)
+- [Open or create a project](https://docs.phcode.dev/docs/quick-start-project)
+- [Install extensions and themes](https://docs.phcode.dev/docs/extensions)
+- [Why won't my extension install?](https://docs.phcode.dev/docs/extensions#extension-wont-install)
+
+* [Start with a small website](https://docs.phcode.dev/docs/tutorials#start-with-a-small-website)
+* [Try something else](https://docs.phcode.dev/docs/tutorials#try-something-else)
+* [Work with text](https://docs.phcode.dev/docs/tutorials#work-with-text)
+* [Get help with the editor](https://docs.phcode.dev/docs/tutorials#get-help-with-the-editor)

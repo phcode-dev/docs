@@ -1,0 +1,22 @@
+# FileSyncManager
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/project/FileSyncManager)
+
+### Import :
+
+```js
+const FileSyncManager = brackets.getModule("project/FileSyncManager")
+```
+
+## syncOpenDocuments(title)
+
+Check to see whether any open files have been modified by an external app since the last time Brackets synced up with the copy on disk (either by loading or saving the file). For clean files, we silently upate the editor automatically. For files with unsaved changes, we prompt the user.
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| title | `string` | Title to use for document. Default is "External Changes". |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/project/FileSyncManager#import-)
+- [syncOpenDocuments(title)](https://docs.phcode.dev/api/API-Reference/project/FileSyncManager#syncopendocumentstitle)

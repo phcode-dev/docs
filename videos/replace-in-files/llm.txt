@@ -1,0 +1,23 @@
+# Find and replace text across files in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/replace-in-files)
+
+28 seconds · On-screen instructions
+
+[Find a name with the magnifying glass, review the replacements, and save across files](https://docs.phcode.dev/tutorials/media/replace-in-files.mp4)
+
+The first-website practice project is already open. Change “Trail Notes” to “Weekend Notes” across three HTML files, then search for the old name to check your work. The steps work in Phoenix Pro and Community (free).
+
+[Try replacing the name in the practice project](https://docs.phcode.dev/docs/tutorials/replace-in-files)
+
+**Read the video’s on-screen instructions**
+
+1. Click the magnifying glass to open Find in Files.
+2. Type Trail Notes to find the matching lines.
+3. To change the text, choose Find > Replace in Files.
+4. Enter the new name: Weekend Notes.
+5. Click Replace... to review the changes.
+6. Keep checked only the changes you want.
+7. Click Replace in the review to apply them.
+8. Choose File > Save All.
+9. Click the magnifying glass. Search again: No results.

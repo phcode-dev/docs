@@ -1,0 +1,20 @@
+# Run a Python file in the Phoenix Code terminal
+
+[Open the original page](https://docs.phcode.dev/videos/run-python)
+
+15 seconds · On-screen instructions
+
+[Watch hello.py print Hello from Phoenix Code in the integrated terminal on Linux](https://docs.phcode.dev/tutorials/media/run-python.mp4)
+
+Python 3 is installed and hello.py is saved in python-practice. The recording uses the Linux desktop app. The terminal prompt can look different on your computer.
+
+[Follow the steps for your operating system](https://docs.phcode.dev/docs/tutorials/run-python#3-open-the-terminal)
+
+**Read the video’s on-screen instructions**
+
+1. Right-click hello.py.
+2. Choose Open In, then Integrated Terminal.
+3. Click inside the terminal.
+4. Type python3 --version and press Enter.
+5. Type python3 hello.py and press Enter.
+6. Check for “Hello from Phoenix Code!”

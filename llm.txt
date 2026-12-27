@@ -1,0 +1,19 @@
+# Phoenix Code Docs
+
+[Open the original page](https://docs.phcode.dev/)
+
+Edit a website and see your changes in Live Preview.
+
+[Open your first project](https://docs.phcode.dev/docs/quick-start-project)
+
+## Create a web page
+
+[Edit a practice page in Phoenix Code](https://docs.phcode.dev/docs/quick-start-project#open-folder) and see your changes in Live Preview. Or [start a new HTML project](https://docs.phcode.dev/docs/quick-start-project#create-a-html-project).
+
+## Get Phoenix Code
+
+[Install the desktop app](https://docs.phcode.dev/docs/intro) or [use the web editor](https://docs.phcode.dev/docs/intro#use-it-in-the-browser). Students and teachers can [check eligibility for free Phoenix Pro](https://docs.phcode.dev/docs/phoenix-pro-school).
+
+## Explore the editor
+
+[See your edits in Live Preview](https://docs.phcode.dev/docs/Features/Live%20Preview). Set up [Claude Code](https://docs.phcode.dev/docs/Pro%20Features/ai-setup) or [Codex](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex). [Compare Pro and Community](https://docs.phcode.dev/docs/what-is-phoenix-code#free-vs-pro).

@@ -1,0 +1,22 @@
+# Change a heading with Ask AI in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/edit-heading-with-visual-ai)
+
+23 seconds · On-screen instructions
+
+[Change a heading with Ask AI in Phoenix Pro](https://docs.phcode.dev/tutorials/media/edit-heading-with-visual-ai.mp4)
+
+The sample restaurant page is open in Live Preview with Edit Mode on. Visual AI with Claude Code is already set up.
+
+[Follow the Phoenix Pro Live Preview steps](https://docs.phcode.dev/docs/Pro%20Features/ai-ask?edition=pro#edit-heading-in-live-preview)
+
+**Read the video’s on-screen instructions**
+
+1. Find the orange pen above Live Preview.
+2. Click the heading on your page.
+3. Click the sparkles on the blue toolbar.
+4. Check the attached heading in Ask AI.
+5. Ask for smaller type and wider letter spacing.
+6. Press Enter to send the request.
+7. Watch the heading in Live Preview.
+8. The heading is smaller. The words are the same.

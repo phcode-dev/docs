@@ -1,0 +1,20 @@
+# Copy a photo into a Phoenix Code project on macOS
+
+[Open the original page](https://docs.phcode.dev/videos/copy-file-to-project-macos)
+
+16 seconds · On-screen instructions
+
+[Watch how to copy photo.jpg into first-website’s images folder in Finder on macOS](https://docs.phcode.dev/tutorials/media/copy-file-to-project-macos.mp4)
+
+Open the extracted Practice folder in Finder. The photo starts beside the first-website folder.
+
+[Download the practice files and follow the macOS steps](https://docs.phcode.dev/docs/file-management?os=macos#copy-file-to-project)
+
+**Read the video’s on-screen instructions**
+
+1. Select photo.jpg in Finder.
+2. Press Command + C to copy.
+3. Double-click first-website.
+4. Double-click images.
+5. Press Command + V to paste.
+6. Check for photo.jpg and trail.svg.

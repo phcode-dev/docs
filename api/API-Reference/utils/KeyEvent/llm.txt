@@ -1,0 +1,11 @@
+# KeyEvent
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/utils/KeyEvent)
+
+### Import :
+
+```js
+const KeyEvent = brackets.getModule("utils/KeyEvent")
+```
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/utils/KeyEvent#import-)

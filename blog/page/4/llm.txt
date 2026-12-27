@@ -1,0 +1,747 @@
+# Phoenix Code Blog – Page 4
+
+[Open the original page](https://docs.phcode.dev/blog/page/4)
+
+## [Brackets Editor in 2026: Phoenix Code Picks Up Where It Left Off](https://docs.phcode.dev/blog/brackets-editor-phoenix-code)
+
+March 4, 2026 · 6 min read
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Already have a website you built in Brackets? You can [open the same project folder in Phoenix Code](https://docs.phcode.dev/docs/quick-start-project#open-folder) and keep working on your HTML, CSS, and JavaScript files.
+
+## [Phoenix Pro Release (January-2026, V-5.0) is now Live](https://docs.phcode.dev/blog/release-5.0)
+
+January 18, 2026 · 4 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Devansh Agarwal](https://github.com/devvaannsh.png)](https://github.com/devvaannsh)
+
+[Devansh Agarwal](https://github.com/devvaannsh)
+
+Founding Engineer, Phoenix Code
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+2026 January release (5.0) of Phoenix Code is now available for download at [phcode.io](https://phcode.io/).
+
+Our biggest update yet - introducing `Phoenix Pro` and major upgrades like `Live Preview Edit`, `Emmet`, `Tab Bar`, and `Custom Snippets`.
+
+## Phoenix Pro - A Sustainable Future
+
+Phoenix Code has been free and open source from day one - and **everything you’ve used so far will remain free forever**, including **Live Preview**.
+
+We’re a small, full-time indie team with **no VC backing**, building Phoenix Code because we believe the web deserves a code editor that’s genuinely **simple and joyful to use**. We tried to sustain development through community donations ([Open Collective](https://opencollective.com/phoenix-ide)), but over the last few years it hasn’t been enough to support full-time work - and we reached a hard choice: slow down drastically, or find a sustainable path that keeps Phoenix Code healthy.
+
+So we’re introducing **Phoenix Pro** as an *optional* way to support Phoenix Code’s future - with **one Pro feature: Live Preview Edit**. If Phoenix Code has helped you, Phoenix Pro is a way to help keep the project moving forward.
+
+Students & educators get **Phoenix Pro for Education** at no cost, because we want classrooms to have easy access to modern, easy-to-use development tooling. [Read More](https://docs.phcode.dev/docs/phoenix-pro-school)
+
+## Live Preview Edit
+
+*Included with Phoenix Pro.*
+
+**Live Preview Edit** lets you make changes directly on your page — and updates your source code instantly.
+
+Edit text, links, and images. Drag & drop to rearrange elements. Cut, copy, paste, and use measurement tools to place things precisely.
+
+Learn more: [Live Preview Edit](https://docs.phcode.dev/docs/Pro%20Features/live-preview-edit), [Image Gallery](https://docs.phcode.dev/docs/Pro%20Features/image-gallery), [Measurements](https://docs.phcode.dev/docs/Pro%20Features/measurements).
+
+[Watch video](https://docs-images.phcode.dev/videos/live-preview-edit/live-preview-edit.mp4)
+
+## Emmet
+
+**Emmet** one of our most requested features is finally here.
+
+Write Emmet abbreviations and Phoenix Code shows you hints. Select a hint to expand it into a full code snippet. Code faster than ever. [Read More](https://docs.phcode.dev/docs/Features/emmet)
+
+[Watch video](https://docs-images.phcode.dev/videos/editing-text/emmet-html.mp4)
+
+## Tab Bar
+
+Tab Bar is here. View all your open files at the top of the editor and switch between them instantly.
+
+Choose what works for you -Tab Bar, Working Files, or both at the same time. [Read More](https://docs.phcode.dev/docs/file-management#tab-bar)
+
+![Tab Bar](https://docs.phcode.dev/assets/images/tab-bar-801b0cfbb476f004a8e738a49d8ae35a.png "Tab Bar")
+
+## Custom Snippets
+
+Define your own code hints with Custom Snippets.
+
+Create hints that expand into full code blocks. You can also add cursor positions so Phoenix Code places your cursor exactly where you need it after expansion. [Read More](https://docs.phcode.dev/docs/Features/custom-snippets)
+
+[Watch video](https://docs-images.phcode.dev/videos/custom-snippets/custom-snippets-main.mp4)
+
+## Collapse Folders
+
+After working for some time, your project structure gets messy with lots of open and nested directories.
+
+But no worries now. Phoenix Code supports Collapse All Folders, which lets you reset your view by collapsing all expanded folders to their root level in one click. [Read More](https://docs.phcode.dev/docs/file-management#collapse-all-folders)
+
+[Watch video](https://docs-images.phcode.dev/videos/file-management/collapse-folders.mp4)
+
+## Notable changes and fixes
+
+- Improved Live Preview to support internal stylesheets and SVGs better than before.
+- Smarter color hints. Phoenix Code prioritizes your previously used colors. [Read More](https://docs.phcode.dev/docs/editing-colors#color-hints)
+- Git markers now appear in the scrollbar, making it easier to locate changes in a file.
+- Improved Git so that it doesn't show stale project status.
+- Reduced the number of popups shown when first installing Phoenix.
+- Fixed an issue where macOS/iOS and browser autocorrect or smart keyboards altered filenames during renames.
+- Added a dialog to notify users when they have security compromised extensions installed.
+- Slowed down the Quick View popup on hover as it was interfering with user workflows.
+- Fixed ghost image appearing in Safari when dragging from CodeMirror.
+- Long names in Working Files are now truncated for better readability.
+- Added Horizontal Scroll support. Use Shift + mouse scroll.
+
+## All changes
+
+Please see [this link](https://github.com/phcode-dev/phoenix/commits/main/?since=2025-01-30\&until=2026-01-18) for a full list of changes in GitHub.
+
+## A Request from the Phoenix Team:
+
+- **Share your feedback:** <https://github.com/orgs/phcode-dev/discussions>
+- **Spread the word** about Phoenix to friends and colleagues.
+
+With gratitude,
+
+The Phoenix Team
+
+## [Phoenix Code: The Legacy of Brackets - Continued](https://docs.phcode.dev/blog/Blog-Legacy)
+
+January 30, 2025 · 3 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Some stories refuse to end because of the people who believe in them. Brackets was one such story. Born at Adobe, it wasn’t just a code editor; it was a vision to bridge the gap between designers and developers on how we build for the web. But when its creators moved on, the future of Brackets seemed uncertain.
+
+Yet, Brackets lived on. Too many people loved it, relied on it, and believed in its potential. From that passion, Phoenix Code was born—not as a replacement, but as a continuation of everything Brackets stood for. Join us as we trace this journey from the birth of Brackets to the rise of Phoenix Code—and discover how a community’s dedication kept the spirit of Brackets alive.
+
+## Brackets 1.0 - The Beginning
+
+Brackets 1.0 was released 10 years ago at Adobe, on the 4th of November 2014. At the time, Atom from GitHub was the only peer editor built on the same web-based architecture as Brackets. The web was a very different place then. Adobe was preparing for a post-Flash world (Read: Thoughts on Flash - an open letter by Steve Jobs, April 2010). Just a month earlier, in October 2014, HTML5 had become a W3C Recommendation.
+
+Brackets was born as an editor built on web standards, designed for building the web—a window into the future from Adobe. Adobe was mostly right in this vision. Visual Studio Code (VSCode), built on similar web technologies, has since risen to dominate the landscape of code editors.
+
+Brackets was created to serve as a bridge between Designer and Developer workflows before the time of Figma and XD. However, Adobe was primarily about design tools. As a free developer tool, Brackets was never able to find a place among its design-focused peers.
+
+## Brackets 2.0 - The Brackets Open Source Community is Born
+
+In January 2022, Adobe [transitioned the development of Brackets](https://x.com/brackets/status/1480581149604782080) to the newly formed Brackets Community. Version 2.0 focused on establishing an independent foothold to continue Brackets' development.
+
+We kick-started the Phoenix Code project as we recognized the need to address nearly three years of development backlog. This laid the groundwork for the next generation of Brackets.
+
+## Phoenix Code - 3.0, The Next Generation of Brackets
+
+With Phoenix Code, we built the foundation to run Brackets almost anywhere with a web browser. The first web version launched in June 2023, followed by desktop builds in February 2024.
+
+Version 3.0 was primarily about achieving feature parity and stability with Brackets—and then surpassing it.
+
+## Phoenix Code - 4.0, Present & Future
+
+We start this year(2025) with the [release of Phoenix Code 4.0](https://docs.phcode.dev/blog/release-4.0)- as we reach feature parity with Brackets and exceeds it in most cases. With this milestone, we return to the original mission of Brackets - to serve as a bridge between Designer and Developer workflows for the Web. To help *people* get things done simpler and faster.
+
+With immense gratitude for our users' support, we're excited to begin this next chapter of Phoenix Code.
+
+## [Git It Release (January-2025, V-4.0) is now Live](https://docs.phcode.dev/blog/release-4.0)
+
+January 30, 2025 · 4 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Devansh Agarwal](https://github.com/devvaannsh.png)](https://github.com/devvaannsh)
+
+[Devansh Agarwal](https://github.com/devvaannsh)
+
+Founding Engineer, Phoenix Code
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+2025 January release(4.0) of Phoenix Code is now available for download at [phcode.io](https://phcode.io/).
+
+This is the largest release we had in a while, and we are happy to announce the next phase of Phoenix Code with a major version bump to 4.0.
+
+## The legacy of Brackets - Continued
+
+A decade-long journey of pushing web development forward: The Brackets story continues with Phoenix Code. [Read more about the story of Brackets and the journey to build Phoenix Code and the Brackets community.](https://docs.phcode.dev/blog/Blog-Legacy)
+
+This release's core theme is `Git, Color previews, UX imporovements and stability`.
+
+## Git for Desktop
+
+Git is finally here. Integrated Git source control with a clean, intuitive interface. Stage changes, commit, and sync with a single click while keeping your focus on the code. Now available in the Windows, Mac and Linux desktop apps of Phoenix code. [Read More...](https://docs.phcode.dev/docs/Features/git)
+
+Our Git integration is built upon the incredible work of the developers behind [Brackets-Git](https://github.com/brackets-userland/brackets-git), whose contributions made this possible. Thank you!
+
+![Image](https://github.com/user-attachments/assets/aeacc7c0-3ee3-4a80-9b05-f2b48140bcdd)
+
+![Image](https://github.com/user-attachments/assets/6e7b9faf-d57b-448b-a5bb-a111c67489b5)
+
+## Color Previews
+
+Preview the color(s) used in the file in the gutter area. Hovering over a color box highlights the corresponding color text in the editor to quickly jump to editing that color. [Read More...](https://docs.phcode.dev/docs/editing-colors#color-preview)
+
+![image](https://github.com/user-attachments/assets/bedecc32-761b-448e-aced-61828ad3fec6)
+
+## Open in Terminal and File Explorer
+
+New "Open In" feature lets you instantly open directories and files in the system Terminal or File Explorer across Windows, macOS, and Linux desktop apps!
+
+![Image](https://github.com/user-attachments/assets/710330ae-8b34-4a51-a1f9-4c02736ed9bd)
+
+## Better Translations
+
+We've moved to an LLM-assisted translation framework, delivering higher-quality translations for non-English locales.
+
+## Notable changes and fixes
+
+- We've removed some inconsistent and rarely used keyboard shortcuts to free up more key combinations for customization. [Easily configure your own keyboard shortcuts through the UI.](https://docs.phcode.dev/docs/Features/keyboard-shortcuts)
+- Fixed `Option-[shift]-left` and `option-[shift]-right` keyboard shortcuts not working in mac to select/move words.
+- Survey popups are now less intrusive, appearing as notifications without disrupting your workflow.
+- Moved back `line:ch` status to left of statusbar. Go to line will accept `:ln:col` format along with `:ln,col`. ![Image](https://github.com/user-attachments/assets/7429ae42-cb56-444c-8546-6d565bedaaf9)
+- [Remove specific files from Recent Files](https://github.com/phcode-dev/phoenix/pull/2035)
+- Fixes [holding ctrl key in windows should not ui overlay mode.](https://github.com/phcode-dev/phoenix/pull/2015)
+- [fix: `cmd-click` in mac app and safari didn't open context menu.](https://github.com/phcode-dev/phoenix/pull/1994)
+- [Switching between Ctrl+F and Ctrl+Shift+F now correctly updates the search box with the latest selection.](https://github.com/phcode-dev/phoenix/pull/1999)
+- [fix: clicking on prevent defaulted A tags in desktop live preview opens browser tab.](https://github.com/phcode-dev/phoenix/pull/1997)
+
+## Performance & Stability Tweaks
+
+- [Faster boot times with extension compression and load changes](https://github.com/phcode-dev/phoenix/pull/2055) consistency and performance, especially on Safari and macOS.
+- [File recovery should only be shown on crash, and fix some file recovery issues.](https://github.com/phcode-dev/phoenix/pull/2082)
+
+## All changes
+
+Please see [this link](https://github.com/phcode-dev/phoenix/commits/main/?since=2024-11-27\&until=2025-01-30) for a full list of changes in GitHub.
+
+## A Request from the Phoenix Team:
+
+- **Share your feedback:** <https://github.com/orgs/phcode-dev/discussions>
+- **Spread the word** about Phoenix to friends and colleagues.
+- [**Consider supporting us** on GitHub Sponsors](https://github.com/sponsors/phcode-dev). Every contribution helps us to keep improving Phoenix Code.
+
+With gratitude,
+
+The Phoenix Team
+
+## [Editor Experience Release (November-2024, V-3.10) is now Live](https://docs.phcode.dev/blog/release-3.10)
+
+November 24, 2024 · 3 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Devansh Agarwal](https://github.com/devvaannsh.png)](https://github.com/devvaannsh)
+
+[Devansh Agarwal](https://github.com/devvaannsh)
+
+Founding Engineer, Phoenix Code
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+November release(3.10) of Phoenix Code is now available for download at [phcode.io](https://phcode.io/).
+
+This month's core theme is `Editor UI improvements`. We have fine-tuned the editing experience for better performance and visual feedback. We've also made substantial improvements to [docs.phcode.dev](https://docs.phcode.dev/) to better support extension developers.
+
+## Indent Guide Lines
+
+Phoenix Code now supports indent guidelines to help you better visualize code structure. This feature can be toggled via `View > Indent Guide Lines`. [Customize indent guides](https://docs.phcode.dev/docs/customizing-editor#indent-guide-lines).
+
+![image](https://github.com/user-attachments/assets/3d9d0c55-3c9e-4ab3-bbc0-53b563d19e39)
+
+## Customizable Editor Line Height
+
+Theme Settings (`View > Themes...`) now has a new `Line Height` slider. Adjust the editor line height between 1x and 3x to find your perfect balance of readability and screen real estate. [Adjust line height](https://docs.phcode.dev/docs/customizing-editor#line-height).
+
+Also added a `Get More...` button to the Themes dialog, linking directly to the themes section in Extension Manager.
+
+![image](https://github.com/user-attachments/assets/97a46d9a-e971-401d-8a77-015afa6d5972)
+
+## `Line:Col` Indicator Relocation
+
+Moved to the right of the status bar, accommodating future status bar extensions. Click on the `line:col` section in the statusbar to jump to specific lines.
+
+![image](https://github.com/user-attachments/assets/540ea992-dda0-4a2c-8042-3c6228616636)
+
+## Performance Tweaks
+
+- [Major improvements to editor rendering](https://github.com/phcode-dev/phoenix/pull/1943) with better editor scroll consistency and performance, especially on Safari and macOS.
+- [Faster startup of extension manager.](https://github.com/phcode-dev/phoenix/pull/1937)
+
+## Stability Improvements
+
+- [File recovery now does integrity checks for more reliable crash recovery.](https://github.com/phcode-dev/phoenix/pull/1889)
+- [Fixed Markdown image link handling within href tags.](https://github.com/phcode-dev/phoenix/pull/1838)
+- [Improved extension registry management to prevent quota issues on Mac/Linux.](https://github.com/phcode-dev/phoenix/pull/1932)
+
+## Documentation Updates
+
+Our documentation site - [docs.phcode.dev](https://docs.phcode.dev/) has received a major overhaul:
+
+- Updated user guide: [docs.phcode.dev/docs/intro](https://docs.phcode.dev/docs/intro)
+- New API documentation for extension developers: [docs.phcode.dev/api/getting-started](https://docs.phcode.dev/api/getting-started)
+
+## All changes
+
+Please see [this link](https://github.com/phcode-dev/phoenix/commits/main/?since=2024-09-11\&until=2024-11-24) for a full list of changes in GitHub.
+
+## A Request from the Phoenix Team:
+
+- **Share your feedback:** <https://github.com/orgs/phcode-dev/discussions>
+- **Spread the word** about Phoenix to friends and colleagues.
+- [**Consider supporting us** on GitHub Sponsors](https://github.com/sponsors/phcode-dev). Every contribution helps us to keep improving Phoenix Code.
+
+With gratitude,
+
+The Phoenix Team
+
+## [HTML Workflows and stability Release (September-2024, V-3.9) is now Live](https://docs.phcode.dev/blog/release-3.9)
+
+September 2, 2024 · 4 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Kiran Bose](https://github.com/kiranbose.png)](https://github.com/kiranbose)
+
+[Kiran Bose](https://github.com/kiranbose)
+
+Community Contributor
+
+[![Devansh Agarwal](https://github.com/devvaannsh.png)](https://github.com/devvaannsh)
+
+[Devansh Agarwal](https://github.com/devvaannsh)
+
+Founding Engineer, Phoenix Code
+
+[![Jozsef](https://github.com/jozsefk9.png)](https://github.com/jozsefk9)
+
+[Jozsef](https://github.com/jozsefk9)
+
+Community Contributor
+
+[![acemi1](https://github.com/acemi1.png)](https://github.com/acemi1)
+
+[acemi1](https://github.com/acemi1)
+
+Community Contributor
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+September release(3.9) of Phoenix Code is now available for download at [phcode.io](https://phcode.io/).
+
+This month's core theme is `App robustness` and `stability` improvements. We have also added several `HTML and Text Editing` workflow improvements.
+
+## Now Available on ChromeOS
+
+All new native ChromeOS app is now available on the Google Play Store. The ChromeOS app is a highly requested feature and is specially made for education and student use.
+
+[![google play icon (1)](https://github.com/user-attachments/assets/0a7f20ce-653c-43a8-ac3e-3875ea74df5b)](https://play.google.com/store/apps/details?id=prod.phcode.twa)
+
+## Auto rename start and end of HTML/XML/SVG tags
+
+Automatically rename paired HTML/XML/SVG tags as you type at the start or end of the tag. [Turn Auto Rename Tag on or off](https://docs.phcode.dev/docs/editing-text#auto-rename-tag).
+
+![tag sync](https://github.com/user-attachments/assets/ad82db8c-df1c-4c83-a5db-145caab539ec)
+
+## Auto Tab and Spacing detection
+
+Phoenix Code can now automatically detect and apply the indentation style (tabs or spaces) based on the existing code in the file. [Choose automatic or fixed indentation](https://docs.phcode.dev/docs/editing-text#automatic-and-fixed-modes).
+
+![image](https://github.com/user-attachments/assets/0adc47c5-a561-4002-bffb-d7bcde999b9d)
+
+## UX Improvements
+
+- `Reopen closed files` option added to `File` menu. Shortcut: `Ctrl-Shift-T`, or (`Cmd-Shift-T` on Mac).
+- `Go to Next Problem` and `Go to Previous Problem` option added to [`Navigate` menu.](https://github.com/phcode-dev/phoenix/pull/1732)
+- [Tab key press to insert code hints](https://github.com/orgs/phcode-dev/discussions/1809)
+- `window.alert`, `window.confirm` and `window.prompt` APIs [will work in live preview](https://github.com/phcode-dev/phoenix/pull/1814)
+- Clicking on live preview no longer automatically switches from your [current unrelated file to the main HTML file.](https://github.com/phcode-dev/phoenix/pull/1800)
+- Live preview usability and navigation improvements - ([1](https://github.com/phcode-dev/phoenix/pull/1741), [2](https://github.com/phcode-dev/phoenix/pull/1760))
+- Increase/Decrease font size will [change the Editor Font size Only](https://github.com/phcode-dev/phoenix/pull/1799).
+- Fixed issue where code folding markers disappear when hovering over gutter in dark theme.
+- `.cjs` and `.mjs` files support as javascript files.
+- Support for `shtml` custom server live preview.
+
+## Stability Improvements
+
+- [Fixes node crashes after wakeup from sleep in Windows/Mac.](https://github.com/phcode-dev/phoenix/issues/1791)
+- [Kaspersky AV trojan horse false positive mitigation.](https://github.com/phcode-dev/phoenix/issues/1821)
+- [Corrupt preferences auto reset.](https://github.com/phcode-dev/phoenix/pull/1818)
+- [Boot time crash recovery.](https://github.com/phcode-dev/phoenix/pull/1812)
+- Phoenix Code won't start in [some Fedora/other Linux distros.](https://github.com/phcode-dev/phoenix/pull/1740)
+
+## Update on Release Schedule
+
+In the past, we've released Phoenix Code updates on a monthly basis. However, last month we encountered an issue with our release that led to stability problems for our users.
+
+To address this, we've taken a step back to reevaluate our release process and make improvements to ensure greater robustness and reliability going forward.
+
+As a result, we've decided to slow down the desktop release schedule to once every two months. This will allow us to thoroughly test each update and deliver a more stable experience.
+
+We apologize for any inconvenience caused by the previous release and appreciate your patience and understanding as we work to improve the quality of Phoenix Code.
+
+We look forward to bringing you new features and improvements in a more controlled and reliable manner.
+
+## A Request from the Phoenix Team:
+
+- **Share your feedback:** <https://github.com/orgs/phcode-dev/discussions>
+- **Spread the word** about Phoenix to friends and colleagues.
+- [**Consider supporting us** on GitHub Sponsors](https://github.com/sponsors/phcode-dev). Every contribution helps us to keep improving Phoenix Code.
+
+With gratitude,
+
+The Phoenix Team
+
+## [Critical Update + HTML Helpers Release (June-2024, V-3.8) is now Live](https://docs.phcode.dev/blog/release-3.8)
+
+June 27, 2024 · 2 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+June release(3.8) of Phoenix Code is now available for download at [phcode.io](https://phcode.io/).
+
+This update addresses a critical issue where Phoenix Code crashes in M1 Macs at app start after a recent macOS update. Also fixes app start issues in some newer Linux distributions with latest webkitGTK.
+
+This month's theme is all about `HTML assistance`, `Drag and Drop` and `ESLint`. We've also addressed numerous feature requests and bug reports, along with improving app UX and stability.
+
+#### HTML Validation
+
+We have added HTML Validator to help you find errors like duplicate IDs, unrecognized tags, and more. [Read more here.](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint/)
+
+![HTML validate](https://github.com/phcode-dev/phoenix/assets/5336369/5bc4a1cc-2429-477c-83ca-91f19dcc0b0f)
+
+#### Drag and Drop Files and Folders in Desktop Apps - Experimental
+
+Drag files from Explorer (Windows) or Finder (Mac) and drop them into Phoenix Code to open individual files. Drop a folder to open it as a project.
+
+> Note: This feature is currently disabled on Linux due to UI issues in some Linux distributions. To enable it, select menu `Debug -> Experimental Features -> Drag And Drop Files.`
+
+> This feature is not yet available in the browser version @ phcode.dev
+
+![drag and drop](https://github.com/phcode-dev/phoenix/assets/5336369/ddd96ff7-bc99-46a6-a62d-6f6f5b78438b)
+
+#### ESLint Support
+
+All new and simplified ESLint experience that displays all ESLint errors in a file. Fix one or all errors with a single click. To enable, open a project that uses ESLint in Phoenix Code. [Read more here.](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint/)
+
+![image](https://github.com/phcode-dev/phoenix/assets/5336369/eb00691a-a0b4-4c1a-9209-d78fc7db764d)
+
+#### UX Improvements
+
+- **Non-Intrusive Automatic Updates:** Updates are now installed in the background with no more distracting dialogs when an update is available.
+- **Case-Sensitive File Renaming:** Renaming files to a different case, such as `a.txt` to `A.TXT`, is now supported.
+- `File > New Project` is now renamed to `Start Project`.
+- Increased stability and app startup experience.
+
+## A Request from the Phoenix Team:
+
+- **Share your feedback:** <https://github.com/orgs/phcode-dev/discussions>
+- **Spread the word** about Phoenix to friends and colleagues.
+- [**Consider supporting us** on GitHub Sponsors](https://github.com/sponsors/phcode-dev). Every contribution helps us to keep improving Phoenix Code.
+
+With gratitude,
+
+The Phoenix Team
+
+## [Little Things Release (May-2024, V-3.7) is now Live](https://docs.phcode.dev/blog/release-3.7)
+
+May 26, 2024 · 2 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+May release(3.7) of Phoenix Code is now available for download at [phcode.io](https://phcode.io/).
+
+This month's release is all about Live previews and the little things that make your work just a bit easier. We've also addressed numerous feature requests and UX bug reports, along with improving app UX and stability.
+
+#### Live CSS Class and Style Code Hints
+
+Interactively edit CSS styles and classes using the up/down arrow keys in code hints. This is available in CSS files and inline CSS styles/class names in HTML files. This provides an instant boost to your HTML and CSS workflows.
+
+![classLiveHints](https://github.com/phcode-dev/phoenix/assets/5336369/502c8751-5269-4c34-9178-5ad08f8ad837)
+
+#### CSS/HTML Code Hints improvements
+
+Improved relevance of suggestions in CSS and HTML code hints. For E.g., typing `b` in a CSS file will prioritize `background-color`. Typing `between` will bring up relevant CSS property-value combinations like `align-content: space-between;` (see image below), so you don't have to remember which value is under which CSS property.
+
+![image](https://github.com/phcode-dev/phoenix/assets/5336369/2a9f8809-de19-43cf-bdcd-d1a5def2e080)
+
+#### Move to trash/bin when deleting files
+
+Deleting files from the files panel in desktop apps will move the file/folder to trash/recycle bin instead of permanently deleting it.
+
+#### UX Improvements
+
+- Deleting the `Phoenix Code` folder in user `Documents` directory is now supported.
+- Increased stability and app startup experience.
+- `Copy Error Message` button is now available in the problems panel.
+
+![image](https://github.com/phcode-dev/phoenix/assets/5336369/95c59e71-5ce8-4697-963e-0fa567062ab0)
+
+## A Request from the Phoenix Team:
+
+- **Share your feedback:** <https://github.com/orgs/phcode-dev/discussions>
+- **Spread the word** about Phoenix to friends and colleagues.
+- [**Consider supporting us** on GitHub Sponsors](https://github.com/sponsors/phcode-dev). Every contribution helps us to keep improving Phoenix Code.
+
+With gratitude,
+
+The Phoenix Team
+
+## [April-2024 Release (V-3.6) is now Live](https://docs.phcode.dev/blog/release-3.6)
+
+April 27, 2024 · 2 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Andrew Young](https://github.com/ayoung5555.png)](https://github.com/ayoung5555)
+
+[Andrew Young](https://github.com/ayoung5555)
+
+Community Contributor
+
+[![Faizan Bhagat](https://github.com/faizanbhagat.png)](https://github.com/faizanbhagat)
+
+[Faizan Bhagat](https://github.com/faizanbhagat)
+
+Community Contributor
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+April release(3.6) of Phoenix Code is now available for download at [phcode.io](https://phcode.io/).
+
+This month's upgrade is big! with a lot of features you asked for - PHP/Custom live preview servers, advanced CSS/LESS/SCSS/HTML code intelligence and tooling, UX and app stability improvements.
+
+#### Custom Live Preview Servers
+
+Preview PHP, React, and other dynamically rendered files with the new server settings dialog. Read more at [Live Preview Settings Docs](https://docs.phcode.dev/docs/Features/live-preview-settings/).
+
+![Screenshot from 2024-04-12 13-08-34](https://github.com/phcode-dev/phoenix/assets/5336369/69fa0ee4-7262-42af-97d2-26154ec4a3b9)
+
+#### HTML Code Intelligence
+
+CSS class hints are now shown within the HTML file's class attribute.
+
+![image](https://github.com/phcode-dev/phoenix/assets/5336369/112ad909-8fd0-4fc4-8042-041ecade9481)
+
+#### Advanced CSS Tooling
+
+Support for the latest CSS/LESS/SCSS syntax. Code intelligence and error detection for CSS, SCSS, and LESS files.
+
+![image](https://github.com/phcode-dev/phoenix/assets/5336369/9c083bd3-9e34-418d-a1c8-c152393c37b2)
+
+#### Reverse CSS Highlighting
+
+Clicking an element in the live preview now highlights its selector in the source CSS file editor.
+
+![Reverse CSS Highlighting gif](https://github.com/phcode-dev/phoenix/assets/5336369/dcb9a111-60fa-479b-8766-dd3109b2134f)
+
+#### Editor Rulers
+
+Add multiple, color-customizable rulers in the editor to better visualize line lengths. [Read more...](https://docs.phcode.dev/docs/customizing-editor#editor-rulers)
+
+![image](https://github.com/phcode-dev/phoenix/assets/5336369/71b8b04c-d2ca-47b8-84bb-53cd0fb4593c)
+
+#### Open Live Preview in any Browser
+
+Direct buttons to open live previews in Chrome, Edge, Safari, and Firefox.
+
+![image](https://github.com/phcode-dev/phoenix/assets/5336369/05f92c99-8a35-45a5-a8ee-75d581e6e96a)
+
+#### Docusaurus Support
+
+Live preview [docusaurus.io](https://docusaurus.io/) based markdown documentation server.
+
+#### UX Improvements
+
+Increased stability and more predictable live preview behavior.
+
+#### Community Contributions
+
+1. Changes to files and folders made externally are now automatically synced in the Browser version of Phoenix Code. ([view change](https://github.com/phcode-dev/phoenix/pull/1566)) - By [Andrew Young](https://github.com/ayoung5555), [Faizan Bhagat](https://github.com/faizanbhagat)
+
+## A Request from the Phoenix Team:
+
+- **Share your feedback:** <https://github.com/orgs/phcode-dev/discussions>
+- **Spread the word** about Phoenix to friends and colleagues.
+- [**Consider supporting us** on GitHub Sponsors](https://github.com/sponsors/phcode-dev). Every contribution helps us to keep improving Phoenix Code.
+
+With gratitude,
+
+The Phoenix Team
+
+## [March-2024 Release (V-3.5) is now Live](https://docs.phcode.dev/blog/release-3.5)
+
+March 26, 2024 · 2 min read
+
+[![Arun Bose](https://github.com/abose.png)](https://github.com/abose)
+
+[Arun Bose](https://github.com/abose)
+
+Co-Founder, Phoenix Code
+
+[![Charly P Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly P Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+[![Kiran Bose](https://github.com/kiranbose.png)](https://github.com/kiranbose)
+
+[Kiran Bose](https://github.com/kiranbose)
+
+Community Contributor
+
+[![Phoenix Code Bot](https://github.com/phoenixide.png)](https://github.com/phoenixide)
+
+[Phoenix Code Bot](https://github.com/phoenixide)
+
+Our little elf who keeps the whole place together
+
+The March release(3.5) of Phoenix Code is now available for download at [phcode.io](https://phcode.io/). This month's update improves support for large projects, Find in Files, and app stability.
+
+## Inline HTML Number Dials
+
+You can now use number dials in inline HTML styles, not just in CSS files.
+
+![image](https://github.com/phcode-dev/phoenix/assets/5336369/f56ab73b-c080-4f01-a083-f41aa10c3d16)
+
+## Search Filters - Advanced Find in Files
+
+All new search filters to find exactly what you want. `Search in files` or `Exclude files` matching the given pattern instantly.
+
+![new find in files](https://github.com/phcode-dev/phoenix/assets/5336369/9a46a6a8-01a2-45db-aebc-9b280977bdc1)
+
+## Other Improvements
+
+- Projects with very large number of files can now be opened.
+- Performance improvement when opening minified CSS/JS files and other formats with very long lines.
+- Added support for beautifying SCSS, SASS, LESS, TSX, and JSX files. The beautification feature now preserves the cursor position.
+- Improved startup speed and overall app stability.
+- Bug fixes and improvements to new project dialog.
+
+## A Request from the Phoenix Team:
+
+- **Share your feedback:** <https://github.com/orgs/phcode-dev/discussions>
+- **Spread the word** about Phoenix to friends and colleagues.
+- [**Consider supporting us** on Open Collective](https://opencollective.com/phoenix-ide). Every contribution helps us to keep improving and expanding Phoenix Code.
+
+With gratitude,
+
+The Phoenix Team

@@ -1,0 +1,244 @@
+# CommandManager
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/command/CommandManager)
+
+### Import :
+
+```js
+const CommandManager = brackets.getModule("command/CommandManager")
+```
+
+## Command
+
+**Kind**: global class
+
+- [Command](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+  - [new Command(name, id, commandFn, \[options\])](https://docs.phcode.dev/api/API-Reference/command/CommandManager#new_Command_new)
+  - [.getID()](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command+getID) ⇒ `string`
+  - [.execute()](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command+execute) ⇒ `$.Promise`
+  - [.getEnabled()](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command+getEnabled) ⇒ `boolean`
+  - [.getOptions()](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command+getOptions) ⇒ `object`
+  - [.isSupportedInDesignMode()](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command+isSupportedInDesignMode) ⇒ `boolean`
+  - [.setEnabled(enabled)](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command+setEnabled)
+  - [.setChecked(checked)](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command+setChecked)
+  - [.getChecked()](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command+getChecked) ⇒ `boolean`
+  - [.setName(name, htmlName)](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command+setName)
+  - [.getName()](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command+getName) ⇒ `string`
+
+### new Command(name, id, commandFn, \[options])
+
+Events:
+
+- enabledStateChange
+- checkedStateChange
+- keyBindingAdded
+- keyBindingRemoved
+
+| Param | Type | Description |
+| - | - | - |
+| name | `string` | text that will be displayed in the UI to represent command |
+| id | `string` | |
+| commandFn | `function` | the function that is called when the command is executed. TODO: where should this be triggered, The Command or Exports? |
+| \[options] | | |
+
+### command.getID() ⇒ `string`
+
+Get command id
+
+**Kind**: instance method of [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+### command.execute() ⇒ `$.Promise`
+
+Executes the command. Additional arguments are passed to the executing function
+
+**Kind**: instance method of [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)\
+**Returns**: `$.Promise` - a jQuery promise that will be resolved when the command completes.
+
+### command.getEnabled() ⇒ `boolean`
+
+Is command enabled?
+
+**Kind**: instance method of [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+### command.getOptions() ⇒ `object`
+
+get the command options
+
+**Kind**: instance method of [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+### command.isSupportedInDesignMode() ⇒ `boolean`
+
+Returns true if the command opted in to running while the workspace is in design mode (editor collapsed). KeyBindingManager uses this to decide whether a keyboard shortcut should fire; commands that don't opt in are swallowed in design mode.
+
+**Kind**: instance method of [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+### command.setEnabled(enabled)
+
+Sets enabled state of Command and dispatches "enabledStateChange" when the enabled state changes.
+
+**Kind**: instance method of [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+| Param | Type |
+| - | - |
+| enabled | `boolean` |
+
+### command.setChecked(checked)
+
+Sets enabled state of Command and dispatches "checkedStateChange" when the enabled state changes.
+
+**Kind**: instance method of [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+| Param | Type |
+| - | - |
+| checked | `boolean` |
+
+### command.getChecked() ⇒ `boolean`
+
+Is command checked?
+
+**Kind**: instance method of [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+### command.setName(name, htmlName)
+
+Sets the name of the Command and dispatches "nameChange" so that UI that reflects the command name can update.
+
+Note, a Command name can appear in either HTML or native UI so HTML tags should not be used. To add a Unicode character, use \uXXXX instead of an HTML entity.
+
+**Kind**: instance method of [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+| Param | Type | Description |
+| - | - | - |
+| name | `string` | |
+| htmlName | `string` | If set, this will be displayed in ui menus instead of the name given. Example: `"Phoenix menu<i class='fa fa-car' style='margin-left: 4px;'></i>"` |
+
+### command.getName() ⇒ `string`
+
+Get command name
+
+**Kind**: instance method of [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+## EventDispatcher
+
+Manages global application commands that can be called from menu items, key bindings, or subparts of the application.
+
+This module dispatches these event(s):
+
+- commandRegistered -- when a new command is registered
+- beforeExecuteCommand -- before dispatching a command
+
+**Kind**: global constant
+
+## EVENT_BEFORE_EXECUTE_COMMAND : `string`
+
+Event triggered before command executes.
+
+**Kind**: global constant
+
+## SOURCE_KEYBOARD_SHORTCUT : `string`
+
+Keyboard shortcut trigger.
+
+**Kind**: global constant
+
+## SOURCE_UI_MENU_CLICK : `string`
+
+UI menu click trigger.
+
+**Kind**: global constant
+
+## SOURCE_OTHER : `string`
+
+Other trigger types.
+
+**Kind**: global constant
+
+## register(name, id, commandFn, \[options]) ⇒ [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+Registers a global command.
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| name | `string` | text that will be displayed in the UI to represent command |
+| id | `string` | unique identifier for command. Core commands in Brackets use a simple command title as an id, for example "open.file". Extensions should use the following format: "author.myextension.mycommandname". For example, "lschmitt.csswizard.format.css". |
+| commandFn | `function` | the function to call when the command is executed. Any arguments passed to execute() (after the id) are passed as arguments to the function. If the function is asynchronous, it must return a jQuery promise that is resolved when the command completes. Otherwise, the CommandManager will assume it is synchronous, and return a promise that is already resolved. |
+| \[options] | `Object` | |
+| options.eventSource | `boolean` | If set to true, the commandFn will be called with the first argument `event` with details about the source(invoker) as event.eventSource(one of the `CommandManager.SOURCE_*`) and event.sourceType(Eg. Ctrl-K) parameter. |
+| options.htmlName | `string` | If set, this will be displayed in ui menus instead of the name given. Example: `"Phoenix menu<i class='fa fa-car' style='margin-left: 4px;'></i>"` |
+| options.supportsDesignMode | `boolean` | If true, this command's keyboard shortcut will still fire when the workspace is in design mode. Commands that don't opt in are swallowed in design mode because the editor area is collapsed and most shortcuts are nonsensical there. Reserve this flag for commands that remain useful with no editor visible (file open/save/close, Quick Open, Find in Files, etc.). |
+
+## registerInternal(id, commandFn) ⇒ [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+Registers a global internal only command.
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | unique identifier for command. Core commands in Brackets use a simple command title as an id, for example "app.abort_quit". Extensions should use the following format: "author.myextension.mycommandname". For example, "lschmitt.csswizard.format.css". |
+| commandFn | `function` | the function to call when the command is executed. Any arguments passed to execute() (after the id) are passed as arguments to the function. If the function is asynchronous, it must return a jQuery promise that is resolved when the command completes. Otherwise, the CommandManager will assume it is synchronous, and return a promise that is already resolved. |
+
+## get(id) ⇒ [`Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#Command)
+
+Retrieves a Command object by id
+
+**Kind**: global function
+
+| Param | Type |
+| - | - |
+| id | `string` |
+
+## getAll() ⇒ `Array.<string>`
+
+Returns the ids of all registered commands
+
+**Kind**: global function
+
+## execute(id) ⇒ `$.Promise`
+
+Looks up and runs a global command. Additional arguments are passed to the command.
+
+**Kind**: global function\
+**Returns**: `$.Promise` - a jQuery promise that will be resolved when the command completes.
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | The ID of the command to run. |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/command/CommandManager#import-)
+
+- [Command](https://docs.phcode.dev/api/API-Reference/command/CommandManager#command)
+
+  - [new Command(name, id, commandFn, \[options\])](https://docs.phcode.dev/api/API-Reference/command/CommandManager#new-commandname-id-commandfn-options)
+  - [command.getID() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#commandgetid--string)
+  - [command.execute() ⇒ `$.Promise`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#commandexecute--promise)
+  - [command.getEnabled() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#commandgetenabled--boolean)
+  - [command.getOptions() ⇒ `object`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#commandgetoptions--object)
+  - [command.isSupportedInDesignMode() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#commandissupportedindesignmode--boolean)
+  - [command.setEnabled(enabled)](https://docs.phcode.dev/api/API-Reference/command/CommandManager#commandsetenabledenabled)
+  - [command.setChecked(checked)](https://docs.phcode.dev/api/API-Reference/command/CommandManager#commandsetcheckedchecked)
+  - [command.getChecked() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#commandgetchecked--boolean)
+  - [command.setName(name, htmlName)](https://docs.phcode.dev/api/API-Reference/command/CommandManager#commandsetnamename-htmlname)
+  - [command.getName() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#commandgetname--string)
+
+- [EventDispatcher](https://docs.phcode.dev/api/API-Reference/command/CommandManager#eventdispatcher)
+
+- [EVENT_BEFORE_EXECUTE_COMMAND : `string`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#event_before_execute_command--string)
+
+- [SOURCE_KEYBOARD_SHORTCUT : `string`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#source_keyboard_shortcut--string)
+
+- [SOURCE_UI_MENU_CLICK : `string`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#source_ui_menu_click--string)
+
+- [SOURCE_OTHER : `string`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#source_other--string)
+
+- [register(name, id, commandFn, \[options\]) ⇒ `Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#registername-id-commandfn-options--command)
+
+- [registerInternal(id, commandFn) ⇒ `Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#registerinternalid-commandfn--command)
+
+- [get(id) ⇒ `Command`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#getid--command)
+
+- [getAll() ⇒ `Array.<string>`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#getall--arraystring)
+
+- [execute(id) ⇒ `$.Promise`](https://docs.phcode.dev/api/API-Reference/command/CommandManager#executeid--promise)

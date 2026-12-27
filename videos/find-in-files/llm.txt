@@ -1,0 +1,20 @@
+# Find text across project files in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/find-in-files)
+
+24 seconds · On-screen instructions
+
+[Find text with the magnifying glass, preview a match, and open its file](https://docs.phcode.dev/tutorials/media/find-in-files.mp4)
+
+The first-website practice project is already open. Search for “Trail Notes” and open a matching line in about.html. You can follow the same steps in Phoenix Pro and Community (free).
+
+[Follow the Find in Files guide](https://docs.phcode.dev/docs/Features/find-in-files)
+
+**Read the video’s on-screen instructions**
+
+1. Click the magnifying glass to open Find in Files.
+2. Type Trail Notes to search the project.
+3. Results group matching lines by filename.
+4. Click a matching line once to preview its code.
+5. Double-click the same line to open its file.
+6. Close Search Results to see about.html at line 21.

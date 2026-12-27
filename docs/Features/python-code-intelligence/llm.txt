@@ -1,0 +1,32 @@
+# Python
+
+[Open the original page](https://docs.phcode.dev/docs/Features/python-code-intelligence)
+
+**Phoenix Code** supports full code intelligence for Python: completions with documentation, parameter hints, hover info, Go to Definition, Find Usages, and type error checking with quick fixes in the Problems panel.
+
+Everything works the same way as described in [Code Intelligence](https://docs.phcode.dev/docs/Features/Code%20Intelligence).
+
+Desktop Only
+
+Python code intelligence runs in the desktop app.
+
+## Automatic Setup
+
+Python support is powered by [Pyrefly](https://pyrefly.org/), a language server built by Meta. Phoenix Code downloads it (\~25 MB) the first time you open a Python file. The progress shows in the status bar, with a stop button to cancel.
+
+![Python setup task](https://docs.phcode.dev/assets/images/python-setup-b12228f4863c0e3f6d47900ee9627878.png "The Python setup task in the status bar")
+
+> Updates are automatic, and if you are offline, the download waits for a connection.
+
+To turn Python code intelligence off, set the `codeIntelligence.python` [preference](https://docs.phcode.dev/docs/editing-text#editing-preferences) to `false`. Setting it back to `true` downloads the server again.
+
+## Formatting with Ruff
+
+In the Phoenix Pro and Community (free) desktop app, open your `.py` file and wait for [Python setup](https://docs.phcode.dev/docs/Features/python-code-intelligence#automatic-setup) to install Ruff. Right-click in the editor and choose [Beautify Code](https://docs.phcode.dev/docs/Features/beautify-code). Review the result before saving.
+
+**Why did my tabs turn into spaces?** The status bar controls what the **Tab** key inserts. [Ruff](https://docs.astral.sh/ruff/formatter/) formats Python with four spaces per level by default, even when the editor shows **Tab Size**. If your project has a `pyproject.toml` or `ruff.toml` with Ruff settings, the formatter follows those settings.
+
+If formatting stops with a syntax error, check the line Python reports. For a `TabError`, [fix the mixed tabs and spaces](https://docs.phcode.dev/docs/editing-text#python-tab-error) before trying again.
+
+- [Automatic Setup](https://docs.phcode.dev/docs/Features/python-code-intelligence#automatic-setup)
+- [Formatting with Ruff](https://docs.phcode.dev/docs/Features/python-code-intelligence#formatting-with-ruff)

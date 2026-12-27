@@ -1,0 +1,17 @@
+# Load hosted CSS and images in HTML Viewer
+
+[Open the original page](https://docs.phcode.dev/videos/html-viewer-hosted-resources)
+
+11 seconds · On-screen instructions
+
+[Load hosted CSS and images in HTML Viewer: a silent recording of the real controls and result](https://docs.phcode.dev/tutorials/media/html-preview-hosted-resources.mp4)
+
+The hosted example from the guide is already in HTML Viewer. Turn on Allow external resources to load its stylesheet and woodland photo from docs.phcode.dev. Scripts stay off; this setting does not open neighboring files on your computer.
+
+[Read the HTML preview troubleshooting steps](https://docs.phcode.dev/blog/html-preview-missing-css-images-javascript#distinguish-hosted-addresses-from-relative-paths)
+
+**Read the video’s on-screen instructions**
+
+1. The hosted stylesheet and photo are blocked.
+2. Turn on Allow external resources.
+3. The real hosted styles and image now load.

@@ -1,0 +1,24 @@
+# Remove GPS from a JPEG copy on Android
+
+[Open the original page](https://docs.phcode.dev/videos/remove-gps-from-photo-android)
+
+28 seconds · On-screen instructions
+
+[Remove GPS from a JPEG copy on Android](https://docs.phcode.dev/tutorials/media/remove-gps-from-photo-android.mp4)
+
+The original workshop photo is 1,400 pixels wide and contains sample GPS coordinates. In Chrome on an Android 15 emulator, Image Resizer creates a smaller copy for sharing.
+
+[Read how to make a copy without GPS on Android](https://docs.phcode.dev/blog/remove-location-data-from-photos?device=android#remove-the-location-from-a-sharing-copy)
+
+**Read the video’s on-screen instructions**
+
+1. Tap Choose images.
+2. Open More options (⋮).
+3. Tap Browse to open Files.
+4. Select your original JPG.
+5. Keep Fit whole image on. Use a smaller width, such as 1,200 px.
+6. Tap the down arrow to hide the keyboard.
+7. Tap Resize images.
+8. Tap Download image.
+9. Tap Open to check the copy.
+10. Check the text and share the copy from Downloads.

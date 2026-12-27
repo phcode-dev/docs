@@ -1,0 +1,67 @@
+# GPUI vs Electron: Which opens faster and uses less RAM?
+
+[Open the original page](https://docs.phcode.dev/blog/gpui-vs-electron)
+
+December 4, 2026 · 6 min read
+
+Watch the ball on our M2 MacBook Air. Can you tell which Brick Breaker game was built with GPUI and which with Electron? Both updated **60 times a second**. The giveaway came when we reopened them. GPUI got its first chance to draw **221 milliseconds sooner**.
+
+## Before the first bounce
+
+| M2 MacBook Air · 60 Hz | GPUI | Electron |
+| - | - | - |
+| Warm launch | 90 ms | 311 ms |
+| RAM during play | 79 MiB | 374 MiB |
+| CPU during play (% of one core) | 6.9% | 21.2% |
+| Game updates per second | 60.0 | 60.0 |
+
+A warm launch means opening a fresh copy after the system has already read its files. Once the rally started, GPUI kept the same pace using **295 MiB less RAM**. [Watch the 30-second MacBook Air replay](https://docs.phcode.dev/assets/files/macbook-air-m2-ab9f283ad67ad71ce0d5df3e1149617a.mp4)
+
+## Same bricks. A different rally on Linux.
+
+Both games broke the same three bricks. On our Radeon laptop, the Electron ball took longer to get there. Each update moves the ball one step, and on this 60 Hz test desktop we saw it move about **40 times a second with Electron** and **60 with GPUI**. Both apps had GPU acceleration on.
+
+[Compare Brick Breaker gameplay and in-game FPS on Linux, macOS and Windows](https://docs.phcode.dev/tutorials/media/gpui-vs-electron.mp4)
+
+[Open video](https://docs.phcode.dev/videos/gpui-vs-electron)
+
+GPUI plays on the left, Electron on the right. Watch the live FPS counter beside each score, or [play the browser version](https://docs.phcode.dev/benchmarks/gpui-vs-electron/play/index.html) and press **F** to save your own frame timings.
+
+## When is GPUI a lightweight Electron alternative?
+
+**For a quick-launch utility, I’d start with GPUI**, the Rust GUI framework behind the Zed editor. It opened sooner and used less RAM on both laptops. **For a desktop app built around an existing React dashboard, I’d pick Electron.** It runs Chromium, so your settings screens, CSS and browser-based npm charts can come with you.
+
+For animation, try your busiest screen on the hardware your users own. Electron matched GPUI on the Air and ran ahead on the hosted Windows desktop, where both games used software graphics. [See the cross-platform results](https://docs.phcode.dev/assets/files/measurements-e384357f12c9893af331a1e5931673d8.json)
+
+**How we measured startup time, CPU, memory usage and FPS**
+
+We alternated five replays per app with GPUI 0.2.2 and Electron 44.4.5. Launch time ends at the game’s first opportunity to draw. The headline uses the median of launches two through five. The first launches in that session took **1.35 s and 2.08 s** respectively, one observation per app without a reboot or cache reset.
+
+CPU is the share of one core. RAM is resident memory summed across each app’s processes, so shared pages can count twice. The 640 × 480 timed runs were separate from the maximized recordings.
+
+**How is FPS calculated?** Divide completed frame intervals by elapsed seconds. The live counter looks back half a second, so it changes during play. Each baseline result pools 1,800 intervals. These count opportunities to draw. The video plays at 30 FPS. [MacBook Air data](https://docs.phcode.dev/assets/files/macbook-air-m2-b28b705fd143101d70b3fb2a6a381317.zip) · [Game source and timing code](https://github.com/charlypa/zedui-electron/tree/everyday/brick-breaker)
+
+**Linux and hosted results, GPU acceleration and the 120 Hz test**
+
+| Machine | GPUI updates/s | Electron updates/s | GPUI / Electron RAM |
+| - | - | - | - |
+| Radeon Linux laptop · 60 Hz test desktop | 60.0 | 39.7 | 82 / 644 MiB |
+| Hosted Mac · virtual Metal GPU, repeat run | 59.8 | 59.9 | 41 / 312 MiB |
+| Hosted Windows · software graphics | 38.5 | 64.0 | 28 / 247 MiB |
+| Hosted Ubuntu · software graphics | 62.5 | 60.0 | 122 / 670 MiB |
+
+On the Radeon laptop, GPUI launched in **111 ms** and used **3.1%** of one CPU core. Electron took **472 ms** and used **10.8%**. The hosted Windows result leaves performance on a physical Windows GPU open.
+
+**Did Electron use hardware acceleration?** Yes on both laptops. On the Air it reported the Apple M2 through ANGLE Metal with 2D canvas and compositing enabled. GPUI reported Metal on the same GPU. [Electron GPU diagnostics](https://www.electronjs.org/docs/latest/api/app#appgetgpufeaturestatus)
+
+**How fast was Electron on Wayland?** On the same Radeon with a GPU-backed virtual desktop set to 120 Hz, Electron reached **108.6 updates/s** on direct Wayland and **56.1** through XWayland. GPUI’s X11-only build stayed near **60**. We collected 1,080 frame intervals per app and setting. [Refresh-rate measurements](https://docs.phcode.dev/assets/files/refresh-test-3497d39e983b7439df1ca87f088bbdf7.json)
+
+Check your own screen under **System Settings → Displays** on macOS or **Settings → System → Display → Advanced display** on Windows 11. [Runner display logs](https://docs.phcode.dev/assets/files/runner-logs-5f8c9e7601907a81d5f3497a730ff79e.zip) · [Original hosted run](https://github.com/charlypa/zedui-electron/actions/runs/47309955606)
+
+Recordings by platform — Radeon [GPUI](https://docs.phcode.dev/assets/files/radeon-gpui-a38981a7cb02d7f823c3918aac438d63.mp4) / [Electron](https://docs.phcode.dev/assets/files/radeon-electron-9b4512f0336c1ce3b8492848c6185fd4.mp4), hosted Mac [GPUI](https://docs.phcode.dev/assets/files/macos-gpui-de11d1d529dc773a43318f3419eebacf.mp4) / [Electron](https://docs.phcode.dev/assets/files/macos-electron-b30b49accab535948bb0368227c97b9a.mp4), Windows [GPUI](https://docs.phcode.dev/assets/files/windows-gpui-aaf9a39c9ceb9bb23d4875d2447bc91e.mp4) / [Electron](https://docs.phcode.dev/assets/files/windows-electron-00da95738eec17d5279d27448ee832e2.mp4), Ubuntu [GPUI](https://docs.phcode.dev/assets/files/ubuntu-gpui-3c9fac9f86bf97a1ffefc45871fec088.mp4) / [Electron](https://docs.phcode.dev/assets/files/ubuntu-electron-e91ef2de65bf77105d079b2f845c13b1.mp4).
+
+**Can I use React and npm in an Electron app or GPUI?**
+
+An Electron app is a desktop app built with HTML, CSS and JavaScript. Its Chromium renderer can run your React UI and browser packages. Native Node modules may need rebuilding. Native GPUI uses Rust and Cargo. A third-party option, GPUI Shell, supports JavaScript and offers ready-made controls, but an existing React screen needs adapting. Our benchmark used native Rust. [Electron native modules](https://www.electronjs.org/docs/latest/tutorial/using-native-node-modules) · [GPUI Shell](https://github.com/longbridge/gpui-kit/tree/main/crates/shell)
+
+An AI coding assistant can work from your existing React components or Rust views. Our timing runs measured the games, so we have no score for assistant accuracy or development speed.

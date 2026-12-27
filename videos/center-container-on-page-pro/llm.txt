@@ -1,0 +1,24 @@
+# Center a group on the page in Phoenix Pro Design Mode
+
+[Open the original page](https://docs.phcode.dev/videos/center-container-on-page-pro)
+
+27 seconds · On-screen instructions
+
+[Watch the white area around the group get selected, then use the middle Placement dot to center the heading and buttons together](https://docs.phcode.dev/tutorials/media/center-container-on-page-pro.mp4)
+
+The Tea and Coffee project is open to page.html in Design Mode. The orange pen shows that Edit Mode is on. The heading and buttons are inside a full-height div called .page.
+
+[Open the practice page and follow the Design Mode steps](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons?edition=pro#center-container-on-page)
+
+**Read the video’s on-screen instructions**
+
+1. Click below the green box.
+2. Check for .page in the blue bar.
+3. Open Layout at the bottom.
+4. Click Block under Display.
+5. Choose Flex.
+6. Click the middle Placement dot.
+7. Close Layout with ×.
+8. Save with Ctrl+S or Cmd+S.
+9. Click the orange pen to finish.
+10. The whole group is centered.

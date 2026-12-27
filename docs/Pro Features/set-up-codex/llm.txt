@@ -1,0 +1,87 @@
+# Set up Codex in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex)
+
+Use your **ChatGPT account** to run Codex in the Phoenix Code desktop app. In **Phoenix Pro**, Codex can see which file you’re editing. In **Community (free)**, it runs separately in the Terminal. You can skip Claude setup.
+
+Using an OpenRouter API key instead of ChatGPT? [Set up Codex CLI with DeepSeek](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex).
+
+## 1. Find Codex in the AI panel
+
+1. In the [desktop app](https://docs.phcode.dev/docs/intro), [open the practice café menu](https://docs.phcode.dev/docs/tutorials/link-to-section#1-open-the-practice-caf%C3%A9-menu) or [open your own project](https://docs.phcode.dev/docs/quick-start-project#open-folder).
+2. At the top left, click the **AI tab** beside **Files**.
+3. If you see **Sign In** below the demo, click it. Enter the verification code on the page that opens in your browser. Keep the code private.
+4. Return to the **AI** tab. You should see the list of assistants.
+
+**Can’t find the AI tab or the Sign In button?**
+
+If the sidebar is hidden, choose **View → Show Sidebar**. If **Files** is visible but **AI** is missing, save your work and choose [View → Enable AI](https://docs.phcode.dev/docs/Pro%20Features/ai-disable). Confirm the restart.
+
+On the sign-in screen, **Sign In** is to the right of **See a demo**. You can watch the demo before signing in.
+
+![The Sign In button below the demo in the AI panel](https://docs.phcode.dev/assets/images/ai-signin-9b396758c53630b7482e5d852c1295db.png)
+
+Look below **Visual AI with Claude Code**. If **Command-line tools** is hidden, click **Use a CLI instead**. Find **Codex CLI** on the right. CLI stands for *command-line interface*. You type requests in a terminal.
+
+![Codex CLI on the right, beside Claude Code CLI, before installation](https://docs.phcode.dev/assets/images/ai-cli-row-setup-243485e4d4a11b8121dd4261a9a4dfda.png)
+
+## 2. Start Codex
+
+**Phoenix Pro**
+
+### Connect Codex to the editor
+
+[Set up Codex CLI in Phoenix Pro](https://docs.phcode.dev/tutorials/media/set-up-codex-cli.mp4)
+
+[Open video](https://docs.phcode.dev/videos/set-up-codex-cli)
+
+If Codex is already installed, click **Codex CLI** and [continue to sign-in](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex#sign-in-to-codex).
+
+1. Click **Set up** on the **Codex CLI** row.
+2. Under **Install it for me**, click **Install Codex**. Phoenix Code runs the command for your system in the built-in terminal. You don’t need to copy it.
+3. Wait for installation to finish. Return to **AI** and click **Codex CLI** again. A terminal opens inside the AI panel.
+
+![The Set up Codex CLI dialog with Install Codex beside the installer command and a separate field for an existing copy](https://docs.phcode.dev/assets/images/ai-cli-setup-dialog-af7a2d5864f9628922abfed6d68636b2.png)
+
+**Already installed, but still seeing Set up?**
+
+Under **I already have it**, paste the full path to the Codex executable and click **Use This Path**. Phoenix Code checks it before saving. If an old path stopped working, choose **Detect automatically instead**.
+
+If Linux says **Needs curl or wget**, install either tool with your distribution’s package manager, then open **Set up** again.
+
+**Community (free)**
+
+### Open Codex in the Terminal
+
+Start with [Codex CLI installed on your computer](https://developers.openai.com/codex/cli/). Click **Codex CLI** in the AI panel and choose **Open in Terminal**. Look at the bottom of the editor for the Codex prompt.
+
+If the terminal says it can’t find `codex`, check the installation first. **Open in Terminal** launches your existing copy. Only Phoenix Pro connects it to the editor.
+
+## 3. Sign in with ChatGPT
+
+If the terminal asks how to sign in, use the arrow keys to select **Sign in with ChatGPT** and press **Enter**. [Finish signing in](https://developers.openai.com/codex/auth/) in your browser, then return to Phoenix Code.
+
+Check the project folder before you trust it. In **Phoenix Pro**, Codex may also ask you to review hooks that let Phoenix Code pass editor information to Codex. Continue only if you trust the project and recognize what you’re approving.
+
+## 4. Check that Codex is ready
+
+In **Phoenix Pro**, a **green plug** at the top right of the AI panel means Codex is connected to your editor. If it’s red or says **Paused**, [check the connection](https://docs.phcode.dev/docs/Pro%20Features/ai-cli#connected-to-phoenix). In **Community**, the Terminal runs independently, so there’s no plug.
+
+In either edition, try this question in the project you opened in step 1. If you used your own site, replace `index.html` with your HTML filename. Type the question at the Codex prompt and press **Enter**.
+
+> What does the main heading (h1) in index.html say? Please don’t edit any files.
+
+Open **index.html** and compare the answer with the text between `<h1>` and `</h1>`. In the practice café menu, the answer is **Breakfast & lunch**.
+
+With a connected session in Pro, you can also [send selected code to Codex](https://docs.phcode.dev/docs/Pro%20Features/ai-ask#sending-to-a-cli).
+
+## Troubleshooting
+
+- **Codex stopped opening after an update.** [Phoenix Code desktop 5.5.13](https://github.com/phcode-dev/phoenix-desktop/releases/tag/prod-app-v5.5.13) fixed a startup issue with newer Codex versions. Update the desktop app if you’re using an earlier version.
+- **Codex uses an unexpected account.** In Phoenix Pro, check **AI Settings → Codex → Active Provider**. [Default (Local Codex)](https://docs.phcode.dev/docs/Pro%20Features/ai-models#settings) uses your Codex sign-in. A custom provider uses its own key and endpoint.
+
+* [1. Find Codex in the AI panel](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex#find-codex)
+* [2. Start Codex](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex#start-codex)
+* [3. Sign in with ChatGPT](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex#sign-in-to-codex)
+* [4. Check that Codex is ready](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex#check-codex)
+* [Troubleshooting](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex#if-codex-wont-start)

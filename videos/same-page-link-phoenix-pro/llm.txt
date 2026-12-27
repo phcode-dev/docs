@@ -1,0 +1,23 @@
+# Make a same-page anchor link in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/same-page-link-phoenix-pro)
+
+22 seconds · On-screen instructions
+
+[Connect the café menu link to the Opening hours heading in Phoenix Pro](https://docs.phcode.dev/tutorials/media/anchor-pro.mp4)
+
+The café-hours practice menu is open to index.html in Phoenix Code. The file list is collapsed to give the preview more space. The recording starts in the code editor and enters Design Mode.
+
+[Follow the Phoenix Pro steps and download the café menu](https://docs.phcode.dev/docs/tutorials/link-to-section?edition=pro#pro-set-link)
+
+**Read the video’s on-screen instructions**
+
+1. Enter Design Mode, then turn on the pen.
+2. Select the Opening hours link. Click the chain.
+3. Set the URL to #opening-hours. Press Enter.
+4. Scroll to the green panel and select its heading.
+5. Click h2 on the blue toolbar to edit its properties.
+6. Enter opening-hours in ID, then press Enter.
+7. Save the file, then turn off the orange pen.
+8. Scroll back to the top and click Opening hours.
+9. Check the green heading and both sets of hours.

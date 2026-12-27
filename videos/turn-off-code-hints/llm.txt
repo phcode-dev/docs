@@ -1,0 +1,24 @@
+# Turn off autocomplete in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/turn-off-code-hints)
+
+27 seconds · On-screen instructions
+
+[See how to turn off the code hint list and check the result in an HTML file](https://docs.phcode.dev/tutorials/media/turn-off-code-hints.mp4)
+
+An HTML file is open and phcode.json already contains a font size setting. The same code hint setting works in Phoenix Pro and Community (free).
+
+[Read how to turn code hints off or back on](https://docs.phcode.dev/docs/Features/Code%20Intelligence#turn-off-autocomplete)
+
+**Read the video’s on-screen instructions**
+
+1. Type a less-than sign to see code hints.
+2. Press Esc, then Backspace.
+3. Choose File → Open Preferences File.
+4. Click after the last setting in phcode.json.
+5. Type a comma and press Enter.
+6. Paste "showCodeHints": false
+7. Save with Ctrl+S or Cmd+S on Mac.
+8. Return to index.html.
+9. Type a less-than sign. The list stays closed.
+10. Delete the test character.

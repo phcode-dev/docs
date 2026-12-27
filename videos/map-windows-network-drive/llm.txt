@@ -1,0 +1,25 @@
+# Open a network folder in Phoenix Code on Windows
+
+[Open the original page](https://docs.phcode.dev/videos/map-windows-network-drive)
+
+29 seconds · On-screen instructions
+
+[See how to map a shared folder as drive Z in File Explorer and open the website folder in Phoenix Code](https://docs.phcode.dev/tutorials/media/map-windows-network-drive.mp4)
+
+The sample website is already in a shared folder. This demo uses a test share on the Windows computer itself. Use your own share address and a free drive letter. Phoenix Pro and Community (free) use the same steps.
+
+[Read the Windows network drive instructions](https://docs.phcode.dev/docs/file-management#windows-network-drive)
+
+**Read the video’s on-screen instructions**
+
+1. Right-click This PC in File Explorer.
+2. Choose Map network drive.
+3. Use an available drive letter.
+4. Enter your shared folder address.
+5. Click Finish.
+6. Check for the new drive under This PC.
+7. Click the folder with a plus in Phoenix Code.
+8. Choose Open Folder.
+9. Enter the project path on the new drive.
+10. Click Select Folder.
+11. Open a file to check the project.

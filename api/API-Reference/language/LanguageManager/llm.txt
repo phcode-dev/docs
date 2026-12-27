@@ -1,0 +1,317 @@
+# LanguageManager
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/language/LanguageManager)
+
+### Import :
+
+```js
+const LanguageManager = brackets.getModule("language/LanguageManager")
+```
+
+## Language
+
+**Kind**: global class
+
+- [Language](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+
+  - [new Language()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#new_Language_new)
+  - [.getId()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+getId) ⇒ `string`
+  - [.getName()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+getName) ⇒ `string`
+  - [.getMode()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+getMode) ⇒ `string`
+  - [.getFileExtensions()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+getFileExtensions) ⇒ `Array.<string>`
+  - [.getFileNames()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+getFileNames) ⇒ `Array.<string>`
+  - [.addFileExtension(extension)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+addFileExtension)
+  - [.removeFileExtension(extension)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+removeFileExtension)
+  - [.addFileName(extension)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+addFileName)
+  - [.removeFileName(extension)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+removeFileName)
+  - [.hasLineCommentSyntax()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+hasLineCommentSyntax) ⇒ `boolean`
+  - [.getLineCommentPrefixes()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+getLineCommentPrefixes) ⇒ `Array.<string>`
+  - [.setLineCommentSyntax(prefix)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+setLineCommentSyntax) ⇒ `boolean`
+  - [.hasBlockCommentSyntax()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+hasBlockCommentSyntax) ⇒ `boolean`
+  - [.getBlockCommentPrefix()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+getBlockCommentPrefix) ⇒ `string`
+  - [.getBlockCommentSuffix()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+getBlockCommentSuffix) ⇒ `string`
+  - [.setBlockCommentSyntax(prefix, suffix)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+setBlockCommentSyntax) ⇒ `boolean`
+  - [.getLanguageForMode(mode)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+getLanguageForMode) ⇒ [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+  - [.isFallbackLanguage()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+isFallbackLanguage) ⇒ `boolean`
+  - [.isBinary()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language+isBinary) ⇒ `boolean`
+
+### new Language()
+
+Model for a language.
+
+### language.getId() ⇒ `string`
+
+Returns the identifier for this language.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `string` - The identifier
+
+### language.getName() ⇒ `string`
+
+Returns the human-readable name of this language.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `string` - The name
+
+### language.getMode() ⇒ `string`
+
+Returns the CodeMirror mode for this language.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `string` - The mode
+
+### language.getFileExtensions() ⇒ `Array.<string>`
+
+Returns an array of file extensions for this language.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `Array.<string>` - File extensions used by this language
+
+### language.getFileNames() ⇒ `Array.<string>`
+
+Returns an array of file names for extensionless files that use this language.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `Array.<string>` - Extensionless file names used by this language
+
+### language.addFileExtension(extension)
+
+Adds one or more file extensions to this language.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+
+| Param | Type | Description |
+| - | - | - |
+| extension | `string` \| `Array.<string>` | A file extension (or array thereof) used by this language |
+
+### language.removeFileExtension(extension)
+
+Unregisters one or more file extensions from this language.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+
+| Param | Type | Description |
+| - | - | - |
+| extension | `string` \| `Array.<string>` | File extension (or array thereof) to stop using for this language |
+
+### language.addFileName(extension)
+
+Adds one or more file names to the language which is used to match files that don't have extensions like "Makefile" for example.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+
+| Param | Type | Description |
+| - | - | - |
+| extension | `string` \| `Array.<string>` | An extensionless file name (or array thereof) used by this language |
+
+### language.removeFileName(extension)
+
+Unregisters one or more file names from this language.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+
+| Param | Type | Description |
+| - | - | - |
+| extension | `string` \| `Array.<string>` | An extensionless file name (or array thereof) used by this language |
+
+### language.hasLineCommentSyntax() ⇒ `boolean`
+
+Returns whether the line comment syntax is defined for this language.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `boolean` - Whether line comments are supported
+
+### language.getLineCommentPrefixes() ⇒ `Array.<string>`
+
+Returns an array of prefixes to use for line comments.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `Array.<string>` - The prefixes
+
+### language.setLineCommentSyntax(prefix) ⇒ `boolean`
+
+Sets the prefixes to use for line comments in this language or prints an error to the console.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `boolean` - Whether the syntax was valid and set or not
+
+| Param | Type | Description |
+| - | - | - |
+| prefix | `string` \| `Array.<string>` | Prefix string or an array of prefix strings to use for line comments (e.g. "//" or \["//", "#"]) |
+
+### language.hasBlockCommentSyntax() ⇒ `boolean`
+
+Returns whether the block comment syntax is defined for this language.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `boolean` - Whether block comments are supported
+
+### language.getBlockCommentPrefix() ⇒ `string`
+
+Returns the prefix to use for block comments.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `string` - The prefix
+
+### language.getBlockCommentSuffix() ⇒ `string`
+
+Returns the suffix to use for block comments.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `string` - The suffix
+
+### language.setBlockCommentSyntax(prefix, suffix) ⇒ `boolean`
+
+Sets the prefix and suffix to use for blocks comments in this language or prints an error to the console.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `boolean` - Whether the syntax was valid and set or not
+
+| Param | Type | Description |
+| - | - | - |
+| prefix | `string` | Prefix string to use for block comments (e.g. "< !--") |
+| suffix | `string` | Suffix string to use for block comments (e.g. "-->") |
+
+### language.getLanguageForMode(mode) ⇒ [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+
+Resolves a CodeMirror mode when several languages share it.
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language) - This language if its mode matches. Otherwise, the first match in the local or global mode map, or the fallback language if neither has a match.
+
+| Param | Type | Description |
+| - | - | - |
+| mode | `string` | CodeMirror mode to look up. |
+
+### language.isFallbackLanguage() ⇒ `boolean`
+
+Determines whether this is the fallback language or not
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)\
+**Returns**: `boolean` - True if this is the fallback language, false otherwise
+
+### language.isBinary() ⇒ `boolean`
+
+Indicates whether or not the language is binary (e.g., image or audio).
+
+**Kind**: instance method of [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+
+## getLanguage(id) ⇒ [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+
+Resolves a language ID to a Language object. File names have a higher priority than file extensions.
+
+**Kind**: global function\
+**Returns**: [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language) - The language with the provided identifier or undefined
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | Identifier for this language: lowercase letters, digits, and \_ separators (e.g. "cpp", "foo_bar", "c99") |
+
+## getLanguageForExtension(extension) ⇒ [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+
+Resolves a file extension to a Language object. *Warning:* it is almost always better to use getLanguageForPath(), since Language can depend on file name and even full path. Use this API only if no relevant file/path exists.
+
+**Kind**: global function\
+**Returns**: [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language) - The language for the provided extension or null if none exists
+
+| Param | Type | Description |
+| - | - | - |
+| extension | `string` | Extension that language should be resolved for |
+
+## getLanguageForPath(path, \[ignoreOverride]) ⇒ [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language)
+
+Resolves a file path to a Language object.
+
+**Kind**: global function\
+**Returns**: [`Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#Language) - The language for the provided file type or the fallback language
+
+| Param | Type | Description |
+| - | - | - |
+| path | `string` | Path to the file to find a language for |
+| \[ignoreOverride] | `boolean` | If set to true will cause the lookup to ignore any overrides and return default binding. By default override is not ignored. |
+
+## getLanguages() ⇒ `Object.<string, Language>`
+
+Returns a map of all the languages currently defined in the LanguageManager. The key to the map is the language id and the value is the language object.
+
+**Kind**: global function\
+**Returns**: `Object.<string, Language>` - A map containing all of the languages currently defined.
+
+## setLanguageOverrideForPath(fullPath, language)
+
+Adds a language mapping for the specified fullPath. If language is falsy (null or undefined), the mapping is removed. The override is NOT persisted across Brackets sessions.
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| fullPath | `fullPath` | absolute path of the file |
+| language | `object` | language to associate the file with or falsy value to remove any existing override |
+
+## getCompoundFileExtension(fullPath) ⇒ `string`
+
+Get the file extension (excluding ".") given a path OR a bare filename. Returns "" for names with no extension. If the only `.` in the file is the first character, returns "" as this is not considered an extension. This method considers known extensions which include `.` in them.
+
+**Kind**: global function\
+**Returns**: `string` - Returns the extension of a filename or empty string if the argument is a directory or a filename with no extension
+
+| Param | Type | Description |
+| - | - | - |
+| fullPath | `string` | full path to a file or directory |
+
+## defineLanguage(id, definition) ⇒ `$.Promise`
+
+Defines a language.
+
+**Kind**: global function\
+**Returns**: `$.Promise` - A promise object that will be resolved with a Language object
+
+| Param | Type | Description |
+| - | - | - |
+| id | `string` | Unique identifier for this language: lowercase letters, digits, and \_ separators (e.g. "cpp", "foo_bar", "c99") |
+| definition | `Object` | An object describing the language |
+| definition.name | `string` | Human-readable name of the language, as it's commonly referred to (e.g. "C++") |
+| definition.fileExtensions | `Array.<string>` | List of file extensions used by this language (e.g. \["php", "php3"] or \["coffee.md"] - may contain dots) |
+| definition.fileNames | `Array.<string>` | List of exact file names (e.g. \["Makefile"] or \["package.json]). Higher precedence than file extension. |
+| definition.blockComment | `Array.<string>` | Array with two entries defining the block comment prefix and suffix (e.g. \["< !--", "-->"]) |
+| definition.lineComment | `string` \| `Array.<string>` | Line comment prefixes (e.g. "//" or \["//", "#"]) |
+| definition.mode | `string` \| `Array.<string>` | CodeMirror mode (e.g. "htmlmixed"), optionally with a MIME mode defined by that mode \["clike", "text/x-c++src"] Unless the mode is located in thirdparty/CodeMirror/mode/"name"/"name".js, you need to first load it yourself. |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#import-)
+
+- [Language](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#language)
+
+  - [new Language()](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#new-language)
+  - [language.getId() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagegetid--string)
+  - [language.getName() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagegetname--string)
+  - [language.getMode() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagegetmode--string)
+  - [language.getFileExtensions() ⇒ `Array.<string>`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagegetfileextensions--arraystring)
+  - [language.getFileNames() ⇒ `Array.<string>`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagegetfilenames--arraystring)
+  - [language.addFileExtension(extension)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languageaddfileextensionextension)
+  - [language.removeFileExtension(extension)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languageremovefileextensionextension)
+  - [language.addFileName(extension)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languageaddfilenameextension)
+  - [language.removeFileName(extension)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languageremovefilenameextension)
+  - [language.hasLineCommentSyntax() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagehaslinecommentsyntax--boolean)
+  - [language.getLineCommentPrefixes() ⇒ `Array.<string>`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagegetlinecommentprefixes--arraystring)
+  - [language.setLineCommentSyntax(prefix) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagesetlinecommentsyntaxprefix--boolean)
+  - [language.hasBlockCommentSyntax() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagehasblockcommentsyntax--boolean)
+  - [language.getBlockCommentPrefix() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagegetblockcommentprefix--string)
+  - [language.getBlockCommentSuffix() ⇒ `string`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagegetblockcommentsuffix--string)
+  - [language.setBlockCommentSyntax(prefix, suffix) ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagesetblockcommentsyntaxprefix-suffix--boolean)
+  - [language.getLanguageForMode(mode) ⇒ `Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languagegetlanguageformodemode--language)
+  - [language.isFallbackLanguage() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languageisfallbacklanguage--boolean)
+  - [language.isBinary() ⇒ `boolean`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#languageisbinary--boolean)
+
+- [getLanguage(id) ⇒ `Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#getlanguageid--language)
+
+- [getLanguageForExtension(extension) ⇒ `Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#getlanguageforextensionextension--language)
+
+- [getLanguageForPath(path, \[ignoreOverride\]) ⇒ `Language`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#getlanguageforpathpath-ignoreoverride--language)
+
+- [getLanguages() ⇒ `Object.<string, Language>`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#getlanguages--objectstring-language)
+
+- [setLanguageOverrideForPath(fullPath, language)](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#setlanguageoverrideforpathfullpath-language)
+
+- [getCompoundFileExtension(fullPath) ⇒ `string`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#getcompoundfileextensionfullpath--string)
+
+- [defineLanguage(id, definition) ⇒ `$.Promise`](https://docs.phcode.dev/api/API-Reference/language/LanguageManager#definelanguageid-definition--promise)

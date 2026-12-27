@@ -1,0 +1,19 @@
+# Change the editor font and text size in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/change-editor-font)
+
+18 seconds · On-screen instructions
+
+[Watch how to set the editor to 16px and use an installed font](https://docs.phcode.dev/tutorials/media/editor-font.mp4)
+
+A file is open in Phoenix Code. Fira Code is installed on this computer. You can use another installed font in Phoenix Pro or Community (free).
+
+[See the editor font settings](https://docs.phcode.dev/docs/customizing-editor#font)
+
+**Read the video’s on-screen instructions**
+
+1. Choose Themes from the View menu.
+2. Change Font Size to 16px.
+3. Enter an installed font in Font Family.
+4. Click Done to apply both settings.
+5. Check the larger text in the editor.

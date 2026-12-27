@@ -1,0 +1,25 @@
+# Check DeepSeek’s edits to a day and night trail card
+
+[Open the original page](https://docs.phcode.dev/videos/phoenix-ai-trail-card)
+
+26 seconds · On-screen instructions
+
+[See a heading become an interactive trail card. Use Show diff to check a two-line edit, then test the morning and evening buttons in Live Preview.](https://docs.phcode.dev/tutorials/media/openrouter-edit.mp4)
+
+DeepSeek made these edits to the Trail Notes practice project through OpenRouter. This walkthrough replays the results in Phoenix Code’s desktop Live Preview and shows the saved change in the Visual AI diff viewer.
+
+[Try the trail card prompts](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#edit)
+
+**Read the video’s on-screen instructions**
+
+1. Start with a heading and a time.
+2. Ask DeepSeek for a trail card.
+3. Click Reload to run the script.
+4. Click Evening walk.
+5. The moon comes up at 6 pm.
+6. Ask to move the walk to 7 pm.
+7. Click Show diff on the edit.
+8. Check 19:00 and 7 pm in green.
+9. Reload and check the morning time.
+10. Click Evening walk again.
+11. The evening walk now starts at 7 pm.

@@ -1,0 +1,28 @@
+# Edit a heading in Phoenix Pro Design Mode on macOS
+
+[Open the original page](https://docs.phcode.dev/videos/open-project-pro-macos)
+
+29 seconds · On-screen instructions
+
+[Open first-website in Phoenix Pro on macOS, double-click the heading in Design Mode and save the new text to index.html](https://docs.phcode.dev/tutorials/media/open-project-pro-macos.mp4)
+
+The Trail Notes website is in Documents on macOS. The orange pen shows that Edit Mode is already on. If your pen is gray, click it before editing the heading.
+
+[Download the practice website and follow the steps](https://docs.phcode.dev/docs/quick-start-project?os=macos\&edition=pro#open-folder)
+
+**Read the video’s on-screen instructions**
+
+1. Click the folder with a plus.
+2. Choose Open Folder…
+3. Go to Documents.
+4. Select the first-website folder.
+5. Click Open.
+6. Open index.html in Files.
+7. Click Maximize for Design Mode.
+8. Check that the pen is orange.
+9. Double-click the heading.
+10. Double-click “outside” to select it.
+11. Type “away”.
+12. Press Enter to apply the edit.
+13. Click Save File.
+14. Your new heading is saved.

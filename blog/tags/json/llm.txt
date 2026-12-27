@@ -1,0 +1,33 @@
+# 2 posts tagged with "JSON"
+
+[Open the original page](https://docs.phcode.dev/blog/tags/json)
+
+[View All Tags](https://docs.phcode.dev/blog/tags)
+
+## [How to Compare Two JSON Files and Read the Differences](https://docs.phcode.dev/blog/compare-two-json-files)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Did a setting change, or did someone just rearrange the file? Open the old version in **Original JSON** and the new version in **Changed JSON**, then click **Compare JSON**. Phoenix Code compares the values and shows the location of each difference. Spaces, indentation, and the order of keys in an object can change without showing up as edits.
+
+You can use your own two files or paste the examples below. The free [JSON Compare & Diff tool](https://phcode.dev/tools/json-compare.html) runs in your browser.
+
+## [Find and fix a trailing comma in JSON](https://docs.phcode.dev/blog/fix-trailing-comma-json)
+
+November 20, 2026 · 2 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+In JSON, a comma tells the reader to expect another value or property. A comma immediately before the closing `]` or `}` is a **trailing comma** and makes the file invalid. A comma inside quoted text is an ordinary character. Removing every comma can break the file and change your data.
+
+Here’s how to find the extra comma in a list of stops, keep the place name **Lake, north** intact, and save the corrected file.

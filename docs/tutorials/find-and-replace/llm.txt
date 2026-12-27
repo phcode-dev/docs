@@ -1,0 +1,144 @@
+# Find and replace text in one file
+
+[Open the original page](https://docs.phcode.dev/docs/tutorials/find-and-replace)
+
+Use **Find → Replace** to change a heading or correct a word in the file you have open. Enter the old text and the words you want to use in its place.
+
+The steps are the same in **Phoenix Pro** and **Community (free)**. You can also [replace special characters](https://docs.phcode.dev/docs/tutorials/find-and-replace#special-characters), [split a list into lines](https://docs.phcode.dev/docs/tutorials/find-and-replace#replace-commas-with-line-breaks) or [join lines with commas](https://docs.phcode.dev/docs/tutorials/find-and-replace#replace-line-breaks).
+
+## 1. Open your file
+
+If Live Preview fills the app, click its **restore icon** to show the editor and sidebar, the file list on the left.
+
+If the file you want to edit is already open, go to step 2. If its project is open, start at item 3 below.
+
+**Need a sample file?** [Download the optional practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip) and extract the ZIP. Use its `first-website` folder and `index.html` file in the steps below.
+
+1. Click the **folder with a plus sign** in the **top-left corner** of Phoenix Code. The **Start Project** window opens.
+2. Click **Open Folder**, select the folder containing your files, and confirm. This folder is your **project**.
+3. In the sidebar, **double-click the file** you want to change. Its contents open in the code editor. Check the filename above the code.
+
+![The first-website project in the sidebar, with index.html selected and the folder-with-plus button at the top left](https://docs.phcode.dev/assets/images/magnifier-toolbar-e9de8e99279c540045ac09a2284cf4e8.png)
+
+This example uses `index.html` in the `first-website` project. You can follow the steps with your own file.
+
+### Watch the walkthrough
+
+The video starts with the project already open.
+
+[Find and replace a heading in one file](https://docs.phcode.dev/tutorials/media/find-replace-one-file.mp4)
+
+[Open video](https://docs.phcode.dev/videos/find-and-replace-in-one-file)
+
+## 2. Enter the old and new text
+
+1. Open the **Find** menu at the top of the code editor and click **Replace**. Two text boxes appear above the code.
+2. In **Find…**, enter the word or phrase you want to change. Use text that appears in this file.
+3. In **Replace with…**, enter the new text.
+4. Leave the **Regular Expression** (`.*`) button off for an ordinary text search.
+
+[![Replace in index.html, with A little time outside. in Find, My weekend walks. in Replace with, and the original heading highlighted in the code](https://docs.phcode.dev/assets/images/find-replace-one-file-a8be1e23e607d098e34f39de41118014.png)](https://docs.phcode.dev/assets/files/find-replace-one-file-a8be1e23e607d098e34f39de41118014.png)
+
+This example changes `A little time outside.` to `My weekend walks.` Use your own words when following the steps. Click the screenshot to view it full size.
+
+A **match** is one place where the old text appears. Phoenix Code highlights a match in the editor and shows a count in the search box. **1 of 1** means it found one match in this file.
+
+## 3. Replace and save
+
+1. Check the highlighted match in the editor. Use the **◀** and **▶** buttons to move between matches.
+2. Click **Replace** to change the highlighted match, or **Replace All** to change every match in this file.
+3. Press **Esc** to close the search bar.
+4. Choose **File → Save File**, or press **Ctrl+S** on Windows/Linux or **Cmd+S** on macOS.
+
+**Check that the new text appears where you expected.** In the example, the heading in `index.html` should now read `My weekend walks.`
+
+**Shortcut:** open Replace with **Ctrl+H** on Windows/Linux or **Cmd+Option+F** on macOS. Use **Find → Replace** if your browser or operating system handles the shortcut instead.
+
+## Find and replace special characters
+
+In [Find → Replace](https://docs.phcode.dev/docs/tutorials/find-and-replace#2-enter-the-old-and-new-text), leave **Regular Expression** (`.*`) off to search for punctuation exactly as you typed it.
+
+- **Insert a copyright symbol.** Type `(c)` in **Find…** and paste `©` into **Replace with…**. This changes `Trail (c)` to `Trail ©`.
+- **Change punctuation.** To change `Hello.` to `Hello!`, enter `.` in **Find…** and `!` in **Replace with…**. With regular expressions on, a period can match almost any character.
+
+Check the highlighted match and click **Replace** once before changing the rest of the file.
+
+## Replace commas with new lines
+
+**Start with one line** like `red,green,blue` in a plain text file. To split a list into one item per line, replace the commas with line breaks (newlines).
+
+Use **Enter** on the selected commas. Typing `\n` in **Replace with…** inserts a backslash and the letter `n`, even with **Regular Expression** turned on.
+
+1. In the editor, click just before the first comma. Hold **Shift** and press **Right Arrow** once to select only the comma.
+
+2. Open **Find** and click the words **Select All Occurrences**. The menu closes and both commas in `red,green,blue` are highlighted. In your own file, check that you want to replace every highlighted comma.
+
+   [![The Find menu with Select All Occurrences outlined](https://docs.phcode.dev/assets/images/find-select-all-occurrences-d97da96c66aafaefc2ef5e29fef24ced.png)](https://docs.phcode.dev/assets/files/find-select-all-occurrences-d97da96c66aafaefc2ef5e29fef24ced.png)
+
+3. With the commas still selected, press **Enter**. Each comma becomes a line break, leaving one item per line.
+
+```text
+red
+green
+blue
+```
+
+Choose **File → Save File** to keep the result, or **Edit → Undo** to bring the commas back.
+
+For another separator, such as a semicolon, select that character instead of the comma in step 1.
+
+[Select both commas in colors.txt, press Enter, and save one color per line](https://docs.phcode.dev/tutorials/media/replace-commas-with-line-breaks.mp4)
+
+[Open video](https://docs.phcode.dev/videos/replace-commas-with-line-breaks)
+
+## Replace line breaks with commas
+
+**Start with one item per line.** To put a list on one line, replace the line breaks (newlines) between items with commas. Check the line numbers on the left first. If a long line wraps across the screen, the next row has no new line number and there’s no break to replace.
+
+Try it with `red`, `green` and `blue` on three separate lines, with no empty line after `blue`. Use `\n` in **Find…** to match an existing line break.
+
+1. Choose **Find → Replace** and turn on **Regular Expression** (`.*`). The button turns blue.
+
+2. Type `\n` in **Find…**. The counter should show **1 of 2** because three lines have two breaks between them.
+
+3. Type a comma in **Replace with…**. To join sentences, you can enter a single space instead.
+
+   [![The Find box contains a backslash followed by n, Regular Expression is blue, the counter reads 1 of 2 and Replace with contains a comma.](https://docs.phcode.dev/assets/images/find-line-breaks-98e35ae72406caa6720ee6518781dbe2.png)](https://docs.phcode.dev/tutorials/media/find-line-breaks.png)
+
+4. Click **Replace All** only if you want to join every line in the file. Otherwise, use **Replace** on individual matches. A final line break after the last word also counts as a match.
+
+5. Check for `red,green,blue` on one line. If the result looks right, choose **File → Save File**. To reverse the change, choose **Edit → Undo**.
+
+[Find two line breaks in colors.txt, replace them with commas and save the single line](https://docs.phcode.dev/tutorials/media/replace-line-breaks.mp4)
+
+[Open video](https://docs.phcode.dev/videos/replace-line-breaks)
+
+For your next ordinary search, switch **Regular Expression** off again.
+
+## Need help?
+
+**Why did Change Keyboard Shortcut open?**
+
+The small keyboard icon beside **Select All Occurrences** opens the shortcut settings. Click **Cancel**, open **Find** again, and click the words **Select All Occurrences**. Both commas should now be highlighted in the example.
+
+**Why can't I find the text?**
+
+Check that the intended file is open. Copy the text directly from that file to avoid differences in spacing or punctuation.
+
+Leave **Regular Expression** (`.*`) off. The **Match Case** (`Aa`) button makes capital and lowercase letters matter; turn it off if you want to find both.
+
+If you don't know which file contains the text, first use [Find in Files](https://docs.phcode.dev/docs/Features/find-in-files#use-the-magnifying-glass) to locate and open it.
+
+**How do I undo a replacement?**
+
+Choose **Edit → Undo** in the same file, check the result, then save again.
+
+To change several files, follow [Replace text across files](https://docs.phcode.dev/docs/tutorials/replace-in-files). To search across a project, see [Find in Files](https://docs.phcode.dev/docs/Features/find-in-files).
+
+- [1. Open your file](https://docs.phcode.dev/docs/tutorials/find-and-replace#1-open-your-file)
+- [2. Enter the old and new text](https://docs.phcode.dev/docs/tutorials/find-and-replace#2-enter-the-old-and-new-text)
+- [3. Replace and save](https://docs.phcode.dev/docs/tutorials/find-and-replace#3-replace-and-save)
+- [Find and replace special characters](https://docs.phcode.dev/docs/tutorials/find-and-replace#special-characters)
+- [Replace commas with new lines](https://docs.phcode.dev/docs/tutorials/find-and-replace#replace-commas-with-line-breaks)
+- [Replace line breaks with commas](https://docs.phcode.dev/docs/tutorials/find-and-replace#replace-line-breaks)
+- [Need help?](https://docs.phcode.dev/docs/tutorials/find-and-replace#need-help)

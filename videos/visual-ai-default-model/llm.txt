@@ -1,0 +1,24 @@
+# Set DeepSeek as the default for all projects in Visual AI
+
+[Open the original page](https://docs.phcode.dev/videos/visual-ai-default-model)
+
+25 seconds · On-screen instructions
+
+[Open \~/.claude/settings.json in Phoenix Code, replace the model with the DeepSeek ID and save without changing the other settings.](https://docs.phcode.dev/tutorials/media/openrouter-default.mp4)
+
+The Linux example starts with an existing Claude Code user settings file. The same file also sets the default outside Phoenix Code. A project can still specify its own model. Connect OpenRouter in AI Settings and choose Default in a new chat.
+
+[Set the default model for all projects](https://docs.phcode.dev/docs/Pro%20Features/openrouter?scope=all#all-projects)
+
+**Read the video’s on-screen instructions**
+
+1. Choose File → Open Files.
+2. On Linux, press Ctrl+L for the path.
+3. Enter \~/.claude/settings.json
+4. Click Open at the bottom right.
+5. Find model in your user settings.
+6. Select the old model inside the quotes.
+7. Paste the DeepSeek model ID.
+8. Keep your other settings.
+9. Choose File → Save File.
+10. DeepSeek is now the default model.

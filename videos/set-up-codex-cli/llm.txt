@@ -1,0 +1,23 @@
+# Set up Codex CLI in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/set-up-codex-cli)
+
+29 seconds · On-screen instructions
+
+[Set up Codex CLI in Phoenix Pro](https://docs.phcode.dev/tutorials/media/set-up-codex-cli.mp4)
+
+Start beside Files in the left sidebar. The walkthrough uses examples of the setup controls, the ChatGPT sign-in menu and the connection icon shared by both command-line tools. It skips installation time, browser sign-in and trust prompts.
+
+[Follow the Codex setup steps](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex?edition=pro#set-up-codex-cli)
+
+**Read the video’s on-screen instructions**
+
+1. At the top left, click AI beside Files.
+2. Click Sign In. Finish in your browser.
+3. Find Codex CLI under Command-line tools.
+4. Click Set up on the Codex CLI row.
+5. Click Install Codex and wait for it to finish.
+6. Back in the AI panel, click Codex CLI again.
+7. Select Sign in with ChatGPT.
+8. Press Enter and sign in through your browser.
+9. Find the green plug at the top of the AI panel.

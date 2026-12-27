@@ -1,0 +1,22 @@
+# Center a container horizontally and vertically with CSS
+
+[Open the original page](https://docs.phcode.dev/videos/center-container-on-page)
+
+22 seconds · On-screen instructions
+
+[Watch the heading and green box move together to the middle of the page and stay centered as Live Preview narrows](https://docs.phcode.dev/tutorials/media/center-container-on-page.mp4)
+
+The Tea and Coffee buttons are already centered inside the green box. The video starts with index.html and styles.css open in Phoenix Code and the CSS from the guide ready to paste.
+
+[Copy the CSS for centering the whole container](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons?edition=community#center-container-on-page)
+
+**Read the video’s on-screen instructions**
+
+1. Click the opening main tag.
+2. The outline includes both buttons.
+3. Open styles.css.
+4. Click below the last rule.
+5. Paste the CSS from the guide.
+6. Save styles.css.
+7. Drag the divider to narrow the page.
+8. The whole group stays centered.

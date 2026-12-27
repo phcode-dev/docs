@@ -1,0 +1,63 @@
+# XMLUtils
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/language/XMLUtils)
+
+### Import :
+
+```js
+const XMLUtils = brackets.getModule("language/XMLUtils")
+```
+
+## regexWhitespace : `RegExp`
+
+Regex to find whitespace
+
+**Kind**: global variable
+
+## TOKEN_TAG : `number`
+
+Enum token tag
+
+**Kind**: global constant
+
+## TOKEN_ATTR : `number`
+
+Enum token attribute
+
+**Kind**: global constant
+
+## TOKEN_VALUE : `number`
+
+Enum token value
+
+**Kind**: global constant
+
+## getTagInfo(editor, pos) ⇒ `Object`
+
+Return the tag info at a given position in the active editor
+
+**Kind**: global function
+
+| Param | Type | Description |
+| - | - | - |
+| editor | `Editor` | Instance of active editor |
+| pos | `Object` | Position of cursor in the editor |
+
+## getValueQuery(tagInfo) ⇒ `string`
+
+Return the query text of a value.
+
+**Kind**: global function\
+**Returns**: `string` - The query to use to matching hints.
+
+| Param | Type |
+| - | - |
+| tagInfo | `Object` |
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/language/XMLUtils#import-)
+- [regexWhitespace : `RegExp`](https://docs.phcode.dev/api/API-Reference/language/XMLUtils#regexwhitespace--regexp)
+- [TOKEN_TAG : `number`](https://docs.phcode.dev/api/API-Reference/language/XMLUtils#token_tag--number)
+- [TOKEN_ATTR : `number`](https://docs.phcode.dev/api/API-Reference/language/XMLUtils#token_attr--number)
+- [TOKEN_VALUE : `number`](https://docs.phcode.dev/api/API-Reference/language/XMLUtils#token_value--number)
+- [getTagInfo(editor, pos) ⇒ `Object`](https://docs.phcode.dev/api/API-Reference/language/XMLUtils#gettaginfoeditor-pos--object)
+- [getValueQuery(tagInfo) ⇒ `string`](https://docs.phcode.dev/api/API-Reference/language/XMLUtils#getvaluequerytaginfo--string)

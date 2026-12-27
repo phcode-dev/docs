@@ -1,0 +1,21 @@
+# Pass arguments to a JavaScript function in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/javascript-functions)
+
+18 seconds · On-screen instructions
+
+[Change the first argument of add from 2 to 7 and watch the score increase to 10](https://docs.phcode.dev/tutorials/media/javascript-functions.mp4)
+
+The scoreboard project is open in Phoenix Code with index.html beside Live Preview. Start with 5 points. The same steps work in Phoenix Pro and Community (free).
+
+[Follow the steps to change the score](https://docs.phcode.dev/docs/tutorials/javascript-functions#change-the-score)
+
+**Read the video’s on-screen instructions**
+
+1. add(2, 3) gives 5 points.
+2. a gets 2 and b gets 3.
+3. Double-click the 2 on line 21.
+4. Type 7 to replace the 2.
+5. Click Save File.
+6. Click Reload Page in Live Preview.
+7. 7 + 3 gives 10 points.

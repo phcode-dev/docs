@@ -1,0 +1,25 @@
+# Connect Visual AI to OpenRouter in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/openrouter-claude)
+
+25 seconds · On-screen instructions
+
+[Find AI Settings, add OpenRouter on the Claude Code tab and select it as the active provider for Visual AI.](https://docs.phcode.dev/tutorials/media/openrouter-claude.mp4)
+
+The walkthrough shows the desktop AI tab and the Phoenix Code settings controls in a test window with a sample key. Set the model in your user or project settings, then confirm the model in OpenRouter Logs after your first reply.
+
+[Connect Visual AI to OpenRouter](https://docs.phcode.dev/docs/Pro%20Features/openrouter#open-settings)
+
+**Read the video’s on-screen instructions**
+
+1. Click AI beside Files.
+2. Click AI Settings.
+3. Choose Claude Code.
+4. Click + Add Provider.
+5. Name it OpenRouter.
+6. Paste your key in API Key.
+7. End the URL with /api.
+8. Click Save Provider.
+9. Set Active Provider to OpenRouter.
+10. Click Done.
+11. Open Visual AI with Claude Code.

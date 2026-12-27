@@ -1,0 +1,131 @@
+# Phoenix Code Blog – Page 2
+
+[Open the original page](https://docs.phcode.dev/blog/page/2)
+
+## [How to Change All Caps to Sentence Case on a Website](https://docs.phcode.dev/blog/change-all-caps-website-text)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+You change a heading to “Meet at the NASA exhibit,” save the file, and the page still shows **MEET AT THE NASA EXHIBIT**. Open the HTML and look between the heading tags. If the words are uppercase there, edit the text. If they already look right there, check the CSS.
+
+## [How to Change an SVG Icon’s Fill and Stroke Colors](https://docs.phcode.dev/blog/change-svg-fill-and-stroke)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+To change the color inside an SVG shape, edit its `fill`. To change the line around it, edit its `stroke`. Try both on the trail marker below. You’ll start with an orange circle and a white border, then save a green circle with a dark border. The white arrow in the middle keeps its color.
+
+## [How to Compare Two JSON Files and Read the Differences](https://docs.phcode.dev/blog/compare-two-json-files)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Did a setting change, or did someone just rearrange the file? Open the old version in **Original JSON** and the new version in **Changed JSON**, then click **Compare JSON**. Phoenix Code compares the values and shows the location of each difference. Spaces, indentation, and the order of keys in an object can change without showing up as edits.
+
+You can use your own two files or paste the examples below. The free [JSON Compare & Diff tool](https://phcode.dev/tools/json-compare.html) runs in your browser.
+
+## [How to Convert Markdown to PDF with Page Breaks](https://docs.phcode.dev/blog/convert-markdown-to-pdf-with-page-breaks)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+To convert a Markdown file to PDF, open it in the [Phoenix Code Markdown to PDF Converter](https://phcode.dev/tools/markdown-to-pdf.html), choose **Save as PDF**, then save from your browser’s print dialog. If you want a section to start on a new page, you can mark that spot in the Markdown.
+
+Try it with a short project README. The finished handout has a file table and a CSS example on page one, followed by a checklist on page two. You can do this in a browser without installing an editor or extension.
+
+## [How to Convert WebP to JPG and Choose the Background Color](https://docs.phcode.dev/blog/convert-webp-to-jpg-background)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+A logo can float over any page color as a transparent WebP. A JPG needs a color in every pixel. If an upload form requires JPG, choose the background **before adding the file**. These two images came from the same WebP. Only the background setting changed.
+
+## [How to Decode Base64 Text and Preview an Encoded Image](https://docs.phcode.dev/blog/decode-base64-text-and-images)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+If you have a Base64-encoded message, paste it into **Base64 Encoded** in the Phoenix decoder and click **Decode**. If you copied something starting with `data:image/png;base64,` from an HTML file, you have a picture. Here’s how to read the message and see the picture.
+
+## [Find and fix a trailing comma in JSON](https://docs.phcode.dev/blog/fix-trailing-comma-json)
+
+November 20, 2026 · 2 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+In JSON, a comma tells the reader to expect another value or property. A comma immediately before the closing `]` or `}` is a **trailing comma** and makes the file invalid. A comma inside quoted text is an ordinary character. Removing every comma can break the file and change your data.
+
+Here’s how to find the extra comma in a list of stops, keep the place name **Lake, north** intact, and save the corrected file.
+
+## [How to Get a Hex Color From an Image and Use It in CSS](https://docs.phcode.dev/blog/get-hex-color-from-image)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+Suppose you want a label on your website to match the orange on a trail sign. Which orange should you copy, and will white lettering be readable on it? You can answer both questions using the picture itself. In this example the orange is `#FF8C42`. Dark text on it measures **7.75:1** for contrast.
+
+## [How to Add a Favicon in HTML](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html)
+
+November 20, 2026 · 4 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+A favicon is the small picture beside a page title in a browser tab. If you already have an icon, one line in your HTML can put it on the tab. If you’re starting with a logo, you can make the icon and use it on every page of your site.
+
+## [Make a Markdown table with aligned columns](https://docs.phcode.dev/blog/make-a-markdown-table)
+
+November 20, 2026 · 3 min read
+
+[![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
+
+[Charly Abraham](https://github.com/charlypa)
+
+Co-Founder, Phoenix Code
+
+A Markdown table starts with a heading row and a row of dashes. A vertical bar, also called a pipe (`|`), separates the cells. For a numeric column, put a colon after its dashes (`---:`) to line up the values on the right.
+
+Try it with a walking club’s README. The table needs to keep distances in one column and show the meeting point **Gate A | East car park** in a single cell.

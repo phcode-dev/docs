@@ -1,0 +1,22 @@
+# Make a same-page link with Ask AI in desktop Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/same-page-link-desktop-ask-ai)
+
+21 seconds · On-screen instructions
+
+[Ask AI to make the Opening hours link go to the café hours, then try it](https://docs.phcode.dev/tutorials/media/anchor-desktop-ai.mp4)
+
+The café menu is open in the desktop app. Visual AI is set up and Live Preview is showing. The wait for the edit is shortened.
+
+[Get the café menu and copy the Ask AI prompt](https://docs.phcode.dev/docs/tutorials/link-to-section#desktop-ask-ai)
+
+**Read the video’s on-screen instructions**
+
+1. Open Ask AI in Live Preview.
+2. Choose Select element.
+3. Click Opening hours at the top of the menu.
+4. Make this link go to the hours at the bottom of the menu.
+5. Click Send to Visual AI.
+6. Wait for Ask AI to finish.
+7. Try the Opening hours link.
+8. Check the weekday and weekend hours.

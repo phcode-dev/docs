@@ -1,0 +1,11 @@
+# PriorityBasedRegistration
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/features/PriorityBasedRegistration)
+
+### Import :
+
+```js
+const PriorityBasedRegistration = brackets.getModule("features/PriorityBasedRegistration")
+```
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/features/PriorityBasedRegistration#import-)

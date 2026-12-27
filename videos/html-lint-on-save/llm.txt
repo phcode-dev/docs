@@ -1,0 +1,23 @@
+# Turn on HTML linting in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/html-lint-on-save)
+
+23 seconds · On-screen instructions
+
+[Turn on linting, find a duplicate HTML ID in Problems, and fix it](https://docs.phcode.dev/tutorials/media/html-lint-on-save.mp4)
+
+The practice file lint-check.html is open with the same ID on a heading and a paragraph. Follow these steps in Phoenix Pro or Community (free).
+
+[Read the HTML linting steps](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint#turn-on-html-linting)
+
+**Read the video’s on-screen instructions**
+
+1. Open the View menu.
+2. Click Lint Files on Save to turn it on.
+3. Choose File → Save File.
+4. Open View again.
+5. Click Problems to see the results.
+6. Both elements use the same ID, trail.
+7. Click the error to jump to the second ID.
+8. Double-click the second trail. Type walk.
+9. Save again (Ctrl+S or Cmd+S). The error clears.

@@ -1,0 +1,26 @@
+# Verify that DeepSeek answered in Visual AI
+
+[Open the original page](https://docs.phcode.dev/videos/openrouter-check)
+
+30 seconds · On-screen instructions
+
+[Ask Visual AI for the heading in index.html, then open the Claude Code request in OpenRouter Logs and verify the DeepSeek model ID.](https://docs.phcode.dev/tutorials/media/openrouter-check.mp4)
+
+The Visual AI chat replays our Trail Notes test. At 0:17, the video shows the matching request in OpenRouter Logs. Claude Code is the app that sent the request. Under Overview, the Model ID for the reply is deepseek/deepseek-v4.1-flash.
+
+[Try the question and check your reply](https://docs.phcode.dev/docs/Pro%20Features/openrouter#test)
+
+**Read the video’s on-screen instructions**
+
+1. Choose Visual AI with Claude Code.
+2. Click the model in the top left.
+3. Choose Default for this project.
+4. Paste the read-only question.
+5. Press Enter to send.
+6. Check that it read index.html.
+7. “Sunday walks” confirms file access.
+8. In OpenRouter, click Logs.
+9. In Generations, match the time.
+10. Look for Claude Code under App.
+11. Open the latest matching reply.
+12. Check Model ID under Overview.

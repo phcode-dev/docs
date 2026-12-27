@@ -1,0 +1,20 @@
+# Change a setting in phcode.json in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/edit-preferences)
+
+21 seconds · On-screen instructions
+
+[Open Preferences File, change the editor font size from 12px to 16px and return to index.html](https://docs.phcode.dev/tutorials/media/edit-preferences.mp4)
+
+The recording starts with index.html open and fonts.fontSize set to 12px. Phoenix Pro and Community (free) use the same preferences file.
+
+[Open your preferences and edit a setting](https://docs.phcode.dev/docs/editing-text#editing-preferences)
+
+**Read the video’s on-screen instructions**
+
+1. Choose File → Open Preferences File.
+2. Edit phcode.json on the right.
+3. Select 12px inside the quotes.
+4. Type 16px. Keep both quotes.
+5. Save with Ctrl+S or Cmd+S on Mac.
+6. Return to your file to check the size.

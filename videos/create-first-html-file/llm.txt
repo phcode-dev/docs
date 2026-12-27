@@ -1,0 +1,20 @@
+# Create an HTML file in Phoenix Code and open it in Chrome
+
+[Open the original page](https://docs.phcode.dev/videos/create-first-html-file)
+
+24 seconds · On-screen instructions
+
+[Watch index.html go from a new file in Phoenix Code to a book swap notice in Chrome](https://docs.phcode.dev/tutorials/media/create-first-html-file.mp4)
+
+The empty first-page folder is open in Phoenix Code, and the example HTML from the guide is on the clipboard. The folder and a Chrome window are side by side for the drag. Phoenix Pro and Community (free) use the same steps.
+
+[Get the HTML for the book swap notice](https://docs.phcode.dev/blog/how-to-create-an-html-file#write-and-save-your-page)
+
+**Read the video’s on-screen instructions**
+
+1. Choose File → New File.
+2. Name the file index.html and press Enter.
+3. Select all the starter code and paste the example.
+4. Choose File → Save File.
+5. Drag index.html from the folder into Chrome.
+6. Check the tab title and the page heading.

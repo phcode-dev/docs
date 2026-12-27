@@ -1,0 +1,25 @@
+# Open a folder and edit HTML in Phoenix Code Community on Windows
+
+[Open the original page](https://docs.phcode.dev/videos/open-project-windows)
+
+27 seconds · On-screen instructions
+
+[Open first-website on Windows, edit the heading in index.html, check Live Preview and save the file](https://docs.phcode.dev/tutorials/media/open-project-windows.mp4)
+
+The Trail Notes practice website is in Documents on Windows. This recording shows the code editor steps available in Community (free) and Phoenix Pro.
+
+[Download the practice website and follow the steps](https://docs.phcode.dev/docs/quick-start-project?os=windows\&edition=community#open-folder)
+
+**Read the video’s on-screen instructions**
+
+1. Click the folder with a plus.
+2. Choose Open Folder…
+3. Go to Documents.
+4. Select the first-website folder.
+5. Click Select Folder.
+6. Open index.html in Files.
+7. Find the heading in Live Preview.
+8. Double-click “outside” on line 20.
+9. Type “away” and check the heading.
+10. Press Ctrl+S to save.
+11. The dot beside index.html is gone.

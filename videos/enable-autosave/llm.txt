@@ -1,0 +1,23 @@
+# Enable autosave when you switch apps in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/enable-autosave)
+
+28 seconds · On-screen instructions
+
+[Install autosave and watch the unsaved dot disappear when you switch apps](https://docs.phcode.dev/tutorials/media/enable-autosave.mp4)
+
+See how to save automatically when you switch apps. Watch the dot beside new.css on the editor tab. This Linux example switches to Calculator with Alt+Tab. Any other open app works. On macOS, use Cmd+Tab.
+
+[Read the autosave steps and learn how to turn it off](https://docs.phcode.dev/docs/popular-extensions#autosave-files-on-window-blur)
+
+**Read the video’s on-screen instructions**
+
+1. Open Extension Manager from File.
+2. In Available, search for autosave.
+3. Install Autosave Files on Window Blur.
+4. Click Close, then Done.
+5. In new.css, change teal to navy.
+6. The dot means you have unsaved changes.
+7. Press Alt+Tab to switch apps.
+8. Press Alt+Tab to return.
+9. The dot is gone. Your edit is saved.

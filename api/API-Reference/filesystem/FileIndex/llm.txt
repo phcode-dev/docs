@@ -1,0 +1,110 @@
+# FileIndex
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex)
+
+### Import :
+
+```js
+const FileIndex = brackets.getModule("filesystem/FileIndex")
+```
+
+## FileIndex
+
+**Kind**: global class
+
+- [FileIndex](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex)
+
+  - [.clear()](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex+clear)
+  - [.doNotRemoveFromIndex()](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex+doNotRemoveFromIndex)
+  - [.visitAll(Called)](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex+visitAll)
+  - [.addEntry(entry)](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex+addEntry)
+  - [.removeEntry(entry)](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex+removeEntry)
+  - [.entryRenamed(oldPath, newPath, isDirectory)](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex+entryRenamed)
+  - [.getEntry(path)](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex+getEntry) ⇒ `File` | `Directory`
+
+### fileIndex.clear()
+
+Clear the file index cache.
+
+**Kind**: instance method of [`FileIndex`](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex)
+
+### fileIndex.doNotRemoveFromIndex()
+
+Will prevent the file from being removed from index. However, it is reset when index is cleared.
+
+**Kind**: instance method of [`FileIndex`](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex)
+
+### fileIndex.visitAll(Called)
+
+Visits every entry in the entire index; no stopping condition.
+
+**Kind**: instance method of [`FileIndex`](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex)
+
+| Param | Type | Description |
+| - | - | - |
+| Called | `function` | with an entry and its fullPath |
+
+### fileIndex.addEntry(entry)
+
+Add an entry.
+
+**Kind**: instance method of [`FileIndex`](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex)
+
+| Param | Type | Description |
+| - | - | - |
+| entry | `FileSystemEntry` | The entry to add. |
+
+### fileIndex.removeEntry(entry)
+
+Remove an entry.
+
+**Kind**: instance method of [`FileIndex`](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex)
+
+| Param | Type | Description |
+| - | - | - |
+| entry | `FileSystemEntry` | The entry to remove. |
+
+### fileIndex.entryRenamed(oldPath, newPath, isDirectory)
+
+Notify the index that an entry has been renamed. This updates all affected entries in the index.
+
+**Kind**: instance method of [`FileIndex`](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex)
+
+| Param | Type |
+| - | - |
+| oldPath | `string` |
+| newPath | `string` |
+| isDirectory | `boolean` |
+
+### fileIndex.getEntry(path) ⇒ `File` | `Directory`
+
+Returns the cached entry for the specified path, or undefined if the path has not been cached.
+
+**Kind**: instance method of [`FileIndex`](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#FileIndex)\
+**Returns**: `File` | `Directory` - The entry for the path, or undefined if it hasn't been cached yet.
+
+| Param | Type | Description |
+| - | - | - |
+| path | `string` | The path of the entry to return. |
+
+## FileUtils
+
+FileIndex is an internal module used by FileSystem to maintain an index of all files and directories.
+
+This module is *only* used by FileSystem, and should not be called directly.
+
+**Kind**: global variable
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#import-)
+
+- [FileIndex](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#fileindex)
+
+  - [fileIndex.clear()](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#fileindexclear)
+  - [fileIndex.doNotRemoveFromIndex()](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#fileindexdonotremovefromindex)
+  - [fileIndex.visitAll(Called)](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#fileindexvisitallcalled)
+  - [fileIndex.addEntry(entry)](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#fileindexaddentryentry)
+  - [fileIndex.removeEntry(entry)](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#fileindexremoveentryentry)
+  - [fileIndex.entryRenamed(oldPath, newPath, isDirectory)](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#fileindexentryrenamedoldpath-newpath-isdirectory)
+  - [fileIndex.getEntry(path) ⇒ `File` | `Directory`](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#fileindexgetentrypath--file--directory)
+
+- [FileUtils](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex#fileutils)

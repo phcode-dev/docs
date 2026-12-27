@@ -1,0 +1,22 @@
+# Put an image next to text in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/image-next-to-text-phoenix-pro)
+
+26 seconds · On-screen instructions
+
+[Phoenix Pro walkthrough: arrange a photo and text using Layout controls, save index.html, and check the phone preview](https://docs.phcode.dev/tutorials/media/pro-image-text-layout.mp4)
+
+The image-text-layout practice project is already open in Design Mode, with Edit Mode on and Save changes to set to Inline. Select the shared container and set Flex, placement, wrapping, and spacing. Save index.html, then check the finished layout at desktop and phone widths. Download the project from the full guide.
+
+[Read the full guide](https://docs.phcode.dev/docs/tutorials/image-text-layout?edition=pro)
+
+**Read the video’s on-screen instructions**
+
+1. Select the container around the photo and text.
+2. Open Layout. Change Block to Flex.
+3. Keep Row. Choose the middle-left placement dot.
+4. Choose Wrap so the items can stack on a phone.
+5. Set Gap to 24 px, then press Enter.
+6. Close the panel. Click Save File to save index.html.
+7. Turn off Edit Mode to check the finished row.
+8. Choose iPhone 14 to check the narrow layout.

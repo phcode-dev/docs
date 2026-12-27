@@ -1,0 +1,79 @@
+# TextRange
+
+[Open the original page](https://docs.phcode.dev/api/API-Reference/document/TextRange)
+
+### Import :
+
+```js
+const TextRange = brackets.getModule("document/TextRange")
+```
+
+## TextRange
+
+**Kind**: global class
+
+- [TextRange](https://docs.phcode.dev/api/API-Reference/document/TextRange#TextRange)
+
+  - [new TextRange(document, startLine, endLine)](https://docs.phcode.dev/api/API-Reference/document/TextRange#new_TextRange_new)
+  - [.document](https://docs.phcode.dev/api/API-Reference/document/TextRange#TextRange+document) : `Document`
+  - [.startLine](https://docs.phcode.dev/api/API-Reference/document/TextRange#TextRange+startLine) : `number`
+  - [.endLine](https://docs.phcode.dev/api/API-Reference/document/TextRange#TextRange+endLine) : `number`
+  - [.dispose()](https://docs.phcode.dev/api/API-Reference/document/TextRange#TextRange+dispose)
+
+### new TextRange(document, startLine, endLine)
+
+Stores a range of lines that is automatically maintained as the Document changes. The range MAY drop out of sync with the Document in certain edge cases; startLine & endLine will become null when that happens.
+
+Important: you must dispose() a TextRange when you're done with it. Because TextRange addRef()s the Document (in order to listen to it), you will leak Documents otherwise.
+
+TextRange dispatches these events:
+
+- change -- When the range boundary line numbers change (due to a Document change)
+- contentChange -- When the actual content of the range changes. This might or might not be accompanied by a change in the boundary line numbers.
+- lostSync -- When the backing Document changes in such a way that the range can no longer accurately be maintained. Generally, occurs whenever an edit spans a range boundary. After this, startLine & endLine will be unusable (set to null). Also occurs when the document is deleted, though startLine & endLine won't be modified These events only ever occur in response to Document changes, so if you are already listening to the Document, you could ignore the TextRange events and just read its updated value in your own Document change handler.
+
+| Param | Type | Description |
+| - | - | - |
+| document | `Document` | |
+| startLine | `number` | First line in range (0-based, inclusive) |
+| endLine | `number` | Last line in range (0-based, inclusive) |
+
+### textRange.document : `Document`
+
+Containing document
+
+**Kind**: instance property of [`TextRange`](https://docs.phcode.dev/api/API-Reference/document/TextRange#TextRange)
+
+### textRange.startLine : `number`
+
+Starting Line
+
+**Kind**: instance property of [`TextRange`](https://docs.phcode.dev/api/API-Reference/document/TextRange#TextRange)
+
+### textRange.endLine : `number`
+
+Ending Line
+
+**Kind**: instance property of [`TextRange`](https://docs.phcode.dev/api/API-Reference/document/TextRange#TextRange)
+
+### textRange.dispose()
+
+Detaches from the Document. The TextRange will no longer update or send change events
+
+**Kind**: instance method of [`TextRange`](https://docs.phcode.dev/api/API-Reference/document/TextRange#TextRange)
+
+## EventDispatcher
+
+**Kind**: global variable
+
+- [Import :](https://docs.phcode.dev/api/API-Reference/document/TextRange#import-)
+
+- [TextRange](https://docs.phcode.dev/api/API-Reference/document/TextRange#textrange)
+
+  - [new TextRange(document, startLine, endLine)](https://docs.phcode.dev/api/API-Reference/document/TextRange#new-textrangedocument-startline-endline)
+  - [textRange.document : `Document`](https://docs.phcode.dev/api/API-Reference/document/TextRange#textrangedocument--document)
+  - [textRange.startLine : `number`](https://docs.phcode.dev/api/API-Reference/document/TextRange#textrangestartline--number)
+  - [textRange.endLine : `number`](https://docs.phcode.dev/api/API-Reference/document/TextRange#textrangeendline--number)
+  - [textRange.dispose()](https://docs.phcode.dev/api/API-Reference/document/TextRange#textrangedispose)
+
+- [EventDispatcher](https://docs.phcode.dev/api/API-Reference/document/TextRange#eventdispatcher)
