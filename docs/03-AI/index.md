@@ -35,6 +35,7 @@ When you’re ready to make a change, [try editing a heading or a CSS rule](./05
 
 ## Where to go next {#in-this-section}
 
+- To share a guide with an AI assistant, open its [Markdown copy](https://docs.phcode.dev/docs/Pro%20Features/ai-chat/llm.txt) by adding `/llm.txt` to the page address. Leave out anything from `?` or `#` onwards. You can also share the [index of all guides](https://docs.phcode.dev/llms.txt).
 - [Chat about a project](./02-ai-chatting.md), attach a file or [compare design options in chat](./02-ai-chatting.md#interactive-replies).
 - [Choose a permission mode](./03-ai-permission-modes.md) or [review and undo a Visual AI edit](./04-ai-reviewing-changes.md).
 - [Find photos for your page](./07-ai-images.md).
