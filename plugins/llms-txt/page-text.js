@@ -81,7 +81,7 @@ function pageText(html, url) {
   if (!title || !body.length) throw new Error('Missing page content for ' + url);
   // The landing page and blog archive place their heading outside main.
   if (!body.find('h1').length) body.prepend($('h1').first().closest('header'));
-  body.find('nav, aside, footer, .theme-doc-toc-mobile, .hash-link, script, style, svg, button').remove();
+  body.find('nav, aside, footer, .theme-doc-toc-mobile, .hash-link, script, style, svg, button, [role="search"], [data-no-markdown]').remove();
   body.find('h1').first().after($('<p>').append($('<a>').attr('href', url).text('Open the original page')));
   expandPanels($, body);
   restoreCode($, body);

@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/change-editor-theme",
   "guidePath": "/docs/customizing-editor#switching-the-theme",
+  "topic": "Editor settings",
+  "edition": "both",
   "title": "Change the editor background color in Phoenix Code",
   "context": "A file is open in Phoenix Code. This example starts with a light background in Chrome on Linux. Phoenix Pro and Community (free) share the same theme controls.",
   "source": "/tutorials/media/change-editor-theme.mp4",

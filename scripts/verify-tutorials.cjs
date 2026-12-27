@@ -9,6 +9,7 @@ const {PROJECTS, projectFiles} = require('./package-tutorials.cjs');
 const {PUBLICATIONS_PATH, validatePublications} = require('../plugins/tutorial-media/publications');
 const anchorVideos = require('../src/data/anchor-tutorial-videos.json');
 const {readWatchVideos} = require('../plugins/tutorial-media/watch-videos');
+const {buildLibrary, relatedVideos} = require('../plugins/tutorial-media/library');
 const {readCaptionCues} = require('../plugins/tutorial-media/captions');
 
 const SITE = path.join(__dirname, '..');
@@ -118,6 +119,21 @@ function verify(build, release = false) {
   assert.deepEqual(listedVideos.sort(), watchUrls.sort(), 'Each built watch page must have exactly one video sitemap entry');
   assert.deepEqual(WATCH_VIDEOS.map(video => ORIGIN + video.watchPath).sort(), watchUrls,
     'The recording definitions must match the built watch pages');
+  const library = buildLibrary(WATCH_VIDEOS);
+  const directory = page(target('/videos'));
+  assert(indexed.has(ORIGIN + '/videos'), 'Video library missing from sitemap');
+  assert.equal(directory('link[rel="canonical"]').attr('href'), ORIGIN + '/videos');
+  assert.equal(directory('main h1').length, 1);
+  assert.equal(directory('video').length, 0, 'The library should only load posters');
+  assert.deepEqual(directory('main a[href]').map((_, link) => directory(link).attr('href')).get(),
+    library.map(item => item.watchPath), 'The initial HTML must link to every video once in library order');
+  for (const item of library) {
+    const link = directory(`main a[href="${item.watchPath}"]`);
+    assert(link.text().includes(item.title), `Missing video title: ${item.watchPath}`);
+    assert.equal(link.find('img[loading="lazy"]').attr('src'), item.thumbnail, item.watchPath);
+    target(item.thumbnail);
+    assert(link.text().includes(item.seconds + ' seconds'), `Wrong duration: ${item.watchPath}`);
+  }
   for (const route of ARTICLE_ROUTES) {
     const document = page(target(route));
     assert(indexed.has(ORIGIN + route), `Tutorial missing from sitemap: ${route}`);
@@ -237,6 +253,10 @@ function verify(build, release = false) {
     const document = page(target(route));
     assert(indexed.has(ORIGIN + route), `Watch page missing from sitemap: ${route}`);
     assert.equal(document('main h1').length, 1, `Expected one watch-page title: ${route}`);
+    assert.equal(document('main a[href="/videos"]').length, 1, `Missing library link: ${route}`);
+    const entry = library.find(item => item.watchPath === route);
+    assert.deepEqual(document('main aside a[href^="/videos/"]').map((_, el) => document(el).attr('href')).get(),
+      relatedVideos(entry, library).map(item => item.watchPath), `Wrong related videos: ${route}`);
     assert.deepEqual(document('link[rel="canonical"]').map((_, el) => document(el).attr('href')).get(),
       [ORIGIN + route], `Watch page must have its own canonical URL: ${route}`);
     document('meta[name="robots"], meta[name="googlebot"]').each((_, el) => {

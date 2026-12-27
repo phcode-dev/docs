@@ -2,6 +2,7 @@
   "pro": {
     "watchPath": "/videos/same-page-link-phoenix-pro",
     "guidePath": "/docs/tutorials/link-to-section?edition=pro#pro-set-link",
+    "topic": "Links and navigation",
     "title": "Make a same-page anchor link in Phoenix Pro",
     "context": "The café-hours practice menu is open to index.html in Phoenix Code. The file list is collapsed to give the preview more space. The recording starts in the code editor and enters Design Mode.",
     "source": "/tutorials/media/anchor-pro.mp4",
@@ -22,6 +23,7 @@
   "community": {
     "watchPath": "/videos/same-page-link-phoenix-community",
     "guidePath": "/docs/tutorials/link-to-section?edition=community#community-set-link",
+    "topic": "Links and navigation",
     "title": "Make a same-page anchor link in Phoenix Code Community",
     "context": "The café-hours practice menu is open to index.html in Phoenix Code. The file list is collapsed to give the preview more space. The recording starts with the code editor and Live Preview side by side.",
     "source": "/tutorials/media/anchor-community.mp4",
@@ -42,6 +44,8 @@
   "desktopAI": {
     "watchPath": "/videos/same-page-link-desktop-ask-ai",
     "guidePath": "/docs/tutorials/link-to-section#desktop-ask-ai",
+    "topic": "Links and navigation",
+    "edition": "both",
     "title": "Make a same-page link with Ask AI in desktop Phoenix Code",
     "context": "The café menu is open in the desktop app. Visual AI is set up and Live Preview is showing. The wait for the edit is shortened.",
     "source": "/tutorials/media/anchor-desktop-ai.mp4",

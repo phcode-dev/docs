@@ -5,6 +5,7 @@ import Link from '@docusaurus/Link';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import {pageTitle} from '@site/src/pageTitle';
 import RecordedVideo from './RecordedVideo';
+import VideoGrid from './VideoGrid';
 import styles from './VideoWatchPage.module.css';
 
 export default function VideoWatchPage({video}) {
@@ -35,6 +36,13 @@ export default function VideoWatchPage({video}) {
           </details>
         </div>
       </article>
+      <aside aria-label="More videos" className={styles.more}>
+        <div className={styles.browse}>
+          {video.related.length > 0 && <h2>Related videos</h2>}
+          <Link to="/videos">Browse all videos</Link>
+        </div>
+        {video.related.length > 0 && <VideoGrid items={video.related} />}
+      </aside>
     </main>
   </Layout>;
 }

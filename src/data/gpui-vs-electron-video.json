@@ -1,6 +1,7 @@
 {
   "watchPath": "/videos/gpui-vs-electron",
   "guidePath": "/blog/gpui-vs-electron",
+  "topic": "Performance",
   "title": "Watch GPUI and Electron play the same Brick Breaker rally",
   "context": "GPUI plays on the left and Electron on the right. Each game draws its live update rate beside the score. The video runs at 30 frames per second.",
   "source": "/tutorials/media/gpui-vs-electron.mp4",

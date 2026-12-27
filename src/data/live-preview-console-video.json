@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/live-preview-console",
   "guidePath": "/docs/Features/Live%20Preview#javascript-console",
+  "topic": "HTML, CSS and JavaScript",
+  "edition": "both",
   "title": "Find console.log messages from Live Preview in Chrome",
   "context": "The sample index.html already logs “Preview connected”. The recording uses Phoenix Code in Chrome on Linux with DevTools docked at the bottom. On a Mac, press Cmd+Option+J to open the Console.",
   "source": "/tutorials/media/live-preview-console.mp4",

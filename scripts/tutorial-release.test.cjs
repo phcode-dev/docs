@@ -8,6 +8,7 @@ const {restorePublications} = require('./prepare-tutorial-publications.cjs');
 const {TUTORIALS, projectFiles} = require('./package-tutorials.cjs');
 const {PUBLICATIONS_PATH, addPublicationDates, validatePublications} = require('../plugins/tutorial-media/publications');
 const tutorialMedia = require('../plugins/tutorial-media');
+const {buildLibrary, relatedVideos} = require('../plugins/tutorial-media/library');
 const llmsTxt = require('../plugins/llms-txt');
 
 const pro = '/tutorials/media/pro-add-image-complete.mp4';
@@ -53,8 +54,10 @@ async function fixture(t, publishedFiles = {}) {
     await fs.mkdir(path.dirname(file), {recursive: true});
     await fs.writeFile(file, 'Fixture: existence only; real media timing is verified after build.');
     const slug = path.basename(file, '.mp4');
-    const video = {source, watchPath: '/videos/' + slug, captions: source.replace(/\.mp4$/, '.vtt'),
+    const video = {source, title: slug, watchPath: '/videos/' + slug, poster: source.replace(/\.mp4$/, '.jpg'),
+      captions: source.replace(/\.mp4$/, '.vtt'),
       guidePath: '/docs/example', metadata: {duration: 'PT2S'}};
+    await fs.copyFile(path.join(TUTORIALS, 'photo.jpg'), path.join(siteDir, 'static', video.poster));
     await fs.writeFile(path.join(siteDir, 'static', video.captions),
       'WEBVTT\r\n\r\nNOTE editor note\r\n\r\nstep-one\r\n00:00.000 --> 00:02.000 align:start\r\n1. Open the\r\nproject.\r\n');
     await fs.writeFile(path.join(siteDir, 'src/data', slug + '-video.json'), JSON.stringify(video));
@@ -79,18 +82,61 @@ test('first deployment assigns publication dates and saves the same dates used b
     createData(file, json) {data.set(file, JSON.parse(json)); return file;},
     addRoute(route) {routes.push(route);},
   }});
-  assert.deepEqual(routes.map(route => route.path).sort(),
+  const directory = routes.find(route => route.path === '/help/videos');
+  const library = data.get(directory.modules.library);
+  const watchRoutes = routes.filter(route => route !== directory);
+  assert.deepEqual(library.map(item => '/help' + item.watchPath).sort(), watchRoutes.map(route => route.path).sort());
+  assert.deepEqual(watchRoutes.map(route => route.path).sort(),
     [pro, community].map(source => '/help/videos/' + path.basename(source, '.mp4')).sort());
   assert.deepEqual(data.get('ask-ai-videos.json').map(video => video.seconds), [2, 2]);
-  for (const route of routes) {
+  for (const route of watchRoutes) {
     const video = data.get(route.modules.video);
     assert.equal(route.path, '/help' + video.watchPath);
+    assert.deepEqual(video.related.map(item => item.watchPath), library.filter(item =>
+      item.watchPath !== video.watchPath).map(item => item.watchPath));
     assert.deepEqual(video.instructions, ['Open the project.']);
     const answerVideo = data.get('ask-ai-videos.json').find(entry => entry.watchPath === video.watchPath);
     assert.deepEqual(answerVideo.instructions, video.instructions);
   }
   await plugin.postBuild({content, outDir: f.outDir});
+  for (const item of library) {
+    const info = await require('sharp')(path.join(f.outDir, item.thumbnail)).metadata();
+    assert.equal(info.format, 'webp');
+    assert(info.width <= 640 && info.height <= 400);
+  }
   assert.deepEqual(JSON.parse(await fs.readFile(path.join(f.outDir, PUBLICATIONS_PATH), 'utf8')), content.publications);
+});
+
+test('the library uses guide choices and explicit labels, with Pro first in each topic', () => {
+  const clip = (id, guidePath, extra) => ({
+    title: id, watchPath: '/videos/' + id, guidePath, metadata: {duration: 'PT19.7S'}, ...extra,
+  });
+  const library = buildLibrary([
+    clip('first', '/guide?edition=community&os=macos', {topic: 'Editing'}),
+    clip('second', '/guide?edition=pro&os=macos', {topic: 'Editing'}),
+    clip('shared', '/guide?os=windows', {edition: 'both', topic: 'Editing'}),
+    clip('phone', '/other?device=iphone', {topic: 'Photos'}),
+    clip('unlabelled', '/guide#pro', {platform: 'android'}),
+  ]);
+  assert.deepEqual(library.slice(0, 3).map(item => item.edition), ['pro', 'both', 'community']);
+  assert.equal(library[0].device, 'macOS');
+  assert.equal(library[0].seconds, 20);
+  assert.equal(library.find(item => item.title === 'phone').device, 'iPhone');
+  assert.equal(library.find(item => item.device === 'Android').edition, undefined);
+  assert.throws(() => buildLibrary([clip('bad', '/guide?os=linux', {platform: 'windows'})]), /conflicting/);
+  assert.throws(() => buildLibrary([clip('bad', '/guide?edition=pro', {edition: 'both'})]), /conflicting/);
+});
+
+test('related videos respect device, prefer the same workflow and avoid repeats or unrelated fillers', () => {
+  const item = {watchPath: '/videos/task', topic: 'Editing', guide: '/guide', edition: 'community', device: 'Linux'};
+  const sibling = {...item, watchPath: '/videos/other-step'};
+  const other = {...item, watchPath: '/videos/new-task', guide: '/other', device: undefined};
+  const unrelated = {...item, watchPath: '/videos/unrelated', guide: '/different', topic: 'Photos'};
+  const choices = [item, unrelated, other, {...sibling, watchPath: '/videos/mac', device: 'macOS'},
+    {...sibling, watchPath: '/videos/pro', edition: 'pro'}, sibling];
+  assert.deepEqual(relatedVideos(item, choices), [sibling, other]);
+  assert.deepEqual(relatedVideos(unrelated, choices), []);
+  assert.deepEqual(relatedVideos({...item, topic: ''}, [{...other, topic: ''}]), []);
 });
 
 test('a new topic is picked up on reload and conflicting watch URLs fail before rendering', async t => {
@@ -98,11 +144,13 @@ test('a new topic is picked up on reload and conflicting watch URLs fail before 
   const plugin = tutorialMedia({siteDir: f.siteDir, baseUrl: '/'}, {});
   const existing = (await plugin.loadContent()).videos;
   const source = '/tutorials/media/new.mp4';
-  const video = {source, watchPath: '/videos/new', captions: existing[0].captions};
+  const video = {...existing[0], source, title: 'New task', watchPath: '/videos/new'};
   const file = path.join(f.siteDir, 'src/data/example-videos.json');
   await fs.writeFile(path.join(f.siteDir, 'static', source), 'new fixture');
   await fs.writeFile(file, JSON.stringify({example: video}));
-  assert.equal((await plugin.loadContent()).videos.length, existing.length + 1);
+  const updated = await plugin.loadContent();
+  assert.equal(updated.videos.length, existing.length + 1);
+  assert(updated.library.some(item => item.watchPath === video.watchPath));
   await fs.writeFile(file, JSON.stringify({example: {...video, watchPath: existing[0].watchPath}}));
   await assert.rejects(plugin.loadContent(), /duplicate watch page/);
 });

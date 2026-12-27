@@ -2,6 +2,9 @@
   "windows": {
     "watchPath": "/videos/repair-phoenix-code-windows",
     "guidePath": "/docs/startup-crash#windows",
+    "topic": "Installation and repair",
+    "edition": "both",
+    "platform": "windows",
     "title": "Reinstall Phoenix Code with Windows Setup",
     "context": "The Windows installer has already opened, and Setup has found the same version of Phoenix Code. Follow the pointer from Already Installed to the Finish screen. The wait while Setup copies files is shortened.",
     "source": "/tutorials/media/windows-startup-repair.mp4",
@@ -21,6 +24,9 @@
   "mac": {
     "watchPath": "/videos/repair-phoenix-code-mac",
     "guidePath": "/docs/startup-crash#mac",
+    "topic": "Installation and repair",
+    "edition": "both",
+    "platform": "macos",
     "title": "Repair Phoenix Code on a Mac with Finder",
     "context": "The Mac disk image is already open. Follow the pointer as Finder copies Phoenix Code into Applications, asks to replace the existing app, and opens the installed copy. The recording shortens the copy and startup waits.",
     "source": "/tutorials/media/mac-startup-repair.mp4",
@@ -41,6 +47,9 @@
   "linux": {
     "watchPath": "/videos/repair-phoenix-code-linux",
     "guidePath": "/docs/startup-crash#linux",
+    "topic": "Installation and repair",
+    "edition": "both",
+    "platform": "linux",
     "title": "Repair the Phoenix Code AppImage on Ubuntu",
     "context": "This Ubuntu desktop already had Phoenix Code and a saved Garden Notes project. Follow the Terminal reinstall, then reopen Phoenix Code and check garden.html. The recording shortens the download and startup waits.",
     "source": "/tutorials/media/linux-startup-repair.mp4",

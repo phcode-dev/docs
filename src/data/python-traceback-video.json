@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/python-traceback",
   "guidePath": "/docs/tutorials/run-python#debug-a-python-traceback",
+  "topic": "Python",
+  "edition": "both",
   "title": "Read a Python traceback and fix a NameError in Phoenix Code",
   "context": "The recording starts with hello.py saved and the integrated terminal open on Linux. Line 1 stores \"Sam\" in name. Line 2 tries to print student. On Windows, use py hello.py to run the file.",
   "source": "/tutorials/media/python-traceback.mp4",

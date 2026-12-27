@@ -2,6 +2,7 @@
   "pro": {
     "watchPath": "/videos/image-next-to-text-phoenix-pro",
     "guidePath": "/docs/tutorials/image-text-layout?edition=pro",
+    "topic": "Design and layout",
     "title": "Put an image next to text in Phoenix Pro",
     "context": "The image-text-layout practice project is already open in Design Mode, with Edit Mode on and Save changes to set to Inline. Select the shared container and set Flex, placement, wrapping, and spacing. Save index.html, then check the finished layout at desktop and phone widths. Download the project from the full guide.",
     "source": "/tutorials/media/pro-image-text-layout.mp4",

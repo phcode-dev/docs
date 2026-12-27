@@ -434,6 +434,33 @@ The next build generates the watch page, structured data, and video entry in
 the guide and check the player, captions, links, duration, and sitemap against
 the recording. Deployment supplies its first publication date.
 
+### Include a video in the library
+
+The [video library](https://docs.phcode.dev/videos) picks up every recording
+with a watch page. Put a short `topic` beside `guidePath` in the video JSON.
+Reuse an existing topic when it fits. New topics appear automatically, and
+untagged videos appear under **Other videos**.
+
+The library reads `edition`, `os` and `device` from the guide's tab link.
+If the guide has no matching tab, set `edition` to `pro`, `community` or
+`both` only when you've verified the workflow. For a device-specific clip
+without a tab, use `platform` with `windows`, `macos`, `linux`, `iphone`,
+`android` or `computer`. Leave unrelated fields out. For example, a shared
+editor task on Windows could have these fields in its recording definition.
+
+```json
+{
+  "topic": "Projects and files",
+  "edition": "both",
+  "platform": "windows"
+}
+```
+
+Check the thumbnail, duration, filters and link at `/videos`. On the watch
+page, check that the suggested videos fit the task. The build selects up to
+three other recordings from the same guide or topic and skips conflicting
+devices. Keep the article's **Open video** link in place.
+
 ## Preserve publication dates
 
 `dateCreated` records when the video was made. `uploadDate` is its first

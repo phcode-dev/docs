@@ -1,8 +1,10 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const sharp = require('sharp');
 const {normalizeUrl} = require('@docusaurus/utils');
 const {PUBLICATIONS_PATH, validatePublications, addPublicationDates} = require('./publications');
 const {readWatchVideos} = require('./watch-videos');
+const {buildLibrary, relatedVideos} = require('./library');
 const {readCaptionCues} = require('./captions');
 
 module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
@@ -30,7 +32,7 @@ module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
       const publications = options.publish
         ? addPublicationDates(previous, videos.map(video => video.source), new Date().toISOString())
         : previous;
-      return {publications, videos};
+      return {publications, videos, library: buildLibrary(videos)};
     },
     async contentLoaded({content, actions}) {
       actions.setGlobalData({uploadDates: content.publications.videos});
@@ -45,8 +47,17 @@ module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
       await actions.createData('search-videos.json', JSON.stringify(
         answerVideos.map(({watchPath, guidePath, title, seconds}) => ({watchPath, guidePath, title, seconds})),
       ));
+      const {library} = content;
+      const entries = new Map(library.map(item => [item.watchPath, item]));
+      actions.addRoute({
+        path: normalizeUrl([baseUrl, 'videos']),
+        exact: true,
+        component: '@site/src/components/Video/VideoLibrary.js',
+        modules: {library: await actions.createData('library/index.json', JSON.stringify(library))},
+      });
       await Promise.all(content.videos.map(async video => {
-        const data = await actions.createData(`${path.basename(video.watchPath)}.json`, JSON.stringify(video));
+        const related = relatedVideos(entries.get(video.watchPath), library);
+        const data = await actions.createData(`${path.basename(video.watchPath)}.json`, JSON.stringify({...video, related}));
         actions.addRoute({
           path: normalizeUrl([baseUrl, video.watchPath]),
           exact: true,
@@ -56,6 +67,15 @@ module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
       }));
     },
     async postBuild({content, outDir}) {
+      // Keep the original poster URLs on watch pages and in video metadata.
+      // Limit decoding to one image at a time on smaller build machines.
+      await fs.mkdir(path.join(outDir, 'tutorials/thumbnails'), {recursive: true});
+      for (const item of content.library) {
+        await sharp(path.join(siteDir, 'static', item.poster))
+          .resize({width: 640, height: 400, fit: 'inside', withoutEnlargement: true})
+          .webp({quality: 82})
+          .toFile(path.join(outDir, item.thumbnail));
+      }
       const target = path.join(outDir, PUBLICATIONS_PATH);
       await fs.mkdir(path.dirname(target), {recursive: true});
       await fs.writeFile(target, `${JSON.stringify(content.publications, null, 2)}\n`, 'utf8');

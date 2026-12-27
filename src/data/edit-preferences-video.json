@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/edit-preferences",
   "guidePath": "/docs/editing-text#editing-preferences",
+  "topic": "Editor settings",
+  "edition": "both",
   "title": "Change a setting in phcode.json in Phoenix Code",
   "context": "The recording starts with index.html open and fonts.fontSize set to 12px. Phoenix Pro and Community (free) use the same preferences file.",
   "source": "/tutorials/media/edit-preferences.mp4",

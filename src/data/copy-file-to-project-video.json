@@ -2,6 +2,8 @@
   "windows": {
     "watchPath": "/videos/copy-file-to-project-windows",
     "guidePath": "/docs/file-management?os=windows#copy-file-to-project",
+    "topic": "Projects and files",
+    "edition": "both",
     "title": "Copy a photo into a Phoenix Code project on Windows",
     "context": "Open the extracted Practice folder in File Explorer. The photo starts beside the first-website folder. File Explorer hides the filename extensions in this recording.",
     "source": "/tutorials/media/copy-file-to-project-windows.mp4",
@@ -22,6 +24,8 @@
   "macos": {
     "watchPath": "/videos/copy-file-to-project-macos",
     "guidePath": "/docs/file-management?os=macos#copy-file-to-project",
+    "topic": "Projects and files",
+    "edition": "both",
     "title": "Copy a photo into a Phoenix Code project on macOS",
     "context": "Open the extracted Practice folder in Finder. The photo starts beside the first-website folder.",
     "source": "/tutorials/media/copy-file-to-project-macos.mp4",
@@ -42,6 +46,8 @@
   "linux": {
     "watchPath": "/videos/copy-file-to-project",
     "guidePath": "/docs/file-management?os=linux#copy-file-to-project",
+    "topic": "Projects and files",
+    "edition": "both",
     "title": "Copy a photo into a Phoenix Code project on Linux",
     "context": "Open the extracted Practice folder in Files on Ubuntu. The photo starts beside the first-website folder.",
     "source": "/tutorials/media/copy-file-to-project.mp4",
@@ -62,6 +68,8 @@
   "drag": {
     "watchPath": "/videos/drag-photo-into-phoenix-code",
     "guidePath": "/docs/file-management#drag-photo-into-phoenix-code",
+    "topic": "Projects and files",
+    "edition": "both",
     "title": "Drag a photo into Phoenix Code and save a copy in your project",
     "context": "The desktop app has first-website open with index.html in the editor. The original photo is outside the project, beside the first-website folder in Ubuntu Files.",
     "source": "/tutorials/media/drag-photo-into-phoenix-code.mp4",

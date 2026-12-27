@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/change-editor-font",
   "guidePath": "/docs/customizing-editor#font",
+  "topic": "Editor settings",
+  "edition": "both",
   "title": "Change the editor font and text size in Phoenix Code",
   "context": "A file is open in Phoenix Code. Fira Code is installed on this computer. You can use another installed font in Phoenix Pro or Community (free).",
   "source": "/tutorials/media/editor-font.mp4",

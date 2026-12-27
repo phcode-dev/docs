@@ -2,6 +2,7 @@
   "pro": {
     "watchPath": "/videos/bold-one-word-phoenix-pro",
     "guidePath": "/blog/how-to-bold-text-in-html?edition=pro#pro-bold-text",
+    "topic": "Design and layout",
     "title": "Bold one word in Phoenix Pro Design Mode",
     "context": "The Trail Notes practice project is open to index.html in Design Mode. Watch the selection end just before the comma as you apply bold to walks.",
     "source": "/tutorials/media/bold-one-word-pro.mp4",
@@ -22,6 +23,7 @@
   "community": {
     "watchPath": "/videos/bold-one-word-html-community",
     "guidePath": "/blog/how-to-bold-text-in-html?edition=community#community-bold-text",
+    "topic": "Design and layout",
     "title": "Bold one word with HTML in Phoenix Code Community",
     "context": "The Trail Notes practice project is open to index.html beside Live Preview. The code snippet from the article is on the clipboard. This recording uses features available in Community (free).",
     "source": "/tutorials/media/bold-one-word-community.mp4",

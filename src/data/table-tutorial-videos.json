@@ -2,6 +2,7 @@
   "pro": {
     "watchPath": "/videos/add-html-table-phoenix-pro",
     "guidePath": "/docs/tutorials/add-html-table?edition=pro#pro-insert-table",
+    "topic": "Design and layout",
     "title": "Build an illustrated HTML table in Phoenix Pro",
     "context": "The Trail Notes practice project is open to about.html in Design Mode. Follow the highlighted pointer to insert a table above the Contact link, apply its trail-table class, and save both trails.",
     "source": "/tutorials/media/trail-table-pro.mp4",
@@ -21,6 +22,7 @@
   "community": {
     "watchPath": "/videos/add-html-table-phoenix-community",
     "guidePath": "/docs/tutorials/add-html-table?edition=community#community-insert-table",
+    "topic": "Design and layout",
     "title": "Build an illustrated HTML table in Phoenix Code Community",
     "context": "The Trail Notes practice project is open to about.html with the editor and Live Preview side by side. Copy the table and row from the written guide before each paste. The recording shows where both pieces go and what you should see after saving.",
     "source": "/tutorials/media/trail-table-community.mp4",
@@ -40,6 +42,8 @@
   "center": {
     "watchPath": "/videos/center-html-table",
     "guidePath": "/docs/tutorials/add-html-table#center-an-html-table",
+    "topic": "Design and layout",
+    "edition": "both",
     "title": "Center an HTML table with CSS",
     "context": "The Trail Notes table is already in about.html. The recording shows styles.css above Live Preview so you can see the table move as you edit the margin. The same CSS works in Phoenix Pro and Community (free).",
     "source": "/tutorials/media/center-html-table.mp4",

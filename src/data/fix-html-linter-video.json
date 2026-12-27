@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/fix-html-linter",
   "guidePath": "/docs/Features/Problems%20Panel/html-lint#no-linter-for-text",
+  "topic": "HTML, CSS and JavaScript",
+  "edition": "both",
   "title": "Fix “No linter available for Text” in an HTML file",
   "context": "The example page was saved as lint-check.txt. Lint Files on Save is on and the Problems panel is open. These steps work in Phoenix Pro and Community (free).",
   "source": "/tutorials/media/fix-html-linter.mp4",

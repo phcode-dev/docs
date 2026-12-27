@@ -2,6 +2,7 @@
   "proWindows": {
     "watchPath": "/videos/open-project-pro-windows",
     "guidePath": "/docs/quick-start-project?os=windows&edition=pro#open-folder",
+    "topic": "Projects and files",
     "title": "Edit a heading in Phoenix Pro Design Mode on Windows",
     "context": "The Trail Notes website is in Documents on Windows. The orange pen shows that Edit Mode is already on. If your pen is gray, click it before editing the heading.",
     "source": "/tutorials/media/open-project-pro-windows.mp4",
@@ -22,6 +23,7 @@
   "windows": {
     "watchPath": "/videos/open-project-windows",
     "guidePath": "/docs/quick-start-project?os=windows&edition=community#open-folder",
+    "topic": "Projects and files",
     "title": "Open a folder and edit HTML in Phoenix Code Community on Windows",
     "context": "The Trail Notes practice website is in Documents on Windows. This recording shows the code editor steps available in Community (free) and Phoenix Pro.",
     "source": "/tutorials/media/open-project-windows.mp4",
@@ -42,6 +44,7 @@
   "proMacos": {
     "watchPath": "/videos/open-project-pro-macos",
     "guidePath": "/docs/quick-start-project?os=macos&edition=pro#open-folder",
+    "topic": "Projects and files",
     "title": "Edit a heading in Phoenix Pro Design Mode on macOS",
     "context": "The Trail Notes website is in Documents on macOS. The orange pen shows that Edit Mode is already on. If your pen is gray, click it before editing the heading.",
     "source": "/tutorials/media/open-project-pro-macos.mp4",
@@ -62,6 +65,7 @@
   "macos": {
     "watchPath": "/videos/open-project-macos",
     "guidePath": "/docs/quick-start-project?os=macos&edition=community#open-folder",
+    "topic": "Projects and files",
     "title": "Open a folder and edit HTML in Phoenix Code Community on macOS",
     "context": "The Trail Notes practice website is in Documents on macOS. This recording shows the code editor steps available in Community (free) and Phoenix Pro.",
     "source": "/tutorials/media/open-project-macos.mp4",
@@ -82,6 +86,7 @@
   "proLinux": {
     "watchPath": "/videos/open-project-pro-linux",
     "guidePath": "/docs/quick-start-project?os=linux&edition=pro#open-folder",
+    "topic": "Projects and files",
     "title": "Edit a heading in Phoenix Pro Design Mode on Linux",
     "context": "The Trail Notes website is in Documents on Linux. The orange pen shows that Edit Mode is already on. If your pen is gray, click it before editing the heading.",
     "source": "/tutorials/media/open-project-pro-linux.mp4",
@@ -102,6 +107,7 @@
   "linux": {
     "watchPath": "/videos/open-project",
     "guidePath": "/docs/quick-start-project?os=linux&edition=community#open-folder",
+    "topic": "Projects and files",
     "title": "Open a folder and edit HTML in Phoenix Code Community on Linux",
     "context": "The Trail Notes practice website is in Documents on Linux. This recording shows the code editor steps available in Community (free) and Phoenix Pro.",
     "source": "/tutorials/media/open-project.mp4",

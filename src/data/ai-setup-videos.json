@@ -2,6 +2,8 @@
   "claude": {
     "watchPath": "/videos/set-up-claude-code",
     "guidePath": "/docs/Pro%20Features/ai-setup#step-1-sign-in-to-phoenix-code",
+    "topic": "AI assistants",
+    "edition": "both",
     "title": "Set up Claude Code for Visual AI in Phoenix Code",
     "context": "Start in the left sidebar of the desktop app. The walkthrough combines a signed-out recording, examples of the setup controls and a restaurant demo. Private browser steps are skipped.",
     "source": "/tutorials/media/set-up-claude-code.mp4",
@@ -22,6 +24,7 @@
   "codex": {
     "watchPath": "/videos/set-up-codex-cli",
     "guidePath": "/docs/Pro%20Features/set-up-codex?edition=pro#set-up-codex-cli",
+    "topic": "AI assistants",
     "title": "Set up Codex CLI in Phoenix Pro",
     "context": "Start beside Files in the left sidebar. The walkthrough uses examples of the setup controls, the ChatGPT sign-in menu and the connection icon shared by both command-line tools. It skips installation time, browser sign-in and trust prompts.",
     "source": "/tutorials/media/set-up-codex-cli.mp4",
@@ -42,6 +45,7 @@
   "pro": {
     "watchPath": "/videos/edit-heading-with-visual-ai",
     "guidePath": "/docs/Pro%20Features/ai-ask?edition=pro#edit-heading-in-live-preview",
+    "topic": "AI assistants",
     "title": "Change a heading with Ask AI in Phoenix Pro",
     "context": "The sample restaurant page is open in Live Preview with Edit Mode on. Visual AI with Claude Code is already set up.",
     "source": "/tutorials/media/edit-heading-with-visual-ai.mp4",
@@ -62,6 +66,7 @@
   "community": {
     "watchPath": "/videos/edit-css-with-visual-ai",
     "guidePath": "/docs/Pro%20Features/ai-ask?edition=community#edit-a-css-rule",
+    "topic": "AI assistants",
     "title": "Edit a CSS button rule with Ask AI in Phoenix Code",
     "context": "The restaurant site’s styles.css file is open. Selecting code works in both Phoenix Pro and Community with Visual AI set up.",
     "source": "/tutorials/media/edit-css-with-visual-ai.mp4",

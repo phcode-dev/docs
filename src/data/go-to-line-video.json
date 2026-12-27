@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/go-to-line",
   "guidePath": "/docs/editing-text#go-to-line",
+  "topic": "Find and replace",
+  "edition": "both",
   "title": "Jump to a line and column in Phoenix Code",
   "context": "The recording starts with index.html from the Trail Notes practice website open in Phoenix Code on Linux. The heading starts on line 20.",
   "source": "/tutorials/media/go-to-line.mp4",

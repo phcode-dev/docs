@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/turn-off-code-hints",
   "guidePath": "/docs/Features/Code%20Intelligence#turn-off-autocomplete",
+  "topic": "Editor settings",
+  "edition": "both",
   "title": "Turn off autocomplete in Phoenix Code",
   "context": "An HTML file is open and phcode.json already contains a font size setting. The same code hint setting works in Phoenix Pro and Community (free).",
   "source": "/tutorials/media/turn-off-code-hints.mp4",

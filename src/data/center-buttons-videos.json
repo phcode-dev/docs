@@ -2,6 +2,7 @@
   "pro": {
     "watchPath": "/videos/center-text-and-buttons-pro",
     "guidePath": "/docs/tutorials/center-text-and-buttons?edition=pro#pro-center-text",
+    "topic": "Design and layout",
     "title": "Center a heading and two buttons in Phoenix Pro",
     "context": "The Tea and Coffee practice page is open in Design Mode with Edit Mode on and Inline selected. The heading and buttons start at the left.",
     "source": "/tutorials/media/center-buttons-pro.mp4",
@@ -22,6 +23,7 @@
   "community": {
     "watchPath": "/videos/center-text-and-buttons-community",
     "guidePath": "/docs/tutorials/center-text-and-buttons?edition=community#community-center",
+    "topic": "Design and layout",
     "title": "Center text and buttons with CSS in Phoenix Code Community",
     "context": "The Tea and Coffee project is open with both files in tabs and Live Preview beside the editor. The CSS from the guide is on the clipboard.",
     "source": "/tutorials/media/center-buttons-community.mp4",
@@ -42,6 +44,7 @@
   "pagePro": {
     "watchPath": "/videos/center-container-on-page-pro",
     "guidePath": "/docs/tutorials/center-text-and-buttons?edition=pro#center-container-on-page",
+    "topic": "Design and layout",
     "title": "Center a group on the page in Phoenix Pro Design Mode",
     "context": "The Tea and Coffee project is open to page.html in Design Mode. The orange pen shows that Edit Mode is on. The heading and buttons are inside a full-height div called .page.",
     "source": "/tutorials/media/center-container-on-page-pro.mp4",
@@ -62,6 +65,7 @@
   "page": {
     "watchPath": "/videos/center-container-on-page",
     "guidePath": "/docs/tutorials/center-text-and-buttons?edition=community#center-container-on-page",
+    "topic": "Design and layout",
     "title": "Center a container horizontally and vertically with CSS",
     "context": "The Tea and Coffee buttons are already centered inside the green box. The video starts with index.html and styles.css open in Phoenix Code and the CSS from the guide ready to paste.",
     "source": "/tutorials/media/center-container-on-page.mp4",

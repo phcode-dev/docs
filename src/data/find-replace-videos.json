@@ -2,6 +2,8 @@
   "findInFiles": {
     "watchPath": "/videos/find-in-files",
     "guidePath": "/docs/Features/find-in-files",
+    "topic": "Find and replace",
+    "edition": "both",
     "title": "Find text across project files in Phoenix Code",
     "context": "The first-website practice project is already open. Search for “Trail Notes” and open a matching line in about.html. You can follow the same steps in Phoenix Pro and Community (free).",
     "source": "/tutorials/media/find-in-files.mp4",
@@ -22,6 +24,8 @@
   "replaceInFile": {
     "watchPath": "/videos/find-and-replace-in-one-file",
     "guidePath": "/docs/tutorials/find-and-replace",
+    "topic": "Find and replace",
+    "edition": "both",
     "title": "Find and replace text in one file in Phoenix Code",
     "context": "Start with the first-website practice project open. In index.html, change the heading “A little time outside.” to “My weekend walks.” The steps work in Phoenix Pro and Community (free).",
     "source": "/tutorials/media/find-replace-one-file.mp4",
@@ -42,6 +46,8 @@
   "replaceCommasWithLineBreaks": {
     "watchPath": "/videos/replace-commas-with-line-breaks",
     "guidePath": "/docs/tutorials/find-and-replace#replace-commas-with-line-breaks",
+    "topic": "Find and replace",
+    "edition": "both",
     "title": "Replace commas with line breaks in Phoenix Code",
     "context": "The plain text file colors.txt is already open with red,green,blue on one line. You can follow along in Phoenix Pro or Community (free).",
     "source": "/tutorials/media/replace-commas-with-line-breaks.mp4",
@@ -62,6 +68,8 @@
   "replaceLineBreaks": {
     "watchPath": "/videos/replace-line-breaks",
     "guidePath": "/docs/tutorials/find-and-replace#replace-line-breaks",
+    "topic": "Find and replace",
+    "edition": "both",
     "title": "Replace line breaks with commas in Phoenix Code",
     "context": "The file colors.txt contains red, green and blue on three lines. Join the lines in one file in Phoenix Pro or Community (free).",
     "source": "/tutorials/media/replace-line-breaks.mp4",
@@ -82,6 +90,8 @@
   "replaceInFiles": {
     "watchPath": "/videos/replace-in-files",
     "guidePath": "/docs/tutorials/replace-in-files",
+    "topic": "Find and replace",
+    "edition": "both",
     "title": "Find and replace text across files in Phoenix Code",
     "context": "The first-website practice project is already open. Change “Trail Notes” to “Weekend Notes” across three HTML files, then search for the old name to check your work. The steps work in Phoenix Pro and Community (free).",
     "source": "/tutorials/media/replace-in-files.mp4",

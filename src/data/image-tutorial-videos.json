@@ -2,6 +2,7 @@
   "pro": {
     "watchPath": "/videos/add-image-phoenix-pro",
     "guidePath": "/docs/tutorials/add-images?edition=pro",
+    "topic": "Design and layout",
     "title": "Replace an existing image in Phoenix Pro",
     "context": "Start with the first-website practice project open in Design Mode. The Linux file picker uses Select. On your computer, the button may say Open.",
     "source": "/tutorials/media/pro-add-image-complete.mp4",
@@ -22,6 +23,7 @@
   "community": {
     "watchPath": "/videos/add-image-phoenix-community",
     "guidePath": "/docs/tutorials/add-images?edition=community",
+    "topic": "Design and layout",
     "title": "Replace an existing image in Phoenix Code Community",
     "context": "This walkthrough uses the free Community features. It starts with photo.jpg already copied into the first-website project’s images folder.",
     "source": "/tutorials/media/community-add-image.mp4",

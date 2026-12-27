@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/sort-files",
   "guidePath": "/docs/file-management#sorting-files-and-folders",
+  "topic": "Projects and files",
+  "edition": "both",
   "title": "Sort open files and project folders in Phoenix Code",
   "context": "The first-website folder is open. The recording starts with contact.html, about.html and styles.css opened in that order, Working Files visible and Sort Folders First checked.",
   "source": "/tutorials/media/sort-files.mp4",
