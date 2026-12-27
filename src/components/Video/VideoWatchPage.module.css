@@ -43,6 +43,33 @@
   text-underline-offset: 0.15em;
 }
 
+.more {
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+}
+
+.browse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+}
+
+.browse h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.browse a {
+  padding-block: .625rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
 .watchAction {
   display: flex;
   justify-content: flex-end;
@@ -91,30 +118,6 @@
 
 .transcript li + li {
   margin-top: 0.5rem;
-}
-
-.more {
-  border-top: 1px solid var(--ifm-color-emphasis-300);
-  margin-top: 2rem;
-  padding-top: 1.25rem;
-}
-
-.browse {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem 1rem;
-  flex-wrap: wrap;
-  margin-bottom: .75rem;
-}
-
-.browse h2 { margin: 0; font-size: 1.5rem; }
-
-.browse a {
-  padding-block: .625rem;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: .15em;
 }
 
 @media (max-width: 600px) {

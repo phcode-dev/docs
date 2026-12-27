@@ -97,5 +97,8 @@
 }
 
 @media (max-width: 580px) {
-  .grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 }
