@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict');
 const {test} = require('node:test');
+const parseFrontMatter = require('../plugins/api-description');
+const {addOverview, readOverviews} = parseFrontMatter;
 const {pageText} = require('../plugins/llms-txt/page-text');
 const {changedPages, notify} = require('./indexnow.cjs');
 
@@ -7,6 +9,42 @@ const origin = 'https://docs.phcode.dev';
 const guide = origin + '/docs/My%20guide';
 const html = (body, title = 'My guide') =>
   `<html><head><title>${title}</title></head><body><main><h1>My guide</h1>${body}</main></body></html>`;
+
+const apiPage = '### Import :\n```js\nconst Box = brackets.getModule("ui/Box")\n```\n\n## Box.open()\n';
+const parseApi = (content, frontMatter = {}, filePath = 'api/API-Reference/ui/Box.md') =>
+  parseFrontMatter({filePath, defaultParseFrontMatter: async () => ({content, frontMatter})});
+
+test('an API overview becomes the visible opening line and the native Docusaurus excerpt', async () => {
+  const overviews = readOverviews('## data/Box\n\nStore values.\n\n## ui/Box\n\nCall `open()`\nto open a box.');
+  const source = apiPage.replaceAll('\n', '\r\n');
+  const page = addOverview(source, overviews);
+  assert.equal(page, 'Call `open()` to open a box.\n\n' + source);
+  assert.equal(addOverview(page, overviews), page);
+  assert.equal((await parseApi(page)).frontMatter.description, undefined);
+});
+
+test('new modules retain the generated description without overriding authored content', async () => {
+  const overviews = readOverviews('## data/Box\n\nStore values.');
+  assert.equal(addOverview(apiPage, overviews), apiPage);
+  assert.match((await parseApi(apiPage)).frontMatter.description, /ui\/Box.*open\(\)/);
+  const manual = 'Example\n\n' + apiPage;
+  assert.equal(addOverview(manual, readOverviews('## ui/Box\n\nOpen a box.')), manual);
+  assert.equal((await parseApi(manual)).frontMatter.description, undefined);
+  assert.equal((await parseApi(apiPage, {description: 'Custom'})).frontMatter.description, 'Custom');
+  assert.equal((await parseApi(apiPage, {}, 'docs/example.md')).frontMatter.description, undefined);
+});
+
+test('reject duplicate, missing and multi-paragraph API overviews', () => {
+  assert.throws(() => readOverviews('## Box\nOne.\n## Box\nTwo.'), /Duplicate API overview for Box/);
+  assert.throws(() => readOverviews('## Box\n'), /one overview paragraph for Box/);
+  assert.throws(() => readOverviews('## Box\nOne.\n\nTwo.'), /one overview paragraph for Box/);
+});
+
+test('check identifiers against the imported reference, including escaped underscores', () => {
+  const overviews = readOverviews('## ui/Box\n\nUse `open_box()` to start.');
+  assert.throws(() => addOverview(apiPage, overviews), /ui\/Box.*open_box/);
+  assert.match(addOverview(apiPage + '## open\\_box(options)', overviews), /^Use `open_box\(\)`/);
+});
 
 test('page text includes hidden tabs, nested code, answers and links without the site controls', () => {
   const text = pageText(html(`

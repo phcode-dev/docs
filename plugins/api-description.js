@@ -1,7 +1,47 @@
-// Generated API pages start with the same "Import" heading. Use their real
-// module paths and JSDoc member headings for the search excerpt.
+// Only enrich generated pages. A hand-written page may include the same call
+// in an example or already have an introduction.
+function importedModule(content) {
+  const header = /^### Import *: *\r?\n```js\r?\nconst \w+ = brackets\.getModule\(["']([^"']+)["']\)/;
+  return content.match(header)?.[1];
+}
+
+function readOverviews(markdown) {
+  const overviews = new Map();
+  const [preamble, ...entries] = markdown.trim().split(/^## /m);
+  if (preamble || !entries.length) throw new Error('Expected a ## module path in the API overviews');
+  for (const entry of entries) {
+    const [path, ...lines] = entry.trim().split(/\r?\n/);
+    const name = path.trim();
+    const paragraph = lines.join('\n').trim();
+    if (!name || !paragraph || /\n\s*\n/.test(paragraph)) {
+      throw new Error('Expected one overview paragraph for ' + name);
+    }
+    if (overviews.has(name)) throw new Error('Duplicate API overview for ' + name);
+    overviews.set(name, paragraph.replace(/\s+/g, ' '));
+  }
+  return overviews;
+}
+
+function addOverview(content, overviews) {
+  const name = importedModule(content);
+  const overview = overviews.get(name);
+  if (!overview) return content;
+
+  // The reference comes from a separate repository. Flag stale identifiers
+  // before publishing an overview that recommends a removed method.
+  const reference = content.replaceAll('\\_', '_');
+  for (const [, identifier] of overview.matchAll(/`([^`]+)`/g)) {
+    if (!reference.includes(identifier.replace(/\(\)$/, ''))) {
+      throw new Error(`Check the ${name} overview. ${identifier} is missing from the API reference.`);
+    }
+  }
+  return overview + '\n\n' + content;
+}
+
+// Docusaurus uses the opening paragraph by default. For new modules without
+// an overview, keep the import and member names as a fallback.
 function apiDescription(content) {
-  const modulePath = content.match(/brackets\.getModule\(["']([^"']+)["']\)/)?.[1];
+  const modulePath = importedModule(content);
   if (!modulePath) return undefined;
 
   const headings = content.replaceAll('\\_', '_');
@@ -31,3 +71,6 @@ module.exports = async function parseFrontMatter(params) {
   }
   return result;
 };
+
+module.exports.readOverviews = readOverviews;
+module.exports.addOverview = addOverview;
