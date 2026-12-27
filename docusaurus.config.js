@@ -282,6 +282,7 @@ const config = {
 
 					{to: '/api/getting-started', label: 'API', position: 'left'},
 
+					{ to: "/videos", label: "Videos", position: "left" },
 					{ to: "/blog", label: "Blog", position: "left" },
 					{
 						href: "https://phcode.dev/",

@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/link-css-to-html",
   "guidePath": "/docs/tutorials/link-css-to-html#add-the-link",
+  "topic": "HTML, CSS and JavaScript",
+  "edition": "both",
   "title": "Link CSS to HTML in Phoenix Code",
   "context": "The Plant swap project is open in Phoenix Code. Live Preview shows index.html and the link from the guide is on the clipboard. The steps are the same in Pro and Community (free).",
   "source": "/tutorials/media/link-css.mp4",

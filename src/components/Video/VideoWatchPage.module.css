@@ -93,6 +93,30 @@
   margin-top: 0.5rem;
 }
 
+.more {
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+}
+
+.browse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+}
+
+.browse h2 { margin: 0; font-size: 1.5rem; }
+
+.browse a {
+  padding-block: .625rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
 @media (max-width: 600px) {
   .main {
     padding: 1.25rem 1rem 2rem;

@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/run-python",
   "guidePath": "/docs/tutorials/run-python#3-open-the-terminal",
+  "topic": "Python",
+  "edition": "both",
   "title": "Run a Python file in the Phoenix Code terminal",
   "context": "Python 3 is installed and hello.py is saved in python-practice. The recording uses the Linux desktop app. The terminal prompt can look different on your computer.",
   "source": "/tutorials/media/run-python.mp4",

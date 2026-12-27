@@ -2,6 +2,7 @@
   "convert": {
     "watchPath": "/videos/convert-png-to-pdf",
     "guidePath": "/blog/how-to-convert-png-to-pdf-free-online",
+    "topic": "Photos and PDFs",
     "title": "Convert PNG images to one PDF",
     "context": "This walkthrough uses Try an example in the Phoenix Code PNG to PDF converter. Drag the parrot above the coastal picture, choose A4 with 10 mm margins, and download the two-page PDF. The ending shows that file in Chrome's PDF viewer and scrolls to page 2. Use Choose PNG files for your own images.",
     "source": "/tutorials/media/png-to-pdf-convert.mp4",
@@ -22,6 +23,7 @@
   "settings": {
     "watchPath": "/videos/png-to-pdf-page-settings",
     "guidePath": "/blog/how-to-convert-png-to-pdf-without-losing-quality",
+    "topic": "Photos and PDFs",
     "title": "Choose PNG-to-PDF page settings",
     "context": "This walkthrough starts with the landscape parrot sample already added. To follow along, choose Try an example in the converter and remove the coastal picture. Choose the paper, margins and transparent-area setting from the menus, then download the PDF. The ending shows that file in Chrome's PDF viewer.",
     "source": "/tutorials/media/png-to-pdf-settings.mp4",

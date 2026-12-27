@@ -2,6 +2,7 @@
   "order": {
     "watchPath": "/videos/jpg-page-order",
     "guidePath": "/blog/combine-photos-into-one-pdf?device=computer#page-order-video",
+    "topic": "Photos and PDFs",
     "title": "Drag photos into PDF page order",
     "context": "The registration sheet and materials list are already selected in reverse order. The video uses Fit to image and ends in the downloaded PDF in Firefox.",
     "source": "/tutorials/media/jpg-page-order.mp4",
@@ -22,6 +23,7 @@
   "privacy": {
     "watchPath": "/videos/jpg-private-copy",
     "guidePath": "/blog/are-online-pdf-converters-safe#make-a-pdf-without-uploading-the-photo",
+    "topic": "Photos and PDFs",
     "title": "Try JPG to PDF without choosing a personal photo",
     "context": "Start on Phoenix Code’s JPG to PDF page. Find the privacy shield above the file buttons, try the two sample photos, and check both pages of the downloaded PDF.",
     "source": "/tutorials/media/jpg-private-copy.mp4",
@@ -42,6 +44,7 @@
   "gps": {
     "watchPath": "/videos/jpg-remove-gps",
     "guidePath": "/blog/remove-location-data-from-photos#verify-the-exact-jpeg-you-will-send",
+    "topic": "Photos and PDFs",
     "title": "Remove EXIF GPS coordinates from a JPEG copy",
     "context": "ExifTool is installed and the terminal is open in the folder with workshop.jpg. The coordinates are fictional. The commands create and inspect a separate sharing copy.",
     "source": "/tutorials/media/jpg-remove-gps.mp4",
@@ -62,6 +65,7 @@
   "size": {
     "watchPath": "/videos/jpg-application-size",
     "guidePath": "/blog/prepare-documents-for-online-applications#resize-the-original-photos",
+    "topic": "Photos and PDFs",
     "title": "Make a smaller PDF for an upload field",
     "context": "A 1,400-pixel-wide workshop form is already open in Image Resizer. Both PDFs use Fit to image and contain just this form. Firefox opens the resized PDF.",
     "source": "/tutorials/media/jpg-application-size.mp4",
@@ -82,6 +86,7 @@
   "android": {
     "watchPath": "/videos/jpg-to-pdf-android",
     "guidePath": "/blog/combine-photos-into-one-pdf?device=android#page-order-video",
+    "topic": "Photos and PDFs",
     "title": "Combine two photos into a PDF on Android",
     "context": "Two workshop photos are saved on the device. In Chrome on an Android 15 emulator, Browse opens Files to select the original JPGs. The finished PDF opens in the Android PDF viewer.",
     "source": "/tutorials/media/jpg-to-pdf-android.mp4",
@@ -102,6 +107,7 @@
   "iphone": {
     "watchPath": "/videos/jpg-to-pdf-iphone",
     "guidePath": "/blog/combine-photos-into-one-pdf?device=iphone#page-order-video",
+    "topic": "Photos and PDFs",
     "title": "Combine two photos into a PDF on iPhone",
     "context": "The two workshop JPGs are already in Your pages. Safari runs on an iPhone 17 Pro simulator with a local copy of the published converter. The finished PDF is saved to Downloads.",
     "source": "/tutorials/media/jpg-to-pdf-iphone.mp4",
@@ -122,6 +128,7 @@
   "scanCrop": {
     "watchPath": "/videos/check-document-scan-crop",
     "guidePath": "/blog/prepare-documents-for-online-applications?device=iphone#check-your-scan",
+    "topic": "Photos and PDFs",
     "title": "Check a scanned PDF in Files on iPhone",
     "context": "Start with two PDFs saved in Files on an iPhone simulator. Use Quick Look to check the top right of the first scan, then open the second copy to see the missing year.",
     "source": "/tutorials/media/check-document-scan-crop.mp4",
@@ -142,6 +149,7 @@
   "gpsAndroid": {
     "watchPath": "/videos/remove-gps-from-photo-android",
     "guidePath": "/blog/remove-location-data-from-photos?device=android#remove-the-location-from-a-sharing-copy",
+    "topic": "Photos and PDFs",
     "title": "Remove GPS from a JPEG copy on Android",
     "context": "The original workshop photo is 1,400 pixels wide and contains sample GPS coordinates. In Chrome on an Android 15 emulator, Image Resizer creates a smaller copy for sharing.",
     "source": "/tutorials/media/remove-gps-from-photo-android.mp4",
@@ -162,6 +170,7 @@
   "gpsIphone": {
     "watchPath": "/videos/share-photo-without-location-iphone",
     "guidePath": "/blog/remove-location-data-from-photos?device=iphone#remove-the-location-from-a-sharing-copy",
+    "topic": "Photos and PDFs",
     "title": "Share a photo without its location on iPhone",
     "context": "A workshop photo with sample GPS coordinates is open in Photos on an iPhone 17 Pro simulator. The video shows how to turn off Location for one share and save a copy to Files.",
     "source": "/tutorials/media/share-photo-without-location-iphone.mp4",
@@ -182,6 +191,7 @@
   "scanAndroid": {
     "watchPath": "/videos/check-document-scan-android",
     "guidePath": "/blog/prepare-documents-for-online-applications?device=android#check-your-scan",
+    "topic": "Photos and PDFs",
     "title": "Check a scanned PDF on Android",
     "context": "The two PDFs are already in Downloads on an Android emulator. Follow the taps in Drive PDF Viewer and compare the top right of each page. The first scan cuts off the year.",
     "source": "/tutorials/media/check-document-scan-android.mp4",

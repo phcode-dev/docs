@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/change-keyboard-shortcut",
   "guidePath": "/docs/Features/keyboard-shortcuts",
+  "topic": "Editor settings",
+  "edition": "both",
   "title": "Change a keyboard shortcut in Phoenix Code",
   "context": "A three-line file is open in Phoenix Code on Linux. Line numbers are visible and the Line Numbers command has no shortcut yet.",
   "source": "/tutorials/media/change-keyboard-shortcut.mp4",

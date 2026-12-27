@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/compare-two-files",
   "guidePath": "/docs/file-management#compare-two-files",
+  "topic": "Projects and files",
+  "edition": "both",
   "title": "Compare two files side by side in Phoenix Code",
   "context": "The compare-css folder is open with old.css in the editor. Phoenix Pro and Community (free) both support split panes.",
   "source": "/tutorials/media/compare-files.mp4",

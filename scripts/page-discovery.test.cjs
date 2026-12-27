@@ -34,6 +34,13 @@ test('page text includes hidden tabs, nested code, answers and links without the
   assert.doesNotMatch(text, /Site links|Sidebar|Copy me/);
 });
 
+test('library text keeps the task link without filters or duplicate thumbnail labels', () => {
+  const text = pageText(html(`<div role="search"><label>Find videos</label></div>
+    <a href="/videos/example"><span data-no-markdown><img src="/poster.jpg">0:15</span>Open a file, 15 seconds</a>`), guide);
+  assert.ok(text.includes('[Open a file, 15 seconds](' + origin + '/videos/example)'));
+  assert.doesNotMatch(text, /Find videos|poster.jpg|0:15/);
+});
+
 test('double-escaped image labels are readable without decoding literal entities in code', () => {
   const text = pageText(html(`
     <img alt="Project&amp;#39;s editor" title="View &amp;gt; Themes" src="/editor.png">

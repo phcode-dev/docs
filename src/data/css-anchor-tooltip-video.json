@@ -1,6 +1,8 @@
 {
   "watchPath": "/videos/css-anchor-positioning-tooltip",
   "guidePath": "/blog/css-anchor-positioning-tooltip#attach-the-tooltip-to-the-button",
+  "topic": "HTML, CSS and JavaScript",
+  "edition": "both",
   "title": "Make a CSS tooltip follow its button in Phoenix Code",
   "context": "The trail-tooltip project is open to index.html in Preview Mode, with the CSS from the article copied. Follow the same steps in Phoenix Pro or Community (free).",
   "source": "/tutorials/media/css-anchor-tooltip.mp4",

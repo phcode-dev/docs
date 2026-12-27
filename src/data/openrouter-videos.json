@@ -2,6 +2,8 @@
   "setup": {
     "watchPath": "/videos/openrouter-setup",
     "guidePath": "/docs/Pro%20Features/openrouter?scope=project#project-model",
+    "topic": "AI assistants",
+    "edition": "both",
     "title": "Set up a DeepSeek project in Phoenix Code",
     "context": "This recording starts in the Phoenix Code desktop app on Linux. Extract the Trail Notes ZIP first. The folder picker looks different on Windows and macOS. The project file holds the model ID. Enter your key separately in AI Settings.",
     "source": "/tutorials/media/openrouter-setup.mp4",
@@ -22,6 +24,8 @@
   "defaultModel": {
     "watchPath": "/videos/visual-ai-default-model",
     "guidePath": "/docs/Pro%20Features/openrouter?scope=all#all-projects",
+    "topic": "AI assistants",
+    "edition": "both",
     "title": "Set DeepSeek as the default for all projects in Visual AI",
     "context": "The Linux example starts with an existing Claude Code user settings file. The same file also sets the default outside Phoenix Code. A project can still specify its own model. Connect OpenRouter in AI Settings and choose Default in a new chat.",
     "source": "/tutorials/media/openrouter-default.mp4",
@@ -42,6 +46,8 @@
   "claude": {
     "watchPath": "/videos/openrouter-claude",
     "guidePath": "/docs/Pro%20Features/openrouter#open-settings",
+    "topic": "AI assistants",
+    "edition": "both",
     "title": "Connect Visual AI to OpenRouter in Phoenix Code",
     "context": "The walkthrough shows the desktop AI tab and the Phoenix Code settings controls in a test window with a sample key. Set the model in your user or project settings, then confirm the model in OpenRouter Logs after your first reply.",
     "source": "/tutorials/media/openrouter-claude.mp4",
@@ -62,6 +68,8 @@
   "check": {
     "watchPath": "/videos/openrouter-check",
     "guidePath": "/docs/Pro%20Features/openrouter#test",
+    "topic": "AI assistants",
+    "edition": "both",
     "title": "Verify that DeepSeek answered in Visual AI",
     "context": "The Visual AI chat replays our Trail Notes test. At 0:17, the video shows the matching request in OpenRouter Logs. Claude Code is the app that sent the request. Under Overview, the Model ID for the reply is deepseek/deepseek-v4.1-flash.",
     "source": "/tutorials/media/openrouter-check.mp4",
@@ -82,6 +90,8 @@
   "edit": {
     "watchPath": "/videos/phoenix-ai-trail-card",
     "guidePath": "/docs/Pro%20Features/visual-ai-first-edit#edit",
+    "topic": "AI assistants",
+    "edition": "both",
     "title": "Check DeepSeek’s edits to a day and night trail card",
     "context": "DeepSeek made these edits to the Trail Notes practice project through OpenRouter. This walkthrough replays the results in Phoenix Code’s desktop Live Preview and shows the saved change in the Visual AI diff viewer.",
     "source": "/tutorials/media/openrouter-edit.mp4",
@@ -102,6 +112,7 @@
   "codexDefault": {
     "watchPath": "/videos/openrouter-codex-default",
     "guidePath": "/docs/Pro%20Features/openrouter-codex?edition=pro#config",
+    "topic": "AI assistants",
     "title": "Set DeepSeek as the default model for Codex CLI in Phoenix Code",
     "context": "This Linux recording starts with a user config.toml that has a history section. The guide includes Windows and macOS paths and shows how to connect OpenRouter in Phoenix Pro.",
     "source": "/tutorials/media/openrouter-codex-default.mp4",
@@ -122,6 +133,7 @@
   "codex": {
     "watchPath": "/videos/openrouter-codex",
     "guidePath": "/docs/Pro%20Features/openrouter-codex?edition=pro#provider",
+    "topic": "AI assistants",
     "title": "Add OpenRouter to the Codex tab in Phoenix Pro",
     "context": "The walkthrough shows the desktop AI tab and the Phoenix Code settings controls in a test window with a sample key. Follow the guide to check your Codex configuration before sending a message.",
     "source": "/tutorials/media/openrouter-codex.mp4",
@@ -142,6 +154,7 @@
   "codexCheck": {
     "watchPath": "/videos/openrouter-codex-check",
     "guidePath": "/docs/Pro%20Features/openrouter-codex?edition=pro#verify",
+    "topic": "AI assistants",
     "title": "Check which model answered Codex in OpenRouter Logs",
     "context": "Send the test question through Codex CLI first. This recording shows the log from our Trail Notes test. Codex is the app. Under Overview, the Model ID is deepseek/deepseek-v4.1-flash. The provider that runs the model may vary.",
     "source": "/tutorials/media/openrouter-codex-check.mp4",
