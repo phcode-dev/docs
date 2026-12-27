@@ -1,4 +1,5 @@
 const {load} = require('cheerio');
+const {decodeHTMLStrict} = require('entities');
 const {fromHtml} = require('hast-util-from-html');
 const {toMdast} = require('hast-util-to-mdast');
 const {toMarkdown} = require('mdast-util-to-markdown');
@@ -37,6 +38,14 @@ function restoreCode($, body) {
 }
 
 function makeLinksAbsolute($, body, url) {
+  // Docusaurus can escape Markdown image descriptions twice. Decode only
+  // these labels so literal entities inside code samples remain intact.
+  body.find('img').each((_, node) => {
+    for (const name of ['alt', 'title']) {
+      const value = $(node).attr(name);
+      if (value) $(node).attr(name, decodeHTMLStrict(value));
+    }
+  });
   body.find('video').each((_, node) => {
     const video = $(node);
     const src = video.attr('src') || video.find('source').first().attr('src');
