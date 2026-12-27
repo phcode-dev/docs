@@ -1,5 +1,6 @@
 ---
 title: How to create Panels
+description: Create a plugin panel or bottom panel in a Phoenix Code extension and manage when the panel opens, closes and restores its state.
 ---
 
 In Phoenix Code, Panels are of two types :- `Plugin Panel` and `Bottom Panel`. 

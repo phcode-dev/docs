@@ -1,5 +1,6 @@
 ---
 title: Debugging Extensions
+description: Debug a Phoenix Code extension with the developer and diagnostic tools. Inspect errors and narrow down problems with installed extensions.
 ---
 
 The Debug menu provides several options for extension development. 

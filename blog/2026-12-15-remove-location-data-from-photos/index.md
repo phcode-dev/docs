@@ -1,5 +1,6 @@
 ---
 slug: remove-location-data-from-photos
+title_meta: How to remove GPS location data from photos before sharing
 title: What Your Photos Reveal and How to Remove Location Data Before Sharing
 description: "Remove GPS location data from photos on iPhone, Android, Windows or Mac. Check the EXIF metadata in the exact JPG you plan to share."
 date: 2026-12-15

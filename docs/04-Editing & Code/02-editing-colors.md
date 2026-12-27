@@ -1,6 +1,7 @@
 ---
 title: Editing Colors
 slug: "/editing-colors"
+description: Change the text color of an input, preview a CSS color and use the inline color editor or color hints in Phoenix Code.
 ---
 
 import React from 'react';

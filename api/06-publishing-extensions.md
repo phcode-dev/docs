@@ -1,5 +1,6 @@
 ---
 title: Publishing Themes & Extensions
+description: Publish a theme or extension for Phoenix Code using GitHub Releases. Learn how to publish an existing Brackets extension too.
 ---
 
 This document outlines how to publish your Extensions/Themes to Phoenix Code Extension store.

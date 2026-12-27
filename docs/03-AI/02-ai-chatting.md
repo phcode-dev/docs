@@ -1,6 +1,7 @@
 ---
 title: Chatting
 slug: "/Pro Features/ai-chatting"
+description: Start a chat in Phoenix Code, attach a screenshot, add context from your project and follow the changes the AI makes to your files.
 ---
 
 import React from 'react';

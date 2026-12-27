@@ -1,6 +1,7 @@
 ---
 title: Models and Providers
 slug: "/Pro Features/ai-models"
+description: Choose an AI model in Phoenix Code, manage the provider for your chat and connect a custom provider for Claude Code or Codex CLI.
 ---
 
 Choose a model for your chat and manage the provider that handles your requests. For DeepSeek through OpenRouter, follow the setup for [Visual AI](./01-OpenRouter/01-visual-ai.md) or [Codex CLI](./01-OpenRouter/02-codex.md).

@@ -1,6 +1,7 @@
 ---
 title: Live Preview Edit
 slug: "/Pro Features/live-preview-edit"
+description: Use Edit Mode in Phoenix Pro to select an element in Live Preview, edit text and insert new elements. See how the changes update your HTML.
 ---
 
 import React from 'react';

@@ -1,5 +1,6 @@
 ---
 title: Add an indicator icon on the status bar
+description: Add a button to the Phoenix Code status bar with StatusBar.addIndicator(), register a command and handle a click in your extension.
 ---
 
 This document outlines the basic features of working with Status Bar, including:

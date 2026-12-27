@@ -1,6 +1,7 @@
 ---
 title: Phoenix Pro for Education (Free)
 slug: "/phoenix-pro-school"
+description: Get free Phoenix Pro access with a school email or request a volume license. Find activation steps for classrooms and shared computers.
 ---
 
 import Tabs from '@site/src/components/OperatingSystemTabs';
@@ -37,7 +38,7 @@ Volume licenses may be applied to:
 * Shared classroom devices
 * **Student/teacher-owned laptops/home computers** (per administrator distribution)
 
-# Option 1: Email-Based Student & Teacher Activation (Instant)
+## Option 1: Email-Based Student & Teacher Activation (Instant)
 
 Phoenix Pro is automatically activated for users who log in with:
 
@@ -70,7 +71,7 @@ Email **[support@core.ai](mailto:support@core.ai)** from your school-provided em
 
 Once your domain is approved, all users with that email domain automatically receive Phoenix Pro upon login.
 
-# Option 2: Educational Volume License (For Labs + Student/Teacher Devices)
+## Option 2: Educational Volume License (For Labs + Student/Teacher Devices)
 
 Educational Volume Licenses allow schools to activate Phoenix Pro on devices **without requiring login**.
 This is suitable for:
@@ -257,7 +258,7 @@ The removal switch deletes the **system-wide activation marker**. Restart Phoeni
 
 </details>
 
-# Limitations
+## Limitations
 
 ### Students without school email and no school onboarding
 
@@ -269,7 +270,7 @@ If you have a school-provided email but Phoenix Code does not recognize your sch
 
 Students cannot request volume licenses directly without school/teacher approval.
 
-# Summary of Support Email Subjects
+## Summary of Support Email Subjects
 
 | Purpose                        | Subject Format                                         |
 | ------------------------------ | ------------------------------------------------------ |
@@ -280,7 +281,7 @@ Students cannot request volume licenses directly without school/teacher approval
 
 Use correct subjects for faster handling.
 
-# FAQ
+## FAQ
 
 ### **Can students use the volume license on their personal laptops?**
 
@@ -306,7 +307,7 @@ Yes. Students and teachers may use Phoenix Pro for any purpose.
 
 Yes. IT administrators can use the Windows, macOS, and Linux scripts for unattended, system-wide activation. See the [bulk/scripted deployment section](#bulk-deployment) for downloads, requirements, and activation or removal commands.
 
-# Need Help?
+## Need Help?
 
 Support options:
 

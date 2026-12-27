@@ -8,6 +8,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import apiAnchors from "./plugins/api-anchors.js";
+import parseFrontMatter from "./plugins/api-description.js";
 import searchTabHeadings from "./plugins/search-tabs/rehype.js";
 import {readWatchVideos} from "./plugins/tutorial-media/watch-videos.js";
 import {PROJECTS} from "./scripts/package-tutorials.cjs";
@@ -79,6 +80,7 @@ const config = {
 	// Enable mermaid diagrams
 	markdown: {
 		mermaid: true,
+		parseFrontMatter,
 		hooks: {onBrokenMarkdownLinks: "warn"}
 	},
 	// Style for math formulas
@@ -144,6 +146,8 @@ const config = {
 					editUrl: "https://github.com/phcode-dev/docs/blob/main/"
 				},
 				blog: {
+					blogTitle: "Phoenix Code Blog",
+					blogDescription: "Read Phoenix Code release notes and follow practical guides to editing HTML, styling pages with CSS and working with images and PDFs.",
 					rehypePlugins: [searchTabHeadings],
 					showReadingTime: true,
 					blogSidebarCount: 'ALL',
@@ -181,6 +185,9 @@ const config = {
 			{
 				redirects: [
 					...appLinks,
+					{ from: '/api/creating-extensionss', to: '/api/creating-extensions' },
+					{ from: '/docs/Features/themes', to: '/docs/customizing-editor#themes' },
+					{ from: ['/docs/Features/live-preview', '/docs/Features/Live Preview/live-preview'], to: '/docs/Features/Live Preview' },
 					{ from: '/docs/Features/recent-files', to: '/docs/file-management#recent-files' },
 					{ from: '/docs/Features/editor-rulers', to: '/docs/customizing-editor#editor-rulers' },
 					{ from: '/docs/Features/live-preview-settings', to: '/docs/Features/Live Preview/live-preview-settings' },

@@ -1,5 +1,6 @@
 ---
 title: Creating Extensions
+description: Build your first Phoenix Code extension, find the modules you need in the API reference and run and debug the extension in the editor.
 ---
 
 This document outlines how to write your own extensions for **Phoenix Code**.

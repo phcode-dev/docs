@@ -1,6 +1,7 @@
 ---
 title: Git
 slug: "/Features/git"
+description: Clone a repository in Phoenix Code, check the Git diff for a changed file, commit your work and push it to a remote branch.
 ---
 
 import React from 'react';

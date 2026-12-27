@@ -1,6 +1,7 @@
 ---
 title: Layers Panel
 slug: "/Pro Features/layers-panel"
+description: Find an element in the Layers panel, select it in Live Preview, move it in the HTML tree and edit its properties and CSS in Phoenix Pro.
 ---
 
 import React from 'react';

@@ -1,5 +1,6 @@
 ---
 title: Getting Started
+description: Find the Phoenix Code extension guides and JavaScript API reference. Start with a theme, create an extension or look up a module.
 ---
 
 This guide provides an overview on the documentation structure and how to get started with the Phoenix Code API documentation! 
