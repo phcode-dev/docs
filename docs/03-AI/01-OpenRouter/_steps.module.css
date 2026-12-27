@@ -14,6 +14,11 @@
   margin-bottom: 0;
 }
 
+/* Keep the OS tabs, examples and help panels as wide as the instruction column. */
+.step ol > li > :is(div, details) {
+  margin-inline-start: calc(-1 * var(--ifm-list-left-padding));
+}
+
 .player {
   width: 100%;
   margin-inline: auto;
@@ -37,7 +42,7 @@
   container-type: inline-size;
 }
 
-.settings :global(.theme-code-block) > div {
+.settings > [class~="theme-code-block"] > div {
   position: static;
 }
 

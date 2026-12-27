@@ -86,42 +86,42 @@ Your [Claude Code user settings](https://code.claude.com/docs/en/settings) apply
 
 1. Copy the path below, then choose **File → Open Files…** in Phoenix Code.
 
-<UserSettingsPath directory=".claude" filename="settings.json" />
+   <UserSettingsPath directory=".claude" filename="settings.json" />
 
 2. Back up your settings file if you have one. Look for `"model"`.
 
-<details>
-<summary>What if the file or model entry is missing?</summary>
+   <details>
+   <summary>What if the file or model entry is missing?</summary>
 
-If you set [`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/en/env-vars), use `settings.json` in that folder instead.
+   If you set [`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/en/env-vars), use `settings.json` in that folder instead.
 
-**Missing file?** Choose **File → New File** and paste the JSON below. Use **File → Save As…** to save it as `settings.json` in your home folder’s `.claude` folder. Create that folder if needed.
+   **Missing file?** Choose **File → New File** and paste the JSON below. Use **File → Save As…** to save it as `settings.json` in your home folder’s `.claude` folder. Create that folder if needed.
 
-<SettingsFile>
+   <SettingsFile>
 
-```json title="settings.json"
-{
-  "model": "deepseek/deepseek-v4.1-flash"
-}
-```
+   ```json title="settings.json"
+   {
+     "model": "deepseek/deepseek-v4.1-flash"
+   }
+   ```
 
-</SettingsFile>
+   </SettingsFile>
 
-**Missing model?** If the file contains just `{}`, replace it with the example. If it already contains other settings, insert only the `"model"` line just after the opening `{` and add a comma at the end of that line.
+   **Missing model?** If the file contains just `{}`, replace it with the example. If it already contains other settings, insert only the `"model"` line just after the opening `{` and add a comma at the end of that line.
 
-[![The saved settings.json in Phoenix Code shows the DeepSeek model ID above the existing theme setting.](/tutorials/media/openrouter-user-settings.png)](pathname:///tutorials/media/openrouter-user-settings.png)
+   [![The saved settings.json in Phoenix Code shows the DeepSeek model ID above the existing theme setting.](/tutorials/media/openrouter-user-settings.png)](pathname:///tutorials/media/openrouter-user-settings.png)
 
-</details>
+   </details>
 
 3. If you already had a `"model"` entry, replace only the value between the quotes with this ID. Keep your API key in **AI Settings**.
 
-<SettingsFile>
+   <SettingsFile>
 
-```text title="Model ID"
-deepseek/deepseek-v4.1-flash
-```
+   ```text title="Model ID"
+   deepseek/deepseek-v4.1-flash
+   ```
 
-</SettingsFile>
+   </SettingsFile>
 
 4. Choose **File → Save File**. Close the settings file and return to **index.html**.
 

@@ -45,42 +45,42 @@ These settings also affect Codex outside Phoenix Code. [Check which key you use]
 
 1. Copy the path for your computer. In Phoenix Code, choose **File → Open Files…**. The video shows Linux.
 
-<UserSettingsPath directory=".codex" filename="config.toml" />
+   <UserSettingsPath directory=".codex" filename="config.toml" />
 
-<details>
-<summary>What if I can’t find config.toml?</summary>
+   <details>
+   <summary>What if I can’t find config.toml?</summary>
 
-If you set [`CODEX_HOME`](https://developers.openai.com/codex/config-advanced/), open `config.toml` in that folder.
+   If you set [`CODEX_HOME`](https://developers.openai.com/codex/config-advanced/), open `config.toml` in that folder.
 
-If the file doesn’t exist, choose **File → New File** and paste the example below. Choose **File → Save As…** and save it as `config.toml` in your Codex folder (usually `.codex` in your home folder). Create the folder if needed. Continue at step 3.
+   If the file doesn’t exist, choose **File → New File** and paste the example below. Choose **File → Save As…** and save it as `config.toml` in your Codex folder (usually `.codex` in your home folder). Create the folder if needed. Continue at step 3.
 
-</details>
+   </details>
 
 2. Back up the file. If it’s empty or contains only a section like `[history]`, paste the example at the top. Leave a blank line before the original section.
 
-<details>
-<summary>What if I already have a model or other settings?</summary>
+   <details>
+   <summary>What if I already have a model or other settings?</summary>
 
-Keep your existing settings. Add or update `model_provider` and `model` above the first `[section]`. Then add the `[model_providers.openrouter]` section at the end of the file, or update it where it already appears. Each setting should appear only once in its section.
+   Keep your existing settings. Add or update `model_provider` and `model` above the first `[section]`. Then add the `[model_providers.openrouter]` section at the end of the file, or update it where it already appears. Each setting should appear only once in its section.
 
-[![In Phoenix Code, the saved config.toml shows OpenRouter and DeepSeek above the original history section.](/tutorials/media/openrouter-codex-settings.png)](pathname:///tutorials/media/openrouter-codex-settings.png)
+   [![In Phoenix Code, the saved config.toml shows OpenRouter and DeepSeek above the original history section.](/tutorials/media/openrouter-codex-settings.png)](pathname:///tutorials/media/openrouter-codex-settings.png)
 
-</details>
+   </details>
 
-<SettingsFile>
+   <SettingsFile>
 
-```toml title="config.toml"
-model_provider = "openrouter"
-model = "deepseek/deepseek-v4.1-flash"
+   ```toml title="config.toml"
+   model_provider = "openrouter"
+   model = "deepseek/deepseek-v4.1-flash"
 
-[model_providers.openrouter]
-name = "OpenRouter"
-base_url = "https://openrouter.ai/api/v1"
-env_key = "OPENAI_API_KEY"
-wire_api = "responses"
-```
+   [model_providers.openrouter]
+   name = "OpenRouter"
+   base_url = "https://openrouter.ai/api/v1"
+   env_key = "OPENAI_API_KEY"
+   wire_api = "responses"
+   ```
 
-</SettingsFile>
+   </SettingsFile>
 
 3. Leave `OPENAI_API_KEY` exactly as written. Phoenix Code uses that name to pass the saved key to Codex. Keep the key itself out of this file.
 4. Choose **File → Save File**. Close `config.toml` and return to **index.html**.
