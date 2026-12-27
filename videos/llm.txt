@@ -1,0 +1,117 @@
+# Video library
+
+[Open the original page](https://docs.phcode.dev/videos)
+
+79 videos
+
+## Design and layout
+
+- [Bold one word in Phoenix Pro Design Mode, 22 seconds](https://docs.phcode.dev/videos/bold-one-word-phoenix-pro)
+- [Build an illustrated HTML table in Phoenix Pro, 75 seconds](https://docs.phcode.dev/videos/add-html-table-phoenix-pro)
+- [Center a group on the page in Phoenix Pro Design Mode, 27 seconds](https://docs.phcode.dev/videos/center-container-on-page-pro)
+- [Center a heading and two buttons in Phoenix Pro, 27 seconds](https://docs.phcode.dev/videos/center-text-and-buttons-pro)
+- [Put an image next to text in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/image-next-to-text-phoenix-pro)
+- [Replace an existing image in Phoenix Pro, 30 seconds](https://docs.phcode.dev/videos/add-image-phoenix-pro)
+- [Center an HTML table with CSS, 12 seconds, Both editions](https://docs.phcode.dev/videos/center-html-table)
+- [Bold one word with HTML in Phoenix Code Community, 24 seconds, Community (free)](https://docs.phcode.dev/videos/bold-one-word-html-community)
+- [Build an illustrated HTML table in Phoenix Code Community, 34 seconds, Community (free)](https://docs.phcode.dev/videos/add-html-table-phoenix-community)
+- [Center a container horizontally and vertically with CSS, 22 seconds, Community (free)](https://docs.phcode.dev/videos/center-container-on-page)
+- [Center text and buttons with CSS in Phoenix Code Community, 16 seconds, Community (free)](https://docs.phcode.dev/videos/center-text-and-buttons-community)
+- [Replace an existing image in Phoenix Code Community, 28 seconds, Community (free)](https://docs.phcode.dev/videos/add-image-phoenix-community)
+
+## AI assistants
+
+- [Add OpenRouter to the Codex tab in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/openrouter-codex)
+- [Change a heading with Ask AI in Phoenix Pro, 23 seconds](https://docs.phcode.dev/videos/edit-heading-with-visual-ai)
+- [Check which model answered Codex in OpenRouter Logs, 12 seconds, Phoenix Pro](https://docs.phcode.dev/videos/openrouter-codex-check)
+- [Set DeepSeek as the default model for Codex CLI in Phoenix Code, 26 seconds, Phoenix Pro](https://docs.phcode.dev/videos/openrouter-codex-default)
+- [Set up Codex CLI in Phoenix Pro, 29 seconds](https://docs.phcode.dev/videos/set-up-codex-cli)
+- [Check DeepSeek’s edits to a day and night trail card, 26 seconds, Both editions](https://docs.phcode.dev/videos/phoenix-ai-trail-card)
+- [Connect Visual AI to OpenRouter in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/openrouter-claude)
+- [Set DeepSeek as the default for all projects in Visual AI, 25 seconds, Both editions](https://docs.phcode.dev/videos/visual-ai-default-model)
+- [Set up a DeepSeek project in Phoenix Code, 30 seconds, Both editions](https://docs.phcode.dev/videos/openrouter-setup)
+- [Set up Claude Code for Visual AI in Phoenix Code, 30 seconds, Both editions](https://docs.phcode.dev/videos/set-up-claude-code)
+- [Verify that DeepSeek answered in Visual AI, 30 seconds, Both editions](https://docs.phcode.dev/videos/openrouter-check)
+- [Edit a CSS button rule with Ask AI in Phoenix Code, 24 seconds, Community (free)](https://docs.phcode.dev/videos/edit-css-with-visual-ai)
+
+## Projects and files
+
+- [Edit a heading in Phoenix Pro Design Mode on Linux, 29 seconds](https://docs.phcode.dev/videos/open-project-pro-linux)
+- [Edit a heading in Phoenix Pro Design Mode on macOS, 29 seconds](https://docs.phcode.dev/videos/open-project-pro-macos)
+- [Edit a heading in Phoenix Pro Design Mode on Windows, 29 seconds](https://docs.phcode.dev/videos/open-project-pro-windows)
+- [Compare two files side by side in Phoenix Code, 14 seconds, Both editions](https://docs.phcode.dev/videos/compare-two-files)
+- [Copy a photo into a Phoenix Code project on Linux, 15 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project)
+- [Copy a photo into a Phoenix Code project on macOS, 16 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project-macos)
+- [Copy a photo into a Phoenix Code project on Windows, 14 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project-windows)
+- [Drag a photo into Phoenix Code and save a copy in your project, 21 seconds, Both editions](https://docs.phcode.dev/videos/drag-photo-into-phoenix-code)
+- [Open a network folder in Phoenix Code on Windows, 29 seconds, Both editions](https://docs.phcode.dev/videos/map-windows-network-drive)
+- [Sort open files and project folders in Phoenix Code, 20 seconds, Both editions](https://docs.phcode.dev/videos/sort-files)
+- [Open a folder and edit HTML in Phoenix Code Community on Linux, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project)
+- [Open a folder and edit HTML in Phoenix Code Community on macOS, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-macos)
+- [Open a folder and edit HTML in Phoenix Code Community on Windows, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-windows)
+
+## Links and navigation
+
+- [Make a same-page anchor link in Phoenix Pro, 22 seconds](https://docs.phcode.dev/videos/same-page-link-phoenix-pro)
+- [Make a same-page link with Ask AI in desktop Phoenix Code, 21 seconds, Both editions](https://docs.phcode.dev/videos/same-page-link-desktop-ask-ai)
+- [Make a same-page anchor link in Phoenix Code Community, 22 seconds, Community (free)](https://docs.phcode.dev/videos/same-page-link-phoenix-community)
+
+## Photos and PDFs
+
+- [Check a scanned PDF in Files on iPhone, 21 seconds](https://docs.phcode.dev/videos/check-document-scan-crop)
+- [Check a scanned PDF on Android, 21 seconds](https://docs.phcode.dev/videos/check-document-scan-android)
+- [Choose PNG-to-PDF page settings, 11 seconds](https://docs.phcode.dev/videos/png-to-pdf-page-settings)
+- [Combine two photos into a PDF on Android, 22 seconds](https://docs.phcode.dev/videos/jpg-to-pdf-android)
+- [Combine two photos into a PDF on iPhone, 20 seconds](https://docs.phcode.dev/videos/jpg-to-pdf-iphone)
+- [Convert PNG images to one PDF, 20 seconds](https://docs.phcode.dev/videos/convert-png-to-pdf)
+- [Drag photos into PDF page order, 17 seconds, Computer](https://docs.phcode.dev/videos/jpg-page-order)
+- [Make a smaller PDF for an upload field, 26 seconds](https://docs.phcode.dev/videos/jpg-application-size)
+- [Remove EXIF GPS coordinates from a JPEG copy, 22 seconds](https://docs.phcode.dev/videos/jpg-remove-gps)
+- [Remove GPS from a JPEG copy on Android, 28 seconds](https://docs.phcode.dev/videos/remove-gps-from-photo-android)
+- [Share a photo without its location on iPhone, 28 seconds](https://docs.phcode.dev/videos/share-photo-without-location-iphone)
+- [Try JPG to PDF without choosing a personal photo, 16 seconds](https://docs.phcode.dev/videos/jpg-private-copy)
+
+## HTML, CSS and JavaScript
+
+- [Create an HTML file in Phoenix Code and open it in Chrome, 24 seconds, Both editions](https://docs.phcode.dev/videos/create-first-html-file)
+- [Find console.log messages from Live Preview in Chrome, 22 seconds, Both editions](https://docs.phcode.dev/videos/live-preview-console)
+- [Fix “No linter available for Text” in an HTML file, 17 seconds, Both editions](https://docs.phcode.dev/videos/fix-html-linter)
+- [Link CSS to HTML in Phoenix Code, 10 seconds, Both editions](https://docs.phcode.dev/videos/link-css-to-html)
+- [Make a CSS tooltip follow its button in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/css-anchor-positioning-tooltip)
+- [Pass arguments to a JavaScript function in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/javascript-functions)
+- [Turn on HTML linting in Phoenix Code, 23 seconds, Both editions](https://docs.phcode.dev/videos/html-lint-on-save)
+- [Load hosted CSS and images in HTML Viewer, 11 seconds](https://docs.phcode.dev/videos/html-viewer-hosted-resources)
+- [Test inline JavaScript in HTML Viewer, 18 seconds](https://docs.phcode.dev/videos/html-viewer-inline-javascript)
+
+## Editor settings
+
+- [Change a keyboard shortcut in Phoenix Code, 21 seconds, Both editions](https://docs.phcode.dev/videos/change-keyboard-shortcut)
+- [Change a setting in phcode.json in Phoenix Code, 21 seconds, Both editions](https://docs.phcode.dev/videos/edit-preferences)
+- [Change the editor background color in Phoenix Code, 17 seconds, Both editions](https://docs.phcode.dev/videos/change-editor-theme)
+- [Change the editor font and text size in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/change-editor-font)
+- [Enable autosave when you switch apps in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/enable-autosave)
+- [Turn off autocomplete in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/turn-off-code-hints)
+
+## Find and replace
+
+- [Find and replace text across files in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/replace-in-files)
+- [Find and replace text in one file in Phoenix Code, 26 seconds, Both editions](https://docs.phcode.dev/videos/find-and-replace-in-one-file)
+- [Find text across project files in Phoenix Code, 24 seconds, Both editions](https://docs.phcode.dev/videos/find-in-files)
+- [Jump to a line and column in Phoenix Code, 14 seconds, Both editions](https://docs.phcode.dev/videos/go-to-line)
+- [Replace commas with line breaks in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/replace-commas-with-line-breaks)
+- [Replace line breaks with commas in Phoenix Code, 22 seconds, Both editions](https://docs.phcode.dev/videos/replace-line-breaks)
+
+## Installation and repair
+
+- [Reinstall Phoenix Code with Windows Setup, 23 seconds, Both editions](https://docs.phcode.dev/videos/repair-phoenix-code-windows)
+- [Repair Phoenix Code on a Mac with Finder, 20 seconds, Both editions · macOS](https://docs.phcode.dev/videos/repair-phoenix-code-mac)
+- [Repair the Phoenix Code AppImage on Ubuntu, 20 seconds, Both editions · Linux](https://docs.phcode.dev/videos/repair-phoenix-code-linux)
+
+## Python
+
+- [Read a Python traceback and fix a NameError in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/python-traceback)
+- [Run a Python file in the Phoenix Code terminal, 15 seconds, Both editions](https://docs.phcode.dev/videos/run-python)
+
+## Performance
+
+- [Watch GPUI and Electron play the same Brick Breaker rally, 30 seconds](https://docs.phcode.dev/videos/gpui-vs-electron)
