@@ -6,122 +6,122 @@ These pages cover extending the editor. For using Phoenix Code to build a websit
 
 ## Getting started
 
-- [Getting Started](https://docs.phcode.dev/api/getting-started): This guide provides an overview on the documentation structure and how to get started with the Phoenix Code API documentation!
-- [Creating Themes](https://docs.phcode.dev/api/creating-themes): This document outlines how to create your own themes for Phoenix Code.
-- [Creating Extensions](https://docs.phcode.dev/api/creating-extensions): This document outlines how to write your own extensions for Phoenix Code.
-- [Use node.js from your extension](https://docs.phcode.dev/api/creating-node-extensions): This document outlines how to create node extensions for Phoenix Code.
-- [Debugging Extensions](https://docs.phcode.dev/api/debugging-extensions): The Debug menu provides several options for extension development.
-- [Publishing Themes & Extensions](https://docs.phcode.dev/api/publishing-extensions): This document outlines how to publish your Extensions/Themes to Phoenix Code Extension store.
-- [Available Standard Libraries](https://docs.phcode.dev/api/available-standard-libs): The following standard libraries are available inside Phoenix Code:
+- [Getting Started](https://docs.phcode.dev/api/getting-started): Find the Phoenix Code extension guides and JavaScript API reference. Start with a theme, create an extension or look up a module.
+- [Creating Themes](https://docs.phcode.dev/api/creating-themes): Create a Phoenix Code theme from the theme template, customize the colors and test the theme in the editor before publishing it.
+- [Creating Extensions](https://docs.phcode.dev/api/creating-extensions): Build your first Phoenix Code extension, find the modules you need in the API reference and run and debug the extension in the editor.
+- [Use node.js from your extension](https://docs.phcode.dev/api/creating-node-extensions): Use Node.js in a Phoenix Code extension. Configure the Node process and send messages between the editor and your Node code.
+- [Debugging Extensions](https://docs.phcode.dev/api/debugging-extensions): Debug a Phoenix Code extension with the developer and diagnostic tools. Inspect errors and narrow down problems with installed extensions.
+- [Publishing Themes & Extensions](https://docs.phcode.dev/api/publishing-extensions): Publish a theme or extension for Phoenix Code using GitHub Releases. Learn how to publish an existing Brackets extension too.
+- [Available Standard Libraries](https://docs.phcode.dev/api/available-standard-libs): Find the JavaScript libraries and icon sets available to Phoenix Code extensions, including jQuery, Font Awesome, Devicon and file icons.
 
 ## How To
 
-- [Show Dialogs](https://docs.phcode.dev/api/How-To/Dialogs): This document outlines the basic features of working with Dialogs, including:
-- [Add Menus, Menu items and Keyboard Shortcuts](https://docs.phcode.dev/api/How-To/Menus): This document outlines the basic features of working with Menus, including:
-- [How to create Panels](https://docs.phcode.dev/api/How-To/Panels): In Phoenix Code, Panels are of two types :- Plugin Panel and Bottom Panel.
-- [Add an indicator icon on the status bar](https://docs.phcode.dev/api/How-To/StatusBar): This document outlines the basic features of working with Status Bar, including:
+- [Show Dialogs](https://docs.phcode.dev/api/How-To/Dialogs): Show a dialog in your Phoenix Code extension, add custom buttons and handle the response when a user clicks a button.
+- [Add Menus, Menu items and Keyboard Shortcuts](https://docs.phcode.dev/api/How-To/Menus): Add a menu, submenu or command to Phoenix Code. Choose where the item appears and assign a keyboard shortcut in your extension.
+- [How to create Panels](https://docs.phcode.dev/api/How-To/Panels): Create a plugin panel or bottom panel in a Phoenix Code extension and manage when the panel opens, closes and restores its state.
+- [Add an indicator icon on the status bar](https://docs.phcode.dev/api/How-To/StatusBar): Add a button to the Phoenix Code status bar with StatusBar.addIndicator(), register a command and handle a click in your extension.
 
 ## API Reference
 
-- [CommandManager](https://docs.phcode.dev/api/API-Reference/command/CommandManager): Import :
-- [Commands](https://docs.phcode.dev/api/API-Reference/command/Commands): Import :
-- [KeyBindingManager](https://docs.phcode.dev/api/API-Reference/command/KeyBindingManager): Import :
-- [KeyboardOverlayMode](https://docs.phcode.dev/api/API-Reference/command/KeyboardOverlayMode): Import :
-- [Keys](https://docs.phcode.dev/api/API-Reference/command/Keys): Import :
-- [Menus](https://docs.phcode.dev/api/API-Reference/command/Menus): Import :
-- [DocumentManager](https://docs.phcode.dev/api/API-Reference/document/DocumentManager): Import :
-- [TextRange](https://docs.phcode.dev/api/API-Reference/document/TextRange): Import :
-- [CodeHintManager](https://docs.phcode.dev/api/API-Reference/editor/CodeHintManager): Import :
-- [EditorManager](https://docs.phcode.dev/api/API-Reference/editor/EditorManager): Import :
-- [BeautificationManager](https://docs.phcode.dev/api/API-Reference/features/BeautificationManager): Import :
-- [NewFileContentManager](https://docs.phcode.dev/api/API-Reference/features/NewFileContentManager): Import :
-- [PriorityBasedRegistration](https://docs.phcode.dev/api/API-Reference/features/PriorityBasedRegistration): Import :
-- [QuickViewManager](https://docs.phcode.dev/api/API-Reference/features/QuickViewManager): Import :
-- [SelectionViewManager](https://docs.phcode.dev/api/API-Reference/features/SelectionViewManager): Import :
-- [TaskManager](https://docs.phcode.dev/api/API-Reference/features/TaskManager): Import :
-- [FileUtils](https://docs.phcode.dev/api/API-Reference/file/FileUtils): Import :
-- [Directory](https://docs.phcode.dev/api/API-Reference/filesystem/Directory): Import :
-- [File](https://docs.phcode.dev/api/API-Reference/filesystem/File): Import :
-- [FileIndex](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex): Import :
-- [FileSystemEntry](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry): Import :
-- [FileSystemError](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemError): Import :
-- [FileSystemStats](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats): Import :
-- [RemoteFile](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile): Import :
-- [WatchedRoot](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot): Import :
-- [Preferences](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences): Import :
-- [ScopeManager](https://docs.phcode.dev/api/API-Reference/JSUtils/ScopeManager): Import :
-- [Session](https://docs.phcode.dev/api/API-Reference/JSUtils/Session): Import :
-- [CodeInspection](https://docs.phcode.dev/api/API-Reference/language/CodeInspection): Import :
-- [CSSUtils](https://docs.phcode.dev/api/API-Reference/language/CSSUtils): Import :
-- [HTMLDOMDiff](https://docs.phcode.dev/api/API-Reference/language/HTMLDOMDiff): Import :
-- [HTMLSimpleDOM](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM): Import :
-- [HTMLUtils](https://docs.phcode.dev/api/API-Reference/language/HTMLUtils): Import :
-- [JSONUtils](https://docs.phcode.dev/api/API-Reference/language/JSONUtils): Import :
-- [JSUtils](https://docs.phcode.dev/api/API-Reference/language/JSUtils): Import :
-- [LanguageManager](https://docs.phcode.dev/api/API-Reference/language/LanguageManager): Import :
-- [XMLUtils](https://docs.phcode.dev/api/API-Reference/language/XMLUtils): Import :
-- [NodeConnector](https://docs.phcode.dev/api/API-Reference/NodeConnector): Import :
-- [PreferencesManager](https://docs.phcode.dev/api/API-Reference/preferences/PreferencesManager): Import :
-- [StateManager](https://docs.phcode.dev/api/API-Reference/preferences/StateManager): Import :
-- [FileSyncManager](https://docs.phcode.dev/api/API-Reference/project/FileSyncManager): Import :
-- [FileTreeView](https://docs.phcode.dev/api/API-Reference/project/FileTreeView): Import :
-- [FileTreeViewModel](https://docs.phcode.dev/api/API-Reference/project/FileTreeViewModel): Import :
-- [FileViewController](https://docs.phcode.dev/api/API-Reference/project/FileViewController): Import :
-- [ProjectManager](https://docs.phcode.dev/api/API-Reference/project/ProjectManager): Import :
-- [ProjectModel](https://docs.phcode.dev/api/API-Reference/project/ProjectModel): Import :
-- [SidebarView](https://docs.phcode.dev/api/API-Reference/project/SidebarView): Import :
-- [WorkingSetSort](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort): Import :
-- [WorkingSetView](https://docs.phcode.dev/api/API-Reference/project/WorkingSetView): Import :
-- [FileFilters](https://docs.phcode.dev/api/API-Reference/search/FileFilters): Import :
-- [FindBar](https://docs.phcode.dev/api/API-Reference/search/FindBar): Import :
-- [FindInFiles](https://docs.phcode.dev/api/API-Reference/search/FindInFiles): Import :
-- [FindUtils](https://docs.phcode.dev/api/API-Reference/search/FindUtils): Import :
-- [QuickOpen](https://docs.phcode.dev/api/API-Reference/search/QuickOpen): Import :
-- [QuickOpenHelper](https://docs.phcode.dev/api/API-Reference/search/QuickOpenHelper): Import :
-- [QuickSearchField](https://docs.phcode.dev/api/API-Reference/search/QuickSearchField): Import :
-- [SearchModel](https://docs.phcode.dev/api/API-Reference/search/SearchModel): Import :
-- [SearchResultsView](https://docs.phcode.dev/api/API-Reference/search/SearchResultsView): Import :
-- [AppInit](https://docs.phcode.dev/api/API-Reference/utils/AppInit): Import :
-- [Async](https://docs.phcode.dev/api/API-Reference/utils/Async): Import :
-- [ColorUtils](https://docs.phcode.dev/api/API-Reference/utils/ColorUtils): Import :
-- [DeprecationWarning](https://docs.phcode.dev/api/API-Reference/utils/DeprecationWarning): Import :
-- [DragAndDrop](https://docs.phcode.dev/api/API-Reference/utils/DragAndDrop): Import :
-- [DropdownEventHandler](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler): Import :
-- [EventDispatcher](https://docs.phcode.dev/api/API-Reference/utils/EventDispatcher): Import :
-- [EventManager](https://docs.phcode.dev/api/API-Reference/utils/EventManager): Import :
-- [ExtensionInterface](https://docs.phcode.dev/api/API-Reference/utils/ExtensionInterface): Import :
-- [ExtensionLoader](https://docs.phcode.dev/api/API-Reference/utils/ExtensionLoader): Import :
-- [ExtensionUtils](https://docs.phcode.dev/api/API-Reference/utils/ExtensionUtils): Import :
-- [FeatureGate](https://docs.phcode.dev/api/API-Reference/utils/FeatureGate): Import :
-- [KeyEvent](https://docs.phcode.dev/api/API-Reference/utils/KeyEvent): Import :
-- [LocalizationUtils](https://docs.phcode.dev/api/API-Reference/utils/LocalizationUtils): Import :
-- [NativeApp](https://docs.phcode.dev/api/API-Reference/utils/NativeApp): Import :
-- [NodeUtils](https://docs.phcode.dev/api/API-Reference/utils/NodeUtils): Import :
-- [PerfUtils](https://docs.phcode.dev/api/API-Reference/utils/PerfUtils): Import :
-- [Resizer](https://docs.phcode.dev/api/API-Reference/utils/Resizer): Import :
-- [StringMatch](https://docs.phcode.dev/api/API-Reference/utils/StringMatch): Import :
-- [StringUtils](https://docs.phcode.dev/api/API-Reference/utils/StringUtils): Import :
-- [TokenUtils](https://docs.phcode.dev/api/API-Reference/utils/TokenUtils): Import :
-- [ValidationUtils](https://docs.phcode.dev/api/API-Reference/utils/ValidationUtils): Import :
-- [ViewUtils](https://docs.phcode.dev/api/API-Reference/utils/ViewUtils): Import :
-- [ZipUtils](https://docs.phcode.dev/api/API-Reference/utils/ZipUtils): Import :
-- [MainViewFactory](https://docs.phcode.dev/api/API-Reference/view/MainViewFactory): Import :
-- [MainViewManager](https://docs.phcode.dev/api/API-Reference/view/MainViewManager): Import :
-- [Pane](https://docs.phcode.dev/api/API-Reference/view/Pane): Import :
-- [PanelView](https://docs.phcode.dev/api/API-Reference/view/PanelView): Import :
-- [PluginPanelView](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView): Import :
-- [SidebarTabs](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs): Import :
-- [ThemeManager](https://docs.phcode.dev/api/API-Reference/view/ThemeManager): Import :
-- [VideoPlayer](https://docs.phcode.dev/api/API-Reference/view/VideoPlayer): Import :
-- [ViewCommandHandlers](https://docs.phcode.dev/api/API-Reference/view/ViewCommandHandlers): Import :
-- [ViewStateManager](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager): Import :
-- [WorkspaceManager](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager): Import :
-- [DefaultDialogs](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs): Import :
-- [Dialogs](https://docs.phcode.dev/api/API-Reference/widgets/Dialogs): Import :
-- [DropdownButton](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton): Import :
-- [ModalBar](https://docs.phcode.dev/api/API-Reference/widgets/ModalBar): Import :
-- [NotificationUI](https://docs.phcode.dev/api/API-Reference/widgets/NotificationUI): Import :
-- [PopUpManager](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager): Import :
-- [StatusBar](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar): Import :
-- [IndexingWorker](https://docs.phcode.dev/api/API-Reference/worker/IndexingWorker): Import :
-- [WorkerComm](https://docs.phcode.dev/api/API-Reference/worker/WorkerComm): Import :
+- [CommandManager](https://docs.phcode.dev/api/API-Reference/command/CommandManager): Import command/CommandManager in a Phoenix Code extension with brackets.getModule(). Look up getID() and execute().
+- [Commands](https://docs.phcode.dev/api/API-Reference/command/Commands): Import command/Commands in a Phoenix Code extension with brackets.getModule(). Look up FILE\_NEW\_UNTITLED and FILE\_NEW.
+- [KeyBindingManager](https://docs.phcode.dev/api/API-Reference/command/KeyBindingManager): Import command/KeyBindingManager in a Phoenix Code extension with brackets.getModule(). Look up formatKeyDescriptor() and removeBinding().
+- [KeyboardOverlayMode](https://docs.phcode.dev/api/API-Reference/command/KeyboardOverlayMode): Import command/KeyboardOverlayMode in a Phoenix Code extension with brackets.getModule(). Look up startOverlayMode() and exitOverlayMode().
+- [Keys](https://docs.phcode.dev/api/API-Reference/command/Keys): Import command/Keys in a Phoenix Code extension with brackets.getModule(). Look up KEY.
+- [Menus](https://docs.phcode.dev/api/API-Reference/command/Menus): Import command/Menus in a Phoenix Code extension with brackets.getModule(). Look up getCommand() and getParentMenu().
+- [DocumentManager](https://docs.phcode.dev/api/API-Reference/document/DocumentManager): Import document/DocumentManager in a Phoenix Code extension with brackets.getModule(). Look up getOpenDocumentForPath() and getAllOpenDocuments().
+- [TextRange](https://docs.phcode.dev/api/API-Reference/document/TextRange): Import document/TextRange in a Phoenix Code extension with brackets.getModule(). Look up dispose().
+- [CodeHintManager](https://docs.phcode.dev/api/API-Reference/editor/CodeHintManager): Import editor/CodeHintManager in a Phoenix Code extension with brackets.getModule(). Look up registerHintProvider() and hasValidExclusion().
+- [EditorManager](https://docs.phcode.dev/api/API-Reference/editor/EditorManager): Import editor/EditorManager in a Phoenix Code extension with brackets.getModule(). Look up getCurrentFullEditor() and closeInlineWidget().
+- [BeautificationManager](https://docs.phcode.dev/api/API-Reference/features/BeautificationManager): Import features/BeautificationManager in a Phoenix Code extension with brackets.getModule(). Look up beautifyEditor() and beautifyText().
+- [NewFileContentManager](https://docs.phcode.dev/api/API-Reference/features/NewFileContentManager): Import features/NewFileContentManager in a Phoenix Code extension with brackets.getModule(). Look up getInitialContentForFile().
+- [PriorityBasedRegistration](https://docs.phcode.dev/api/API-Reference/features/PriorityBasedRegistration): Find the JavaScript import for features/PriorityBasedRegistration and load it in a Phoenix Code extension with brackets.getModule().
+- [QuickViewManager](https://docs.phcode.dev/api/API-Reference/features/QuickViewManager): Import features/QuickViewManager in a Phoenix Code extension with brackets.getModule(). Look up showQuickView() and isQuickViewShown().
+- [SelectionViewManager](https://docs.phcode.dev/api/API-Reference/features/SelectionViewManager): Import features/SelectionViewManager in a Phoenix Code extension with brackets.getModule(). Look up getVisibleSelectionBounds() and positionPreview().
+- [TaskManager](https://docs.phcode.dev/api/API-Reference/features/TaskManager): Import features/TaskManager in a Phoenix Code extension with brackets.getModule(). Look up addNewTask().
+- [FileUtils](https://docs.phcode.dev/api/API-Reference/file/FileUtils): Import file/FileUtils in a Phoenix Code extension with brackets.getModule(). Look up readAsText() and writeText().
+- [Directory](https://docs.phcode.dev/api/API-Reference/filesystem/Directory): Import filesystem/Directory in a Phoenix Code extension with brackets.getModule(). Look up isEmptyAsync() and unlinkEmptyDirectoryAsync().
+- [File](https://docs.phcode.dev/api/API-Reference/filesystem/File): Import filesystem/File in a Phoenix Code extension with brackets.getModule(). Look up read() and write().
+- [FileIndex](https://docs.phcode.dev/api/API-Reference/filesystem/FileIndex): Import filesystem/FileIndex in a Phoenix Code extension with brackets.getModule(). Look up clear() and doNotRemoveFromIndex().
+- [FileSystemEntry](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemEntry): Import filesystem/FileSystemEntry in a Phoenix Code extension with brackets.getModule(). Look up toString() and exists().
+- [FileSystemError](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemError): Find the JavaScript import for filesystem/FileSystemError and load it in a Phoenix Code extension with brackets.getModule().
+- [FileSystemStats](https://docs.phcode.dev/api/API-Reference/filesystem/FileSystemStats): Find the JavaScript import for filesystem/FileSystemStats and load it in a Phoenix Code extension with brackets.getModule().
+- [RemoteFile](https://docs.phcode.dev/api/API-Reference/filesystem/RemoteFile): Import filesystem/RemoteFile in a Phoenix Code extension with brackets.getModule(). Look up toString() and stat().
+- [WatchedRoot](https://docs.phcode.dev/api/API-Reference/filesystem/WatchedRoot): Import filesystem/WatchedRoot in a Phoenix Code extension with brackets.getModule(). Look up INACTIVE and STARTING.
+- [Preferences](https://docs.phcode.dev/api/API-Reference/JSUtils/Preferences): Import JSUtils/Preferences in a Phoenix Code extension with brackets.getModule(). Look up getExcludedDirectories() and getExcludedFiles().
+- [ScopeManager](https://docs.phcode.dev/api/API-Reference/JSUtils/ScopeManager): Import JSUtils/ScopeManager in a Phoenix Code extension with brackets.getModule(). Look up getBuiltins() and postMessage().
+- [Session](https://docs.phcode.dev/api/API-Reference/JSUtils/Session): Import JSUtils/Session in a Phoenix Code extension with brackets.getModule(). Look up getPath() and getCursor().
+- [CodeInspection](https://docs.phcode.dev/api/API-Reference/language/CodeInspection): Import language/CodeInspection in a Phoenix Code extension with brackets.getModule(). Look up getProvidersForPath() and getProviderIDsForLanguage().
+- [CSSUtils](https://docs.phcode.dev/api/API-Reference/language/CSSUtils): Import language/CSSUtils in a Phoenix Code extension with brackets.getModule(). Look up isCSSPreprocessorFile() and getInfoAtPos().
+- [HTMLDOMDiff](https://docs.phcode.dev/api/API-Reference/language/HTMLDOMDiff): Import language/HTMLDOMDiff in a Phoenix Code extension with brackets.getModule(). Look up domdiff() and queuePush().
+- [HTMLSimpleDOM](https://docs.phcode.dev/api/API-Reference/language/HTMLSimpleDOM): Import language/HTMLSimpleDOM in a Phoenix Code extension with brackets.getModule(). Look up update() and updateAttributeSignature().
+- [HTMLUtils](https://docs.phcode.dev/api/API-Reference/language/HTMLUtils): Import language/HTMLUtils in a Phoenix Code extension with brackets.getModule(). Look up getTagAttributes() and createTagInfo().
+- [JSONUtils](https://docs.phcode.dev/api/API-Reference/language/JSONUtils): Import language/JSONUtils in a Phoenix Code extension with brackets.getModule(). Look up stripQuotes() and getContextInfo().
+- [JSUtils](https://docs.phcode.dev/api/API-Reference/language/JSUtils): Import language/JSUtils in a Phoenix Code extension with brackets.getModule(). Look up findMatchingFunctions() and findAllMatchingFunctionsInText().
+- [LanguageManager](https://docs.phcode.dev/api/API-Reference/language/LanguageManager): Import language/LanguageManager in a Phoenix Code extension with brackets.getModule(). Look up getId() and getName().
+- [XMLUtils](https://docs.phcode.dev/api/API-Reference/language/XMLUtils): Import language/XMLUtils in a Phoenix Code extension with brackets.getModule(). Look up getTagInfo() and getValueQuery().
+- [NodeConnector](https://docs.phcode.dev/api/API-Reference/NodeConnector): Import NodeConnector in a Phoenix Code extension with brackets.getModule(). Look up createNodeConnector() and isNodeAvailable().
+- [PreferencesManager](https://docs.phcode.dev/api/API-Reference/preferences/PreferencesManager): Import preferences/PreferencesManager in a Phoenix Code extension with brackets.getModule(). Look up getUserPrefFile() and getExtensionPrefs().
+- [StateManager](https://docs.phcode.dev/api/API-Reference/preferences/StateManager): Import preferences/StateManager in a Phoenix Code extension with brackets.getModule(). Look up getVal() and setVal().
+- [FileSyncManager](https://docs.phcode.dev/api/API-Reference/project/FileSyncManager): Import project/FileSyncManager in a Phoenix Code extension with brackets.getModule(). Look up syncOpenDocuments().
+- [FileTreeView](https://docs.phcode.dev/api/API-Reference/project/FileTreeView): Import project/FileTreeView in a Phoenix Code extension with brackets.getModule(). Look up componentDidMount() and getInitialState().
+- [FileTreeViewModel](https://docs.phcode.dev/api/API-Reference/project/FileTreeViewModel): Import project/FileTreeViewModel in a Phoenix Code extension with brackets.getModule(). Look up isFile().
+- [FileViewController](https://docs.phcode.dev/api/API-Reference/project/FileViewController): Import project/FileViewController in a Phoenix Code extension with brackets.getModule(). Look up setFileViewFocus() and openAndSelectDocument().
+- [ProjectManager](https://docs.phcode.dev/api/API-Reference/project/ProjectManager): Import project/ProjectManager in a Phoenix Code extension with brackets.getModule(). Look up getFileTreeContext() and getSelectedItem().
+- [ProjectModel](https://docs.phcode.dev/api/API-Reference/project/ProjectModel): Import project/ProjectModel in a Phoenix Code extension with brackets.getModule(). Look up isValidFilename() and isValidPath().
+- [SidebarView](https://docs.phcode.dev/api/API-Reference/project/SidebarView): Import project/SidebarView in a Phoenix Code extension with brackets.getModule(). Look up toggle() and show().
+- [WorkingSetSort](https://docs.phcode.dev/api/API-Reference/project/WorkingSetSort): Import project/WorkingSetSort in a Phoenix Code extension with brackets.getModule(). Look up getCommandID() and getCompareFn().
+- [WorkingSetView](https://docs.phcode.dev/api/API-Reference/project/WorkingSetView): Import project/WorkingSetView in a Phoenix Code extension with brackets.getModule(). Look up refreshSelection() and refresh().
+- [FileFilters](https://docs.phcode.dev/api/API-Reference/search/FileFilters): Import search/FileFilters in a Phoenix Code extension with brackets.getModule(). Look up getActiveFilter() and setActiveFilter().
+- [FindBar](https://docs.phcode.dev/api/API-Reference/search/FindBar): Import search/FindBar in a Phoenix Code extension with brackets.getModule(). Look up open() and close().
+- [FindInFiles](https://docs.phcode.dev/api/API-Reference/search/FindInFiles): Import search/FindInFiles in a Phoenix Code extension with brackets.getModule(). Look up getCandidateFiles() and doSearchInScope().
+- [FindUtils](https://docs.phcode.dev/api/API-Reference/search/FindUtils): Import search/FindUtils in a Phoenix Code extension with brackets.getModule(). Look up parseDollars() and performReplacements().
+- [QuickOpen](https://docs.phcode.dev/api/API-Reference/search/QuickOpen): Import search/QuickOpen in a Phoenix Code extension with brackets.getModule(). Look up QuickOpenPlugin() and addQuickOpenPlugin().
+- [QuickOpenHelper](https://docs.phcode.dev/api/API-Reference/search/QuickOpenHelper): Import search/QuickOpenHelper in a Phoenix Code extension with brackets.getModule(). Look up match() and itemFocus().
+- [QuickSearchField](https://docs.phcode.dev/api/API-Reference/search/QuickSearchField): Import search/QuickSearchField in a Phoenix Code extension with brackets.getModule(). Look up updateResults() and setText().
+- [SearchModel](https://docs.phcode.dev/api/API-Reference/search/SearchModel): Find the JavaScript import for search/SearchModel and load it in a Phoenix Code extension with brackets.getModule().
+- [SearchResultsView](https://docs.phcode.dev/api/API-Reference/search/SearchResultsView): Find the JavaScript import for search/SearchResultsView and load it in a Phoenix Code extension with brackets.getModule().
+- [AppInit](https://docs.phcode.dev/api/API-Reference/utils/AppInit): Import utils/AppInit in a Phoenix Code extension with brackets.getModule(). Look up appReady() and htmlReady().
+- [Async](https://docs.phcode.dev/api/API-Reference/utils/Async): Import utils/Async in a Phoenix Code extension with brackets.getModule(). Look up add() and removeAll().
+- [ColorUtils](https://docs.phcode.dev/api/API-Reference/utils/ColorUtils): Import utils/ColorUtils in a Phoenix Code extension with brackets.getModule(). Look up formatColorHint().
+- [DeprecationWarning](https://docs.phcode.dev/api/API-Reference/utils/DeprecationWarning): Import utils/DeprecationWarning in a Phoenix Code extension with brackets.getModule(). Look up deprecationWarning() and deprecateEvent().
+- [DragAndDrop](https://docs.phcode.dev/api/API-Reference/utils/DragAndDrop): Import utils/DragAndDrop in a Phoenix Code extension with brackets.getModule(). Look up isValidDrop() and openDroppedFiles().
+- [DropdownEventHandler](https://docs.phcode.dev/api/API-Reference/utils/DropdownEventHandler): Import utils/DropdownEventHandler in a Phoenix Code extension with brackets.getModule(). Look up open() and close().
+- [EventDispatcher](https://docs.phcode.dev/api/API-Reference/utils/EventDispatcher): Import utils/EventDispatcher in a Phoenix Code extension with brackets.getModule(). Look up splitNs() and setLeakThresholdForEvent().
+- [EventManager](https://docs.phcode.dev/api/API-Reference/utils/EventManager): Import utils/EventManager in a Phoenix Code extension with brackets.getModule(). Look up registerEventHandler() and isExistsEventHandler().
+- [ExtensionInterface](https://docs.phcode.dev/api/API-Reference/utils/ExtensionInterface): Import utils/ExtensionInterface in a Phoenix Code extension with brackets.getModule(). Look up registerExtensionInterface() and isExistsExtensionInterface().
+- [ExtensionLoader](https://docs.phcode.dev/api/API-Reference/utils/ExtensionLoader): Import utils/ExtensionLoader in a Phoenix Code extension with brackets.getModule(). Look up getDefaultExtensionPath() and getUserExtensionPath().
+- [ExtensionUtils](https://docs.phcode.dev/api/API-Reference/utils/ExtensionUtils): Import utils/ExtensionUtils in a Phoenix Code extension with brackets.getModule(). Look up addEmbeddedStyleSheet() and addLinkedStyleSheet().
+- [FeatureGate](https://docs.phcode.dev/api/API-Reference/utils/FeatureGate): Import utils/FeatureGate in a Phoenix Code extension with brackets.getModule(). Look up registerFeatureGate() and getAllRegisteredFeatures().
+- [KeyEvent](https://docs.phcode.dev/api/API-Reference/utils/KeyEvent): Find the JavaScript import for utils/KeyEvent and load it in a Phoenix Code extension with brackets.getModule().
+- [LocalizationUtils](https://docs.phcode.dev/api/API-Reference/utils/LocalizationUtils): Import utils/LocalizationUtils in a Phoenix Code extension with brackets.getModule(). Look up getLocalizedLabel() and getFormattedDateTime().
+- [NativeApp](https://docs.phcode.dev/api/API-Reference/utils/NativeApp): Import utils/NativeApp in a Phoenix Code extension with brackets.getModule(). Look up openLiveBrowser() and closeLiveBrowser().
+- [NodeUtils](https://docs.phcode.dev/api/API-Reference/utils/NodeUtils): Import utils/NodeUtils in a Phoenix Code extension with brackets.getModule(). Look up fetchURLText() and getPhoenixBinaryVersion().
+- [PerfUtils](https://docs.phcode.dev/api/API-Reference/utils/PerfUtils): Import utils/PerfUtils in a Phoenix Code extension with brackets.getModule(). Look up createPerfMeasurement() and markStart().
+- [Resizer](https://docs.phcode.dev/api/API-Reference/utils/Resizer): Import utils/Resizer in a Phoenix Code extension with brackets.getModule(). Look up show() and hide().
+- [StringMatch](https://docs.phcode.dev/api/API-Reference/utils/StringMatch): Import utils/StringMatch in a Phoenix Code extension with brackets.getModule(). Look up SearchResult() and stringMatch().
+- [StringUtils](https://docs.phcode.dev/api/API-Reference/utils/StringUtils): Import utils/StringUtils in a Phoenix Code extension with brackets.getModule(). Look up format() and regexEscape().
+- [TokenUtils](https://docs.phcode.dev/api/API-Reference/utils/TokenUtils): Import utils/TokenUtils in a Phoenix Code extension with brackets.getModule(). Look up getTokenAt() and getInitialContext().
+- [ValidationUtils](https://docs.phcode.dev/api/API-Reference/utils/ValidationUtils): Import utils/ValidationUtils in a Phoenix Code extension with brackets.getModule(). Look up isInteger() and isIntegerInRange().
+- [ViewUtils](https://docs.phcode.dev/api/API-Reference/utils/ViewUtils): Import utils/ViewUtils in a Phoenix Code extension with brackets.getModule(). Look up addScrollerShadow() and removeScrollerShadow().
+- [ZipUtils](https://docs.phcode.dev/api/API-Reference/utils/ZipUtils): Import utils/ZipUtils in a Phoenix Code extension with brackets.getModule(). Look up unzipBinDataToLocation() and zipFolder().
+- [MainViewFactory](https://docs.phcode.dev/api/API-Reference/view/MainViewFactory): Import view/MainViewFactory in a Phoenix Code extension with brackets.getModule(). Look up registerViewFactory() and findSuitableFactoryForPath().
+- [MainViewManager](https://docs.phcode.dev/api/API-Reference/view/MainViewManager): Import view/MainViewManager in a Phoenix Code extension with brackets.getModule(). Look up isExclusiveToPane() and getActivePaneId().
+- [Pane](https://docs.phcode.dev/api/API-Reference/view/Pane): Find the JavaScript import for view/Pane and load it in a Phoenix Code extension with brackets.getModule().
+- [PanelView](https://docs.phcode.dev/api/API-Reference/view/PanelView): Import view/PanelView in a Phoenix Code extension with brackets.getModule(). Look up Panel() and isVisible().
+- [PluginPanelView](https://docs.phcode.dev/api/API-Reference/view/PluginPanelView): Import view/PluginPanelView in a Phoenix Code extension with brackets.getModule(). Look up isVisible() and registerCanBeShownHandler().
+- [SidebarTabs](https://docs.phcode.dev/api/API-Reference/view/SidebarTabs): Import view/SidebarTabs in a Phoenix Code extension with brackets.getModule(). Look up addTab() and addToTab().
+- [ThemeManager](https://docs.phcode.dev/api/API-Reference/view/ThemeManager): Import view/ThemeManager in a Phoenix Code extension with brackets.getModule(). Look up getCurrentTheme() and getAllThemes().
+- [VideoPlayer](https://docs.phcode.dev/api/API-Reference/view/VideoPlayer): Import view/VideoPlayer in a Phoenix Code extension with brackets.getModule(). Look up createPlayer() and renderFullScreenPlayer().
+- [ViewCommandHandlers](https://docs.phcode.dev/api/API-Reference/view/ViewCommandHandlers): Import view/ViewCommandHandlers in a Phoenix Code extension with brackets.getModule(). Look up setFontSize() and getFontSize().
+- [ViewStateManager](https://docs.phcode.dev/api/API-Reference/view/ViewStateManager): Import view/ViewStateManager in a Phoenix Code extension with brackets.getModule(). Look up reset() and updateViewState().
+- [WorkspaceManager](https://docs.phcode.dev/api/API-Reference/view/WorkspaceManager): Import view/WorkspaceManager in a Phoenix Code extension with brackets.getModule(). Look up createBottomPanel() and destroyBottomPanel().
+- [DefaultDialogs](https://docs.phcode.dev/api/API-Reference/widgets/DefaultDialogs): Import widgets/DefaultDialogs in a Phoenix Code extension with brackets.getModule(). Look up DIALOG\_ID\_ERROR and DIALOG\_ID\_INFO.
+- [Dialogs](https://docs.phcode.dev/api/API-Reference/widgets/Dialogs): Import widgets/Dialogs in a Phoenix Code extension with brackets.getModule(). Look up showModalDialogUsingTemplate() and showModalDialog().
+- [DropdownButton](https://docs.phcode.dev/api/API-Reference/widgets/DropdownButton): Import widgets/DropdownButton in a Phoenix Code extension with brackets.getModule(). Look up DropdownButton() and setButtonLabel().
+- [ModalBar](https://docs.phcode.dev/api/API-Reference/widgets/ModalBar): Import widgets/ModalBar in a Phoenix Code extension with brackets.getModule(). Look up height() and prepareClose().
+- [NotificationUI](https://docs.phcode.dev/api/API-Reference/widgets/NotificationUI): Import widgets/NotificationUI in a Phoenix Code extension with brackets.getModule(). Look up createFromTemplate() and createToastFromTemplate().
+- [PopUpManager](https://docs.phcode.dev/api/API-Reference/widgets/PopUpManager): Import widgets/PopUpManager in a Phoenix Code extension with brackets.getModule(). Look up addPopUp() and removePopUp().
+- [StatusBar](https://docs.phcode.dev/api/API-Reference/widgets/StatusBar): Import widgets/StatusBar in a Phoenix Code extension with brackets.getModule(). Look up showBusyIndicator() and hideBusyIndicator().
+- [IndexingWorker](https://docs.phcode.dev/api/API-Reference/worker/IndexingWorker): Find the JavaScript import for worker/IndexingWorker and load it in a Phoenix Code extension with brackets.getModule().
+- [WorkerComm](https://docs.phcode.dev/api/API-Reference/worker/WorkerComm): Import worker/WorkerComm in a Phoenix Code extension with brackets.getModule(). Look up createWorkerComm().
