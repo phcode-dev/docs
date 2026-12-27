@@ -1,0 +1,46 @@
+{
+  "pro": {
+    "watchPath": "/videos/chrome-html-pro",
+    "guidePath": "/blog/open-an-html-file-in-chrome?edition=pro#edit-in-phoenix-pro",
+    "topic": "HTML, CSS and JavaScript",
+    "platform": "linux",
+    "title": "Open HTML in Chrome and edit the page in Phoenix Pro",
+    "context": "The Trail Notes practice folder is extracted and index.html is open in Phoenix Pro on Linux. The orange pen shows Edit Mode is on.",
+    "source": "/tutorials/media/chrome-html-pro.mp4",
+    "poster": "/tutorials/media/chrome-html-pro.jpg",
+    "captions": "/tutorials/media/chrome-html-pro.vtt",
+    "width": 1200,
+    "height": 896,
+    "label": "Open index.html in Chrome, change the heading in Phoenix Pro Design Mode and reload the saved page",
+    "metadata": {
+      "name": "Open HTML in Chrome and edit the page in Phoenix Pro",
+      "description": "Open a local HTML file in Chrome. Edit the heading directly in Live Preview, save index.html and check the new text in Chrome.",
+      "duration": "PT24.633S",
+      "dateCreated": "2026-12-28"
+    },
+    "guideLinkText": "Follow the Phoenix Pro steps",
+    "durationLimitSeconds": 30
+  },
+  "community": {
+    "watchPath": "/videos/chrome-html-community",
+    "guidePath": "/blog/open-an-html-file-in-chrome?edition=community#edit-the-html-in-community",
+    "topic": "HTML, CSS and JavaScript",
+    "platform": "linux",
+    "title": "Open HTML in Chrome and edit it in Phoenix Code Community",
+    "context": "The Trail Notes folder is extracted and index.html is open on Linux with the file list collapsed. The HTML and Highlight Mode steps work in Community (free) and Phoenix Pro.",
+    "source": "/tutorials/media/chrome-html-community.mp4",
+    "poster": "/tutorials/media/chrome-html-community.jpg",
+    "captions": "/tutorials/media/chrome-html-community.vtt",
+    "width": 1200,
+    "height": 896,
+    "label": "Use Highlight Mode to locate the HTML heading, edit its text and reload index.html in Chrome",
+    "metadata": {
+      "name": "Open HTML in Chrome and edit it in Phoenix Code Community",
+      "description": "Open index.html in Chrome, click the heading in Highlight Mode to locate its h1 tags, edit the text and check the saved page.",
+      "duration": "PT24S",
+      "dateCreated": "2026-12-28"
+    },
+    "guideLinkText": "Follow the Community steps",
+    "durationLimitSeconds": 30
+  }
+}

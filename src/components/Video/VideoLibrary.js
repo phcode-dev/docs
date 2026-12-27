@@ -40,7 +40,7 @@ export default function VideoLibrary({library}) {
   const total = topic ? groups.get(topic)?.length || 0 : count;
   const active = Object.values(filters).some(Boolean);
   return <Layout title="Video library" description="Watch short Phoenix Code tutorials. Find a task by topic, edition or device, then open the video, transcript and step-by-step guide.">
-    <main className={styles.library}>
+    <main className={styles.library} data-video-results={total}>
       <header className={styles.header}>
         <h1>Video library</h1>
         <div role="search" aria-label="Filter videos" className={styles.controls}>
@@ -48,7 +48,7 @@ export default function VideoLibrary({library}) {
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
             </svg>
-            <input type="search" placeholder="Search videos" aria-label="Search videos"
+            <input type="search" placeholder="Search videos" aria-label="Search videos" data-clarity-mask="true"
               value={search} onChange={event => change({search: event.target.value})} />
           </label>
           <Filter label="Topic" className={styles.mobile} value={topic}
@@ -77,7 +77,7 @@ export default function VideoLibrary({library}) {
           {[...groups].filter(([name, items]) => items.length && (!topic || topic === name)).map(([name, items]) =>
             <section key={name}>
               <h2>{name}</h2>
-              <VideoGrid items={items} />
+              <VideoGrid items={items} source="library" />
             </section>)}
         </div>
       </div>

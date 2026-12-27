@@ -41,7 +41,7 @@ export default function VideoWatchPage({video}) {
           {video.related.length > 0 && <h2>Related videos</h2>}
           <Link to="/videos">Browse all videos</Link>
         </div>
-        {video.related.length > 0 && <VideoGrid items={video.related} />}
+        {video.related.length > 0 && <VideoGrid items={video.related} source="related" />}
       </aside>
     </main>
   </Layout>;
