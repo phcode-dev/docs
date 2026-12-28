@@ -149,7 +149,7 @@ Check that your photo appears. Make the window narrower: the photo should shrink
 
 The finished page above is shown in Design Mode. To check it inside Phoenix Code, click the **orange pen** to turn visual editing off. It turns gray, and you can use the page as a visitor would.
 
-**You've added your own picture to a website.** Next, [make a link open another page](https://docs.phcode.dev/docs/tutorials/link-pages).
+**You've added your own picture to a website.** Next, [make a link open another page](https://docs.phcode.dev/docs/tutorials/link-pages) or [add video and audio players](https://docs.phcode.dev/docs/tutorials/add-video-and-audio).
 
 ## Need help?
 

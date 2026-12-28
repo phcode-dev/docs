@@ -1,0 +1,35 @@
+body {
+  margin: 0;
+  background: #f8f3e9;
+  color: #182f3d;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  width: min(88%, 25rem);
+  margin: 2.5rem auto;
+}
+
+h1 {
+  margin: 0;
+  border-bottom: 2px solid;
+  padding-bottom: 0.45em;
+  font: bold 2.4rem Georgia, serif;
+}
+
+h2 {
+  margin: 1.5rem 0 0.65rem;
+  font-size: 1.125rem;
+}
+
+video, audio {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+}
+
+video {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #182f3d;
+}

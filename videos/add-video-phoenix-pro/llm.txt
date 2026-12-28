@@ -1,0 +1,24 @@
+# Add an MP4 video to a page in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/add-video-phoenix-pro)
+
+26 seconds · On-screen instructions
+
+[Insert a video under Watch the sunset, set its source and play it in Phoenix Pro](https://docs.phcode.dev/tutorials/media/lake-video-pro.mp4)
+
+Open index.html from the Lake session project in Design Mode. The orange pen shows that Edit Mode is on. The sunset clip is silent.
+
+[Get the project and follow the video steps](https://docs.phcode.dev/docs/tutorials/add-video-and-audio?edition=pro#pro-video)
+
+**Read the video’s on-screen instructions**
+
+1. Select “Watch the sunset” in Edit Mode.
+2. Click + and choose After.
+3. Search for video. Select Video.
+4. Click “video” on the blue toolbar.
+5. Click + beside Attributes.
+6. Type src, then press Tab.
+7. Enter media/sunset.mp4
+8. Close Properties and click Save.
+9. Turn off Edit Mode with the pen.
+10. Press Play to check the sunset.

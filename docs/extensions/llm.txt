@@ -1,10 +1,10 @@
-# Extensions
+# Install extensions and themes
 
 [Open the original page](https://docs.phcode.dev/docs/extensions)
 
 Phoenix Pro and Community (free) use the same **Extension Manager** to add features, themes, and language support.
 
-To open the Extension Manager, click the extension icon on the right-hand toolbar, as shown below.
+To open **Extension Manager**, click the building block icon on the right, just below the lightning bolt. For a new color scheme, [go to the theme instructions](https://docs.phcode.dev/docs/extensions#themes).
 
 ![Extension Manager icon location on the right toolbar](https://docs.phcode.dev/assets/images/extension-manager-button-467fe5a1b8e23ada40a5990a2cffa081.png "Click the Extension Manager icon on the right toolbar")
 
@@ -25,6 +25,28 @@ A **Sort** dropdown at the top of the dialog orders the list by **Last Updated**
 - **Update**: when a newer version is available, an **Update** button appears on the extension's card in **Installed**.
 - **Remove**: click **Remove** on the card in **Installed**, then confirm with **Remove Extensions and Reload**.
 
+## Install and apply an editor theme
+
+For a built-in light or dark theme, [choose one in View → Themes…](https://docs.phcode.dev/docs/customizing-editor#switching-the-theme). To try a community theme such as **Earth**, open **Extension Manager** and connect to the internet.
+
+1. Click **Themes** (the paint palette) and type `Earth` in **Search**.
+
+2. Find **Earth** in the results. Use **More info…** to check the source, then click **Install** on that row if you trust it.
+
+   [![The Themes tab with Earth in Search and an Install button at the right end of the Earth row.](https://docs.phcode.dev/assets/images/lake-theme-search-458b11ef44a85fc9c4c00f383e123fe5.png)](https://docs.phcode.dev/tutorials/media/lake-theme-search.png)
+
+3. When you see **Installation successful!**, click **Close**.
+
+4. Click **Installed** and find **Earth**. Click **Apply** beside it, then **Done**. The background behind your code turns dark.
+
+   [![The Installed tab shows Earth with an Apply button beside Remove.](https://docs.phcode.dev/assets/images/extension-installed-theme-c922c041713874f47b78f9cc92a6e85d.png)](https://docs.phcode.dev/tutorials/media/extension-installed-theme.png)
+
+[Find Earth in Themes, install it and apply it from the Installed tab](https://docs.phcode.dev/tutorials/media/install-editor-theme.mp4)
+
+[Open video](https://docs.phcode.dev/videos/install-editor-theme)
+
+To switch back, open **View → Themes…**, choose your previous theme under **Current Theme** and click **Done**. Earth stays installed.
+
 ## Why won't my extension install?
 
 Open the **Extension Manager** on the right. Choose **Available** for features or **Themes** for color themes, then type the name in **Search**. Look at the message on the matching item. Click or tap the screenshots below to see them full size.
@@ -41,19 +63,9 @@ Check the note beside its name. For example, the **Code Folding** listing says i
 
    [![The Install Extension dialog shows Installation failed, the detail Unknown internal error, and a Close button.](https://docs.phcode.dev/assets/images/extension-download-failed-8f8f84f6137b12509d2b4feb18731dd2.png)](https://docs.phcode.dev/tutorials/media/extension-download-failed.png)
 
-2. When you see **Installation successful!**, click **Close**. Choose **Installed** and search for the same name. Here the **Earth** theme has an **Apply** button. Click it if you want to switch to that theme, then click **Done**.
-
-   [![Under Installed, searching for Earth shows the theme with Apply and Remove buttons.](https://docs.phcode.dev/assets/images/extension-installed-theme-c922c041713874f47b78f9cc92a6e85d.png)](https://docs.phcode.dev/tutorials/media/extension-installed-theme.png)
+2. When you see **Installation successful!**, click **Close**. Choose **Installed** and search for the same name. If you installed a theme, [apply it to the editor](https://docs.phcode.dev/docs/extensions#themes).
 
 If the next attempt also fails, choose **Help → Phoenix Code Support**. Include the extension name, the exact message, your operating system, and your Phoenix Code version.
-
-## Themes
-
-Themes use the same flow under the **Themes** tab.
-
-![Themes tab in the Extension Manager](https://docs.phcode.dev/assets/images/themes-tab-8a777fbb22571d147609b325b6c18273.png "Themes tab in the Extension Manager")
-
-To switch to an installed theme, either pick it from `View > Themes...` (see [Customizing the Editor → Themes](https://docs.phcode.dev/docs/customizing-editor#themes)) or click **Apply** next to the theme in **Installed**.
 
 ## Create your own
 
@@ -69,12 +81,12 @@ For authoring extensions and themes, see the API section:
 
 For a curated list of community extensions worth checking out, see [Popular Extensions](https://docs.phcode.dev/docs/popular-extensions).
 
+- [Install and apply an editor theme](https://docs.phcode.dev/docs/extensions#themes)
+
 - [Why won't my extension install?](https://docs.phcode.dev/docs/extensions#extension-wont-install)
 
   - [I found the extension, but there’s no Install button](https://docs.phcode.dev/docs/extensions#i-found-the-extension-but-theres-no-install-button)
   - [I clicked Install and saw “Installation failed.”](https://docs.phcode.dev/docs/extensions#i-clicked-install-and-saw-installation-failed)
-
-- [Themes](https://docs.phcode.dev/docs/extensions#themes)
 
 - [Create your own](https://docs.phcode.dev/docs/extensions#create-your-own)
 

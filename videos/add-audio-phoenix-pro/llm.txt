@@ -1,0 +1,24 @@
+# Add an MP3 audio player in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/add-audio-phoenix-pro)
+
+25 seconds · On-screen instructions
+
+[Add an audio player below Listen to the chimes and connect it to chimes.mp3](https://docs.phcode.dev/tutorials/media/lake-audio-pro.mp4)
+
+Open index.html from the Lake session project with Edit Mode on. The sunset video above the heading is optional. This silent recording shows the chime player’s progress.
+
+[Get the project and follow the audio steps](https://docs.phcode.dev/docs/tutorials/add-video-and-audio?edition=pro#pro-audio)
+
+**Read the video’s on-screen instructions**
+
+1. Select “Listen to the chimes” in Edit Mode.
+2. Click + and choose After.
+3. Search for audio. Select Audio.
+4. Click “audio” on the blue toolbar.
+5. Click + beside Attributes.
+6. Type src, then press Tab.
+7. Enter media/chimes.mp3
+8. Close Properties and click Save.
+9. Turn off Edit Mode with the pen.
+10. Press Play to check the chimes.

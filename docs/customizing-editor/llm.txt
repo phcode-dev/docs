@@ -1,12 +1,12 @@
-# Customizing the Editor
+# Change editor themes, fonts and layout
 
 [Open the original page](https://docs.phcode.dev/docs/customizing-editor)
 
-In **Phoenix Pro** and **Community (free)**, open **View → Themes…** to [change the editor background](https://docs.phcode.dev/docs/customizing-editor#switching-the-theme) or [adjust the font and text size](https://docs.phcode.dev/docs/customizing-editor#font). Your website keeps its own colors and fonts.
+In **Phoenix Pro** and **Community (free)**, open **View → Themes…** to [switch between light and dark themes](https://docs.phcode.dev/docs/customizing-editor#switching-the-theme) or [change the editor font and text size](https://docs.phcode.dev/docs/customizing-editor#font). Your website keeps its own colors and fonts.
 
-## Themes
+## Change the editor theme
 
-Choose **System Default** to follow your computer’s light or dark appearance, or pick a theme to keep the editor light or dark.
+To follow your computer’s light or dark appearance, choose **System Default** under **Current Theme**. To keep the same colors when your computer switches modes, choose a specific theme.
 
 ### Change the editor background color
 
@@ -17,7 +17,7 @@ Choose **System Default** to follow your computer’s light or dark appearance, 
 
 [![Themes Settings with Phoenix Dark Neo selected under Current Theme and Done in the lower right corner.](https://docs.phcode.dev/assets/images/editor-current-theme-8181e00154caa6c865b56e7bd594ab3a.png)](https://docs.phcode.dev/tutorials/media/editor-current-theme.png)
 
-For more colors, click **Get More...** beside **Current Theme** to [browse community themes](https://docs.phcode.dev/docs/extensions).
+Want more colors? Click **Get More...** beside **Current Theme** to open the **Themes** tab in Extension Manager. [Install and apply a new theme](https://docs.phcode.dev/docs/extensions#themes), then return to **View → Themes…** whenever you want to switch back.
 
 [See how to choose Phoenix Dark Neo and check the text cursor](https://docs.phcode.dev/tutorials/media/change-editor-theme.mp4)
 
@@ -200,7 +200,7 @@ Toggle between `No-Distractions` Mode and `Normal` Mode through `View > Menu` op
 
 Press `Shift + F11` to toggle between `No-Distractions` Mode and `Normal` Mode.
 
-- [Themes](https://docs.phcode.dev/docs/customizing-editor#themes)
+- [Change the editor theme](https://docs.phcode.dev/docs/customizing-editor#themes)
 
   - [Change the editor background color](https://docs.phcode.dev/docs/customizing-editor#switching-the-theme)
   - [Can I change the text cursor color?](https://docs.phcode.dev/docs/customizing-editor#cursor-color)

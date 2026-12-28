@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-82 videos
+86 videos
 
 ## Design and layout
 
@@ -34,6 +34,24 @@
 - [Verify that DeepSeek answered in Visual AI, 30 seconds, Both editions](https://docs.phcode.dev/videos/openrouter-check)
 - [Edit a CSS button rule with Ask AI in Phoenix Code, 24 seconds, Community (free)](https://docs.phcode.dev/videos/edit-css-with-visual-ai)
 
+## HTML, CSS and JavaScript
+
+- [Add an MP3 audio player in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/add-audio-phoenix-pro)
+- [Add an MP4 video to a page in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/add-video-phoenix-pro)
+- [Open HTML in Chrome and edit the page in Phoenix Pro, 25 seconds, Linux](https://docs.phcode.dev/videos/chrome-html-pro)
+- [Create an HTML file in Phoenix Code and open it in Chrome, 24 seconds, Both editions](https://docs.phcode.dev/videos/create-first-html-file)
+- [Find console.log messages from Live Preview in Chrome, 22 seconds, Both editions](https://docs.phcode.dev/videos/live-preview-console)
+- [Fix “No linter available for Text” in an HTML file, 17 seconds, Both editions](https://docs.phcode.dev/videos/fix-html-linter)
+- [Generate a favicon and add it to HTML in Phoenix Code, 29 seconds, Both editions · Linux](https://docs.phcode.dev/videos/favicon-html)
+- [Link CSS to HTML in Phoenix Code, 10 seconds, Both editions](https://docs.phcode.dev/videos/link-css-to-html)
+- [Make a CSS tooltip follow its button in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/css-anchor-positioning-tooltip)
+- [Pass arguments to a JavaScript function in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/javascript-functions)
+- [Turn on HTML linting in Phoenix Code, 23 seconds, Both editions](https://docs.phcode.dev/videos/html-lint-on-save)
+- [Add video and audio in HTML with Phoenix Code, 21 seconds, Community (free)](https://docs.phcode.dev/videos/add-video-audio-html)
+- [Open HTML in Chrome and edit it in Phoenix Code Community, 24 seconds, Community (free) · Linux](https://docs.phcode.dev/videos/chrome-html-community)
+- [Load hosted CSS and images in HTML Viewer, 11 seconds](https://docs.phcode.dev/videos/html-viewer-hosted-resources)
+- [Test inline JavaScript in HTML Viewer, 18 seconds](https://docs.phcode.dev/videos/html-viewer-inline-javascript)
+
 ## Projects and files
 
 - [Edit a heading in Phoenix Pro Design Mode on Linux, 29 seconds](https://docs.phcode.dev/videos/open-project-pro-linux)
@@ -49,21 +67,6 @@
 - [Open a folder and edit HTML in Phoenix Code Community on Linux, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project)
 - [Open a folder and edit HTML in Phoenix Code Community on macOS, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-macos)
 - [Open a folder and edit HTML in Phoenix Code Community on Windows, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-windows)
-
-## HTML, CSS and JavaScript
-
-- [Open HTML in Chrome and edit the page in Phoenix Pro, 25 seconds, Linux](https://docs.phcode.dev/videos/chrome-html-pro)
-- [Create an HTML file in Phoenix Code and open it in Chrome, 24 seconds, Both editions](https://docs.phcode.dev/videos/create-first-html-file)
-- [Find console.log messages from Live Preview in Chrome, 22 seconds, Both editions](https://docs.phcode.dev/videos/live-preview-console)
-- [Fix “No linter available for Text” in an HTML file, 17 seconds, Both editions](https://docs.phcode.dev/videos/fix-html-linter)
-- [Generate a favicon and add it to HTML in Phoenix Code, 29 seconds, Both editions · Linux](https://docs.phcode.dev/videos/favicon-html)
-- [Link CSS to HTML in Phoenix Code, 10 seconds, Both editions](https://docs.phcode.dev/videos/link-css-to-html)
-- [Make a CSS tooltip follow its button in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/css-anchor-positioning-tooltip)
-- [Pass arguments to a JavaScript function in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/javascript-functions)
-- [Turn on HTML linting in Phoenix Code, 23 seconds, Both editions](https://docs.phcode.dev/videos/html-lint-on-save)
-- [Open HTML in Chrome and edit it in Phoenix Code Community, 24 seconds, Community (free) · Linux](https://docs.phcode.dev/videos/chrome-html-community)
-- [Load hosted CSS and images in HTML Viewer, 11 seconds](https://docs.phcode.dev/videos/html-viewer-hosted-resources)
-- [Test inline JavaScript in HTML Viewer, 18 seconds](https://docs.phcode.dev/videos/html-viewer-inline-javascript)
 
 ## Links and navigation
 
@@ -93,6 +96,7 @@
 - [Change the editor background color in Phoenix Code, 17 seconds, Both editions](https://docs.phcode.dev/videos/change-editor-theme)
 - [Change the editor font and text size in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/change-editor-font)
 - [Enable autosave when you switch apps in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/enable-autosave)
+- [Install and apply an editor theme in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/install-editor-theme)
 - [Turn off autocomplete in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/turn-off-code-hints)
 
 ## Find and replace

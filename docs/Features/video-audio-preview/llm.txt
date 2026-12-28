@@ -2,7 +2,9 @@
 
 [Open the original page](https://docs.phcode.dev/docs/Features/video-audio-preview)
 
-**Phoenix Code** plays video and audio files right in the editor. Click a media file in the file tree and it opens with playback controls, no setup needed.
+Click a video or audio file in the file tree to play it in **Phoenix Pro** or **Community (free)**. Opening a file here leaves your HTML unchanged.
+
+Want visitors to play it on your website? [Add a video or audio player to an HTML page](https://docs.phcode.dev/docs/tutorials/add-video-and-audio).
 
 ![Video preview in the editor](https://docs.phcode.dev/assets/images/video-preview-284c1e2ec0b533d246f5cc6f88a97188.jpg "A video playing in the editor")
 

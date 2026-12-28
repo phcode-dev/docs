@@ -1,0 +1,21 @@
+# Install and apply an editor theme in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/install-editor-theme)
+
+28 seconds · On-screen instructions
+
+[Find Earth in Themes, install it and apply it from the Installed tab](https://docs.phcode.dev/tutorials/media/install-editor-theme.mp4)
+
+Start with a file open and an internet connection. Phoenix Pro and Community (free) use the same Extension Manager. This example changes the editor from a light theme to Earth.
+
+[Follow the theme installation steps](https://docs.phcode.dev/docs/extensions#themes)
+
+**Read the video’s on-screen instructions**
+
+1. Open Extension Manager on the right.
+2. Choose Themes. Search for Earth.
+3. Click Install beside Earth.
+4. When installation succeeds, click Close.
+5. Open Installed and find Earth.
+6. Click Apply beside Earth.
+7. Click Done to see the new colors.

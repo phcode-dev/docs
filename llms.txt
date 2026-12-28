@@ -24,6 +24,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [Center text and buttons in a div in Phoenix Code](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons/llm.txt): Center text and buttons in a div with Phoenix Pro or Community, then move the whole group to the middle of the page in Design Mode or with CSS.
 - [How to link CSS to HTML in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-css-to-html/llm.txt): Connect styles.css to index.html with a link tag, check the result in Live Preview and fix paths when your HTML and CSS are in different folders.
 - [How to pass arguments to a JavaScript function](https://docs.phcode.dev/docs/tutorials/javascript-functions/llm.txt): Learn the difference between JavaScript function parameters and arguments. Add two numbers, change a value and check the score in Phoenix Code’s Live Preview.
+- [Add video and audio to an HTML page](https://docs.phcode.dev/docs/tutorials/add-video-and-audio/llm.txt): Add an MP4 video and an MP3 player to your website in Phoenix Pro or Community. Try the sample files in Live Preview and fix a player stuck at 0:00.
 
 ## Getting Started
 
@@ -79,11 +80,11 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 
 - [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management/llm.txt): Open a mapped network drive on Windows, copy files into a Phoenix Code project, sort Working Files, compare files side by side and recover unsaved work.
 - [Find In Files](https://docs.phcode.dev/docs/Features/find-in-files/llm.txt): Use the magnifying glass in Phoenix Code to search across files. Filter by folder or file type, preview a match and open the matching line.
-- [Customizing the Editor](https://docs.phcode.dev/docs/customizing-editor/llm.txt): Change the editor background color, font and text size in Phoenix Code. See how the theme affects the blinking text cursor.
+- [Change editor themes, fonts and layout](https://docs.phcode.dev/docs/customizing-editor/llm.txt): Switch between light and dark themes in Phoenix Code, install more color themes, or adjust the editor font, text size and line height.
 - [Change a keyboard shortcut in Phoenix Code](https://docs.phcode.dev/docs/Features/keyboard-shortcuts/llm.txt): Assign a keyboard shortcut in Phoenix Code, check which command already uses a key combination, and remove a shortcut or reset all custom keys.
 - [Terminal](https://docs.phcode.dev/docs/Features/terminal/llm.txt): Open a terminal in your project folder, switch shells and tabs, and check Arabic and English output in the Phoenix Code desktop app.
 - [Git](https://docs.phcode.dev/docs/Features/git/llm.txt): Clone a repository in Phoenix Code, check the Git diff for a changed file, commit your work and push it to a remote branch.
-- [Video & Audio Preview](https://docs.phcode.dev/docs/Features/video-audio-preview/llm.txt): Phoenix Code plays video and audio files right in the editor. Click a media file in the file tree and it opens with playback controls, no setup needed.
+- [Video & Audio Preview](https://docs.phcode.dev/docs/Features/video-audio-preview/llm.txt): Play a video or audio file from the Phoenix Code file tree. Check its duration, size and location before adding it to your HTML page.
 
 ## Code Quality
 
@@ -100,7 +101,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 
 ## Extensions & Themes
 
-- [Extensions](https://docs.phcode.dev/docs/extensions/llm.txt): Phoenix Pro and Community (free) use the same Extension Manager to add features, themes, and language support.
+- [Install extensions and themes](https://docs.phcode.dev/docs/extensions/llm.txt): Use the Phoenix Code Extension Manager to install or update extensions, apply a new editor theme and troubleshoot missing Install buttons or failed downloads.
 - [Popular Extensions](https://docs.phcode.dev/docs/popular-extensions/llm.txt): Save files automatically when you switch apps, add a minimap or remove comments with community extensions in Phoenix Code.
 
 ## Schools & Workplaces
