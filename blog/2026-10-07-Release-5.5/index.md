@@ -22,7 +22,7 @@ Change colors, fonts, sizes, and spacing with simple visual controls. Every chan
 
 > The Layers panel is a Phoenix Pro feature.
 
-![Image](https://docs-images.phcode.dev/in-app/pro-layersPanel.jpg)
+![The Funghi card is selected in Layers and outlined in Live Preview. Its HTML properties and CSS rules appear below the layer list.](https://docs-images.phcode.dev/in-app/pro-layersPanel.jpg)
 
 ## [Ask AI in Live Preview](https://docs.phcode.dev/app-links/ai-ask)
 
@@ -34,7 +34,7 @@ Ask AI to suggest alternative designs, explore color schemes, or try different f
 
 > Available only in desktop apps.
 
-![](https://user-cdn.phcode.site/images/50f6bd8b-6d22-436f-ad53-8674891c457e.jpeg)
+![Ask AI includes the selected Margherita card and a request to make it stand out as the chef’s pick.](https://user-cdn.phcode.site/images/50f6bd8b-6d22-436f-ad53-8674891c457e.jpeg)
 
 ## [Intelligent UI in AI Chat](https://docs.phcode.dev/app-links/ai-chat)
 
@@ -44,7 +44,7 @@ Explore different styles, click through options, and adjust controls right in th
 
 > This feature is available only in desktop apps.
 
-![](https://user-cdn.phcode.site/images/6d84fa6b-0a0c-47a7-b0b6-499cc20ec5fb.png)
+![AI chat shows two product cards side by side and a horizontal layout for the same smartwatch.](https://user-cdn.phcode.site/images/6d84fa6b-0a0c-47a7-b0b6-499cc20ec5fb.png)
 
 ## [Bring Your Claude Code & Codex CLI to Phoenix Code](https://docs.phcode.dev/app-links/ai-cli)
 
@@ -54,7 +54,7 @@ Run multiple CLI sessions, switch between them easily, and send **Ask AI** reque
 
 > Running CLI agents inside Phoenix Code is a Phoenix Pro feature, available only in desktop apps.
 
-![](https://user-cdn.phcode.site/images/117a072b-efd1-4623-87d7-5c20746a9b6b.gif)
+![The AI panel opens Claude Code CLI and Codex CLI in separate sessions.](https://user-cdn.phcode.site/images/117a072b-efd1-4623-87d7-5c20746a9b6b.gif)
 
 ## [Track Your AI Usage](https://docs.phcode.dev/app-links/ai-chat)
 
@@ -64,7 +64,7 @@ Explore daily usage graphs, monthly trends, and breakdowns by AI model. You can 
 
 > Costs are estimated using API list prices and may differ from your actual provider charges. Available only in desktop apps.
 
-![](https://user-cdn.phcode.site/images/84bdfaf0-31c1-45eb-8a59-3107179f7c04.png)
+![The Usage panel shows daily activity, token counts and spending by model over the last 30 days.](https://user-cdn.phcode.site/images/84bdfaf0-31c1-45eb-8a59-3107179f7c04.png)
 
 ## [Easier AI Setup & Quick Access](https://docs.phcode.dev/app-links/ai-chat)
 
@@ -72,7 +72,7 @@ Explore daily usage graphs, monthly trends, and breakdowns by AI model. You can 
 
 Quickly set up your AI tools, switch running sessions, and pick up right where you left off.
 
-![Image](https://docs-images.phcode.dev/in-app/pro-aiPanel.jpg)
+![Visual AI, CLI sessions and recent usage appear together in the AI panel beside Live Preview.](https://docs-images.phcode.dev/in-app/pro-aiPanel.jpg)
 
 ## [AI Demos](https://docs.phcode.dev/app-links/ai-chat)
 
@@ -88,7 +88,7 @@ Select your preferred **Thinking Effort** for supported AI models, or leave it a
 
 > This feature is available only in desktop apps.
 
-![](https://user-cdn.phcode.site/images/3428ceb1-402d-4410-86ca-552bc02805b9.png)
+![The Thinking Effort slider is set to High, between Medium and Extra high.](https://user-cdn.phcode.site/images/3428ceb1-402d-4410-86ca-552bc02805b9.png)
 
 ## [Discover Stock Photos with AI](https://docs.phcode.dev/app-links/ai-images)
 
@@ -98,7 +98,7 @@ Ask AI to add your favorite photos directly to your page or download them into y
 
 > This feature is available only in desktop apps.
 
-![Image](https://docs-images.phcode.dev/in-app/pro-aiImages.jpg)
+![AI chat shows wood-fired oven photos. The chosen photo appears above the restaurant’s story in Live Preview.](https://docs-images.phcode.dev/in-app/pro-aiImages.jpg)
 
 ## [Larger Image Previews in Markdown](https://docs.phcode.dev/app-links/markdown-editor)
 
