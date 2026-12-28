@@ -10,6 +10,10 @@ When the methods differ, show Phoenix Pro first and by default, then Community
 (free), using the [edition tabs](CONTRIBUTING.md#show-editions-platforms-and-practice-files-clearly).
 When the steps are the same, name both editions and give the procedure once.
 
+Cover Windows, macOS and Linux whenever desktop steps differ. Put each
+platform’s native controls and visuals in its OS tab. Keep common steps
+together and label small differences, such as shortcuts, where they occur.
+
 Before adding or changing tutorial recordings, video players, video metadata,
 or watch pages, read the
 [video contributor notes](CONTRIBUTING.md#adding-or-updating-tutorial-videos).
