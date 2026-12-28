@@ -74,21 +74,21 @@ Clearing earlier output, as shown in the recording, is optional. To clear it on 
 1. Open `index.html`. If Live Preview is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right. If asked, choose **Trust & Execute Preview** for this practice project.
 2. Find the coral **See the stalls** button. Click **styles.scss** in the file list. Leave the page open beside the code.
 
-[![The first line of styles.scss sets the accent to coral. The same color appears on See the stalls in Live Preview.](/tutorials/media/sass-coral.png)](pathname:///tutorials/media/sass-coral.png)
+   [![The first line of styles.scss sets the accent to coral. The same color appears on See the stalls in Live Preview.](/tutorials/media/sass-coral.png)](pathname:///tutorials/media/sass-coral.png)
 
 3. Double-click `coral` on the first line. Type `gold` and keep the semicolon. The complete file should look like this.
 
-```scss
-$accent: gold;
+   ```scss
+   $accent: gold;
 
-summary {
-  background: $accent;
-}
-```
+   summary {
+     background: $accent;
+   }
+   ```
 
 4. Click the <TutorialIcon name="save" label="floppy-disk icon" /> **Save File** button. The shortcut is `Ctrl+S` on Windows and Linux or `Cmd+S` on macOS. The button in the preview turns gold. Open `styles.css` to see the rule Sass wrote. The browser gets `background: gold;` in place of the variable.
 
-[![After saving styles.scss, the editor shows a gold swatch and See the stalls has a gold background.](/tutorials/media/sass-live.png)](pathname:///tutorials/media/sass-live.png)
+   [![After saving styles.scss, the editor shows a gold swatch and See the stalls has a gold background.](/tutorials/media/sass-live.png)](pathname:///tutorials/media/sass-live.png)
 
 <RecordedVideo video={clips.live} preload="none" showWatchLink />
 
