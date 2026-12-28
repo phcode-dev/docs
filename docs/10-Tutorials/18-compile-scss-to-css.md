@@ -8,6 +8,7 @@ toc_max_heading_level: 2
 ---
 
 import TutorialIcon from '@site/src/components/TutorialIcon';
+import OpenNightMarket from './_open-night-market.mdx';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import clips from '@site/src/data/node-sass-videos.json';
 
@@ -17,7 +18,9 @@ Use the **Phoenix Code desktop app** with [Node.js and npm installed](/docs/tuto
 
 ## 1. Open the Night market project {#practice}
 
-[Download Night market](pathname:///tutorials/night-market.zip) and extract the ZIP. Click the <TutorialIcon name="startProject" label="folder with a plus" /> at the top left and choose **Open Folder…**. Select the inner folder if you see two folders named `night-market`. If you already opened it in the Node.js guide, keep that folder open.
+Already opened Night market in the Node.js guide? [Continue with Sass](#install-sass).
+
+<OpenNightMarket />
 
 Check that these four files appear together on the left.
 
@@ -62,6 +65,8 @@ Wait for **Sass is watching for changes**. Leave the command running. You can mi
 
 [![Both Sass commands in the Phoenix Code terminal. The last line confirms Sass is watching for changes.](/tutorials/media/sass-watch.png)](pathname:///tutorials/media/sass-watch.png)
 
+Clearing earlier output, as shown in the recording, is optional. To clear it on any system, right-click inside the terminal and choose **Clear**. On a Mac you can also Control-click.
+
 <RecordedVideo video={clips.watch} preload="none" showWatchLink />
 
 ## 4. Change the button color in Live Preview {#preview}
@@ -81,13 +86,13 @@ summary {
 }
 ```
 
-4. Click the <TutorialIcon name="save" label="floppy-disk icon" /> **Save File** button or press `Ctrl+S` (`Cmd+S` on Mac). The button in the preview turns gold. Open `styles.css` to see the rule Sass wrote. The browser gets `background: gold;` in place of the variable.
+4. Click the <TutorialIcon name="save" label="floppy-disk icon" /> **Save File** button. The shortcut is `Ctrl+S` on Windows and Linux or `Cmd+S` on macOS. The button in the preview turns gold. Open `styles.css` to see the rule Sass wrote. The browser gets `background: gold;` in place of the variable.
 
 [![After saving styles.scss, the editor shows a gold swatch and See the stalls has a gold background.](/tutorials/media/sass-live.png)](pathname:///tutorials/media/sass-live.png)
 
 <RecordedVideo video={clips.live} preload="none" showWatchLink />
 
-When you finish, click inside the terminal running Sass and press **Ctrl+C**. The CSS stays on disk. Next time, run the [watch command](#compile) again. You only need to install Sass once in this folder.
+When you finish, click inside the terminal running Sass and press **Ctrl+C** on Windows, macOS or Linux. Use the **Control** key even on a Mac. The CSS stays on disk. Next time, run the [watch command](#compile) again. You only need to install Sass once in this folder.
 
 ## How do I use SCSS on my own site? {#own-project}
 

@@ -9,7 +9,7 @@ toc_max_heading_level: 2
 
 import OperatingSystemTabs from '@site/src/components/OperatingSystemTabs';
 import TabItem from '@theme/TabItem';
-import TutorialIcon from '@site/src/components/TutorialIcon';
+import OpenNightMarket from './_open-night-market.mdx';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import clips from '@site/src/data/node-sass-videos.json';
 
@@ -59,9 +59,16 @@ Open the [Node.js download page](https://nodejs.org/en/download) and pick the ve
 
 ## 2. Check Node.js and npm in Phoenix Code {#check}
 
-1. If you just installed Node.js, save your work, quit Phoenix Code completely and reopen it.
-2. Open your project. To follow the recording, [download Night market](pathname:///tutorials/night-market.zip), extract the ZIP, click the <TutorialIcon name="startProject" label="folder with a plus" /> at the top left and choose **Open Folder…**. Select the `night-market` folder containing `index.html` and `package.json`.
-3. Choose **View → Terminal**. To make the panel bigger, click the four corners at its top right. Click inside the terminal, type the first command and press `Enter`. When the prompt returns, run the second command.
+If you just installed Node.js, save your work, quit Phoenix Code completely and reopen it. You can check both commands in any project.
+
+<details>
+<summary>Open the Night market project shown in the recording</summary>
+
+<OpenNightMarket />
+
+</details>
+
+Choose **View → Terminal**. To make the panel bigger, click the four corners at its top right. Type the first command and press `Enter` (`Return` on Mac). When the prompt returns, run the second command.
 
 ```sh
 node --version
@@ -78,7 +85,15 @@ The first command prints a version starting with `v`. The second prints npm’s 
 
 ### Why is node or npm “not recognized” or “command not found”?
 
-Try the same commands in a new terminal outside Phoenix Code. If they fail there too, check the installation above. If both work there, [open a new terminal tab](/docs/Features/terminal#tabs) in Phoenix Code and check that it uses the same shell. On Linux, choose **bash** if that’s where you installed nvm. If Bash still cannot find nvm, follow [nvm’s Linux troubleshooting steps](https://github.com/nvm-sh/nvm#troubleshooting-on-linux).
+Run the same commands outside Phoenix Code. Then use the arrow next to **+** in the [Phoenix Code terminal](/docs/Features/terminal#shell-selection) to open a matching shell.
+
+| System | Check outside Phoenix Code | Shell to try in Phoenix Code |
+| --- | --- | --- |
+| Windows | Search for **Command Prompt** in Start. | **Command Prompt** |
+| macOS | Press `Cmd+Space`, type `Terminal` and press `Return`. | **zsh** on a Mac using the default shell |
+| Linux | Open **Terminal** and use Bash for the nvm setup above. | **bash** |
+
+If the commands fail in both places, [check the installation](#install). If Bash cannot find nvm, follow [nvm’s Linux troubleshooting steps](https://github.com/nvm-sh/nvm#troubleshooting-on-linux).
 
 ### What if PowerShell says npm.ps1 cannot be loaded? {#powershell}
 
