@@ -11,6 +11,8 @@ Phoenix Code has a built-in terminal so you can run commands without leaving the
 
 > The terminal is available only in desktop apps.
 
+Try [checking Node.js and npm](/docs/tutorials/install-node-js#check) or [running Sass when you save an SCSS file](/docs/tutorials/compile-scss-to-css).
+
 <VideoPlayer src="https://docs-images.phcode.dev/videos/terminal/terminal-workflow.mp4" />
 
 ## What you can do

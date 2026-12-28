@@ -21,6 +21,8 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 
 ## Try something else
 
+- **[Install Node.js and npm](/docs/tutorials/install-node-js).** Check that both commands work in the Phoenix Code terminal.
+- **[Compile SCSS to CSS](/docs/tutorials/compile-scss-to-css).** Turn a coral button gold in Live Preview and have Sass rebuild your CSS on save.
 - **[Add video and audio to an HTML page](/docs/tutorials/add-video-and-audio).** Put a sunset video and a chime track on a page and test both players in Live Preview.
 - **[Link CSS to HTML](/docs/tutorials/link-css-to-html).** Turn a plain page into a Plant swap invitation using a separate stylesheet.
 - **[Pass arguments to a JavaScript function](/docs/tutorials/javascript-functions).** Change one number and see a team’s score go from 5 to 10 in Live Preview.

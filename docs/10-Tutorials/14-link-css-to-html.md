@@ -18,6 +18,8 @@ To link a CSS file to an HTML page, put this line inside `<head>`, just above `<
 
 The browser reads `href` to find the file. The words `rel="stylesheet"` tell it to apply that file’s styles to this page.
 
+Working with a `.scss` file? [Compile SCSS to CSS](/docs/tutorials/compile-scss-to-css) and link the generated `.css` file.
+
 ## 1. Open the practice page
 
 1. [Download the Plant swap project](pathname:///tutorials/link-css.zip). Extract the ZIP. On Windows, right-click it and choose **Extract All**. On macOS, double-click it. On Linux, use **Extract** in your file manager.

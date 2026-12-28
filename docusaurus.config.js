@@ -356,6 +356,7 @@ const config = {
 				copyright: `Copyright © ${new Date().getFullYear()} core.ai scientific technologies private limited`
 			},
 			prism: {
+				additionalLanguages: ["scss", "bash"],
 				theme: prismThemes.github,
 				darkTheme: prismThemes.dracula
 			}

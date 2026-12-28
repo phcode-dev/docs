@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.852 line:43%
+Start with the version marked LTS.
+
+00:00:01.852 --> 00:00:04.758 line:43%
+Check that Linux is selected.
+
+00:00:04.758 --> 00:00:08.300 line:43%
+Use nvm with npm.
+
+00:00:08.300 --> 00:00:11.036 line:15%
+Review the Bash commands before copying.
+
+00:00:11.036 --> 00:00:14.800 line:15%
+Copy the commands for your Bash terminal.
