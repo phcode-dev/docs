@@ -1,0 +1,134 @@
+{
+  "windows": {
+    "watchPath": "/videos/download-node-js-windows",
+    "guidePath": "/docs/tutorials/install-node-js?os=windows#install",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "title": "Find the Node.js installer for Windows",
+    "context": "Start on the Node.js download page. This example uses an x64 PC and ends when the download starts.",
+    "source": "/tutorials/media/node-windows.mp4",
+    "poster": "/tutorials/media/node-windows.jpg",
+    "captions": "/tutorials/media/node-windows.vtt",
+    "width": 850,
+    "height": 604,
+    "label": "Choose a Windows processor and download the Node.js installer",
+    "metadata": {
+      "name": "Find the Node.js installer for Windows",
+      "description": "Choose the LTS version, find the Windows installer below the commands and select the architecture for your PC before downloading the .msi file.",
+      "duration": "PT13.64S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Finish installing Node.js on Windows",
+    "durationLimitSeconds": 30
+  },
+  "macos": {
+    "watchPath": "/videos/download-node-js-macos",
+    "guidePath": "/docs/tutorials/install-node-js?os=macos#install",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "title": "Find the Node.js installer for Mac",
+    "context": "Start on the Node.js download page. This example uses Apple silicon and ends when the download starts. On an Intel Mac choose x64.",
+    "source": "/tutorials/media/node-macos.mp4",
+    "poster": "/tutorials/media/node-macos.jpg",
+    "captions": "/tutorials/media/node-macos.vtt",
+    "width": 850,
+    "height": 604,
+    "label": "Choose macOS and ARM64 and download the Node.js package",
+    "metadata": {
+      "name": "Find the Node.js installer for Mac",
+      "description": "Find the macOS package on the Node.js download page. Choose ARM64 for Apple silicon and start downloading the LTS installer for your Mac.",
+      "duration": "PT13.6S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Finish installing Node.js on macOS",
+    "durationLimitSeconds": 30
+  },
+  "linux": {
+    "watchPath": "/videos/node-js-linux-nvm",
+    "guidePath": "/docs/tutorials/install-node-js?os=linux#install",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "title": "Find the Node.js LTS commands for Linux",
+    "context": "Start on the Node.js download page with a Bash terminal available. This recording shows where to get the commands to run on your computer.",
+    "source": "/tutorials/media/node-linux.mp4",
+    "poster": "/tutorials/media/node-linux.jpg",
+    "captions": "/tutorials/media/node-linux.vtt",
+    "width": 850,
+    "height": 1014,
+    "label": "Select Linux and copy the Node.js installation commands for Bash",
+    "metadata": {
+      "name": "Find the Node.js LTS commands for Linux",
+      "description": "Choose Linux, nvm and npm on the Node.js download page. Review the commands for installing Node.js LTS and copy them for your Bash terminal.",
+      "duration": "PT14.8S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Run the commands on Linux",
+    "durationLimitSeconds": 30
+  },
+  "terminal": {
+    "watchPath": "/videos/check-node-js-npm",
+    "guidePath": "/docs/tutorials/install-node-js#check",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "title": "Check Node.js and npm in Phoenix Code",
+    "context": "Start with Node.js installed and a folder open in the Phoenix Code desktop app. The prompt in this Linux example shows the Night market project name.",
+    "source": "/tutorials/media/node-terminal.mp4",
+    "poster": "/tutorials/media/node-terminal.jpg",
+    "captions": "/tutorials/media/node-terminal.vtt",
+    "width": 1110,
+    "height": 1076,
+    "label": "Open the terminal and check that Node.js and npm print version numbers",
+    "metadata": {
+      "name": "Check Node.js and npm in Phoenix Code",
+      "description": "Open the integrated terminal in Phoenix Code, expand the panel and run node --version and npm --version to check that both tools are available.",
+      "duration": "PT18.24S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Check your setup or fix missing commands",
+    "durationLimitSeconds": 30
+  },
+  "watch": {
+    "watchPath": "/videos/compile-scss-watch",
+    "guidePath": "/docs/tutorials/compile-scss-to-css#install-sass",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "title": "Compile SCSS and start Sass watch mode",
+    "context": "Open the Night market project in Phoenix Code with Node.js and npm installed. The terminal is expanded. The recording uses Bash on Linux.",
+    "source": "/tutorials/media/sass-watch.mp4",
+    "poster": "/tutorials/media/sass-watch.jpg",
+    "captions": "/tutorials/media/sass-watch.vtt",
+    "width": 774,
+    "height": 590,
+    "label": "Install Sass with npm, build styles.css and start the watcher",
+    "metadata": {
+      "name": "Compile SCSS and start Sass watch mode",
+      "description": "Install Sass in a project, compile styles.scss into styles.css and start watch mode in the Phoenix Code terminal so each save updates the stylesheet.",
+      "duration": "PT25.08S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Download Night market and copy the Sass commands",
+    "durationLimitSeconds": 30
+  },
+  "live": {
+    "watchPath": "/videos/scss-live-preview",
+    "guidePath": "/docs/tutorials/compile-scss-to-css#preview",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "title": "Change an SCSS color in Live Preview",
+    "context": "Start with the Night market project open and Sass watching styles.scss in the terminal. The terminal is minimized.",
+    "source": "/tutorials/media/sass-live.mp4",
+    "poster": "/tutorials/media/sass-live.jpg",
+    "captions": "/tutorials/media/sass-live.vtt",
+    "width": 1110,
+    "height": 784,
+    "label": "Edit the accent variable and watch the Night market button change from coral to gold",
+    "metadata": {
+      "name": "Change an SCSS color in Live Preview",
+      "description": "Change the SCSS variable from coral to gold in Phoenix Code. Save styles.scss to see the new button color in Live Preview as Sass rebuilds the CSS.",
+      "duration": "PT18.92S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Follow the Live Preview exercise",
+    "durationLimitSeconds": 30
+  }
+}

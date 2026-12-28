@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.385 line:54%
+npm install --save-dev sass
+
+00:00:05.385 --> 00:00:07.947 line:54%
+Wait for the prompt to come back.
+
+00:00:07.947 --> 00:00:09.991 line:54%
+Clear the output with Ctrl+L on Linux.
+
+00:00:09.991 --> 00:00:15.069 line:45%
+npx sass styles.scss styles.css
+
+00:00:15.069 --> 00:00:20.101 line:45%
+npx sass --watch styles.scss styles.css
+
+00:00:20.101 --> 00:00:22.033 line:45%
+Press Enter to start watching for changes.
+
+00:00:22.033 --> 00:00:25.080 line:45%
+Leave Sass running while you edit.

@@ -20,7 +20,8 @@ const GUIDES = ['intro', 'startup-crash', 'tutorials', 'tutorials/add-images', '
   'tutorials/find-and-replace', 'tutorials/replace-in-files', 'Features/find-in-files',
   'tutorials/image-text-layout', 'tutorials/edit-text-fonts', 'tutorials/upload-website-sftp',
   'tutorials/add-html-table', 'tutorials/link-to-section', 'tutorials/center-text-and-buttons',
-  'tutorials/link-css-to-html', 'tutorials/javascript-functions', 'tutorials/add-video-and-audio'];
+  'tutorials/link-css-to-html', 'tutorials/javascript-functions', 'tutorials/add-video-and-audio',
+  'tutorials/install-node-js', 'tutorials/compile-scss-to-css'];
 const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-pdf-without-losing-quality',
   'html-preview-missing-css-images-javascript', 'how-to-add-a-favicon-in-html', 'compare-two-json-files',
   'convert-markdown-to-pdf-with-page-breaks', 'open-an-html-file-in-chrome',
@@ -168,6 +169,25 @@ function verify(build, release = false) {
   assert.equal(stylesheet, 'styles.css', 'The guide must link the practice stylesheet');
   assert.equal(practice('h1').text(), 'Plant swap');
   assert.match(fs.readFileSync(target(stylesheet, practiceHtml), 'utf8'), /h1\s*\{\s*color:\s*teal;/);
+
+  const sassGuide = page(target('/docs/tutorials/compile-scss-to-css'));
+  const marketFiles = projectFiles('night-market');
+  assert.deepEqual(Object.keys(marketFiles).sort(), ['index.html', 'package.json', 'styles.css', 'styles.scss']);
+  const market = page(target('/tutorials/night-market/index.html'));
+  const output = market('link[rel="stylesheet"]').attr('href');
+  assert.equal(output, 'styles.css');
+  assert.equal(market('summary').text(), 'See the stalls');
+  const examples = sassGuide('article pre code').map((_, el) => {
+    const code = sassGuide(el).clone();
+    code.find('br').replaceWith('\n');
+    return code.text().trim();
+  }).get();
+  assert(examples.includes('npm install --save-dev sass'), 'Missing project-local Sass install');
+  assert(examples.includes(`npx sass styles.scss ${output}`), 'Missing first Sass build');
+  assert(examples.includes(`npx sass --watch styles.scss ${output}`), 'Missing watch command');
+  const scss = marketFiles['styles.scss'].toString().trim();
+  assert(scss.includes('$accent: coral;') && examples.includes(scss.replace('coral', 'gold')),
+    'The SCSS exercise should require just one color change');
 
   const mediaGuide = page(target('/docs/tutorials/add-video-and-audio'));
   const lakePath = '/tutorials/lake-session/index.html';

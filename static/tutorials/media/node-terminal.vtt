@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.731 line:24%
+Open View, then choose Terminal.
+
+00:00:03.731 --> 00:00:05.535 line:36%
+Click the four corners to expand the panel.
+
+00:00:05.535 --> 00:00:09.301 line:51%
+Type node --version at the prompt.
+
+00:00:09.301 --> 00:00:11.941 line:51%
+Press Enter. Look for a version starting with v.
+
+00:00:11.941 --> 00:00:15.446 line:51%
+Run npm --version the same way.
+
+00:00:15.446 --> 00:00:18.240 line:51%
+Two version numbers mean both are ready.
