@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-86 videos
+92 videos
 
 ## Design and layout
 
@@ -39,8 +39,14 @@
 - [Add an MP3 audio player in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/add-audio-phoenix-pro)
 - [Add an MP4 video to a page in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/add-video-phoenix-pro)
 - [Open HTML in Chrome and edit the page in Phoenix Pro, 25 seconds, Linux](https://docs.phcode.dev/videos/chrome-html-pro)
+- [Change an SCSS color in Live Preview, 19 seconds, Both editions](https://docs.phcode.dev/videos/scss-live-preview)
+- [Check Node.js and npm in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/check-node-js-npm)
+- [Compile SCSS and start Sass watch mode, 25 seconds, Both editions](https://docs.phcode.dev/videos/compile-scss-watch)
 - [Create an HTML file in Phoenix Code and open it in Chrome, 24 seconds, Both editions](https://docs.phcode.dev/videos/create-first-html-file)
 - [Find console.log messages from Live Preview in Chrome, 22 seconds, Both editions](https://docs.phcode.dev/videos/live-preview-console)
+- [Find the Node.js installer for Mac, 14 seconds, Both editions · macOS](https://docs.phcode.dev/videos/download-node-js-macos)
+- [Find the Node.js installer for Windows, 14 seconds, Both editions](https://docs.phcode.dev/videos/download-node-js-windows)
+- [Find the Node.js LTS commands for Linux, 15 seconds, Both editions](https://docs.phcode.dev/videos/node-js-linux-nvm)
 - [Fix “No linter available for Text” in an HTML file, 17 seconds, Both editions](https://docs.phcode.dev/videos/fix-html-linter)
 - [Generate a favicon and add it to HTML in Phoenix Code, 29 seconds, Both editions · Linux](https://docs.phcode.dev/videos/favicon-html)
 - [Link CSS to HTML in Phoenix Code, 10 seconds, Both editions](https://docs.phcode.dev/videos/link-css-to-html)

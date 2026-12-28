@@ -1,0 +1,19 @@
+# Find the Node.js installer for Mac
+
+[Open the original page](https://docs.phcode.dev/videos/download-node-js-macos)
+
+14 seconds · On-screen instructions
+
+[Choose macOS and ARM64 and download the Node.js package](https://docs.phcode.dev/tutorials/media/node-macos.mp4)
+
+Start on the Node.js download page. This example uses Apple silicon and ends when the download starts. On an Intel Mac choose x64.
+
+[Finish installing Node.js on macOS](https://docs.phcode.dev/docs/tutorials/install-node-js?os=macos#install)
+
+**Read the video’s on-screen instructions**
+
+1. Start with the version marked LTS.
+2. Scroll down to the prebuilt downloads.
+3. Choose macOS in the lower menu.
+4. On Apple silicon, choose ARM64.
+5. Download the .pkg installer.

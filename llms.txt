@@ -25,6 +25,8 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [How to link CSS to HTML in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-css-to-html/llm.txt): Connect styles.css to index.html with a link tag, check the result in Live Preview and fix paths when your HTML and CSS are in different folders.
 - [How to pass arguments to a JavaScript function](https://docs.phcode.dev/docs/tutorials/javascript-functions/llm.txt): Learn the difference between JavaScript function parameters and arguments. Add two numbers, change a value and check the score in Phoenix Code’s Live Preview.
 - [Add video and audio to an HTML page](https://docs.phcode.dev/docs/tutorials/add-video-and-audio/llm.txt): Add an MP4 video and an MP3 player to your website in Phoenix Pro or Community. Try the sample files in Live Preview and fix a player stuck at 0:00.
+- [Install Node.js and npm for Phoenix Code](https://docs.phcode.dev/docs/tutorials/install-node-js/llm.txt): Install Node.js LTS on Windows, macOS or Linux. Check Node and npm in the Phoenix Code terminal and fix a command that the editor cannot find.
+- [Compile SCSS to CSS in Phoenix Code](https://docs.phcode.dev/docs/tutorials/compile-scss-to-css/llm.txt): Install Sass in a practice project, compile SCSS to CSS and use watch mode to rebuild on save. See a button change color in Phoenix Code Live Preview.
 
 ## Getting Started
 

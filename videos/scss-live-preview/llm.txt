@@ -1,0 +1,21 @@
+# Change an SCSS color in Live Preview
+
+[Open the original page](https://docs.phcode.dev/videos/scss-live-preview)
+
+19 seconds · On-screen instructions
+
+[Edit the accent variable and watch the Night market button change from coral to gold](https://docs.phcode.dev/tutorials/media/sass-live.mp4)
+
+Start with the Night market project open and Sass watching styles.scss in the terminal. The terminal is minimized.
+
+[Follow the Live Preview exercise](https://docs.phcode.dev/docs/tutorials/compile-scss-to-css#preview)
+
+**Read the video’s on-screen instructions**
+
+1. Open index.html in Night market.
+2. Click the lightning bolt for Live Preview.
+3. Open styles.scss beside the coral button.
+4. Double-click coral on the first line.
+5. Type gold. Keep the semicolon.
+6. Click Save File to run Sass again.
+7. “See the stalls” has turned gold.

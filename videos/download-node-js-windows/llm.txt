@@ -1,0 +1,19 @@
+# Find the Node.js installer for Windows
+
+[Open the original page](https://docs.phcode.dev/videos/download-node-js-windows)
+
+14 seconds · On-screen instructions
+
+[Choose a Windows processor and download the Node.js installer](https://docs.phcode.dev/tutorials/media/node-windows.mp4)
+
+Start on the Node.js download page. This example uses an x64 PC and ends when the download starts.
+
+[Finish installing Node.js on Windows](https://docs.phcode.dev/docs/tutorials/install-node-js?os=windows#install)
+
+**Read the video’s on-screen instructions**
+
+1. Start with the version marked LTS.
+2. Scroll down to the prebuilt downloads.
+3. Choose Windows in the lower menu.
+4. Choose your processor. Here it’s x64.
+5. Download the .msi installer.

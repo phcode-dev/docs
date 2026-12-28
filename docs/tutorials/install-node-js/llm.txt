@@ -1,0 +1,113 @@
+# Install Node.js and npm for Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/docs/tutorials/install-node-js)
+
+Install **Node.js** to run tools such as [Sass](https://docs.phcode.dev/docs/tutorials/compile-scss-to-css) on your computer. The download includes **npm**, which installs packages for a project. You can already preview plain HTML, CSS and JavaScript without installing either tool.
+
+Use the [Phoenix Code desktop app](https://docs.phcode.dev/docs/intro). The terminal steps are the same in **Phoenix Pro** and **Community (free)**. Already have Node.js? [Check both commands](https://docs.phcode.dev/docs/tutorials/install-node-js#check) before installing anything.
+
+## 1. Get Node.js for your computer
+
+Open the [Node.js download page](https://nodejs.org/en/download) and pick the version marked **LTS** (long-term support). The version number changes over time.
+
+**Windows**
+
+1. Scroll past the commands to **Or get a prebuilt Node.js® for**. Set the menu on **that line** to **Windows**.
+2. Open **Settings → System → About** in Windows. Under **System type**, look for **x64-based processor** or **ARM-based processor**. Choose **x64** or **ARM64** to match.
+3. Click **Windows Installer (.msi)**. Open the downloaded file, follow the prompts and keep **npm** and **Add to PATH** selected. Finish the installation.
+
+[![The Windows download row with x64 selected and Windows Installer (.msi) on the left.](https://docs.phcode.dev/assets/images/node-windows-26d1bb022d75fb4e42d5257bf2215bfb.png)](https://docs.phcode.dev/tutorials/media/node-windows.png)
+
+[Choose a Windows processor and download the Node.js installer](https://docs.phcode.dev/tutorials/media/node-windows.mp4)
+
+[Open video](https://docs.phcode.dev/videos/download-node-js-windows)
+
+**macOS**
+
+1. Scroll past the commands to **Or get a prebuilt Node.js® for**. Set the menu on **that line** to **macOS**.
+2. Open the Apple menu and choose **About This Mac**. If you see **Chip** with an Apple chip name, choose **ARM64** on the download page. If you see **Processor** with an Intel name, choose **x64**. [Identify your Mac’s processor](https://support.apple.com/en-us/116943).
+3. Click **macOS Installer (.pkg)**. Open the downloaded package, follow the prompts and click **Close** when installation finishes.
+
+[![The macOS download row with ARM64 selected and macOS Installer (.pkg) on the left.](https://docs.phcode.dev/assets/images/node-macos-7c74ac3ebb6282945667fd1ada31b330.png)](https://docs.phcode.dev/tutorials/media/node-macos.png)
+
+[Choose macOS and ARM64 and download the Node.js package](https://docs.phcode.dev/tutorials/media/node-macos.mp4)
+
+[Open video](https://docs.phcode.dev/videos/download-node-js-macos)
+
+**Linux**
+
+1. At the **top** of the download page, choose **Linux** using **nvm** with **npm**. The commands below install Node Version Manager (nvm) for your account, load it and install Node.js.
+2. Open a **Bash** terminal on your computer. If you already use nvm, run `nvm install --lts` and skip the installer.
+3. For a first installation, review the commands on **nodejs.org** and click **Copy to clipboard** under the code. Paste them in Bash and press `Enter`. Wait for the Node.js and npm version numbers. If Bash cannot find `curl`, install it with your distribution’s package manager first.
+
+[![Linux, nvm and npm selected above the Bash commands. Copy to clipboard is at the bottom right.](https://docs.phcode.dev/assets/images/node-linux-650da28f7d9bc9f0fd2f72794fdeea39.png)](https://docs.phcode.dev/tutorials/media/node-linux.png)
+
+[Select Linux and copy the Node.js installation commands for Bash](https://docs.phcode.dev/tutorials/media/node-linux.mp4)
+
+[Open video](https://docs.phcode.dev/videos/node-js-linux-nvm)
+
+## 2. Check Node.js and npm in Phoenix Code
+
+If you just installed Node.js, save your work, quit Phoenix Code completely and reopen it. You can check both commands in any project.
+
+**Open the Night market project shown in the recording**
+
+[Download Night market](https://docs.phcode.dev/tutorials/night-market.zip). In Phoenix Code, the **folder with a plus** at the top left opens the project menu.
+
+**Windows**
+
+1. In File Explorer, right-click the ZIP and choose **Extract All… → Extract**.
+2. In Phoenix Code, choose **Open Folder…**, select `night-market` and click **Select Folder**. [See how to open a folder on Windows](https://docs.phcode.dev/docs/quick-start-project?os=windows#open-folder).
+
+**macOS**
+
+1. In Finder, double-click the ZIP to extract it.
+2. In Phoenix Code, choose **Open Folder…**, select `night-market` and click **Open**. [See how to open a folder on Mac](https://docs.phcode.dev/docs/quick-start-project?os=macos#open-folder).
+
+**Linux**
+
+1. In your file manager, right-click the ZIP and choose **Extract Here** or **Extract**.
+2. In Phoenix Code, choose **Open Folder…**, select `night-market` and click **Open**. [See how to open a folder on Linux](https://docs.phcode.dev/docs/quick-start-project?os=linux#open-folder).
+
+If you see another `night-market` folder inside, open that one. You should see `index.html` and `package.json` together in the file list.
+
+Choose **View → Terminal**. To make the panel bigger, click the four corners at its top right. Type the first command and press `Enter` (`Return` on Mac). When the prompt returns, run the second command.
+
+```sh
+node --version
+npm --version
+```
+
+The first command prints a version starting with `v`. The second prints npm’s own version. **The two numbers can be different.** If both appear, you’re ready to [compile SCSS to CSS in Night market](https://docs.phcode.dev/docs/tutorials/compile-scss-to-css#install-sass).
+
+[![The Phoenix Code terminal shows a version under each command and a fresh night-market prompt.](https://docs.phcode.dev/assets/images/node-terminal-0ffbe0de1a908bfc24975dc7605fea40.png)](https://docs.phcode.dev/tutorials/media/node-terminal.png)
+
+[Open the terminal and check that Node.js and npm print version numbers](https://docs.phcode.dev/tutorials/media/node-terminal.mp4)
+
+[Open video](https://docs.phcode.dev/videos/check-node-js-npm)
+
+## Frequently asked questions
+
+### Why is node or npm “not recognized” or “command not found”?
+
+Run the same commands outside Phoenix Code. Then use the arrow next to **+** in the [Phoenix Code terminal](https://docs.phcode.dev/docs/Features/terminal#shell-selection) to open a matching shell.
+
+| System | Check outside Phoenix Code | Shell to try in Phoenix Code |
+| - | - | - |
+| Windows | Search for **Command Prompt** in Start. | **Command Prompt** |
+| macOS | Press `Cmd+Space`, type `Terminal` and press `Return`. | **zsh** on a Mac using the default shell |
+| Linux | Open **Terminal** and use Bash for the nvm setup above. | **bash** |
+
+If the commands fail in both places, [check the installation](https://docs.phcode.dev/docs/tutorials/install-node-js#install). If Bash cannot find nvm, follow [nvm’s Linux troubleshooting steps](https://github.com/nvm-sh/nvm#troubleshooting-on-linux).
+
+### What if PowerShell says npm.ps1 cannot be loaded?
+
+Click the arrow next to **+** in the [terminal panel](https://docs.phcode.dev/docs/Features/terminal#shell-selection), select **Command Prompt** and run `npm --version` there. You can run the Sass commands in that tab too.
+
+### Why can’t I find Terminal?
+
+The integrated terminal is available in the desktop app. If you’re using Phoenix Code in a browser, open the same folder in the desktop app to follow these steps.
+
+- [1. Get Node.js for your computer](https://docs.phcode.dev/docs/tutorials/install-node-js#install)
+- [2. Check Node.js and npm in Phoenix Code](https://docs.phcode.dev/docs/tutorials/install-node-js#check)
+- [Frequently asked questions](https://docs.phcode.dev/docs/tutorials/install-node-js#help)

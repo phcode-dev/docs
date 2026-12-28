@@ -1,0 +1,20 @@
+# Check Node.js and npm in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/check-node-js-npm)
+
+18 seconds · On-screen instructions
+
+[Open the terminal and check that Node.js and npm print version numbers](https://docs.phcode.dev/tutorials/media/node-terminal.mp4)
+
+Start with Node.js installed and a folder open in the Phoenix Code desktop app. The prompt in this Linux example shows the Night market project name.
+
+[Check your setup or fix missing commands](https://docs.phcode.dev/docs/tutorials/install-node-js#check)
+
+**Read the video’s on-screen instructions**
+
+1. Open View, then choose Terminal.
+2. Click the four corners to expand the panel.
+3. Type node --version at the prompt.
+4. Press Enter. Look for a version starting with v.
+5. Run npm --version the same way.
+6. Two version numbers mean both are ready.

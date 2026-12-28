@@ -1,0 +1,19 @@
+# Find the Node.js LTS commands for Linux
+
+[Open the original page](https://docs.phcode.dev/videos/node-js-linux-nvm)
+
+15 seconds · On-screen instructions
+
+[Select Linux and copy the Node.js installation commands for Bash](https://docs.phcode.dev/tutorials/media/node-linux.mp4)
+
+Start on the Node.js download page with a Bash terminal available. This recording shows where to get the commands to run on your computer.
+
+[Run the commands on Linux](https://docs.phcode.dev/docs/tutorials/install-node-js?os=linux#install)
+
+**Read the video’s on-screen instructions**
+
+1. Start with the version marked LTS.
+2. Check that Linux is selected.
+3. Use nvm with npm.
+4. Review the Bash commands before copying.
+5. Copy the commands for your Bash terminal.

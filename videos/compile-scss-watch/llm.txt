@@ -1,0 +1,21 @@
+# Compile SCSS and start Sass watch mode
+
+[Open the original page](https://docs.phcode.dev/videos/compile-scss-watch)
+
+25 seconds · On-screen instructions
+
+[Install Sass with npm, build styles.css and start the watcher](https://docs.phcode.dev/tutorials/media/sass-watch.mp4)
+
+Open the Night market project in Phoenix Code with Node.js and npm installed. The terminal is expanded. The recording uses Bash on Linux.
+
+[Download Night market and copy the Sass commands](https://docs.phcode.dev/docs/tutorials/compile-scss-to-css#install-sass)
+
+**Read the video’s on-screen instructions**
+
+1. npm install --save-dev sass
+2. Wait for the prompt to come back.
+3. Clear the output with Ctrl+L on Linux.
+4. npx sass styles.scss styles.css
+5. npx sass --watch styles.scss styles.css
+6. Press Enter to start watching for changes.
+7. Leave Sass running while you edit.
