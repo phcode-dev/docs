@@ -100,7 +100,8 @@ const config = {
 			/** @type {import('@docusaurus/preset-classic').Options} */
 			({
 				sitemap: {
-					lastmod: 'date',
+					// The release comparison dates rendered pages, including generated routes.
+					lastmod: null,
 					changefreq: "weekly",
 					priority: 0.5,
 					ignorePatterns: ["/tags/**"],

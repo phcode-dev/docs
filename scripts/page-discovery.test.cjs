@@ -3,7 +3,9 @@ const {test} = require('node:test');
 const parseFrontMatter = require('../plugins/api-description');
 const {addOverview, readOverviews} = parseFrontMatter;
 const {pageText} = require('../plugins/llms-txt/page-text');
-const {changedPages, notify} = require('./indexnow.cjs');
+const {notify} = require('./indexnow.cjs');
+const {comparePages, datedSitemap} = require('./release-pages.cjs');
+const {load} = require('cheerio');
 
 const origin = 'https://docs.phcode.dev';
 const guide = origin + '/docs/My%20guide';
@@ -122,9 +124,48 @@ test('only added, updated and removed canonical pages are reported', () => {
     '/new': html('Added'),
     '/title': html('Unchanged', 'Improved title'),
   });
-  assert.deepEqual(changedPages(previous, current), [guide, origin + '/new', origin + '/removed', origin + '/title']);
-  assert.deepEqual(changedPages(current, current), []);
-  assert.throws(() => changedPages(previous, files({})), /empty sitemap/);
+  assert.deepEqual(comparePages(previous, current).urls, [guide, origin + '/new', origin + '/removed', origin + '/title']);
+  assert.deepEqual(comparePages(current, current).urls, []);
+  assert.throws(() => comparePages(previous, files({})), /empty sitemap/);
+});
+
+function withSitemap(read, xml) {
+  return file => file === 'sitemap.xml' ? xml : read(file);
+}
+
+test('sitemap dates follow changes to content or metadata and survive a no-op deployment', () => {
+  const first = '2026-01-01T00:00:00.000Z';
+  const now = '2026-03-01T00:00:00.000Z';
+  const src = files({'/': html('<nav>Old</nav>Home'), '/docs/My guide': html('Guide'), '/removed': html('Old')});
+  const published = withSitemap(src, src('sitemap.xml').replaceAll('</loc>', '</loc><lastmod>' + first + '</lastmod>'));
+  const current = files({'/': html('<nav>New</nav>Home'), '/docs/My guide': html('Guide', 'New title'), '/new': html('New')});
+  const video = '<video:video><video:title>A &amp; B</video:title></video:video>';
+  const latest = withSitemap(current, current('sitemap.xml')
+    .replace('<urlset>', '<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">')
+    .replace('</loc>', '</loc>' + video));
+  const result = datedSitemap(comparePages(published, latest), now);
+  const $ = load(result, {xmlMode: true});
+  assert.deepEqual($('url > lastmod').map((_, e) => $(e).text()).get(), [first, now, now]);
+  assert.ok(result.includes(video));
+  assert.ok(result.includes('My%20guide'));
+  assert.ok(!result.includes('/removed'));
+  const next = comparePages(withSitemap(latest, result), latest);
+  assert.deepEqual(next.urls, []);
+  assert.equal(datedSitemap(next, '2026-03-02T00:00:00.000Z'), result);
+});
+
+test('migrate missing and shallow checkout dates from the last substantive deployment', () => {
+  const src = files({'/': html('Current'), '/docs/My guide': html('Same')});
+  const legacy = withSitemap(src, src('sitemap.xml').replace('</loc>', '</loc><lastmod>2026-02-03</lastmod>'));
+  const last = '2026-02-02T11:00:00Z';
+  const earlier = '2026-01-20T11:00:00Z';
+  const result = datedSitemap(comparePages(legacy, src), '2026-02-05T10:00:00Z', [
+    {stamp: last, previous: files({'/': html('Prior'), '/docs/My guide': html('Same')})},
+    {stamp: earlier, previous: files({'/': html('Prior')})},
+  ]);
+  const $ = load(result, {xmlMode: true});
+  assert.deepEqual($('lastmod').map((_, el) => $(el).text()).get(), [last, earlier]);
+  assert.throws(() => datedSitemap(comparePages(legacy, src), last, []), /Incomplete deployment history/);
 });
 
 const plan = {key: 'example-key', revision: 'test-release', urls: [guide, guide]};

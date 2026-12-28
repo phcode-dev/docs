@@ -113,15 +113,25 @@ Docusaurus writes these files from the rendered pages. The directory at
 API, blog and video directories. Edit the original content to update its copy.
 Run `npm run verify:tutorials` after a build to check the public files and links.
 
-### IndexNow for production
+### Sitemap dates and IndexNow
 
-The production workflow uses the `INDEXNOW_KEY` Actions secret. Configure it
+Production adds `lastmod` to the Docusaurus sitemap after comparing the rendered
+pages with the last deployment. New pages and changes to the main text, links,
+title, description or social image get a new timestamp. Unchanged pages keep
+their previous timestamp, including generated API reference and video pages.
+Local builds without that comparison leave out the dates.
+
+The first deployment after a missing or date-only entry uses the published
+HTML history to find the most recent change. This can take longer than a normal
+release. The bot reads the history and writes the new sitemap in the build
+directory. No manual date list is needed.
+
+IndexNow uses the `INDEXNOW_KEY` Actions secret. Configure it
 once with a dedicated [IndexNow verification key](https://www.indexnow.org/documentation).
 The deployment publishes the required verification file at the site root.
 Never reuse a password or a key from another service.
 
-The workflow compares the previous GitHub Pages snapshot with the new sitemap,
-page text and metadata. Only added, edited or removed page URLs are submitted.
+IndexNow uses the same comparison. Only added, edited or removed page URLs are submitted.
 The notification waits until the public site serves the expected release and key.
 Check the IndexNow step in the production workflow for the response. HTTP 202
 means key verification is pending. Acceptance does not guarantee indexing.
