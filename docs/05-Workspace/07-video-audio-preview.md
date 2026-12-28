@@ -1,9 +1,12 @@
 ---
 title: Video & Audio Preview
 slug: "/Features/video-audio-preview"
+description: Play a video or audio file from the Phoenix Code file tree. Check its duration, size and location before adding it to your HTML page.
 ---
 
-**Phoenix Code** plays video and audio files right in the editor. Click a media file in the file tree and it opens with playback controls, no setup needed.
+Click a video or audio file in the file tree to play it in **Phoenix Pro** or **Community (free)**. Opening a file here leaves your HTML unchanged.
+
+Want visitors to play it on your website? [Add a video or audio player to an HTML page](/docs/tutorials/add-video-and-audio).
 
 ![Video preview in the editor](../images/videoAudioPreview/video-preview.jpg "A video playing in the editor")
 

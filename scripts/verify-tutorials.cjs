@@ -20,7 +20,7 @@ const GUIDES = ['intro', 'startup-crash', 'tutorials', 'tutorials/add-images', '
   'tutorials/find-and-replace', 'tutorials/replace-in-files', 'Features/find-in-files',
   'tutorials/image-text-layout', 'tutorials/edit-text-fonts', 'tutorials/upload-website-sftp',
   'tutorials/add-html-table', 'tutorials/link-to-section', 'tutorials/center-text-and-buttons',
-  'tutorials/link-css-to-html', 'tutorials/javascript-functions'];
+  'tutorials/link-css-to-html', 'tutorials/javascript-functions', 'tutorials/add-video-and-audio'];
 const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-pdf-without-losing-quality',
   'html-preview-missing-css-images-javascript', 'how-to-add-a-favicon-in-html', 'compare-two-json-files',
   'convert-markdown-to-pdf-with-page-breaks', 'open-an-html-file-in-chrome',
@@ -168,6 +168,21 @@ function verify(build, release = false) {
   assert.equal(stylesheet, 'styles.css', 'The guide must link the practice stylesheet');
   assert.equal(practice('h1').text(), 'Plant swap');
   assert.match(fs.readFileSync(target(stylesheet, practiceHtml), 'utf8'), /h1\s*\{\s*color:\s*teal;/);
+
+  const mediaGuide = page(target('/docs/tutorials/add-video-and-audio'));
+  const lakePath = '/tutorials/lake-session/index.html';
+  const lake = page(target(lakePath));
+  const lakeFiles = projectFiles('lake-session');
+  assert.equal(lake('video, audio').length, 0, 'Start Lake session without players');
+  const players = load(mediaGuide('article pre code').map((_, el) => mediaGuide(el).text()).get().join('\n'));
+  for (const kind of ['video', 'audio']) {
+    const player = players(`${kind}[controls][src]`);
+    assert.equal(player.length, 1, `Expected a working ${kind} example with controls`);
+    const source = player.attr('src');
+    assert(Object.hasOwn(lakeFiles, source), `Practice ZIP missing ${source}`);
+    const file = target(source, lakePath);
+    if (kind === 'video') assert.equal(videoDuration(file), 6, 'Expected the six-second sunset');
+  }
 
   const functionGuide = page(target('/docs/tutorials/javascript-functions'));
   const functionExample = functionGuide('article pre code').first().clone();

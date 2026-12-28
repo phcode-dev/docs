@@ -1,7 +1,7 @@
 ---
-title: Customizing the Editor
+title: Change editor themes, fonts and layout
 slug: "/customizing-editor"
-description: Change the editor background color, font and text size in Phoenix Code. See how the theme affects the blinking text cursor.
+description: Switch between light and dark themes in Phoenix Code, install more color themes, or adjust the editor font, text size and line height.
 ---
 
 import React from 'react';
@@ -9,11 +9,11 @@ import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import editorFont from '@site/src/data/editor-font-video.json';
 import editorTheme from '@site/src/data/editor-theme-video.json';
 
-In **Phoenix Pro** and **Community (free)**, open **View → Themes…** to [change the editor background](#switching-the-theme) or [adjust the font and text size](#font). Your website keeps its own colors and fonts.
+In **Phoenix Pro** and **Community (free)**, open **View → Themes…** to [switch between light and dark themes](#switching-the-theme) or [change the editor font and text size](#font). Your website keeps its own colors and fonts.
 
-## Themes
+## Change the editor theme {#themes}
 
-Choose **System Default** to follow your computer’s light or dark appearance, or pick a theme to keep the editor light or dark.
+To follow your computer’s light or dark appearance, choose **System Default** under **Current Theme**. To keep the same colors when your computer switches modes, choose a specific theme.
 
 ### Change the editor background color {#switching-the-theme}
 
@@ -24,7 +24,7 @@ Choose **System Default** to follow your computer’s light or dark appearance, 
 
 [![Themes Settings with Phoenix Dark Neo selected under Current Theme and Done in the lower right corner.](/tutorials/media/editor-current-theme.png)](pathname:///tutorials/media/editor-current-theme.png)
 
-For more colors, click **Get More...** beside **Current Theme** to [browse community themes](./extensions).
+Want more colors? Click **Get More...** beside **Current Theme** to open the **Themes** tab in Extension Manager. [Install and apply a new theme](/docs/extensions#themes), then return to **View → Themes…** whenever you want to switch back.
 
 <RecordedVideo video={editorTheme} showWatchLink />
 

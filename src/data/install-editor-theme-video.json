@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/install-editor-theme",
+  "guidePath": "/docs/extensions#themes",
+  "topic": "Editor settings",
+  "edition": "both",
+  "title": "Install and apply an editor theme in Phoenix Code",
+  "context": "Start with a file open and an internet connection. Phoenix Pro and Community (free) use the same Extension Manager. This example changes the editor from a light theme to Earth.",
+  "source": "/tutorials/media/install-editor-theme.mp4",
+  "poster": "/tutorials/media/install-editor-theme.jpg",
+  "captions": "/tutorials/media/install-editor-theme.vtt",
+  "width": 1000,
+  "height": 906,
+  "label": "Find Earth in Themes, install it and apply it from the Installed tab",
+  "metadata": {
+    "name": "Install and apply an editor theme in Phoenix Code",
+    "description": "Search for Earth in the Extension Manager, install the theme and choose Apply in Installed. Close the dialog to see the editor’s new background and text colors.",
+    "duration": "PT27.92S",
+    "dateCreated": "2026-12-29"
+  },
+  "guideLinkText": "Follow the theme installation steps",
+  "durationLimitSeconds": 30
+}
