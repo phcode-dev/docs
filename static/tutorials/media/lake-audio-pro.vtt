@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.016 line:16%
+Select “Listen to the chimes” in Edit Mode.
+
+00:00:02.016 --> 00:00:04.549 line:16%
+Click + and choose After.
+
+00:00:04.549 --> 00:00:08.921 line:16%
+Search for audio. Select Audio.
+
+00:00:08.921 --> 00:00:10.592 line:16%
+Click “audio” on the blue toolbar.
+
+00:00:10.592 --> 00:00:12.051 line:16%
+Click + beside Attributes.
+
+00:00:12.051 --> 00:00:13.485 line:16%
+Type src, then press Tab.
+
+00:00:13.485 --> 00:00:18.033 line:16%
+Enter media/chimes.mp3
+
+00:00:18.033 --> 00:00:20.561 line:16%
+Close Properties and click Save.
+
+00:00:20.561 --> 00:00:22.077 line:49%
+Turn off Edit Mode with the pen.
+
+00:00:22.077 --> 00:00:25.480 line:16%
+Press Play to check the chimes.

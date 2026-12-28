@@ -1,0 +1,65 @@
+{
+  "video": {
+    "watchPath": "/videos/add-video-phoenix-pro",
+    "guidePath": "/docs/tutorials/add-video-and-audio?edition=pro#pro-video",
+    "topic": "HTML, CSS and JavaScript",
+    "title": "Add an MP4 video to a page in Phoenix Pro",
+    "context": "Open index.html from the Lake session project in Design Mode. The orange pen shows that Edit Mode is on. The sunset clip is silent.",
+    "source": "/tutorials/media/lake-video-pro.mp4",
+    "poster": "/tutorials/media/lake-video-pro.jpg",
+    "captions": "/tutorials/media/lake-video-pro.vtt",
+    "width": 808,
+    "height": 922,
+    "label": "Insert a video under Watch the sunset, set its source and play it in Phoenix Pro",
+    "metadata": {
+      "name": "Add an MP4 video to a page in Phoenix Pro",
+      "description": "Insert a video below a heading in Design Mode. Set the src attribute to media/sunset.mp4, save the page and play the six-second sunset in Live Preview.",
+      "duration": "PT25.56S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Get the project and follow the video steps",
+    "durationLimitSeconds": 30
+  },
+  "audio": {
+    "watchPath": "/videos/add-audio-phoenix-pro",
+    "guidePath": "/docs/tutorials/add-video-and-audio?edition=pro#pro-audio",
+    "topic": "HTML, CSS and JavaScript",
+    "title": "Add an MP3 audio player in Phoenix Pro",
+    "context": "Open index.html from the Lake session project with Edit Mode on. The sunset video above the heading is optional. This silent recording shows the chime player’s progress.",
+    "source": "/tutorials/media/lake-audio-pro.mp4",
+    "poster": "/tutorials/media/lake-audio-pro.jpg",
+    "captions": "/tutorials/media/lake-audio-pro.vtt",
+    "width": 808,
+    "height": 850,
+    "label": "Add an audio player below Listen to the chimes and connect it to chimes.mp3",
+    "metadata": {
+      "name": "Add an MP3 audio player in Phoenix Pro",
+      "description": "Add an audio player in Design Mode, set its src attribute to media/chimes.mp3 and save. Turn off Edit Mode to test the Play button in Live Preview.",
+      "duration": "PT25.48S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Get the project and follow the audio steps",
+    "durationLimitSeconds": 30
+  },
+  "community": {
+    "watchPath": "/videos/add-video-audio-html",
+    "guidePath": "/docs/tutorials/add-video-and-audio?edition=community#community-players",
+    "topic": "HTML, CSS and JavaScript",
+    "title": "Add video and audio in HTML with Phoenix Code",
+    "context": "Open the Lake session project with index.html beside Live Preview. Copy each line from the guide before you paste it. The recording is silent. Play the MP3 in the project to hear the chimes.",
+    "source": "/tutorials/media/lake-media-community.mp4",
+    "poster": "/tutorials/media/lake-media-community.jpg",
+    "captions": "/tutorials/media/lake-media-community.vtt",
+    "width": 1100,
+    "height": 860,
+    "label": "Paste the video and audio tags in index.html and test both players in Phoenix Code Community",
+    "metadata": {
+      "name": "Add video and audio in HTML with Phoenix Code",
+      "description": "Place video and audio tags under two headings, save index.html and try each Play button in Live Preview. Both examples use files in the media folder.",
+      "duration": "PT21.44S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Download Lake session and copy the HTML",
+    "durationLimitSeconds": 30
+  }
+}
