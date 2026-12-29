@@ -13,7 +13,8 @@ Check for the green confirmation.
 To reset, open Files and press Ctrl + L.
 
 00:00:08.350 --> 00:00:11.300 line:55% position:50%,center size:92%
-Type ~/.local/share/io.phcode and press Enter.
+Type ~/.local/share/io.phcode
+and press Enter.
 
 00:00:11.300 --> 00:00:14.000 line:55% position:50%,center size:92%
 In io.phcode, press Alt + Up Arrow.
@@ -34,4 +35,5 @@ Type io.phcode-backup.
 Click Rename.
 
 00:00:26.100 --> 00:00:28.800 line:55% position:50%,center size:92%
-Check that the folder now ends in -backup.
+Check that the folder
+now ends in -backup.
