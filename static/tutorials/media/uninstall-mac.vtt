@@ -1,16 +1,20 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:01.640 line:63% position:50%,center size:92%
-In Applications, select Phoenix Code.
+In Applications,
+select Phoenix Code.
 
 00:00:01.640 --> 00:00:03.790 line:63% position:50%,center size:92%
-Press Command + Delete to move it to Trash.
+Press Command + Delete
+to move it to Trash.
 
 00:00:03.790 --> 00:00:05.650 line:63% position:50%,center size:92%
-For a reset, press Shift + Command + G.
+For a reset, press
+Shift + Command + G.
 
 00:00:05.650 --> 00:00:07.650 line:63% position:50%,center size:92%
-Paste the path to the io.phcode folder.
+Paste the path
+to the io.phcode folder.
 
 00:00:07.650 --> 00:00:09.460 line:63% position:50%,center size:92%
 Press Return to open the folder.
@@ -19,7 +23,8 @@ Press Return to open the folder.
 Press Command + Up Arrow.
 
 00:00:11.280 --> 00:00:13.200 line:41% position:50%,center size:92%
-Check that only io.phcode is selected.
+Check that only
+io.phcode is selected.
 
 00:00:13.200 --> 00:00:15.450 line:58% position:50%,center size:92%
 Open the File menu.
@@ -28,10 +33,12 @@ Open the File menu.
 Choose Rename.
 
 00:00:17.680 --> 00:00:19.400 line:40% position:50%,center size:92%
-Press Command + A in the name field.
+Press Command + A
+in the name field.
 
 00:00:19.400 --> 00:00:21.600 line:40% position:50%,center size:92%
 Enter io.phcode-backup.
 
 00:00:21.600 --> 00:00:25.100 line:40% position:50%,center size:92%
-Press Return to save the new name.
+Press Return
+to save the new name.
