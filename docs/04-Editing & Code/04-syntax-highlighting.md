@@ -61,5 +61,5 @@ Click the language name again to choose a different one. Choose **Text** to retu
 
 ## Troubleshooting
 
-- **The language is missing.** You can edit plain text without a matching language. Check [Extension Manager](/docs/extensions) for additional language support.
-- **The bottom bar says there’s no linter for Text.** A linter checks code for mistakes. If this is a web page, check that the name ends in `.html`, then [check HTML linting](/docs/Features/Problems%20Panel/html-lint#no-linter-for-text).
+* **The language is missing.** You can edit plain text without a matching language. Check [Extension Manager](/docs/extensions) for additional language support.
+* **The bottom bar says there’s no linter for Text.** A linter checks code for mistakes. If this is a web page, check that the name ends in `.html`, then [check HTML linting](/docs/Features/Problems%20Panel/html-lint#no-linter-for-text).
