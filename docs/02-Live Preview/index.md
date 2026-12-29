@@ -153,9 +153,9 @@ The right end of the toolbar has two controls:
 > If changes don't appear, reload Live Preview and wait until the bolt icon turns full yellow.
 
 
-## See JavaScript errors and console.log output in Live Preview {#javascript-console}
+## Show console messages and JavaScript errors in Live Preview {#javascript-console}
 
-Looking for a **Show Console** button? To see what your page prints with `console.log()`, open the **Console** in the browser tab that displays your page. The same console shows JavaScript errors when a button does nothing or a script stops. These steps work in **Phoenix Pro** and **Community (free)**.
+To see what your page prints with `console.log()`, open the **Console** in the browser tab that displays your page. The same console shows JavaScript errors when a button does nothing or a script stops. These steps work in **Phoenix Pro** and **Community (free)**.
 
 If you're debugging a Phoenix Code extension, use [Phoenix Code Developer Tools](/api/debugging-extensions#phoenix-code-developer-tools) instead.
 

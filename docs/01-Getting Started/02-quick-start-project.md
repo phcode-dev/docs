@@ -10,10 +10,12 @@ image: /tutorials/media/open-project-pro-windows.jpg
 import React from 'react';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 import VideoPlayer from '@site/src/components/Video/player';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import EditionVideos from '@site/src/components/Video/EditionVideos';
 import OperatingSystemTabs from '@site/src/components/OperatingSystemTabs';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import chooseFolder from '@site/src/data/choose-project-linux-video.json';
 import openProject from '@site/src/data/open-project-videos.json';
 
 In Phoenix Code, your **project** is the folder where you keep your website. If you already have a site, open that folder. You can keep your HTML, CSS and images where they are.
@@ -46,7 +48,7 @@ In Finder, move the ZIP to **Documents** and double-click it. In Phoenix Code, c
 
 <TabItem value="linux" label="Linux">
 
-In your file manager, move the ZIP to **Documents**, right-click it and choose **Extract Here**. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Open**.
+In your file manager, move the ZIP to **Documents**, right-click it and choose **Extract Here**. In Phoenix Code, choose **Open Folder…**, select `first-website` and click **Select** or **Open**.
 
 <EditionVideos pro={openProject.proLinux} community={openProject.linux} />
 
@@ -95,7 +97,7 @@ If your browser asks to save changes to the folder, choose **Save changes**. The
 
 Next, [change the font](/docs/tutorials/edit-text-fonts) or [replace the picture](/docs/tutorials/add-images).
 
-## What is the default folder when I open Phoenix Code? {#recent-projects}
+## What is the default folder when opening Phoenix Code? {#recent-projects}
 
 On the first launch, **Default Project** opens a sample site. When you start the desktop app again, it tries to reopen your last project. If that folder is unavailable, you may see the welcome project instead. To choose a folder each time, [show Start Project at startup](#start-project-dialog).
 
@@ -106,6 +108,40 @@ If yours is missing or you moved it, choose **Open Folder…** and select its cu
 The **×** beside a recent project removes it from this list. Your files stay in their folder.
 
 ![Recent Projects lists each project’s name and folder path.](../images/quickStartProject/recent-projects.png)
+
+### Why does Open Folder show my current project? {#folder-picker}
+
+In the desktop app, your current project can be the default folder when **Open Folder…** brings up the file picker. You can go back to **Documents** to choose a different project.
+
+Save your work in **Phoenix Pro** or **Community (free)**, then choose **File → Open Folder…**. These steps assume you [extracted the practice site](#open-folder) into **Documents**.
+
+<OperatingSystemTabs groupId="tutorial-os" queryString="os">
+
+<TabItem value="windows" label="Windows">
+
+Choose **Documents** on the left. Click `first-website` once, then click **Select Folder**. [Watch the Windows steps](#open-folder).
+
+</TabItem>
+
+<TabItem value="macos" label="macOS">
+
+Click **Documents** in the sidebar. Select `first-website` and click **Open**. [Watch the Mac steps](#open-folder).
+
+</TabItem>
+
+<TabItem value="linux" label="Linux">
+
+Click **Documents** in the path at the top of the window. If you don’t see it, choose **Home** and double-click **Documents**. Click `first-website` once, then click **Select** or **Open**.
+
+[![The Linux folder picker with first-website selected in Documents and the Select button at the bottom right.](/tutorials/media/folder-select-linux.png)](pathname:///tutorials/media/folder-select-linux.png)
+
+<RecordedVideo video={chooseFolder} showWatchLink />
+
+</TabItem>
+
+</OperatingSystemTabs>
+
+Look for `first-website` under **Files**. If Live Preview says **Nothing to preview!**, click `index.html` in that list. You should see **Trail Notes**.
 
 ## What if I only have one HTML file? {#one-file}
 

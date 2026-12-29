@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/choose-project-linux",
+  "guidePath": "/docs/quick-start-project?os=linux#folder-picker",
+  "topic": "Projects and files",
+  "edition": "both",
+  "title": "Open a different project folder on Linux",
+  "context": "Phoenix Code has one project open. The Trail Notes practice site is in a second folder called first-website in Documents. Phoenix Pro and Community (free) use the same steps.",
+  "source": "/tutorials/media/choose-project-linux.mp4",
+  "poster": "/tutorials/media/choose-project-linux.png",
+  "captions": "/tutorials/media/choose-project-linux.vtt",
+  "width": 1120,
+  "height": 864,
+  "label": "Return to Documents, choose first-website and open index.html to see Trail Notes",
+  "metadata": {
+    "name": "Open a different project folder on Linux",
+    "description": "Use File → Open Folder to leave the current project, select another folder in Documents and check the new site in Live Preview on Linux.",
+    "duration": "PT25S",
+    "dateCreated": "2026-12-30"
+  },
+  "guideLinkText": "Find your project in the folder picker",
+  "durationLimitSeconds": 30
+}
