@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/docs/intro)
 
-You can install Phoenix Code on Windows, macOS, or Linux, or [use it in your browser](https://docs.phcode.dev/docs/intro#use-it-in-the-browser). If you're here to remove the desktop app, jump to the steps for [Windows](https://docs.phcode.dev/docs/intro#uninstall-windows), [Mac](https://docs.phcode.dev/docs/intro#uninstall-mac), or [Linux](https://docs.phcode.dev/docs/intro#uninstalling).
+You can install Phoenix Code on Windows, macOS, or Linux, or [use it in your browser](https://docs.phcode.dev/docs/intro#use-it-in-the-browser). To remove the desktop app, [uninstall Phoenix Code](https://docs.phcode.dev/docs/intro#uninstall-phoenix-code) and choose whether to keep your settings.
 
 ## Download
 
@@ -33,7 +33,10 @@ If you already installed Phoenix Code and it closes before you can use it, follo
 
 ### Windows & macOS
 
-Run the installer and follow the on-screen instructions. Launch Phoenix Code, then [open your website folder](https://docs.phcode.dev/docs/quick-start-project#open-folder).
+- **Windows** — Open **File Explorer → Downloads**. Double-click the Phoenix Code file ending in `-setup.exe` and follow the instructions. Open **Start**, type **Phoenix Code** and choose the app.
+- **Mac** — Open **Finder → Downloads**. Double-click the Phoenix Code file ending in `.dmg`. Drag **Phoenix Code** onto the **Applications** folder in the window that opens. In Finder, choose **Go → Applications** and double-click **Phoenix Code**.
+
+When the editor opens, [open your website folder](https://docs.phcode.dev/docs/quick-start-project#open-folder).
 
 ### Linux
 
@@ -71,43 +74,121 @@ If you used the browser app at phcode.dev before, your projects, settings, and e
 
 ## Uninstall Phoenix Code
 
-Phoenix Pro and Community (free) use the same desktop app. Save your open files and quit Phoenix Code before you start. Projects you've saved in a folder such as **Documents** stay there when you remove the app. If you put a project inside the app's installation folder, move it to **Documents** first.
+Phoenix Pro and Community (free) use the same desktop app. **Removing the app normally keeps your settings.** If the app won’t start, try [repairing the installation](https://docs.phcode.dev/docs/startup-crash#reinstall-the-desktop-app) first.
+
+### Before you remove the app
+
+1. Save each open file. If the app won’t open and you have unsaved changes, try [recovering your files](https://docs.phcode.dev/docs/startup-crash#recover-files) first. Removing app data can erase recovery copies.
+2. Copy each project folder to a safe place outside the installation folder, such as **Documents**. Open the copy and check that your files are there.
+3. Quit Phoenix Code. On a Mac, press `Command+Q`. Choose your computer below.
+
+If you reset your settings, work only with the exact names shown. If you can’t find a folder, skip it. Leave the folder that contains it alone.
+
+**Windows**
 
 ### Uninstall Phoenix Code on Windows
 
-1. Open **Start → Settings → Apps**. On Windows 11, choose **Installed apps**. On Windows 10, choose **Apps & features**.
+[Save your work and quit Phoenix Code](https://docs.phcode.dev/docs/intro#uninstall-phoenix-code). **To keep your settings**, leave **Delete the application data** unchecked. To remove the settings too, back them up before you start.
 
-2. Find **Phoenix Code**. On Windows 11, click the three dots next to its name and choose **Uninstall**. On Windows 10, click **Phoenix Code**, then **Uninstall**. Confirm if Windows asks.
+**Back up your Windows settings before a reset**
 
-3. If the uninstaller asks you to choose a language, select yours and click **OK**. In the **Phoenix Code Uninstall** window, leave **Delete the application data** unchecked to keep your settings. Click **Uninstall**.
+1. In **Documents**, make a folder called **Phoenix backup**. Inside it, create two folders called **Local** and **Roaming**. Use **New → Folder** or press `Ctrl+Shift+N` to make a folder.
+2. Press `Windows+E` to open another File Explorer window. Press `Ctrl+L`, type `%LOCALAPPDATA%` and press **Enter**. Right-click **io.phcode** and choose **Copy**. Open your **Local** backup folder and press `Ctrl+V`.
+3. Repeat with `%APPDATA%` and paste that **io.phcode** folder into **Roaming**. Keep the two copies separate, even though they have the same name.
+4. Open each copy to check the files are there. If you can’t find a folder or the copy fails, leave the checkbox clear.
 
-   [![Phoenix Code Uninstall on Windows with “Delete the application data” unchecked and the Uninstall button at the bottom right.](https://docs.phcode.dev/assets/images/windows-uninstall-phoenix-code-ed873d0de5c2eafaa385e13c5dd07242.png)](https://docs.phcode.dev/img/installation/windows-uninstall-phoenix-code.png)
+1) Open **Start → Settings → Apps**. Choose **Installed apps** on Windows 11 or **Apps & features** on Windows 10.
 
-When removal finishes, **Phoenix Code** disappears from the installed apps list. If you downloaded the **portable ZIP** instead of the installer, use File Explorer to remove the folder where you extracted the app.
+2) Find **Phoenix Code**. Click the three dots next to its name on Windows 11 or the name itself on Windows 10. Choose **Uninstall** and confirm. If asked, select a language and click **OK**.
 
-### Uninstall Phoenix Code on a Mac (macOS)
+3) In **Phoenix Code Uninstall**, check **Delete the application data** only if you want to remove both `%LOCALAPPDATA%\io.phcode` and `%APPDATA%\io.phcode` for your account.
 
-1. Click **Finder** in the Dock. From the menu bar at the top of the screen, choose **Go → Applications**.
+   [![The Windows uninstaller with Delete the application data unchecked to keep your settings.](https://docs.phcode.dev/assets/images/windows-uninstall-phoenix-code-ed873d0de5c2eafaa385e13c5dd07242.png)](https://docs.phcode.dev/img/installation/windows-uninstall-phoenix-code.png)
 
-2. Click **Phoenix Code** once to select the app. If you installed it just for your account, look in **Go → Home → Applications** instead.
+4) Click **Uninstall**. When you see **Completed**, click **Close**. Phoenix Code disappears from the installed apps list.
+
+The video shows the **reset** option after a backup.
+
+[Keep or remove application data in the Windows uninstaller](https://docs.phcode.dev/tutorials/media/uninstall-windows.mp4)
+
+[Open video](https://docs.phcode.dev/videos/uninstall-phoenix-code-windows)
+
+**Used the portable ZIP?** There’s no uninstall window. Move the folder where you extracted Phoenix Code to the Recycle Bin after copying out any projects.
+
+**macOS**
+
+### Uninstall Phoenix Code on a Mac
+
+1. [Save your work and quit Phoenix Code](https://docs.phcode.dev/docs/intro#uninstall-phoenix-code). Click **Finder** in the Dock. From the menu bar at the top of the screen, choose **Go → Applications**.
+
+2. Click **Phoenix Code** once. If you installed it just for yourself, look in **Go → Home → Applications**.
 
    [![Phoenix Code selected in Finder’s Applications folder, with Application in the Kind column.](https://docs.phcode.dev/assets/images/mac-select-phoenix-code-122532444741ae8d4850c8b3dbc53c87.png)](https://docs.phcode.dev/img/installation/mac-select-phoenix-code.png)
 
-3. In Finder's menu bar, choose **File → Move to Trash** (or **Move to Bin**, depending on your region). Enter your Mac login details if Finder asks.
+3. Press `Command+Delete` or choose **File → Move to Trash** (**Move to Bin** in some regions). Enter your Mac login details if asked. The app disappears from **Applications**.
 
-Phoenix Code moves from **Applications** to the **Trash**. Your saved projects and the settings in your personal Library stay in place.
+**Stop here to keep your settings.** For a fresh start, set the settings folder aside before reinstalling.
+
+1. In Finder, choose **Go → Go to Folder…** or press `Shift+Command+G`. Paste `~/Library/Application Support/io.phcode` and press **Return**.
+2. Press `Command+Up Arrow` to go back one folder. Check that only **io.phcode** is selected in **Application Support**.
+3. Choose **File → Rename**. With the name ready to edit, press `Command+A`, type `io.phcode-backup` and press **Return**. If the name is taken, use a new name such as `io.phcode-backup-2`.
+
+[![Finder shows io.phcode-backup in the name field in Application Support.](https://docs.phcode.dev/assets/images/uninstall-mac-rename-e26f97a066c09610f37d03372368565e.png)](https://docs.phcode.dev/tutorials/media/uninstall-mac-rename.png)
+
+[Move Phoenix Code to the Trash and keep a backup of the settings folder in Finder](https://docs.phcode.dev/tutorials/media/uninstall-mac.mp4)
+
+[Open video](https://docs.phcode.dev/videos/uninstall-phoenix-code-mac)
+
+**Where does the Mac app keep other local data?**
+
+To set aside the app’s web data and cache too, repeat the Finder steps for `~/Library/WebKit/io.phcode` and `~/Library/Caches/io.phcode` if present. You may also see `io.phcode.binarycookies` in `~/Library/HTTPStorages`. Keep a backup if you move this file. Leave the enclosing folders and other apps’ files alone.
+
+**Linux**
 
 ### Uninstall Phoenix Code on Linux
 
-If you installed Phoenix Code with the [one-line installer](https://docs.phcode.dev/docs/intro#linux), open **Terminal** from your desktop's applications menu. Paste the following command and press **Enter**. It removes the installed app and its launcher immediately.
+[Save your work and quit Phoenix Code](https://docs.phcode.dev/docs/intro#uninstall-phoenix-code) before you start.
 
-```bash
-wget -qO- https://updates.phcode.io/linux/installer.sh | bash -s -- --uninstall
-```
+**Downloaded a standalone AppImage?** Move the **.AppImage** file to the Trash in your file manager and skip the command below. For an older manual installation from an archive, remove the extracted app folder after moving any projects out of it.
 
-When Terminal shows **Uninstallation of Phoenix Code completed.**, the app and its launcher have been removed. Your saved projects and personal settings stay in place.
+**Used the [one-line installer](https://docs.phcode.dev/docs/intro#linux)?** Check that you’ve moved any projects out of `~/.phoenix-code`. The command removes that entire installation folder and the launcher immediately.
 
-If you downloaded a standalone **AppImage**, move that file to the Trash in your file manager. For an older manual installation from an archive, remove the folder where you extracted the app after moving any projects out of it.
+1. Open your applications menu, search for **Terminal** and open it.
+
+2. Copy the entire command, including `--uninstall` at the end. Right-click in Terminal, choose **Paste** and press **Enter**.
+
+   ```bash
+   wget -qO- https://updates.phcode.io/linux/installer.sh | bash -s -- --uninstall
+   ```
+
+3. Look for **Uninstallation of Phoenix Code completed.** If the shortcut still appears, sign out of your desktop and sign back in.
+
+**Stop here to keep your settings.** For a fresh start, set the settings folder aside. These steps use **Files** on Ubuntu.
+
+1. Open **Files**, press `Ctrl+L`, type `~/.local/share/io.phcode` and press **Enter**. The `~` stands for your home folder.
+2. Press `Alt+Up Arrow` to go up one folder. Right-click **io.phcode** and choose **Rename**.
+3. With the name ready to edit, press `Ctrl+A`, type `io.phcode-backup` and click **Rename**. If the name is taken, use a new name such as `io.phcode-backup-2`.
+
+[![Ubuntu Files shows the io.phcode folder and the new name io.phcode-backup above the orange Rename button.](https://docs.phcode.dev/assets/images/uninstall-linux-rename-8016f0ee3485b797de7f0c0c7dc39514.png)](https://docs.phcode.dev/tutorials/media/uninstall-linux-rename.png)
+
+[Uninstall Phoenix Code in Terminal, then rename the Linux settings folder in Files](https://docs.phcode.dev/tutorials/media/uninstall-linux.mp4)
+
+[Open video](https://docs.phcode.dev/videos/uninstall-phoenix-code-linux)
+
+**What if my settings are elsewhere or I still see old app data?**
+
+If you’ve set a custom `XDG_DATA_HOME`, look for **io.phcode** inside that folder. The Linux app can also keep web data in `~/.config/Phoenix Code Experimental Build`. We saw that name in version 5.5.13. If you’re sure it belongs to this installation, quit the app and add `-backup` to that folder’s name too. Leave it alone if another build might use it.
+
+## Reinstall Phoenix Code or restore settings
+
+[Install Phoenix Code again](https://docs.phcode.dev/docs/intro#install) and [open your saved project](https://docs.phcode.dev/docs/quick-start-project#open-folder). If you kept your settings, check a change you remember, such as the editor font. After a reset, the app creates fresh settings the first time you open it.
+
+**Want your old settings back?** Quit Phoenix Code. If a new folder has the original name, give that new folder a different, unused name so you can keep both copies.
+
+- **Windows** — Copy the backed-up `Local\io.phcode` folder into `%LOCALAPPDATA%` and the `Roaming\io.phcode` folder into `%APPDATA%`.
+- **Mac and Linux** — Return to each folder you renamed and give it its original name, such as `io.phcode`. Put any files you moved back in their original folders.
+
+Reopen Phoenix Code and check your project and settings. Keep backups private. If you’re finished with Phoenix Code and want to remove the remaining data, delete only the app backups you’ve identified and no longer need. Keep your project copies.
 
 ## Advanced Linux installation
 
@@ -142,26 +223,9 @@ If you used the installer, open Phoenix Code and follow its update notification.
 Follow the [startup recovery steps](https://docs.phcode.dev/docs/startup-crash#no-window). They cover the first restart and how to reinstall the Linux AppImage while keeping your saved projects.
 
 - [Download](https://docs.phcode.dev/docs/intro#download)
-  - [Choosing a different installer](https://docs.phcode.dev/docs/intro#choosing-a-different-installer)
-
 - [Install](https://docs.phcode.dev/docs/intro#install)
-
-  - [Windows & macOS](https://docs.phcode.dev/docs/intro#windows--macos)
-  - [Linux](https://docs.phcode.dev/docs/intro#linux)
-
 - [After installation](https://docs.phcode.dev/docs/intro#after-installation)
-
 - [Use it in the browser](https://docs.phcode.dev/docs/intro#use-it-in-the-browser)
-
 - [Uninstall Phoenix Code](https://docs.phcode.dev/docs/intro#uninstall-phoenix-code)
-
-  - [Uninstall Phoenix Code on Windows](https://docs.phcode.dev/docs/intro#uninstall-windows)
-  - [Uninstall Phoenix Code on a Mac (macOS)](https://docs.phcode.dev/docs/intro#uninstall-mac)
-  - [Uninstall Phoenix Code on Linux](https://docs.phcode.dev/docs/intro#uninstalling)
-
+- [Reinstall Phoenix Code or restore settings](https://docs.phcode.dev/docs/intro#restore-settings)
 - [Advanced Linux installation](https://docs.phcode.dev/docs/intro#linux-advanced)
-
-  - [Run a standalone AppImage](https://docs.phcode.dev/docs/intro#manual-installation)
-  - [Desktop menu shortcut](https://docs.phcode.dev/docs/intro#desktop-environment-compatibility)
-  - [Linux requirements](https://docs.phcode.dev/docs/intro#dependencies)
-  - [FAQ](https://docs.phcode.dev/docs/intro#faq)

@@ -1,0 +1,26 @@
+# Uninstall Phoenix Code on a Mac
+
+[Open the original page](https://docs.phcode.dev/videos/uninstall-phoenix-code-mac)
+
+25 seconds · On-screen instructions
+
+[Move Phoenix Code to the Trash and keep a backup of the settings folder in Finder](https://docs.phcode.dev/tutorials/media/uninstall-mac.mp4)
+
+Phoenix Code is closed and selected in Applications. Stop after moving it to the Trash to keep your settings. For the optional reset, copy \~/Library/Application Support/io.phcode from the guide.
+
+[See the Mac folder paths and restore instructions](https://docs.phcode.dev/docs/intro?os=macos#uninstall-mac)
+
+**Read the video’s on-screen instructions**
+
+1. In Applications, select Phoenix Code.
+2. Press Command + Delete to move it to Trash.
+3. For a reset, press Shift + Command + G.
+4. Paste the path to the io.phcode folder.
+5. Press Return to open the folder.
+6. Press Command + Up Arrow.
+7. Check that only io.phcode is selected.
+8. Open the File menu.
+9. Choose Rename.
+10. Press Command + A in the name field.
+11. Enter io.phcode-backup.
+12. Press Return to save the new name.

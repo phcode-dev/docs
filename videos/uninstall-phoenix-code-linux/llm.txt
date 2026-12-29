@@ -1,0 +1,26 @@
+# Uninstall Phoenix Code on Linux
+
+[Open the original page](https://docs.phcode.dev/videos/uninstall-phoenix-code-linux)
+
+29 seconds · On-screen instructions
+
+[Uninstall Phoenix Code in Terminal, then rename the Linux settings folder in Files](https://docs.phcode.dev/tutorials/media/uninstall-linux.mp4)
+
+This example uses the one-line installer. Save your work and quit Phoenix Code first. The steps in Files are optional if you want a fresh setup.
+
+[Copy the Linux uninstall command and folder paths](https://docs.phcode.dev/docs/intro?os=linux#uninstalling)
+
+**Read the video’s on-screen instructions**
+
+1. Paste the uninstall command in Terminal.
+2. Press Enter.
+3. Check for the green confirmation.
+4. To reset, open Files and press Ctrl + L.
+5. Type \~/.local/share/io.phcode and press Enter.
+6. In io.phcode, press Alt + Up Arrow.
+7. Right-click the io.phcode folder.
+8. Choose Rename.
+9. In the name field, press Ctrl + A.
+10. Type io.phcode-backup.
+11. Click Rename.
+12. Check that the folder now ends in -backup.

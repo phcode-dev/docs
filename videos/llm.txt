@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-93 videos
+96 videos
 
 ## Design and layout
 
@@ -120,6 +120,9 @@
 - [Reinstall Phoenix Code with Windows Setup, 23 seconds, Both editions](https://docs.phcode.dev/videos/repair-phoenix-code-windows)
 - [Repair Phoenix Code on a Mac with Finder, 20 seconds, Both editions · macOS](https://docs.phcode.dev/videos/repair-phoenix-code-mac)
 - [Repair the Phoenix Code AppImage on Ubuntu, 20 seconds, Both editions · Linux](https://docs.phcode.dev/videos/repair-phoenix-code-linux)
+- [Uninstall Phoenix Code on a Mac, 25 seconds, Both editions · macOS](https://docs.phcode.dev/videos/uninstall-phoenix-code-mac)
+- [Uninstall Phoenix Code on Linux, 29 seconds, Both editions](https://docs.phcode.dev/videos/uninstall-phoenix-code-linux)
+- [Uninstall Phoenix Code on Windows, 16 seconds, Both editions](https://docs.phcode.dev/videos/uninstall-phoenix-code-windows)
 
 ## Python
 

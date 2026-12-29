@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.100 line:55% position:50%,center size:92%
+Paste the uninstall command in Terminal.
+
+00:00:02.100 --> 00:00:03.210 line:55% position:50%,center size:92%
+Press Enter.
+
+00:00:03.210 --> 00:00:06.000 line:55% position:50%,center size:92%
+Check for the green confirmation.
+
+00:00:06.000 --> 00:00:08.350 line:55% position:50%,center size:92%
+To reset, open Files and press Ctrl + L.
+
+00:00:08.350 --> 00:00:11.300 line:55% position:50%,center size:92%
+Type ~/.local/share/io.phcode and press Enter.
+
+00:00:11.300 --> 00:00:14.000 line:55% position:50%,center size:92%
+In io.phcode, press Alt + Up Arrow.
+
+00:00:14.000 --> 00:00:16.800 line:29% position:50%,center size:92%
+Right-click the io.phcode folder.
+
+00:00:16.800 --> 00:00:19.460 line:29% position:50%,center size:92%
+Choose Rename.
+
+00:00:19.460 --> 00:00:21.400 line:29% position:50%,center size:92%
+In the name field, press Ctrl + A.
+
+00:00:21.400 --> 00:00:24.120 line:29% position:50%,center size:92%
+Type io.phcode-backup.
+
+00:00:24.120 --> 00:00:26.100 line:29% position:50%,center size:92%
+Click Rename.
+
+00:00:26.100 --> 00:00:28.800 line:55% position:50%,center size:92%
+Check that the folder now ends in -backup.

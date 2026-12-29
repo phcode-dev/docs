@@ -1,0 +1,20 @@
+# Uninstall Phoenix Code on Windows
+
+[Open the original page](https://docs.phcode.dev/videos/uninstall-phoenix-code-windows)
+
+16 seconds · On-screen instructions
+
+[Keep or remove application data in the Windows uninstaller](https://docs.phcode.dev/tutorials/media/uninstall-windows.mp4)
+
+Start with Phoenix Code Uninstall open. This example removes the settings after a backup. Leave the box clear to keep yours. The progress bar is sped up.
+
+[Back up your settings and open the Windows uninstaller](https://docs.phcode.dev/docs/intro?os=windows#uninstall-windows)
+
+**Read the video’s on-screen instructions**
+
+1. Leave the box clear to keep your settings.
+2. To reset, back up your settings first.
+3. Then check Delete the application data.
+4. Click Uninstall.
+5. Wait for the green bar to fill.
+6. When it says Completed, click Close.
