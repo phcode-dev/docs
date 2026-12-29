@@ -135,7 +135,7 @@ Click **Documents** in the path at the top of the window. If you don’t see it,
 
 [![The Linux folder picker with first-website selected in Documents and the Select button at the bottom right.](/tutorials/media/folder-select-linux.png)](pathname:///tutorials/media/folder-select-linux.png)
 
-<RecordedVideo video={chooseFolder} showWatchLink />
+<RecordedVideo video={chooseFolder} preload="none" showWatchLink />
 
 </TabItem>
 

@@ -285,6 +285,9 @@ function verify(build, release = false) {
     assert(durationMatch && Math.abs(Number(durationMatch[1]) - duration) < 0.02, `Incorrect duration: ${source}`);
     const definition = WATCH_VIDEOS.find(video => video.source === source);
     assert(definition, `Missing recording definition: ${source}`);
+    if (new URL(definition.guidePath, ORIGIN).searchParams.has('os') && document(player).closest('[role="tabpanel"]').length) {
+      assert.equal(document(player).attr('preload'), 'none', `Use preload="none" for a recording in an OS tab: ${source}`);
+    }
     if (definition.durationLimitSeconds !== undefined) {
       assert(Number.isFinite(definition.durationLimitSeconds) && definition.durationLimitSeconds > 0, `Invalid duration limit: ${source}`);
       assert(duration < definition.durationLimitSeconds, `Video exceeds its duration limit: ${source}`);
