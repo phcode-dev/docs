@@ -49,7 +49,9 @@ test('a media link cannot override conflicting edition or platform evidence', ()
 
 test('Quick Start recordings match both the cited edition and the operating system', () => {
   const project = videos.filter(video => new URL(video.guidePath, origin).pathname === '/docs/quick-start-project');
-  const pairs = project.map(video => {
+  // Only the opening walkthrough has a separate recording for each edition and OS.
+  const walkthrough = project.filter(video => new URL(video.guidePath, origin).hash === '#open-folder');
+  const pairs = walkthrough.map(video => {
     const params = new URL(video.guidePath, origin).searchParams;
     return [params.get('edition'), params.get('os')];
   });

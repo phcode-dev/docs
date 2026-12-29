@@ -8,6 +8,7 @@ image: /tutorials/media/link-css-result.png
 
 import TutorialIcon from '@site/src/components/TutorialIcon';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import cssBefore from '@site/src/data/css-before-video.json';
 import linkCss from '@site/src/data/link-css-video.json';
 
 To link a CSS file to an HTML page, put this line inside `<head>`, just above `</head>`. It works in **Phoenix Pro** and **Community (free)** when `styles.css` is in the same folder as your HTML file.
@@ -58,7 +59,28 @@ If two pages share a stylesheet, include a link in **each** page. The path can b
 
 - **The whole page looks plain.** Check the filename in the file list, including capitals and the final `s` in `styles.css`. Make sure the link uses `href` and the correct path from the table.
 - **Only one element looks wrong.** If the card appears, the file loaded. Check which element your rule selects. In this example, `h1` selects the heading. A rule for `p` changes the paragraphs.
-- **A symbol before the heading is missing.** Check the [`::before` rule](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before). For example, `h1::before { content: "★ "; }` adds a star before the heading. Keep the two colons next to `h1` and put the star inside quotes. Keep important words in the HTML.
 - **You pasted HTML into a separate viewer.** A link to a file on your computer needs that file too. Open the project folder in Phoenix Code or follow [the HTML Viewer guide](/blog/html-preview-missing-css-images-javascript).
+
+## Add a star with CSS `::before` {#css-before}
+
+Want a star beside **Plant swap**? The [`::before` pseudo-element](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before) lets you place a decoration just before the words in a heading.
+
+1. [Link the stylesheet](#add-the-link) so you can see the invitation card in Live Preview.
+2. Open `styles.css`. Click the blank line below the first closing brace (`}`) and paste this rule.
+
+   ```css
+   h1::before {
+     content: "★ ";
+   }
+   ```
+
+3. Click the <TutorialIcon name="save" label="Save File icon" />. You should see **★ Plant swap**. The space after the star keeps it clear of the first letter.
+4. Open `index.html` again. The heading still reads `<h1>Plant swap</h1>`. Keep important words in the HTML so readers can get the full message even without the decoration.
+
+[![The h1::before rule in styles.css and the star next to Plant swap in Live Preview.](/tutorials/media/before-css-result.png)](pathname:///tutorials/media/before-css-result.png)
+
+<RecordedVideo video={cssBefore} showWatchLink />
+
+**No star?** Check that `h1::before` has two colons and no spaces, and that the star is inside quotes. To remove it, delete the three lines you added and save.
 
 Next, try [centering text and buttons](/docs/tutorials/center-text-and-buttons) or [linking two HTML pages](/docs/tutorials/link-pages).

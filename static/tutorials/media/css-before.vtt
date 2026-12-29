@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.170
+Open styles.css.
+
+00:00:02.170 --> 00:00:04.510
+Click the blank line below the h1 rule.
+
+00:00:04.510 --> 00:00:06.860
+Paste the h1::before rule
+from the guide.
+
+00:00:06.860 --> 00:00:09.650
+A star appears before Plant swap.
+
+00:00:09.650 --> 00:00:12.300
+Click Save File.
+
+00:00:12.300 --> 00:00:14.600
+Open index.html again.
+
+00:00:14.600 --> 00:00:18.000
+The heading in the HTML has no star.

@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/css-before",
+  "guidePath": "/docs/tutorials/link-css-to-html#css-before",
+  "topic": "HTML, CSS and JavaScript",
+  "edition": "both",
+  "title": "Add a star before a heading with CSS ::before",
+  "context": "The Plant swap page already uses styles.css. Copy the h1::before rule from the guide before starting. Phoenix Pro and Community (free) use the same steps.",
+  "source": "/tutorials/media/css-before.mp4",
+  "poster": "/tutorials/media/css-before.png",
+  "captions": "/tutorials/media/css-before.vtt",
+  "width": 1120,
+  "height": 864,
+  "label": "Paste a rule in styles.css, watch a star appear before Plant swap and check the original heading in index.html",
+  "metadata": {
+    "name": "Add a star before a heading with CSS ::before",
+    "description": "Use the CSS ::before pseudo-element to add a star in Live Preview. Save styles.css and check that the words in the HTML heading stay the same.",
+    "duration": "PT18S",
+    "dateCreated": "2026-12-30"
+  },
+  "guideLinkText": "Copy the CSS rule and try it on the practice page",
+  "durationLimitSeconds": 30
+}
