@@ -72,7 +72,13 @@ If you used the browser app at phcode.dev before, your projects, settings, and e
 
 ## Uninstall Phoenix Code {#uninstall-phoenix-code}
 
-Phoenix Pro and Community (free) use the same desktop app. Save your open files and quit Phoenix Code before you start. Projects you've saved in a folder such as **Documents** stay there when you remove the app. If you put a project inside the app's installation folder, move it to **Documents** first.
+Phoenix Pro and Community (free) use the same desktop app. If the app won’t start and you want to keep your settings, try [repairing the installation](/docs/startup-crash#reinstall-the-desktop-app) first.
+
+**Protect your work before you uninstall.**
+
+1. Save each open file. If the app won’t open and you have unsaved changes, try [recovering your files](/docs/startup-crash#recover-files) before removing any app data.
+2. Copy each project folder to a safe place outside the app, such as **Documents**. Open the copy and check that your files are there. This matters especially if you saved a project inside the installation folder.
+3. Quit Phoenix Code. Choose the instructions for your computer below.
 
 ### Uninstall Phoenix Code on Windows {#uninstall-windows}
 
