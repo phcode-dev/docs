@@ -26,6 +26,7 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 - **[Add video and audio to an HTML page](/docs/tutorials/add-video-and-audio).** Put a sunset video and a chime track on a page and test both players in Live Preview.
 - **[Link CSS to HTML](/docs/tutorials/link-css-to-html).** Turn a plain page into a Plant swap invitation using a separate stylesheet.
 - **[Pass arguments to a JavaScript function](/docs/tutorials/javascript-functions).** Change one number and see a team’s score go from 5 to 10 in Live Preview.
+- **[Make a button respond to the arrow keys](/docs/tutorials/javascript-arrow-keys).** Move an arrow left and right inside a button using four lines of JavaScript.
 - **[Center text and buttons](/docs/tutorials/center-text-and-buttons).** Center a heading and move two buttons to the middle of a box with the Styles Bar or CSS.
 - **[Link to a section on the same page](/docs/tutorials/link-to-section).** Make the Opening hours link on a café menu jump down to its weekday and weekend hours.
 - **[Add a table to an HTML page](/docs/tutorials/add-html-table).** Insert a table in [Phoenix Pro's Design Mode](/docs/tutorials/add-html-table?edition=pro#pro-insert-table) or [edit the HTML in Community](/docs/tutorials/add-html-table?edition=community#community-insert-table), then add a second trail.

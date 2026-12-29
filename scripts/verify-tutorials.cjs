@@ -21,7 +21,7 @@ const GUIDES = ['intro', 'startup-crash', 'tutorials', 'tutorials/add-images', '
   'tutorials/image-text-layout', 'tutorials/edit-text-fonts', 'tutorials/upload-website-sftp',
   'tutorials/add-html-table', 'tutorials/link-to-section', 'tutorials/center-text-and-buttons',
   'tutorials/link-css-to-html', 'tutorials/javascript-functions', 'tutorials/add-video-and-audio',
-  'tutorials/install-node-js', 'tutorials/compile-scss-to-css'];
+  'tutorials/install-node-js', 'tutorials/compile-scss-to-css', 'tutorials/javascript-arrow-keys'];
 const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-pdf-without-losing-quality',
   'html-preview-missing-css-images-javascript', 'how-to-add-a-favicon-in-html', 'compare-two-json-files',
   'convert-markdown-to-pdf-with-page-breaks', 'open-an-html-file-in-chrome',
@@ -211,6 +211,16 @@ function verify(build, release = false) {
   assert.equal(scoreboard('output#score').length, 1, 'The scoreboard needs an output for the total');
   assert.equal(scoreboard('script').text().replace(/^    /gm, '').trim(),
     functionExample.text().trim(), 'The example must match the practice script');
+
+  const arrowGuide = page(target('/docs/tutorials/javascript-arrow-keys'));
+  const arrowDemo = arrowGuide('article iframe[src="/tutorials/arrow-button/finished.html"][title]');
+  assert.equal(arrowDemo.length, 1, 'Missing interactive arrow button');
+  const arrowCode = arrowGuide('article pre code').first().clone();
+  arrowCode.find('br').replaceWith('\n');
+  const buttonFiles = projectFiles('arrow-button');
+  const edited = buttonFiles['index.html'].toString().replace('// Add keyboard controls here', arrowCode.text().trim());
+  assert.equal(edited, fs.readFileSync(target(arrowDemo.attr('src')), 'utf8'),
+    'Pasting the documented keyboard controls must reproduce the finished button');
 
   const anchorGuide = page(target('/docs/tutorials/link-to-section'));
   const desktopAIPlayer = anchorGuide(`article video source[src="${anchorVideos.desktopAI.source}"]`);
