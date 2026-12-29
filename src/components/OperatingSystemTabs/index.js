@@ -1,6 +1,8 @@
 import React, {useState} from 'react';
 import useIsomorphicLayoutEffect from '@docusaurus/useIsomorphicLayoutEffect';
+import {useHistory, useLocation} from '@docusaurus/router';
 import Tabs from '@theme/Tabs';
+import {tabSearchForBookmark} from '@site/src/clientModules/scroll-to-tab-heading';
 
 /**
  * Select the visitor's OS after hydration; Docusaurus preserves explicit tab choices.
@@ -9,6 +11,14 @@ import Tabs from '@theme/Tabs';
  */
 export default function OperatingSystemTabs({children, ...props}) {
     const [platform, setPlatform] = useState('windows');
+    const history = useHistory();
+    const location = useLocation();
+    const queryKey = props.queryString === true ? props.groupId : props.queryString;
+
+    useIsomorphicLayoutEffect(() => {
+        const search = tabSearchForBookmark(location, queryKey);
+        if (search) history.replace({...location, search});
+    }, [history, location, queryKey]);
 
     useIsomorphicLayoutEffect(() => {
         // A phone or tablet can't tell us which desktop the reader is using.

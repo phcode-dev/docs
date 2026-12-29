@@ -83,7 +83,7 @@ If you used the browser app at phcode.dev before, your projects, settings, and e
 
 Phoenix Pro and Community (free) use the same desktop app. **Removing the app normally keeps your settings.** If the app won’t start, try [repairing the installation](/docs/startup-crash#reinstall-the-desktop-app) first.
 
-**Before you remove the app**
+### Before you remove the app {#before-removing}
 
 1. Save each open file. If the app won’t open and you have unsaved changes, try [recovering your files](/docs/startup-crash#recover-files) first. Removing app data can erase recovery copies.
 2. Copy each project folder to a safe place outside the installation folder, such as **Documents**. Open the copy and check that your files are there.
