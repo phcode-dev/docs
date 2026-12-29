@@ -26,6 +26,12 @@ Phoenix Code uses ESLint configured in the opened project directory. Any changes
 
 ## FAQ
 
+### Where is eslint.config.js?
+
+Look in **Files** beside `package.json`. Many projects use `eslint.config.js`, `eslint.config.mjs` or `eslint.config.cjs` for the rules ESLint checks. Older projects may have a file named `.eslintrc` instead. Keep the configuration your project already uses.
+
+If ESLint reports a missing file, check the spelling, including the dot before `config`. Make sure you [opened the project folder](https://docs.phcode.dev/docs/quick-start-project#open-folder) that contains `package.json`. If you’re setting up a new project, follow the [ESLint configuration guide](https://eslint.org/docs/latest/use/configure/configuration-files) for your version.
+
 ### Q: Which version of ESLint are supported
 
 Phoenix Code supports **ESLint versions 7 and above** only.
@@ -61,5 +67,6 @@ Most problems are usually reported in the Problems panel itself. These are the m
 
 - [FAQ](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint#faq)
 
+  - [Where is eslint.config.js?](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint#configuration-file)
   - [Q: Which version of ESLint are supported](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint#q-which-version-of-eslint-are-supported)
   - [Q: Why is ESLint not working in my project](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint#q-why-is-eslint-not-working-in-my-project)

@@ -1,0 +1,22 @@
+# Change the language of Phoenix Code menus
+
+[Open the original page](https://docs.phcode.dev/videos/switch-language)
+
+20 seconds · On-screen instructions
+
+[Find Switch Language in Help, choose Deutsch and find the same command in the translated menu](https://docs.phcode.dev/tutorials/media/switch-language.mp4)
+
+The project is saved and Phoenix Code starts with English menus. The recording selects Deutsch, then shows where to find Switch Language again.
+
+[Change the language or switch back to English](https://docs.phcode.dev/docs/switch-language#change-language)
+
+**Read the video’s on-screen instructions**
+
+1. Save your work, then open Help.
+2. Choose Switch Language.
+3. Open the Language list.
+4. Choose Deutsch for German.
+5. Click Reload Phoenix Code.
+6. The menu names have changed.
+7. Open Hilfe to find Help.
+8. Look for Switch Language in parentheses.

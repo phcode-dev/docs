@@ -1,0 +1,25 @@
+# Preview an Angular project in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/preview-angular)
+
+27 seconds · On-screen instructions
+
+[Connect an Angular server in Live Preview Settings, edit the template and check the updated meeting time](https://docs.phcode.dev/tutorials/media/preview-angular.mp4)
+
+The Angular development server is already running. The local address has been copied and the component template src/app/app.html is open in the desktop app.
+
+[Connect your Angular project](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#angular)
+
+**Read the video’s on-screen instructions**
+
+1. Open File with the Angular server running.
+2. Choose Live Preview Settings.
+3. Turn on the custom development server.
+4. Paste the address from your terminal.
+5. Keep / and Custom for this project.
+6. Check Server supports hot reload.
+7. Click Done.
+8. Check that your site appears.
+9. Change the meeting time from 8 to 9.
+10. Click Save File.
+11. The preview now says 9.

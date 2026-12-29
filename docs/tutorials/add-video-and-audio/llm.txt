@@ -4,6 +4,8 @@
 
 Give visitors two **Play** buttons, one for a sunset video and one for a chime track. In **Phoenix Pro**, add the players visually in Design Mode. In **Community (free)**, paste two lines into `index.html`.
 
+Is the video already on **YouTube** or **TikTok**? [Add a player or a link](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#embed-video). You can skip the local audio and video files.
+
 Using your own page? Put your files in a folder named `media` beside `index.html`, then [add the players](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#add-players) below any heading. Replace the sample filenames with your own, including the extensions.
 
 ## 1. Open the practice page
@@ -95,6 +97,48 @@ Both players should show a duration of **0:06**. The sunset video is silent. Sta
 
 When you [share the website](https://docs.phcode.dev/docs/tutorials/share-website), include the `media` folder alongside `index.html`. For your own clips with speech, [add video captions](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#accessibility) or [provide a transcript for audio](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio#accessibility).
 
+## Embed a YouTube or TikTok video in HTML
+
+A sharing link opens the original post. An **embed** puts the player on your page. A YouTube or TikTok page address won’t work as the file in `<video src="…">`.
+
+### Try a YouTube player in Live Preview
+
+This example uses the HTML editor in both **Phoenix Pro** and **Community (free)**. You’ll need an internet connection.
+
+1. [Open a fresh copy of Lake session](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#1-open-the-practice-page). Keep the editor and preview side by side. In Live Preview, open the **arrow beside the pen** and choose **Preview Mode** so you can click the player.
+
+2. In `index.html`, select the two lines starting with `<h2>`, from **Watch the sunset** through **Listen to the chimes**. Include both opening and closing tags. Paste this example in their place.
+
+   ```html
+   <h2>See Phoenix Code in action</h2>
+   <iframe title="Live Preview in Phoenix Code"
+     width="320" height="200"
+     src="https://www.youtube.com/embed/MgESh4fOQbk"
+     allowfullscreen></iframe>
+   ```
+
+3. Click **Save File**, then the circular **Reload Page** arrow in Live Preview. Press **Play** under **See Phoenix Code in action**. Check that the timer moves.
+
+[![The iframe in index.html and the YouTube play button under See Phoenix Code in action in Live Preview.](https://docs.phcode.dev/assets/images/embed-result-2da1bcf29004fa07992119a92162167c.png)](https://docs.phcode.dev/tutorials/media/embed-result.png)
+
+[Replace two sample headings with a YouTube embed, save index.html and press Play in Live Preview](https://docs.phcode.dev/tutorials/media/embed-video.mp4)
+
+[Open video](https://docs.phcode.dev/videos/embed-video)
+
+### Use your own video or link to the post
+
+Open the video on the service’s website on a computer. Choose **Share → Embed** on [YouTube](https://support.google.com/youtube/answer/171780?hl=en) or the **Share** arrow followed by **Embed** on [TikTok](https://developers.tiktok.com/doc/embed-videos/). Copy the full code supplied by the service.
+
+In your own HTML file, paste the code **inside** `<body>`, below the heading where you want the player. If you tried the example above, replace the whole `<iframe>…</iframe>` and change the heading. Save and test playback again.
+
+If you just want a link, copy the post’s web address and replace the address and link text in this example.
+
+```html
+<a href="https://www.youtube.com/watch?v=MgESh4fOQbk">Watch the Live Preview demo</a>
+```
+
+**No player?** Open the original post in a browser. If it works there but embedding is disabled, use the link. If the service is unavailable in your region, the link may be unavailable too. For a video you own, you can [use an MP4 file instead](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#add-players).
+
 ## Need help?
 
 ### Why does the player stay at 0:00?
@@ -116,4 +160,5 @@ In `index.html`, put this link where you want visitors to see **Watch the sunset
 - [1. Open the practice page](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#1-open-the-practice-page)
 - [2. Add the players](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#add-players)
 - [3. Check playback](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#3-check-playback)
+- [Embed a YouTube or TikTok video in HTML](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#embed-video)
 - [Need help?](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#need-help)

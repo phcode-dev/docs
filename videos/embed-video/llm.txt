@@ -1,0 +1,20 @@
+# Embed a YouTube video in HTML with Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/embed-video)
+
+19 seconds · On-screen instructions
+
+[Replace two sample headings with a YouTube embed, save index.html and press Play in Live Preview](https://docs.phcode.dev/tutorials/media/embed-video.mp4)
+
+Start with the original Lake session index.html in Preview Mode. The heading and iframe from the guide are already copied. This example needs an internet connection.
+
+[Copy the YouTube embed example](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#embed-video)
+
+**Read the video’s on-screen instructions**
+
+1. Select both h2 headings.
+2. Paste the YouTube example from the guide.
+3. Click Save File.
+4. Click Reload Page in Live Preview.
+5. Check the title above the player.
+6. Press Play to test the video.

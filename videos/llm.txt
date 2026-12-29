@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-96 videos
+103 videos
 
 ## Design and layout
 
@@ -43,6 +43,7 @@
 - [Check Node.js and npm in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/check-node-js-npm)
 - [Compile SCSS and start Sass watch mode, 25 seconds, Both editions](https://docs.phcode.dev/videos/compile-scss-watch)
 - [Create an HTML file in Phoenix Code and open it in Chrome, 24 seconds, Both editions](https://docs.phcode.dev/videos/create-first-html-file)
+- [Embed a YouTube video in HTML with Phoenix Code, 19 seconds, Both editions](https://docs.phcode.dev/videos/embed-video)
 - [Find console.log messages from Live Preview in Chrome, 22 seconds, Both editions](https://docs.phcode.dev/videos/live-preview-console)
 - [Find the Node.js installer for Mac, 14 seconds, Both editions · macOS](https://docs.phcode.dev/videos/download-node-js-macos)
 - [Find the Node.js installer for Windows, 14 seconds, Both editions](https://docs.phcode.dev/videos/download-node-js-windows)
@@ -53,6 +54,8 @@
 - [Make a button respond to the arrow keys in Phoenix Code, 20 seconds, Both editions](https://docs.phcode.dev/videos/javascript-arrow-keys)
 - [Make a CSS tooltip follow its button in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/css-anchor-positioning-tooltip)
 - [Pass arguments to a JavaScript function in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/javascript-functions)
+- [Preview an Angular project in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/preview-angular)
+- [Preview an Astro project in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/connect-dev-server)
 - [Turn on HTML linting in Phoenix Code, 23 seconds, Both editions](https://docs.phcode.dev/videos/html-lint-on-save)
 - [Add video and audio in HTML with Phoenix Code, 21 seconds, Community (free)](https://docs.phcode.dev/videos/add-video-audio-html)
 - [Open HTML in Chrome and edit it in Phoenix Code Community, 24 seconds, Community (free) · Linux](https://docs.phcode.dev/videos/chrome-html-community)
@@ -70,6 +73,7 @@
 - [Copy a photo into a Phoenix Code project on Windows, 14 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project-windows)
 - [Drag a photo into Phoenix Code and save a copy in your project, 21 seconds, Both editions](https://docs.phcode.dev/videos/drag-photo-into-phoenix-code)
 - [Open a network folder in Phoenix Code on Windows, 29 seconds, Both editions](https://docs.phcode.dev/videos/map-windows-network-drive)
+- [Preview an AsciiDoc file as HTML in Phoenix Code, 24 seconds, Both editions](https://docs.phcode.dev/videos/preview-asciidoc)
 - [Sort open files and project folders in Phoenix Code, 20 seconds, Both editions](https://docs.phcode.dev/videos/sort-files)
 - [Open a folder and edit HTML in Phoenix Code Community on Linux, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project)
 - [Open a folder and edit HTML in Phoenix Code Community on macOS, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-macos)
@@ -102,7 +106,10 @@
 - [Change a setting in phcode.json in Phoenix Code, 21 seconds, Both editions](https://docs.phcode.dev/videos/edit-preferences)
 - [Change the editor background color in Phoenix Code, 17 seconds, Both editions](https://docs.phcode.dev/videos/change-editor-theme)
 - [Change the editor font and text size in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/change-editor-font)
+- [Change the language of Phoenix Code menus, 20 seconds, Both editions](https://docs.phcode.dev/videos/switch-language)
+- [Comment out a line of HTML in Phoenix Code, 19 seconds, Both editions](https://docs.phcode.dev/videos/comment-html)
 - [Enable autosave when you switch apps in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/enable-autosave)
+- [Highlight HTML in a Jinja2 template, 15 seconds, Both editions](https://docs.phcode.dev/videos/template-language)
 - [Install and apply an editor theme in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/install-editor-theme)
 - [Turn off autocomplete in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/turn-off-code-hints)
 

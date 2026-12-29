@@ -24,7 +24,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [Center text and buttons in a div in Phoenix Code](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons/llm.txt): Center text and buttons in a div with Phoenix Pro or Community, then move the whole group to the middle of the page in Design Mode or with CSS.
 - [How to link CSS to HTML in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-css-to-html/llm.txt): Connect styles.css to index.html with a link tag, check the result in Live Preview and fix paths when your HTML and CSS are in different folders.
 - [How to pass arguments to a JavaScript function](https://docs.phcode.dev/docs/tutorials/javascript-functions/llm.txt): Learn the difference between JavaScript function parameters and arguments. Add two numbers, change a value and check the score in Phoenix Code’s Live Preview.
-- [Add video and audio to an HTML page](https://docs.phcode.dev/docs/tutorials/add-video-and-audio/llm.txt): Add an MP4 video and an MP3 player to your website in Phoenix Pro or Community. Try the sample files in Live Preview and fix a player stuck at 0:00.
+- [Add video and audio to an HTML page](https://docs.phcode.dev/docs/tutorials/add-video-and-audio/llm.txt): Add MP4 and MP3 files to an HTML page or embed a YouTube or TikTok video. Check playback in Phoenix Code and fix a player stuck at 0:00.
 - [Install Node.js and npm for Phoenix Code](https://docs.phcode.dev/docs/tutorials/install-node-js/llm.txt): Install Node.js LTS on Windows, macOS or Linux. Check Node and npm in the Phoenix Code terminal and fix a command that the editor cannot find.
 - [Compile SCSS to CSS in Phoenix Code](https://docs.phcode.dev/docs/tutorials/compile-scss-to-css/llm.txt): Install Sass in a practice project, compile SCSS to CSS and use watch mode to rebuild on save. See a button change color in Phoenix Code Live Preview.
 - [Move an arrow inside a button with JavaScript](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys/llm.txt): Make a button respond to the left and right arrow keys with JavaScript. Try the working example, then add the keyboard controls in Phoenix Code.
@@ -35,6 +35,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [Phoenix Code Installation Guide](https://docs.phcode.dev/docs/intro/llm.txt): Install or uninstall the Phoenix Code desktop app on Windows, macOS, or Linux. Learn how to remove the app and keep your saved projects and settings.
 - [Open a website folder and save your first edit](https://docs.phcode.dev/docs/quick-start-project/llm.txt): Open a website folder on Windows, macOS or Linux. Edit a heading on the page in Phoenix Pro or in HTML in Community, then save your work.
 - [Phoenix Code won’t open or crashes on startup](https://docs.phcode.dev/docs/startup-crash/llm.txt): Get the Phoenix Code desktop editor running again on Windows, macOS, or Linux. Copy a startup error, repair the app, and reopen your saved project.
+- [Change the language of Phoenix Code menus](https://docs.phcode.dev/docs/switch-language/llm.txt): Find Switch Language in Phoenix Code, choose a display language and switch back to English even if you can’t read the menus.
 
 ## Live Preview
 
@@ -48,7 +49,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [Image Gallery](https://docs.phcode.dev/docs/Pro%20Features/image-gallery/llm.txt): Use the Image Gallery in Phoenix Pro to choose a photo from your device, pick a project folder and set the image size in Live Preview.
 - [Markdown Editor](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor/llm.txt): Preview and print Markdown in Phoenix Code Community or Pro. Phoenix Pro also lets you edit the formatted document directly in Live Preview.
 - [PHP Live Preview Setup](https://docs.phcode.dev/docs/Features/Live%20Preview/php-live-preview/llm.txt): This page covers running PHP pages in the Live Preview. For PHP editing features like completions and error checking, see PHP Code Intelligence.
-- [Custom Live Preview Server](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings/llm.txt): Connect Live Preview to your own development server in Phoenix Code. Set the server URL, choose the folder to serve and configure hot reloading.
+- [Preview Angular, Astro or another local server](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings/llm.txt): Run an Angular or Astro project in Phoenix Code, connect Live Preview to its local server and see your changes when you save a file.
 
 ## AI
 
@@ -70,10 +71,10 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 
 ## Editing & Code
 
-- [Editing Text](https://docs.phcode.dev/docs/editing-text/llm.txt): Jump to a line, use multiple cursors, change indentation and edit your Phoenix Code preferences in phcode.json.
+- [Editing Text](https://docs.phcode.dev/docs/editing-text/llm.txt): Jump to a line, comment out HTML, edit with multiple cursors, change indentation and open your Phoenix Code preferences in phcode.json.
 - [Editing Colors](https://docs.phcode.dev/docs/editing-colors/llm.txt): Change the text color of an input, preview a CSS color and use the inline color editor or color hints in Phoenix Code.
 - [Quick Edit](https://docs.phcode.dev/docs/Features/quick-edit/llm.txt): Use Quick Edit in Phoenix Code to change an element’s CSS while working in HTML. Check the result in Live Preview without switching files.
-- [Syntax Highlighting](https://docs.phcode.dev/docs/Features/syntax-highlighting/llm.txt): See how Phoenix Code colors keywords, strings, comments and functions in JavaScript, and compare syntax highlighting in two editor themes.
+- [Syntax Highlighting](https://docs.phcode.dev/docs/Features/syntax-highlighting/llm.txt): Choose a language when a file opens as plain text in Phoenix Code. Highlight HTML in a Jinja2 template and check which setting controls the colors.
 - [Emmet](https://docs.phcode.dev/docs/Features/emmet/llm.txt): Expand Emmet abbreviations into HTML and CSS in Phoenix Code. Recognize the Emmet icon in code hints and learn how to turn suggestions on or off.
 - [Custom Snippets](https://docs.phcode.dev/docs/Features/custom-snippets/llm.txt): Create a custom snippet in Phoenix Code, expand a short abbreviation from the code hints menu and choose where the cursor lands.
 - [Doc Comments](https://docs.phcode.dev/docs/Features/doc-comments/llm.txt): Type /\*\* above a function in Phoenix Code to generate a documentation comment. Fill in the description, parameters and return value.

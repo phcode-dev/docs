@@ -52,6 +52,7 @@ If two pages share a stylesheet, include a link in **each** page. The path can b
 
 - **The whole page looks plain.** Check the filename in the file list, including capitals and the final `s` in `styles.css`. Make sure the link uses `href` and the correct path from the table.
 - **Only one element looks wrong.** If the card appears, the file loaded. Check which element your rule selects. In this example, `h1` selects the heading. A rule for `p` changes the paragraphs.
+- **A symbol before the heading is missing.** Check the [`::before` rule](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before). For example, `h1::before { content: "★ "; }` adds a star before the heading. Keep the two colons next to `h1` and put the star inside quotes. Keep important words in the HTML.
 - **You pasted HTML into a separate viewer.** A link to a file on your computer needs that file too. Open the project folder in Phoenix Code or follow [the HTML Viewer guide](https://docs.phcode.dev/blog/html-preview-missing-css-images-javascript).
 
 Next, try [centering text and buttons](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons) or [linking two HTML pages](https://docs.phcode.dev/docs/tutorials/link-pages).

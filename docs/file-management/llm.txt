@@ -461,6 +461,8 @@ Some files open in another encoding on their own. A file that starts with a UTF-
 
 *When you create a new file, if the file extension is recognized, it is associated with the default language. If the extension is unknown, a generic text file is opened.*
 
+For example, [highlight the HTML tags in a Jinja2 template](https://docs.phcode.dev/docs/Features/syntax-highlighting#jinja) without changing the filename.
+
 #### Associate a new file type with a language
 
 To associate a new file type with a specific language in Phoenix Code Editor, use the Language dropdown button in the status bar. For example, if you want files with `.myjs` extension to be treated as JavaScript files, follow these steps:
@@ -477,9 +479,50 @@ Now, files with `.myjs` extension will be treated as JavaScript files.
 
 [Watch video](https://docs-images.phcode.dev/videos/editing-text/file_association.mp4)
 
-- [Show open files in the sidebar (Working Files)](https://docs.phcode.dev/docs/file-management#showing-or-hiding-working-files)
+## Preview an AsciiDoc file as HTML
 
-- [File Tree](https://docs.phcode.dev/docs/file-management#file-tree)
+If you open a file ending in `.adoc` and see **Nothing to preview!**, keep that file as your editable copy. You can use **Asciidoctor** to make an HTML page that Live Preview can display.
+
+Use the desktop app, **Phoenix Pro** or **Community (free)**. First [install Asciidoctor for Windows, macOS or Linux](https://docs.asciidoctor.org/asciidoctor/latest/install/). The steps below are the same on all three systems.
+
+1. [Open a project folder](https://docs.phcode.dev/docs/quick-start-project#open-folder). For this example, use a folder without a file called `walks.html`. The command will write to that name.
+
+2. Choose **File → New File**, paste the text below and choose **File → Save File**. Save it as `walks.adoc` directly inside the project folder.
+
+   ```text
+   = Trail guide
+
+   == Saturday
+
+   Meet beside the lake.
+   ```
+
+3. Choose **View → Terminal**. In the [terminal](https://docs.phcode.dev/docs/Features/terminal#opening-the-terminal), type the command below and press **Enter** (**Return** on Mac).
+
+   ```sh
+   asciidoctor walks.adoc
+   ```
+
+4. Look in **Files** for **walks.html**. It can appear even if the terminal prints nothing. Open it and click the **lightning bolt** on the right.
+
+5. Look for **Trail guide** and **Saturday** without the equals signs. Make future changes in `walks.adoc`, save it and run the same command again. Each run replaces the generated HTML.
+
+[Convert walks.adoc to walks.html in the terminal, open the preview and switch back to the source](https://docs.phcode.dev/tutorials/media/preview-asciidoc.mp4)
+
+[Open video](https://docs.phcode.dev/videos/preview-asciidoc)
+
+[![The original walks.adoc on the left and its generated page with Trail guide and Saturday in Live Preview.](https://docs.phcode.dev/assets/images/asciidoc-preview-074a69717e53af5ebba0d9ef14fb69f4.png)](https://docs.phcode.dev/tutorials/media/asciidoc-preview.png)
+
+If the command is missing, open a new terminal after installation and type `asciidoctor --version`. A version number means the tool is ready. If it can’t find the file, check that you saved `walks.adoc` in the folder where the terminal opened.
+
+## Can I open an EPUB or use a hex editor?
+
+- **EPUB books.** Open the `.epub` file in an ebook reader to read it. If you’re building a book, [EPUB packages](https://www.w3.org/TR/epub-33/) can contain chapters, styles and pictures. Open the folder containing your source files in Phoenix Code to edit the XHTML and CSS.
+- **Binary files.** Use a dedicated hex editor to inspect the individual bytes of a file. Choosing a different text encoding in Phoenix Code won’t turn it into a byte viewer. If you meant a hex color such as `#245c43`, use the [inline color editor](https://docs.phcode.dev/docs/editing-colors#inline-color-editor).
+
+* [Show open files in the sidebar (Working Files)](https://docs.phcode.dev/docs/file-management#showing-or-hiding-working-files)
+
+* [File Tree](https://docs.phcode.dev/docs/file-management#file-tree)
 
   - [Open a folder on a Windows network drive](https://docs.phcode.dev/docs/file-management#windows-network-drive)
   - [Drag a photo from your computer into Phoenix Code](https://docs.phcode.dev/docs/file-management#drag-photo-into-phoenix-code)
@@ -489,7 +532,7 @@ Now, files with `.myjs` extension will be treated as JavaScript files.
   - [Can I sort files by creation date?](https://docs.phcode.dev/docs/file-management#sort-by-creation-date)
   - [Collapse All Folders](https://docs.phcode.dev/docs/file-management#collapse-all-folders)
 
-- [Tab Bar](https://docs.phcode.dev/docs/file-management#tab-bar)
+* [Tab Bar](https://docs.phcode.dev/docs/file-management#tab-bar)
 
   - [Preview Tabs](https://docs.phcode.dev/docs/file-management#preview-tabs)
   - [Compare two files side by side](https://docs.phcode.dev/docs/file-management#compare-two-files)
@@ -501,20 +544,24 @@ Now, files with `.myjs` extension will be treated as JavaScript files.
   - [Limiting the Number of Tabs](https://docs.phcode.dev/docs/file-management#limiting-the-number-of-tabs)
   - [Showing or Hiding the Tab Bar](https://docs.phcode.dev/docs/file-management#showing-or-hiding-the-tab-bar)
 
-- [Working Files](https://docs.phcode.dev/docs/file-management#working-files)
+* [Working Files](https://docs.phcode.dev/docs/file-management#working-files)
 
   - [Working Files in Split Panes](https://docs.phcode.dev/docs/file-management#working-files-in-split-panes)
   - [Drag-Drop in Working Files](https://docs.phcode.dev/docs/file-management#drag-drop-in-working-files)
   - [Working Files Context Menu](https://docs.phcode.dev/docs/file-management#working-files-context-menu)
   - [Change the Working Files preference](https://docs.phcode.dev/docs/file-management#2-from-preferences)
 
-- [Recent Files](https://docs.phcode.dev/docs/file-management#recent-files)
+* [Recent Files](https://docs.phcode.dev/docs/file-management#recent-files)
   - [Opening Recent Files](https://docs.phcode.dev/docs/file-management#opening-recent-files)
 
-- [File Recovery](https://docs.phcode.dev/docs/file-management#file-recovery)
+* [File Recovery](https://docs.phcode.dev/docs/file-management#file-recovery)
   - [Recovering Files After a Crash](https://docs.phcode.dev/docs/file-management#recovering-files-after-a-crash)
 
-- [Language and Encoding](https://docs.phcode.dev/docs/file-management#language-and-encoding)
+* [Language and Encoding](https://docs.phcode.dev/docs/file-management#language-and-encoding)
 
   - [File Encoding](https://docs.phcode.dev/docs/file-management#file-encoding)
   - [File Type Associations](https://docs.phcode.dev/docs/file-management#file-type-associations)
+
+* [Preview an AsciiDoc file as HTML](https://docs.phcode.dev/docs/file-management#asciidoc)
+
+* [Can I open an EPUB or use a hex editor?](https://docs.phcode.dev/docs/file-management#binary-files)

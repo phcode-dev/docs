@@ -157,6 +157,10 @@ The finished page above is shown in Design Mode. To check it inside Phoenix Code
 
 Yes. Community includes **Highlight Mode**, which lets you click a picture in Live Preview to find its HTML. Change the `src` path and `alt` description in the existing `<img>` tag, keep its other attributes, and save. Follow the [Community steps](https://docs.phcode.dev/docs/tutorials/add-images?edition=community#copy-your-picture) above.
 
+**Where is the assets folder for my images?**
+
+An assets folder is a place for pictures and other files your page uses. The practice project calls it `images`. You can keep the name your project already uses. For example, if `index.html` is beside a folder called `assets` and the picture is inside that folder, use `src="assets/photo.jpg"`. If it’s one folder deeper, inside `assets/images`, use `src="assets/images/photo.jpg"`.
+
 **Why doesn't clicking the picture find its HTML?**
 
 Open `index.html` in the editor, choose **Highlight Mode**, and click the picture in the preview inside Phoenix Code. If the preview fills the whole app, click the **restore icon** in its toolbar to leave Design Mode and show the editor again.

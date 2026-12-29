@@ -1,0 +1,22 @@
+# Comment out a line of HTML in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/comment-html)
+
+19 seconds · On-screen instructions
+
+[Hide the second heading with Edit → Toggle Line Comment, bring it back and save the HTML file](https://docs.phcode.dev/tutorials/media/comment-html.mp4)
+
+The Lake session starter is open beside Live Preview in Phoenix Code. The HTML heading on line 13 reads “Listen to the chimes”.
+
+[Try the HTML comment example](https://docs.phcode.dev/docs/editing-text#comment-out-code)
+
+**Read the video’s on-screen instructions**
+
+1. Click the line with “Listen to the chimes”.
+2. Open Edit.
+3. Choose Toggle Line Comment.
+4. The heading disappears from the page.
+5. Open Edit again.
+6. Toggle the comment to bring it back.
+7. Click Save File.
+8. Both headings are visible again.

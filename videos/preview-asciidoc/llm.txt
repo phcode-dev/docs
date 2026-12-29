@@ -1,0 +1,20 @@
+# Preview an AsciiDoc file as HTML in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/preview-asciidoc)
+
+24 seconds · On-screen instructions
+
+[Convert walks.adoc to walks.html in the terminal, open the preview and switch back to the source](https://docs.phcode.dev/tutorials/media/preview-asciidoc.mp4)
+
+Asciidoctor is installed. The desktop editor shows the saved file walks.adoc, with the terminal open in the same project folder.
+
+[Try the AsciiDoc example](https://docs.phcode.dev/docs/file-management#asciidoc)
+
+**Read the video’s on-screen instructions**
+
+1. Click in the terminal below walks.adoc.
+2. Type asciidoctor walks.adoc and press Enter.
+3. Open the new file, walks.html.
+4. Click the lightning bolt for Live Preview.
+5. Check the title and the Saturday heading.
+6. Go back to walks.adoc to edit the text.

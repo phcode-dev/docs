@@ -25,6 +25,22 @@ If an error points to `index.html:20:9`, open **index.html** and jump to **line 
 
 To cancel a jump, press **Esc** while the field is open. If you can't see the numbers beside your code, turn on **View → Line Numbers**.
 
+## Comment out a line of HTML
+
+A comment lets you hide part of a page while keeping the code. Try it in the code editor in **Phoenix Pro** or **Community (free)**.
+
+1. [Open the Lake session practice page](https://docs.phcode.dev/docs/tutorials/add-video-and-audio#1-open-the-practice-page) and leave the two headings in place. In `index.html`, click anywhere on the line with `Listen to the chimes`.
+2. Choose **Edit → Toggle Line Comment**. The line turns gray in the light theme, and the heading disappears from Live Preview. The browser skips the text between `<!--` and `-->`.
+3. To bring the heading back, click the same line and choose **Edit → Toggle Line Comment** again. Check that both headings appear, then click **Save File**.
+
+[![An HTML comment surrounds the second heading on line 13. Only Watch the sunset remains below Lake session in the preview.](https://docs.phcode.dev/assets/images/comment-result-08304009cf786eb27d386ab4efc9698a.png)](https://docs.phcode.dev/tutorials/media/comment-result.png)
+
+[Hide the second heading with Edit → Toggle Line Comment, bring it back and save the HTML file](https://docs.phcode.dev/tutorials/media/comment-html.mp4)
+
+[Open video](https://docs.phcode.dev/videos/comment-html)
+
+Comments are visible to anyone who reads the page source. Keep private information out of them.
+
 ## Multi Cursor
 
 Using **Multi-Cursor**, you can place multiple cursors in different locations, allowing you to edit text simultaneously. This feature is especially useful for making quick, consistent changes across multiple lines or sections of a file.
@@ -190,6 +206,8 @@ With **phcode.json** active, choose **File → Save File**. Click your original 
 For another example, see [how to turn off autocomplete and check the result](https://docs.phcode.dev/docs/Features/Code%20Intelligence#turn-off-autocomplete).
 
 - [Go to a line number or column](https://docs.phcode.dev/docs/editing-text#go-to-line)
+
+- [Comment out a line of HTML](https://docs.phcode.dev/docs/editing-text#comment-out-code)
 
 - [Multi Cursor](https://docs.phcode.dev/docs/editing-text#multi-cursor)
 

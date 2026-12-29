@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.360
+Click in the terminal below walks.adoc.
+
+00:00:02.360 --> 00:00:06.700
+Type asciidoctor walks.adoc
+and press Enter.
+
+00:00:06.700 --> 00:00:10.400
+Open the new file, walks.html.
+
+00:00:10.400 --> 00:00:14.200
+Click the lightning bolt for
+Live Preview.
+
+00:00:14.200 --> 00:00:17.400
+Check the title and the
+Saturday heading.
+
+00:00:17.400 --> 00:00:24.000
+Go back to walks.adoc to edit the text.

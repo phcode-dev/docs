@@ -1,0 +1,25 @@
+# Preview an Astro project in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/connect-dev-server)
+
+27 seconds · On-screen instructions
+
+[Connect Live Preview to the Astro development server, change the time in index.astro and save the page](https://docs.phcode.dev/tutorials/media/connect-dev-server.mp4)
+
+An Astro project is open in the desktop app with src/pages/index.astro selected. The server is running and its local address has been copied from the terminal.
+
+[Connect your Astro project](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#astro)
+
+**Read the video’s on-screen instructions**
+
+1. Open File. The Astro server is running.
+2. Choose Live Preview Settings.
+3. Turn on the custom development server.
+4. Paste the address from your terminal.
+5. Keep / and Custom for this project.
+6. Check Server supports hot reload.
+7. Click Done.
+8. Check that your site appears.
+9. Change the meeting time from 9 to 10.
+10. Click Save File.
+11. The preview now says 10.

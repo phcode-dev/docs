@@ -1,51 +1,86 @@
-# Custom Live Preview Server
+# Preview Angular, Astro or another local server
 
 [Open the original page](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings)
 
-**Phoenix Code** now allows you to integrate your custom development server directly into the editor, enabling a Live Preview of your project as it would appear when served by your server. This is especially useful for dynamic projects that rely on server-side languages like *PHP* or frameworks like *React* that supports hot reloading.
+If your site already opens at an address like `http://localhost:4200/`, [connect Live Preview to that address](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#configuring-your-server). You can then edit the code and see the running site side by side.
 
-## Accessing Live Preview Settings
+For a plain [HTML page](https://docs.phcode.dev/docs/Features/Live%20Preview), you can leave the built-in preview on. For PHP, see [PHP Live Preview setup](https://docs.phcode.dev/docs/Features/Live%20Preview/php-live-preview).
 
-There are two ways to access the Live Preview Settings dialog:
+## Start your project
 
-1. **From the File Menu**:
+Use the **Phoenix Pro** or **Community (free)** desktop app on Windows, macOS or Linux. The examples use an existing project that you trust and that uses npm. Check that you have [Node.js and npm](https://docs.phcode.dev/docs/tutorials/install-node-js#check).
 
-   - Navigate to the 'File' menu at the top left of the editor.
-   - Select 'Live Preview Settings' from the dropdown.
+1. Choose **File → Open Folder…**. [Open the folder](https://docs.phcode.dev/docs/quick-start-project#open-folder) that contains `package.json`. You should see that file in the sidebar.
 
-![live-preview-settings](https://docs.phcode.dev/assets/images/settings-menu-667c5d35a84a0c582170399457c0560b.png)
+2. Choose **View → Terminal**. If you just downloaded the project, follow its setup instructions first. For an npm project this often means typing `npm install`, pressing **Enter** (**Return** on Mac) and waiting for the terminal to accept another command.
 
-1. **From the Live Preview Panel**:
+3. Look under `scripts` in `package.json`. Find the matching row below, type the command in the **Run** column and press **Enter**. If yours differs, use the start command in your project’s instructions.
 
-   - Locate the live preview panel, typically found at the right side of the editor.
-   - Hover over the live preview panel title bar and click the gear icon (⚙️) located at the top right of the panel title bar.
+   | Project | Look under `scripts` in `package.json` | Run | Example address |
+   | - | - | - | - |
+   | [Angular](https://angular.dev/tools/cli/serve) | `"start": "ng serve"` | `npm start` | `http://localhost:4200/` |
+   | [Astro](https://docs.astro.build/en/develop-and-build/) | `"dev": "astro dev"` | `npm run dev` | `http://localhost:4321/` |
 
-![live-preview-settings](https://docs.phcode.dev/assets/images/settings-gear-97bc597b071bd9f9087b0f3a358867ee.png)
+4. Find the **Local** address in the output. Open it in your browser first. You should see the site. Copy the complete address from the address bar, including the number after the colon. Yours may differ from the examples.
 
-## Configuring Your Server
+5. Keep the server running. In Phoenix Code, open a file that contains text you recognize on the page, such as `src/app/app.html` in Angular or `src/pages/index.astro` in Astro.
 
-![settings-dialog](https://docs.phcode.dev/assets/images/settings-dialog-5b320c38bc8850879db44d36b26a5af4.png)
+## Open Live Preview Settings
 
-Within the Live Preview Settings dialog, you can configure the following options:
+Choose **File → Live Preview Settings**. If you already see the preview, you can also move the pointer over the preview toolbar and click the gear.
 
-- **Show Live Preview Panel at Startup**: Check this option if you want the live preview panel to open automatically when you launch Phoenix Code.
+![Live Preview Settings near the bottom of the File menu](https://docs.phcode.dev/assets/images/settings-menu-667c5d35a84a0c582170399457c0560b.png)
 
-- **Use Custom Development Server for This Project**: Enable this option to use your custom server for the live preview.
+## Connect the server to Live Preview
 
-  - **Server URL**: Enter the full URL where your server is running, including the port number (e.g., `http://localhost:8000`).
+1. Check **Use Custom Development Server for This Project**. Paste the address you tested into the box just below it.
+2. Leave **Serving Folder in Project** at `/` if the project folder is the root of your site. If the server only serves a subfolder, enter that folder’s path, such as `www/`.
+3. Leave **Server Framework** at **Custom** for Angular or Astro. For a Docusaurus site, select **Docusaurus**.
+4. Check **Server supports hot reload** if the server updates the browser when you save a change. The Angular and Astro examples both do this. If you leave it unchecked, Phoenix Code reloads the whole page on save.
+5. Click **Done**. If Live Preview is closed, click the **lightning bolt** on the right. Check that the preview matches the browser.
 
-  - **Serving Folder in Project**: Specify the path to the folder in your project that your server serves (e.g., `www/`, default is `/`, ie the full project is assumed to be served by the given server).
+[![Live Preview Settings with the Astro address, a slash for the project root, Custom and hot reload checked.](https://docs.phcode.dev/assets/images/server-settings-d1c2c01781d56b5acac1f574da3648d7.png)](https://docs.phcode.dev/tutorials/media/server-settings.png)
 
-  - **Server Framework**: Choose the framework or environment your server uses from the dropdown menu. If your server supports hot reloading, check the corresponding box to enable this feature. Currently 2 options are supported- [Docusaurus](https://docusaurus.io/) and `Custom`. Select `Custom` for all frameworks that are not `Docusaurus`.
+## Check that saving updates the page
 
-After configuring these settings, click 'Done' to save and apply your settings. The live preview will now use your custom server.
+Change a word or number in the open file. Click **Save File** beside the editor and watch for the same change in Live Preview. Each recording starts with the server running and its address copied.
 
-## Hot Reloading
+### Preview an Angular component
 
-Hot reloading is a feature that automatically updates a web application during development whenever code changes are made, without requiring a manual refresh or losing state. Servers like *Webpack Dev Server* for JavaScript applications, *Flask with Flask-Webpack* for Python, and *Rails with Webpacker* for Ruby on Rails support hot reloading.
+In this Angular project, opening `app.html` alone shows the words without the component’s styles. After connecting to the server, the card has an orange border. Change the meeting time from **8** to **9** and save.
 
-In Phoenix Code, if your server supports hot reloading, check the 'Server supports hot reload' checkbox. This lets Phoenix Code update changed components only and prevent full page reloads on code changes. When unchecked, it refreshes the whole page on every save.
+[Connect an Angular server in Live Preview Settings, edit the template and check the updated meeting time](https://docs.phcode.dev/tutorials/media/preview-angular.mp4)
 
-- [Accessing Live Preview Settings](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#accessing-live-preview-settings)
-- [Configuring Your Server](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#configuring-your-server)
-- [Hot Reloading](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#hot-reloading)
+[Open video](https://docs.phcode.dev/videos/preview-angular)
+
+[![The saved Angular template and the styled Trail board card both show a meeting at 9.](https://docs.phcode.dev/assets/images/angular-result-bf4a822d9f1dd9ba659f46b206919037.png)](https://docs.phcode.dev/tutorials/media/angular-result.png)
+
+### Preview an Astro page
+
+In this Astro project, `index.astro` shows **Nothing to preview!** before the server is connected. Once the page appears, change the meeting time from **9** to **10** and save.
+
+[Connect Live Preview to the Astro development server, change the time in index.astro and save the page](https://docs.phcode.dev/tutorials/media/connect-dev-server.mp4)
+
+[Open video](https://docs.phcode.dev/videos/connect-dev-server)
+
+[![The custom server banner shows localhost on port 4321. The Astro source and the preview both show the meeting at 10.](https://docs.phcode.dev/assets/images/server-result-672ae6455d84182f8c69799536e1c040.png)](https://docs.phcode.dev/tutorials/media/server-result.png)
+
+## Need help?
+
+- **Nothing to preview!** Open a source file in the project. Check that you opened the right folder and that **Use Custom Development Server for This Project** is still checked.
+- **The address won’t open in the browser.** Check the terminal for an error or a different address. If you stopped the server, start it again. [Check your Node.js installation](https://docs.phcode.dev/docs/tutorials/install-node-js#help) if the terminal doesn’t recognize npm.
+- **The browser updates but the preview stays the same.** Check the address, save the file and click the circular reload arrow in Live Preview. If your server needs a full page refresh, clear **Server supports hot reload** and click **Done**.
+- **Back to ordinary HTML?** Clear **Use Custom Development Server for This Project** and click **Done**. Open your HTML file. To stop a server running in the foreground, click its terminal and press **Ctrl+C**.
+
+* [Start your project](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#start-your-project)
+
+* [Open Live Preview Settings](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#accessing-live-preview-settings)
+
+* [Connect the server to Live Preview](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#configuring-your-server)
+
+* [Check that saving updates the page](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#hot-reloading)
+
+  - [Preview an Angular component](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#angular)
+  - [Preview an Astro page](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#astro)
+
+* [Need help?](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#need-help)

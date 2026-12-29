@@ -1,0 +1,18 @@
+# Highlight HTML in a Jinja2 template
+
+[Open the original page](https://docs.phcode.dev/videos/template-language)
+
+15 seconds · On-screen instructions
+
+[Choose HTML from the status bar and see the tags in card.j2 turn blue](https://docs.phcode.dev/tutorials/media/template-language.mp4)
+
+The file card.j2 is open in Phoenix Code. The bottom right of the editor says Text and all the code is the same color.
+
+[Choose the language for a file](https://docs.phcode.dev/docs/Features/syntax-highlighting#jinja)
+
+**Read the video’s on-screen instructions**
+
+1. Click Text at the bottom right.
+2. Choose HTML for this file.
+3. The HTML tags turn blue.
+4. The file is still called card.j2.
