@@ -1,0 +1,21 @@
+# Add a star before a heading with CSS ::before
+
+[Open the original page](https://docs.phcode.dev/videos/css-before)
+
+18 seconds · On-screen instructions
+
+[Paste a rule in styles.css, watch a star appear before Plant swap and check the original heading in index.html](https://docs.phcode.dev/tutorials/media/css-before.mp4)
+
+The Plant swap page already uses styles.css. Copy the h1::before rule from the guide before starting. Phoenix Pro and Community (free) use the same steps.
+
+[Copy the CSS rule and try it on the practice page](https://docs.phcode.dev/docs/tutorials/link-css-to-html#css-before)
+
+**Read the video’s on-screen instructions**
+
+1. Open styles.css.
+2. Click the blank line below the h1 rule.
+3. Paste the h1::before rule from the guide.
+4. A star appears before Plant swap.
+5. Click Save File.
+6. Open index.html again.
+7. The heading in the HTML has no star.

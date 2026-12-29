@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-103 videos
+105 videos
 
 ## Design and layout
 
@@ -39,6 +39,7 @@
 - [Add an MP3 audio player in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/add-audio-phoenix-pro)
 - [Add an MP4 video to a page in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/add-video-phoenix-pro)
 - [Open HTML in Chrome and edit the page in Phoenix Pro, 25 seconds, Linux](https://docs.phcode.dev/videos/chrome-html-pro)
+- [Add a star before a heading with CSS ::before, 18 seconds, Both editions](https://docs.phcode.dev/videos/css-before)
 - [Change an SCSS color in Live Preview, 19 seconds, Both editions](https://docs.phcode.dev/videos/scss-live-preview)
 - [Check Node.js and npm in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/check-node-js-npm)
 - [Compile SCSS and start Sass watch mode, 25 seconds, Both editions](https://docs.phcode.dev/videos/compile-scss-watch)
@@ -72,6 +73,7 @@
 - [Copy a photo into a Phoenix Code project on macOS, 16 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project-macos)
 - [Copy a photo into a Phoenix Code project on Windows, 14 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project-windows)
 - [Drag a photo into Phoenix Code and save a copy in your project, 21 seconds, Both editions](https://docs.phcode.dev/videos/drag-photo-into-phoenix-code)
+- [Open a different project folder on Linux, 25 seconds, Both editions](https://docs.phcode.dev/videos/choose-project-linux)
 - [Open a network folder in Phoenix Code on Windows, 29 seconds, Both editions](https://docs.phcode.dev/videos/map-windows-network-drive)
 - [Preview an AsciiDoc file as HTML in Phoenix Code, 24 seconds, Both editions](https://docs.phcode.dev/videos/preview-asciidoc)
 - [Sort open files and project folders in Phoenix Code, 20 seconds, Both editions](https://docs.phcode.dev/videos/sort-files)

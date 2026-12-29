@@ -123,9 +123,9 @@ The right end of the toolbar has two controls:
 
 > If changes don't appear, reload Live Preview and wait until the bolt icon turns full yellow.
 
-## See JavaScript errors and console.log output in Live Preview
+## Show console messages and JavaScript errors in Live Preview
 
-Looking for a **Show Console** button? To see what your page prints with `console.log()`, open the **Console** in the browser tab that displays your page. The same console shows JavaScript errors when a button does nothing or a script stops. These steps work in **Phoenix Pro** and **Community (free)**.
+To see what your page prints with `console.log()`, open the **Console** in the browser tab that displays your page. The same console shows JavaScript errors when a button does nothing or a script stops. These steps work in **Phoenix Pro** and **Community (free)**.
 
 If you're debugging a Phoenix Code extension, use [Phoenix Code Developer Tools](https://docs.phcode.dev/api/debugging-extensions#phoenix-code-developer-tools) instead.
 
@@ -170,6 +170,6 @@ Clear **Filter** again so you can see other errors. Remove the test line from yo
 - [Live Preview Toolbar](https://docs.phcode.dev/docs/Features/Live%20Preview#live-preview-toolbar)
   - [Toolbar Options](https://docs.phcode.dev/docs/Features/Live%20Preview#toolbar-options)
 - [Using Live Preview with HTML Files](https://docs.phcode.dev/docs/Features/Live%20Preview#using-live-preview-with-html-files)
-- [See JavaScript errors and console.log output in Live Preview](https://docs.phcode.dev/docs/Features/Live%20Preview#javascript-console)
+- [Show console messages and JavaScript errors in Live Preview](https://docs.phcode.dev/docs/Features/Live%20Preview#javascript-console)
   - [Why doesn't the console display my message?](https://docs.phcode.dev/docs/Features/Live%20Preview#check-that-youre-seeing-your-pages-messages)
 - [Live Preview Demonstrated](https://docs.phcode.dev/docs/Features/Live%20Preview#live-preview-demonstrated)

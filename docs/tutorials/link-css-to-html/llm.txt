@@ -52,8 +52,33 @@ If two pages share a stylesheet, include a link in **each** page. The path can b
 
 - **The whole page looks plain.** Check the filename in the file list, including capitals and the final `s` in `styles.css`. Make sure the link uses `href` and the correct path from the table.
 - **Only one element looks wrong.** If the card appears, the file loaded. Check which element your rule selects. In this example, `h1` selects the heading. A rule for `p` changes the paragraphs.
-- **A symbol before the heading is missing.** Check the [`::before` rule](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before). For example, `h1::before { content: "★ "; }` adds a star before the heading. Keep the two colons next to `h1` and put the star inside quotes. Keep important words in the HTML.
 - **You pasted HTML into a separate viewer.** A link to a file on your computer needs that file too. Open the project folder in Phoenix Code or follow [the HTML Viewer guide](https://docs.phcode.dev/blog/html-preview-missing-css-images-javascript).
+
+## Add a star with CSS `::before`
+
+Want a star beside **Plant swap**? The [`::before` pseudo-element](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::before) lets you place a decoration just before the words in a heading.
+
+1. [Link the stylesheet](https://docs.phcode.dev/docs/tutorials/link-css-to-html#add-the-link) so you can see the invitation card in Live Preview.
+
+2. Open `styles.css`. Click the blank line below the first closing brace (`}`) and paste this rule.
+
+   ```css
+   h1::before {
+     content: "★ ";
+   }
+   ```
+
+3. Click the **Save File icon**. You should see **★ Plant swap**. The space after the star keeps it clear of the first letter.
+
+4. Open `index.html` again. The heading still reads `<h1>Plant swap</h1>`. Keep important words in the HTML so readers can get the full message even without the decoration.
+
+[![The h1::before rule in styles.css and the star next to Plant swap in Live Preview.](https://docs.phcode.dev/assets/images/before-css-result-37a9ccb5c22bc05d0b08a11c333e3172.png)](https://docs.phcode.dev/tutorials/media/before-css-result.png)
+
+[Paste a rule in styles.css, watch a star appear before Plant swap and check the original heading in index.html](https://docs.phcode.dev/tutorials/media/css-before.mp4)
+
+[Open video](https://docs.phcode.dev/videos/css-before)
+
+**No star?** Check that `h1::before` has two colons and no spaces, and that the star is inside quotes. To remove it, delete the three lines you added and save.
 
 Next, try [centering text and buttons](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons) or [linking two HTML pages](https://docs.phcode.dev/docs/tutorials/link-pages).
 
@@ -61,3 +86,4 @@ Next, try [centering text and buttons](https://docs.phcode.dev/docs/tutorials/ce
 - [2. Add the stylesheet link](https://docs.phcode.dev/docs/tutorials/link-css-to-html#add-the-link)
 - [Which path goes in href?](https://docs.phcode.dev/docs/tutorials/link-css-to-html#which-path-goes-in-href)
 - [Why is my CSS still not working?](https://docs.phcode.dev/docs/tutorials/link-css-to-html#why-is-my-css-still-not-working)
+- [Add a star with CSS `::before`](https://docs.phcode.dev/docs/tutorials/link-css-to-html#css-before)
