@@ -1,0 +1,31 @@
+name: Check settings and capture desktop uninstall choices
+on:
+  push:
+    branches: [qa/verify-uninstall-5-5-13]
+permissions:
+  contents: read
+jobs:
+  test:
+    name: 'Check on ${{ matrix.os }}'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2022, ubuntu-24.04]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/removal-check
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Test a disposable installation, backup and recovery
+        run: node scripts/removal-check/test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: removal-${{ matrix.os }}
+          path: capture/
+          retention-days: 2
