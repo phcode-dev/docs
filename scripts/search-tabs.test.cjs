@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const {test} = require('node:test');
 const rehypeSearchTabs = require('../plugins/search-tabs/rehype');
 const {addTabQueryToRecordUrl} = require('../plugins/search-tabs/record-url');
-const {onRouteDidUpdate} = require('../src/clientModules/scroll-to-tab-heading');
+const {onRouteDidUpdate, tabSearchForBookmark} = require('../src/clientModules/scroll-to-tab-heading');
 
 const imports = "import Tabs from '@theme/Tabs';\nimport TabItem from '@theme/TabItem';\n\n";
 
@@ -204,6 +204,18 @@ test('search links to an inactive edition select that edition and retain the exa
   );
 });
 
+test('a legacy bookmark restores just its missing tab without overriding manual choices', (t) => {
+  const heading = {dataset: {searchParams: 'platform=linux'}};
+  globalThis.document = {getElementById: (id) => id === 'open files' ? heading : null};
+  t.after(() => { delete globalThis.document; });
+  const link = {hash: '#open%20files', search: '?ref=docs'};
+  assert.equal(tabSearchForBookmark(link, 'platform'), 'ref=docs&platform=linux');
+  assert.equal(tabSearchForBookmark({...link, search: '?platform=macos'}, 'platform'), null);
+  assert.equal(tabSearchForBookmark(link, 'edition'), null);
+  assert.equal(tabSearchForBookmark({...link, hash: '#unknown'}, 'platform'), null);
+  assert.equal(tabSearchForBookmark({...link, hash: '#%zz'}, 'platform'), null);
+});
+
 test('scrolls to the visible edition heading even when hydration replaces the original', (t) => {
   let scrolls = 0;
   let notifyMutation;
@@ -234,6 +246,10 @@ test('scrolls to the visible edition heading even when hydration replaces the or
   notifyMutation();
   assert.equal(scrolls, 1);
   assert.equal(notifyMutation, undefined);
+  onRouteDidUpdate({location, previousLocation: {...location, search: ''}});
+  assert.equal(scrolls, 2);
+  onRouteDidUpdate({location, previousLocation: {...location, search: '?edition=pro'}});
+  assert.equal(scrolls, 2);
   heading = {...heading, getClientRects: () => []};
   onRouteDidUpdate({location});
   onRouteDidUpdate({location: {...location, hash: ''}, previousLocation: location});
