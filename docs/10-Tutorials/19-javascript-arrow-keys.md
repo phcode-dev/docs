@@ -47,7 +47,7 @@ button.addEventListener("keydown", (event) => {
 1. In **index.html**, scroll to the bottom. Find `// Add keyboard controls here` just above `</script>`. The two slashes mark a note in the code.
 2. Drag from the first slash to the end of `here` to select the whole note. Leave `</script>` in place.
 
-[![Line 33 in index.html with only the comment selected, between the click handler and the closing script tag.](/tutorials/media/arrow-button-insert.png)](pathname:///tutorials/media/arrow-button-insert.png)
+   [![Line 33 in index.html with only the comment selected, between the click handler and the closing script tag.](/tutorials/media/arrow-button-insert.png)](pathname:///tutorials/media/arrow-button-insert.png)
 
 3. Paste over the selection with **Ctrl+V** on Windows or Linux, or **Cmd+V** on macOS.
 4. Click the <TutorialIcon name="save" label="Save File icon" /> beside the editor. You can also press **Ctrl+S** on Windows or Linux, or **Cmd+S** on macOS.
