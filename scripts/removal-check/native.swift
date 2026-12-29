@@ -58,7 +58,7 @@ func point(_ i:Int)->CGPoint{CGPoint(x:Double(args[i])!,y:Double(args[i+1])!)}
 switch args[1] {
 case "key":
  let code=CGKeyCode(Int(args[2])!)
- for d in [true,false] {let k=CGEvent(keyboardEventSource:source, virtualKey:code, keyDown:d)!;if args.count>3 {k.flags=args[3]=="both" ? [.maskCommand,.maskShift] : [.maskCommand]};k.post(tap:.cghidEventTap);usleep(70000)}
+ for d in [true,false] {let k=CGEvent(keyboardEventSource:source, virtualKey:code, keyDown:d)!;k.flags=[];if args.count>3 {k.flags=args[3]=="both" ? [.maskCommand,.maskShift] : [.maskCommand]};k.post(tap:.cghidEventTap);usleep(70000)}
 case "windows":emit(windows())
 case "tree":emit(dump(args[2]))
 case "menu":
@@ -68,7 +68,7 @@ case "menu":
   func walk(_ e:AXUIElement,_ depth:Int){
    let title=attr(e,kAXTitleAttribute) as? String ?? ""
    if let q=rect(e),q.width>0,q.height>0 {menuRows.append(["title":title,"value":"","desc":"","role":attr(e,kAXRoleAttribute) as? String ?? "","x":q.minX,"y":q.minY,"w":q.width,"h":q.height])}
-   if depth<3 {for child in attr(e,kAXChildrenAttribute) as? [AXUIElement] ?? [] {if depth != 0 || (attr(child,kAXTitleAttribute) as? String)=="Go"{walk(child,depth+1)}}}
+   if depth<3 {for child in attr(e,kAXChildrenAttribute) as? [AXUIElement] ?? [] {if depth != 0 || (attr(child,kAXTitleAttribute) as? String)=="File"{walk(child,depth+1)}}}
   }
   walk(bar,0)
  }

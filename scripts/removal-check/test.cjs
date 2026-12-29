@@ -86,12 +86,30 @@ if(win){
    event('return');key(36);wait(1300);snap('inside');
    event('parent');key(126,'cmd');wait(950);
    apple('tell application "Finder" to set current view of front window to list view');wait(500);
-   run('open',['-R',data]);wait(1200);snap('selected');
+   wait(900);
+   if(sel()!==data){run('open',['-R',data]);wait(1700);}
+   const tree=JSON.parse(invoke('tree','Finder'));put(path.join(out,'tree.json'),JSON.stringify(tree));
+   const row=tree.find(r=>r.role==='AXTextField'&&r.value==='io.phcode'&&r.h>0&&r.y<650&&r.y>130);
+   if(row){invoke('click',String(row.x+16),String(row.y+row.h/2));wait(1300);}
+   snap('selected');
    assert.equal(sel(),data);
-   event('rename');key(36);wait(690);key(0,'cmd');wait(680);
+   event('rename');
+   key(36);wait(1100);snap('return-rename');
+   key(0,'cmd');wait(640);snap('text-selected');
    event('new-name');paste('io.phcode-backup');wait(1650);snap('rename');
    event('save');key(36);wait(2100);snap('result');wait(600);
    put(path.join(out,'STOP'),'done');
+   if(fs.existsSync(data)){
+      key(53);wait(500);run('open',['-R',data]);wait(1500);
+      const tree=JSON.parse(invoke('menu'));
+      const file=tree.find(r=>r.role==='AXMenuBarItem'&&r.title==='File');
+      if(file){
+        invoke('click',String(file.x+10),String(file.y+10));wait(600);snap('file-menu');
+        const menu=JSON.parse(invoke('menu'));put(path.join(out,'file-menu.json'),JSON.stringify(menu));
+        const rename=menu.find(r=>r.role==='AXMenuItem'&&r.title.startsWith('Rename'));
+        if(rename){invoke('click',String(rename.x+20),String(rename.y+8));wait(1000);snap('file-renaming');key(0,'cmd');paste('io.phcode-backup');wait(1300);key(36);wait(2000);snap('file-renamed');}
+      }
+   }
    assert(!fs.existsSync(data));checkData(backup);log('Finder renamed the correct folder.');
    copy();launch();checkData(backup);assert(fs.existsSync(data));
    if(fs.existsSync(prefs))assert.notEqual(JSON.parse(read(prefs)).tabSize,7);
@@ -104,7 +122,10 @@ if(win){
  for(const d of ['.config','.local/bin','.local/share/applications'])fs.mkdirSync(path.join(home,d),{recursive:true});
  const installed=['.phoenix-code/phoenix-code.AppImage','.local/share/applications/PhoenixCode.desktop','.local/bin/phcode'];
  function install(remove=false){
-   const stdout=run('xvfb-run',['-a','bash',script,...(remove?['--uninstall']:[])],{timeout:290000,env:{...process.env,XDG_CURRENT_DESKTOP:'GNOME'},stdio:['ignore','pipe','pipe']});
+   const r=require('node:child_process').spawnSync('xvfb-run',['-a','dbus-run-session','--','bash',script,...(remove?['--uninstall']:[])],{timeout:290000,encoding:'utf8',maxBuffer:48*1024*1024,env:{...process.env,XDG_CURRENT_DESKTOP:'GNOME'}});
+   const stdout=r.stdout;
+   log('Process status '+r.status);
+   log((stdout+'\n'+r.stderr).split(/\r?\n/).filter(l=>!/^\s*\d+K /.test(l)).slice(-20).join('\n'));
    for(const rel of installed)assert.equal(fs.existsSync(path.join(home,rel)),!remove);
    assert(stdout.includes(remove?'Uninstallation of Phoenix Code completed.':'Installation completed successfully.'));
    log(remove?'Removed app, wrapper and launcher.':'Installed app, wrapper and launcher.');
