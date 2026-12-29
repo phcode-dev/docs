@@ -70,7 +70,11 @@ function annotateHeading(node, parameters) {
 
 module.exports = function rehypeSearchTabs() {
   return (tree) => {
-    const tabsNames = componentNames(tree, '@theme/Tabs');
+    // The OS picker forwards queryString and groupId to Docusaurus Tabs.
+    const tabsNames = new Set([
+      ...componentNames(tree, '@theme/Tabs'),
+      ...componentNames(tree, '@site/src/components/OperatingSystemTabs'),
+    ]);
     const itemNames = componentNames(tree, '@theme/TabItem');
 
     function visit(node, parameters, queryKey) {

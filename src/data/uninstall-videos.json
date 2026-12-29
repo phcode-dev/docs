@@ -1,0 +1,68 @@
+{
+  "windows": {
+    "watchPath": "/videos/uninstall-phoenix-code-windows",
+    "guidePath": "/docs/intro?os=windows#uninstall-windows",
+    "topic": "Installation and repair",
+    "edition": "both",
+    "title": "Uninstall Phoenix Code on Windows",
+    "context": "Start with Phoenix Code Uninstall open. This example removes the settings after a backup. Leave the box clear to keep yours. The progress bar is sped up.",
+    "source": "/tutorials/media/uninstall-windows.mp4",
+    "poster": "/tutorials/media/uninstall-windows.jpg",
+    "captions": "/tutorials/media/uninstall-windows.vtt",
+    "width": 1006,
+    "height": 1110,
+    "label": "Keep or remove application data in the Windows uninstaller",
+    "metadata": {
+      "name": "Uninstall Phoenix Code on Windows",
+      "description": "See how the Delete the application data checkbox affects your settings, then follow the Windows uninstaller through the completion screen.",
+      "duration": "PT16.4S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Back up your settings and open the Windows uninstaller",
+    "durationLimitSeconds": 30
+  },
+  "macos": {
+    "watchPath": "/videos/uninstall-phoenix-code-mac",
+    "guidePath": "/docs/intro?os=macos#uninstall-mac",
+    "topic": "Installation and repair",
+    "edition": "both",
+    "title": "Uninstall Phoenix Code on a Mac",
+    "context": "Phoenix Code is closed and selected in Applications. Stop after moving it to the Trash to keep your settings. For the optional reset, copy ~/Library/Application Support/io.phcode from the guide.",
+    "source": "/tutorials/media/uninstall-mac.mp4",
+    "poster": "/tutorials/media/uninstall-mac.jpg",
+    "captions": "/tutorials/media/uninstall-mac.vtt",
+    "width": 744,
+    "height": 828,
+    "label": "Move Phoenix Code to the Trash and keep a backup of the settings folder in Finder",
+    "metadata": {
+      "name": "Uninstall Phoenix Code on a Mac",
+      "description": "Move Phoenix Code to the Trash in Finder. To start fresh on your Mac, find io.phcode in Application Support and rename it for safekeeping.",
+      "duration": "PT25.1S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "See the Mac folder paths and restore instructions",
+    "durationLimitSeconds": 30
+  },
+  "linux": {
+    "watchPath": "/videos/uninstall-phoenix-code-linux",
+    "guidePath": "/docs/intro?os=linux#uninstalling",
+    "topic": "Installation and repair",
+    "edition": "both",
+    "title": "Uninstall Phoenix Code on Linux",
+    "context": "This example uses the one-line installer. Save your work and quit Phoenix Code first. The steps in Files are optional if you want a fresh setup.",
+    "source": "/tutorials/media/uninstall-linux.mp4",
+    "poster": "/tutorials/media/uninstall-linux.jpg",
+    "captions": "/tutorials/media/uninstall-linux.vtt",
+    "width": 948,
+    "height": 834,
+    "label": "Uninstall Phoenix Code in Terminal, then rename the Linux settings folder in Files",
+    "metadata": {
+      "name": "Uninstall Phoenix Code on Linux",
+      "description": "Run the Linux uninstall command, check the confirmation in Terminal and use Ubuntu Files to set aside your io.phcode settings for a clean start.",
+      "duration": "PT28.8S",
+      "dateCreated": "2026-12-29"
+    },
+    "guideLinkText": "Copy the Linux uninstall command and folder paths",
+    "durationLimitSeconds": 30
+  }
+}
