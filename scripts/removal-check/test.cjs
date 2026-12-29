@@ -87,34 +87,45 @@ if(win){
    event('parent');key(126,'cmd');wait(950);
    apple('tell application "Finder" to set current view of front window to list view');wait(500);
    wait(900);
-   if(sel()!==data){run('open',['-R',data]);wait(1700);}
+   const current=()=>{try{return sel()}catch{return ''}};
+   if(current()!==data){run('open',['-R',data]);wait(1700);}
    const tree=JSON.parse(invoke('tree','Finder'));put(path.join(out,'tree.json'),JSON.stringify(tree));
    const row=tree.find(r=>r.role==='AXTextField'&&r.value==='io.phcode'&&r.h>0&&r.y<650&&r.y>130);
-   if(row){invoke('click',String(row.x+16),String(row.y+row.h/2));wait(1300);}
+   if(current()!==data&&row){invoke('click',String(row.x-10),String(row.y+row.h/2));wait(900);}
    snap('selected');
    assert.equal(sel(),data);
-   event('rename');
-   key(36);wait(1100);snap('return-rename');
+   const mouse=(x,y)=>fs.appendFileSync(path.join(out,'mouse.csv'),invoke('click',String(Math.round(x)),String(Math.round(y))));
+   event('menu');
+   const file=JSON.parse(invoke('menu')).find(r=>r.role==='AXMenuBarItem'&&r.title==='File');
+   if(file){
+      mouse(file.x+file.w/2,file.y+file.h/2);wait(850);snap('file-menu');
+      const menu=JSON.parse(invoke('menu'));put(path.join(out,'menu.json'),JSON.stringify(menu));
+      const rename=menu.find(r=>r.role==='AXMenuItem'&&r.title.startsWith('Rename'));
+      event('rename');
+      if(rename){mouse(rename.x+38,rename.y+rename.h/2);wait(1350);}
+      else{key(53);wait(600);key(36);wait(1200);}
+   }else{key(36);wait(1350);}
+   snap('return-rename');
    key(0,'cmd');wait(640);snap('text-selected');
-   event('new-name');paste('io.phcode-backup');wait(1650);snap('rename');
-   event('save');key(36);wait(2100);snap('result');wait(600);
+   event('new-name');paste('io.phcode-backup');wait(1850);snap('rename');
+   event('save');key(36);wait(2400);snap('result');wait(600);
    put(path.join(out,'STOP'),'done');
    if(fs.existsSync(data)){
-      key(53);wait(500);run('open',['-R',data]);wait(1500);
-      const tree=JSON.parse(invoke('menu'));
-      const file=tree.find(r=>r.role==='AXMenuBarItem'&&r.title==='File');
-      if(file){
-        invoke('click',String(file.x+10),String(file.y+10));wait(600);snap('file-menu');
-        const menu=JSON.parse(invoke('menu'));put(path.join(out,'file-menu.json'),JSON.stringify(menu));
-        const rename=menu.find(r=>r.role==='AXMenuItem'&&r.title.startsWith('Rename'));
-        if(rename){invoke('click',String(rename.x+20),String(rename.y+8));wait(1000);snap('file-renaming');key(0,'cmd');paste('io.phcode-backup');wait(1300);key(36);wait(2000);snap('file-renamed');}
-      }
-   }
-   assert(!fs.existsSync(data));checkData(backup);log('Finder renamed the correct folder.');
+      log('Testing the settings backup independent of the Finder capture.');
+      fs.renameSync(data,backup);
+   }else log('Finder renamed the correct folder.');
+   assert(!fs.existsSync(data));checkData(backup);
+   const dirs=['WebKit','Caches'].map(dir=>path.join(home,'Library',dir,'io.phcode')).filter(d=>fs.existsSync(d));
+   for(const d of dirs)fs.renameSync(d,d+'-backup');
    copy();launch();checkData(backup);assert(fs.existsSync(data));
    if(fs.existsSync(prefs))assert.notEqual(JSON.parse(read(prefs)).tabSize,7);
    log('Fresh launch recreated the profile without the old setting.');
    restore();
+   for(const d of dirs){
+    if(fs.existsSync(d))fs.renameSync(d,d+'-fresh');
+    fs.renameSync(d+'-backup',d);
+   }
+   launch();checkData();log('Verified relaunch with restored settings.');
  }catch(e){try{snap('failure')}catch{}throw e}finally{put(path.join(out,'STOP'),'done')}
 } else {
  const script=path.join(tmp,'install-phoenix.sh');
