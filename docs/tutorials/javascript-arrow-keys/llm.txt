@@ -1,0 +1,77 @@
+# Move an arrow inside a button with JavaScript
+
+[Open the original page](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys)
+
+**Try the finished button.** Click the green bar once. The yellow circle moves to the right. Press **← Left Arrow**, then **→ Right Arrow** on your keyboard. The button stays in place while the arrow inside it moves.
+
+[Move the arrow with a click, a tap or the left and right arrow keys](https://docs.phcode.dev/tutorials/arrow-button/finished.html)
+
+On a phone, tap the bar to switch sides. With a keyboard, you can also press **Tab** until the button has an orange outline, then use the arrow keys.
+
+You’ll start with a button that already responds to clicks and taps. Four lines of JavaScript will make the arrow keys work too. The steps are the same in **Phoenix Pro** and **Community (free)**.
+
+## 1. Open the practice button
+
+1. [Download the arrow-button project](https://docs.phcode.dev/tutorials/arrow-button.zip). Look for `arrow-button.zip` in **Downloads**. On Windows, right-click it and choose **Extract All**. On macOS, double-click it. On Linux, right-click it and choose **Extract Here** or **Extract**.
+2. In Phoenix Code, click the **folder with a plus sign** at the top left. Choose **Open Folder…** and select the extracted `arrow-button` folder containing `index.html`, `styles.css` and `finished.html`.
+3. Double-click **index.html** in **Files** on the left. Keep **finished.html** for comparison. If you can’t see the button beside the code, click the **lightning bolt** on the right to open **Live Preview**. If asked about this practice project, choose **Trust & Execute Preview**.
+4. At the top of Live Preview, click the **small down arrow beside the pen** and choose **Preview Mode**. This lets you use the button as a visitor would.
+
+[![The menu beside the pen in Live Preview, with Preview Mode highlighted above Highlight Mode and Edit Mode.](https://docs.phcode.dev/assets/images/arrow-button-preview-71ff19d54d308b94445b5691767f7cf0.png)](https://docs.phcode.dev/tutorials/media/arrow-button-preview.png)
+
+Click the green bar once. The text changes to **Arrow on the right**. Press **Left Arrow**. It stays on the right because the page only listens for clicks so far.
+
+## 2. Add the arrow keys
+
+Move the pointer over the code below. Click **Copy** (two overlapping pages) in the top right to copy all four lines.
+
+```js
+button.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowRight") move("right");
+  if (event.key === "ArrowLeft") move("left");
+});
+```
+
+1. In **index.html**, scroll to the bottom. Find `// Add keyboard controls here` just above `</script>`. The two slashes mark a note in the code.
+
+2. Drag from the first slash to the end of `here` to select the whole note. Leave `</script>` in place.
+
+   [![Line 33 in index.html with only the comment selected, between the click handler and the closing script tag.](https://docs.phcode.dev/assets/images/arrow-button-insert-d251fb01032f0db042e11e7e3615afaf.png)](https://docs.phcode.dev/tutorials/media/arrow-button-insert.png)
+
+3. Paste over the selection with **Ctrl+V** on Windows or Linux, or **Cmd+V** on macOS.
+
+4. Click the **Save File icon** beside the editor. You can also press **Ctrl+S** on Windows or Linux, or **Cmd+S** on macOS.
+
+5. Click **↻ Reload Page** at the top left of Live Preview to run the updated script. The arrow starts on the left again.
+
+[Paste the keydown listener, save and reload, then use Left Arrow and Right Arrow to move the icon inside the button](https://docs.phcode.dev/tutorials/media/arrow-button.mp4)
+
+[Open video](https://docs.phcode.dev/videos/javascript-arrow-keys)
+
+## 3. Test the button
+
+Click the green bar once. The orange outline means the button has **focus**. It now receives the keys you press.
+
+- Press **← Left Arrow**. The arrow moves left and the text reads **Arrow on the left**.
+- Press **→ Right Arrow**. The arrow moves right and the text reads **Arrow on the right**.
+- Press **Enter** or the **Space** bar. The button still switches sides just as it does when you click it.
+
+## How does the arrow move?
+
+`button.addEventListener("keydown", …)` tells the button to listen for a key press. JavaScript puts the name of that key in `event.key`. The two `if` lines check for the exact names `ArrowRight` and `ArrowLeft`.
+
+The practice file already has a [function](https://docs.phcode.dev/docs/tutorials/javascript-functions) called `move`. Calling `move("right")` changes the button’s `data-side` value to `right` and updates the text below it.
+
+Open **styles.css** and find `button[data-side="right"] span`. This CSS selector picks out the `<span>` that holds the arrow when the button is set to `right`. The `left` property controls how far the arrow moves from the left edge. When you press **Left Arrow**, the selector stops matching and the arrow returns to its starting point.
+
+## Why do the arrow keys move the text cursor?
+
+The editor still has focus. Click the green bar in **Preview Mode** and look for the orange outline. If a toolbar appears over the button, check the menu beside the pen again.
+
+If clicking works but the keys do nothing, check the capital letters in `ArrowLeft` and `ArrowRight`. Save and reload. You can open **finished.html** in the same folder to compare the last few lines with yours.
+
+- [1. Open the practice button](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys#1-open-the-practice-button)
+- [2. Add the arrow keys](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys#add-the-keys)
+- [3. Test the button](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys#3-test-the-button)
+- [How does the arrow move?](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys#how-does-the-arrow-move)
+- [Why do the arrow keys move the text cursor?](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys#why-do-the-arrow-keys-move-the-text-cursor)

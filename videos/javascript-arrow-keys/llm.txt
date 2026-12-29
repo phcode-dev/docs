@@ -1,0 +1,21 @@
+# Make a button respond to the arrow keys in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/javascript-arrow-keys)
+
+20 seconds · On-screen instructions
+
+[Paste the keydown listener, save and reload, then use Left Arrow and Right Arrow to move the icon inside the button](https://docs.phcode.dev/tutorials/media/arrow-button.mp4)
+
+The arrow-button project is open in Phoenix Code with index.html beside Live Preview in Preview Mode. The four lines of JavaScript from the guide are already copied.
+
+[Get the JavaScript for the button](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys#add-the-keys)
+
+**Read the video’s on-screen instructions**
+
+1. Select the comment on line 33.
+2. Paste the four lines from the guide.
+3. Click Save File beside the editor.
+4. Click Reload Page in Live Preview.
+5. Click the green button to focus it.
+6. Press Left Arrow to move the icon left.
+7. Press Right Arrow to move it right.

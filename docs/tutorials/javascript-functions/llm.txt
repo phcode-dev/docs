@@ -58,6 +58,8 @@ The **parameters** are the names in the function definition, `a` and `b`. The **
 
 In `add("2", "3")`, the quotes make the values strings. JavaScript’s `+` joins the two strings to make `"23"`. Remove the quotes from both numbers, save and reload to get `5`.
 
+**Try next.** [Call a function when someone presses an arrow key](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys) and watch an icon move inside a button.
+
 - [1. Open the scoreboard](https://docs.phcode.dev/docs/tutorials/javascript-functions#1-open-the-scoreboard)
 - [2. Match arguments to JavaScript function parameters](https://docs.phcode.dev/docs/tutorials/javascript-functions#2-match-arguments-to-javascript-function-parameters)
 - [3. Change the score from 5 to 10](https://docs.phcode.dev/docs/tutorials/javascript-functions#change-the-score)

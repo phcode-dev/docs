@@ -27,6 +27,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [Add video and audio to an HTML page](https://docs.phcode.dev/docs/tutorials/add-video-and-audio/llm.txt): Add an MP4 video and an MP3 player to your website in Phoenix Pro or Community. Try the sample files in Live Preview and fix a player stuck at 0:00.
 - [Install Node.js and npm for Phoenix Code](https://docs.phcode.dev/docs/tutorials/install-node-js/llm.txt): Install Node.js LTS on Windows, macOS or Linux. Check Node and npm in the Phoenix Code terminal and fix a command that the editor cannot find.
 - [Compile SCSS to CSS in Phoenix Code](https://docs.phcode.dev/docs/tutorials/compile-scss-to-css/llm.txt): Install Sass in a practice project, compile SCSS to CSS and use watch mode to rebuild on save. See a button change color in Phoenix Code Live Preview.
+- [Move an arrow inside a button with JavaScript](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys/llm.txt): Make a button respond to the left and right arrow keys with JavaScript. Try the working example, then add the keyboard controls in Phoenix Code.
 
 ## Getting Started
 
