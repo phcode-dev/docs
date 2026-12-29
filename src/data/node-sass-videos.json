@@ -58,7 +58,7 @@
     "label": "Select Linux and copy the Node.js installation commands for Bash",
     "metadata": {
       "name": "Find the Node.js LTS commands for Linux",
-      "description": "Choose Linux, nvm and npm on the Node.js download page. Review the commands for installing Node.js LTS and copy them for your Bash terminal.",
+      "description": "Choose Linux, nvm (Node Version Manager) and npm on the Node.js download page. Review and copy the commands for installing Node.js LTS in Bash.",
       "duration": "PT14.8S",
       "dateCreated": "2026-12-29"
     },

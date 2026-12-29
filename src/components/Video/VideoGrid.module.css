@@ -88,6 +88,7 @@
 .detail {
   display: block;
   margin-top: .25rem;
+  overflow-wrap: anywhere;
   font-size: .875rem;
   color: var(--ifm-color-content-secondary);
 }

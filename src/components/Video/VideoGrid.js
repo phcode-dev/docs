@@ -21,6 +21,7 @@ function VideoLink({item, source}) {
       <span className={styles.title}>{title}</span>
       <span className="sr-only">, {seconds} seconds</span>
       {detail && <span className={styles.detail}><span className="sr-only">, </span>{detail}</span>}
+      {item.excerpt && <span className={styles.detail}><span className="sr-only">, </span>{item.excerpt}</span>}
     </Link>
   </li>;
 }

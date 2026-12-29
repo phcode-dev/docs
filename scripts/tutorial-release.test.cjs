@@ -56,7 +56,8 @@ async function fixture(t, publishedFiles = {}) {
     const slug = path.basename(file, '.mp4');
     const video = {source, title: slug, watchPath: '/videos/' + slug, poster: source.replace(/\.mp4$/, '.jpg'),
       captions: source.replace(/\.mp4$/, '.vtt'),
-      guidePath: '/docs/example', metadata: {duration: 'PT2S'}};
+      guidePath: '/docs/example', label: 'Choose a workspace',
+      metadata: {duration: 'PT2S', description: 'Start with a folder.'}};
     await fs.copyFile(path.join(TUTORIALS, 'photo.jpg'), path.join(siteDir, 'static', video.poster));
     await fs.writeFile(path.join(siteDir, 'static', video.captions),
       'WEBVTT\r\n\r\nNOTE editor note\r\n\r\nstep-one\r\n00:00.000 --> 00:02.000 align:start\r\n1. Open the\r\nproject.\r\n');
@@ -89,8 +90,14 @@ test('first deployment assigns publication dates and saves the same dates used b
   assert.deepEqual(watchRoutes.map(route => route.path).sort(),
     [pro, community].map(source => '/help/videos/' + path.basename(source, '.mp4')).sort());
   assert.deepEqual(data.get('ask-ai-videos.json').map(video => video.seconds), [2, 2]);
+  assert(library.every(item => item.description === 'Start with a folder.'));
+  assert(library.every(item => item.label === 'Choose a workspace'));
+  assert.deepEqual(library.map(item => item.instructions), [['Open the project.'], ['Open the project.']]);
+  const isCompact = item => !('instructions' in item) && !('description' in item) && !('label' in item);
+  assert(data.get('search-videos.json').every(isCompact));
   for (const route of watchRoutes) {
     const video = data.get(route.modules.video);
+    assert(video.related.every(isCompact));
     assert.equal(route.path, '/help' + video.watchPath);
     assert.deepEqual(video.related.map(item => item.watchPath), library.filter(item =>
       item.watchPath !== video.watchPath).map(item => item.watchPath));
@@ -125,6 +132,48 @@ test('the library uses guide choices and explicit labels, with Pro first in each
   assert.equal(library.find(item => item.device === 'Android').edition, undefined);
   assert.throws(() => buildLibrary([clip('bad', '/guide?os=linux', {platform: 'windows'})]), /conflicting/);
   assert.throws(() => buildLibrary([clip('bad', '/guide?edition=pro', {edition: 'both'})]), /conflicting/);
+});
+
+test('library search ranks titles across topics and explains matches in descriptions and captions', async () => {
+  const {searchVideos} = await import('../src/components/Video/searchVideos.mjs');
+  const caption = {title: 'Start a project', instructions: ['Open Files.', 'Choose a folder.']};
+  const label = {title: 'Sort files', topic: 'Folders'};
+  const description = {title: 'Manage files', description: 'Create a folder. Then open the editor.'};
+  const direct = {title: 'Open a folder', topic: 'Projects'};
+  const library = [caption, label, description, direct];
+  const hits = searchVideos(library, '  FOLder  ');
+  assert.deepEqual(hits.map(item => item.title), [direct, description, caption, label].map(item => item.title));
+  assert.deepEqual(hits.map(item => item.excerpt), [undefined, 'Create a folder.', 'Choose a folder.', 'Folders']);
+  assert.deepEqual(searchVideos(library, '  '), library);
+  assert(library.every(item => !item.excerpt));
+});
+
+test('library search distinguishes reversed tasks and preserves the browse order on ties', async () => {
+  const {searchVideos} = await import('../src/components/Video/searchVideos.mjs');
+  const first = {title: 'Replace commas with line breaks'};
+  const second = {title: 'Replace line breaks with commas'};
+  const library = [first, second];
+  assert.deepEqual(searchVideos(library, 'line breaks commas'), [second, first]);
+  assert.deepEqual(searchVideos(library, 'commas with line breaks'), [first, second]);
+  assert.deepEqual(searchVideos(library, 'replace'), library);
+});
+
+test('library search can combine words from the card and separate steps without matching unrelated substrings', async () => {
+  const {searchVideos} = await import('../src/components/Video/searchVideos.mjs');
+  const clip = {title: 'Open a terminal', device: 'Linux', editionLabel: 'Both editions', label: 'Set up a workspace',
+    instructions: ['Run npm install.', 'Check package.json.']};
+  const library = [{title: 'Set up pnpm on Linux'}, clip];
+  assert.equal(searchVideos(library, 'npm').length, 1);
+  const scattered = {title: 'Getting started', description: 'Choose npm. Install the tools.'};
+  assert.equal(searchVideos([scattered, clip], 'npm install')[0].excerpt, 'Run npm install.');
+  assert.equal(searchVideos(library, 'workspace terminal')[0].excerpt, clip.label);
+  assert.equal(searchVideos(library, 'linux NPM package.json')[0].title, clip.title);
+  assert.equal(searchVideos(library, 'editions term package json')[0].title, clip.title);
+  const separate = {title: 'Save a package', instructions: ['Open a JSON file.']};
+  assert.deepEqual(searchVideos([separate], 'package.json'), []);
+  assert.deepEqual(searchVideos([{title: 'Save to your device'}], '--save-dev'), []);
+  assert.deepEqual(searchVideos(library, 'npm windows'), []);
+  assert.deepEqual(searchVideos(library, '.*'), []);
 });
 
 test('related videos respect device, prefer the same workflow and avoid repeats or unrelated fillers', () => {

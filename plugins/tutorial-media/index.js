@@ -49,11 +49,15 @@ module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
       ));
       const {library} = content;
       const entries = new Map(library.map(item => [item.watchPath, item]));
+      // Include searchable steps once on /videos, never on each related card.
+      const details = new Map(content.videos.map(({watchPath, metadata, instructions, label}) =>
+        [watchPath, {description: metadata.description, instructions, label}]));
+      const searchable = library.map(item => ({...item, ...details.get(item.watchPath)}));
       actions.addRoute({
         path: normalizeUrl([baseUrl, 'videos']),
         exact: true,
         component: '@site/src/components/Video/VideoLibrary.js',
-        modules: {library: await actions.createData('library/index.json', JSON.stringify(library))},
+        modules: {library: await actions.createData('library/index.json', JSON.stringify(searchable))},
       });
       await Promise.all(content.videos.map(async video => {
         const related = relatedVideos(entries.get(video.watchPath), library);
