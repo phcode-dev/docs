@@ -3,6 +3,7 @@ import Layout from '@theme/Layout';
 import {useHistory, useLocation} from '@docusaurus/router';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import VideoGrid from './VideoGrid';
+import {searchVideos} from './searchVideos.mjs';
 import styles from './VideoLibrary.module.css';
 
 const empty = {topic: '', edition: '', device: '', search: ''};
@@ -26,18 +27,17 @@ export default function VideoLibrary({library}) {
   const {topic, edition, device, search} = filters;
   const devices = [...new Set(library.map(item => item.device).filter(Boolean))].sort();
   const topics = [...new Set(library.map(item => item.topic || 'Other videos'))];
-  const terms = search.toLowerCase().trim().split(/\s+/);
+  const matches = searchVideos(library.filter(item =>
+    (!edition || item.edition === edition || item.edition === 'both') &&
+    (!device || item.device === device)
+  ), search);
   const groups = new Map(topics.map(name => [name, []]));
-  let count = 0;
-  for (const item of library) {
-    if (edition && item.edition !== edition && item.edition !== 'both') continue;
-    if (device && item.device !== device) continue;
-    const text = [item.title, item.topic, item.device, item.editionLabel].join(' ').toLowerCase();
-    if (!terms.every(term => text.includes(term))) continue;
+  for (const item of matches) {
     groups.get(item.topic || 'Other videos').push(item);
-    count++;
   }
-  const total = topic ? groups.get(topic)?.length || 0 : count;
+  const results = topic ? groups.get(topic) ?? [] : matches;
+  const total = results.length;
+  const sections = topic || search.trim() ? [[topic || 'Search results', results]] : [...groups];
   const active = Object.values(filters).some(Boolean);
   return <Layout title="Video library" description="Watch short Phoenix Code tutorials. Find a task by topic, edition or device, then open the video, transcript and step-by-step guide.">
     <main className={styles.library} data-video-results={total}>
@@ -48,7 +48,7 @@ export default function VideoLibrary({library}) {
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
             </svg>
-            <input type="search" placeholder="Search videos" aria-label="Search videos" data-clarity-mask="true"
+            <input type="search" placeholder="Search titles and steps" aria-label="Search videos" data-clarity-mask="true"
               value={search} onChange={event => change({search: event.target.value})} />
           </label>
           <Filter label="Topic" className={styles.mobile} value={topic}
@@ -65,7 +65,7 @@ export default function VideoLibrary({library}) {
           {['', ...topics].map(name =>
             <button key={name} type="button" aria-pressed={name === topic}
               disabled={Boolean(name && name !== topic && !groups.get(name).length)} onClick={() => change({topic: name})}>
-              {name || 'All topics'} <span>{name ? groups.get(name).length : count}</span>
+              {name || 'All topics'} <span>{name ? groups.get(name).length : matches.length}</span>
             </button>)}
         </aside>
         <div className={styles.results}>
@@ -73,8 +73,8 @@ export default function VideoLibrary({library}) {
             <span role="status">{total} {total === 1 ? 'video' : 'videos'}</span>
             {active && <button type="button" onClick={() => change(empty)}>Clear filters</button>}
           </div>
-          {!total && <p>No videos match these filters. Try a different search or clear the filters.</p>}
-          {[...groups].filter(([name, items]) => items.length && (!topic || topic === name)).map(([name, items]) =>
+          {!total && <p>No videos match these filters. Try fewer words or clear the filters.</p>}
+          {sections.filter(([, items]) => items.length).map(([name, items]) =>
             <section key={name}>
               <h2>{name}</h2>
               <VideoGrid items={items} source="library" />

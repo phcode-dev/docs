@@ -441,6 +441,10 @@ with a watch page. Put a short `topic` beside `guidePath` in the video JSON.
 Reuse an existing topic when it fits. New topics appear automatically, and
 untagged videos appear under **Other videos**.
 
+The library searches titles, labels, descriptions and captions automatically.
+Use the names viewers see on screen and spell out unfamiliar abbreviations in
+the description. Try searching for a step that only appears in the captions.
+
 The library reads `edition`, `os` and `device` from the guide's tab link.
 If the guide has no matching tab, set `edition` to `pro`, `community` or
 `both` only when you've verified the workflow. For a device-specific clip
