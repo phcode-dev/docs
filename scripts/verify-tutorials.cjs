@@ -158,7 +158,16 @@ function verify(build, release = false) {
   }
 
   const imagePage = page(target('/docs/tutorials/add-images'));
-  assert.equal(imagePage('article details').length, 5, 'Expected five image FAQs');
+  const imageSource = load(fs.readFileSync(path.join(SITE, 'docs/10-Tutorials/01-add-images.md'), 'utf8'));
+  const imageFaqs = imagePage('article details');
+  const faqIds = entries => entries.map((_, element) => element.attribs.id).get();
+  assert(imageFaqs.length > 0, 'Missing image FAQs');
+  assert.deepEqual(faqIds(imageFaqs), faqIds(imageSource('details')), 'Image FAQ links differ from the guide');
+  imageFaqs.each((_, element) => {
+    const faq = imagePage(element);
+    assert(faq.attr('id') && faq.children('summary').text().trim(), 'Missing image FAQ link or question');
+    assert(faq.children().not('summary').text().trim(), `Missing answer for #${faq.attr('id')}`);
+  });
 
   const linkGuide = page(target('/docs/tutorials/link-css-to-html'));
   const linkExample = load(linkGuide('article pre code').first().text());
@@ -376,7 +385,7 @@ function verify(build, release = false) {
       assert(Buffer.from(archive[`${project}/${name}`]).equals(content), `Stale practice file: ${project}/${name}`);
     }
   }
-  return `PASS: ${GUIDES.length} guides, ${BLOGS.length} blog posts, local links and anchors, screenshots, 5 image FAQs, ${videos.length} videos with captions, ${WATCH_VIDEOS.length} video watch pages, ${indexLinks} AI-index links, and ${PROJECTS.length} practice ZIPs.` +
+  return `PASS: ${GUIDES.length} guides, ${BLOGS.length} blog posts, local links and anchors, screenshots, ${imageFaqs.length} image FAQs, ${videos.length} videos with captions, ${WATCH_VIDEOS.length} video watch pages, ${indexLinks} AI-index links, and ${PROJECTS.length} practice ZIPs.` +
     (release ? ' Release publication dates are complete.' : ' Preview metadata verified.');
 }
 

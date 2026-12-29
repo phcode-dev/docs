@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.150
+Open File. The Astro server is running.
+
+00:00:02.150 --> 00:00:04.650
+Choose Live Preview Settings.
+
+00:00:04.650 --> 00:00:06.930
+Turn on the custom development server.
+
+00:00:06.930 --> 00:00:09.480
+Paste the address from your terminal.
+
+00:00:09.480 --> 00:00:11.300
+Keep / and Custom for this project.
+
+00:00:11.300 --> 00:00:13.900
+Check Server supports hot reload.
+
+00:00:13.900 --> 00:00:16.200
+Click Done.
+
+00:00:16.200 --> 00:00:18.100
+Check that your site appears.
+
+00:00:18.100 --> 00:00:21.000
+Change the meeting time from 9 to 10.
+
+00:00:21.000 --> 00:00:23.600
+Click Save File.
+
+00:00:23.600 --> 00:00:27.000
+The preview now says 10.

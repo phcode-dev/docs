@@ -13,6 +13,8 @@ import previewConsole from '@site/src/data/live-preview-console-video.json';
 
 The preview can change before the file on your computer does. Choose **File → Save File** to keep your edit.
 
+Using Angular, Astro or another development server? [Connect Live Preview to the address in your terminal](/docs/Features/Live%20Preview/live-preview-settings).
+
 If a script isn't working, [open the JavaScript console](#javascript-console) to check for errors.
 
 ## Show or hide Live Preview {#showing-or-hiding-live-preview}
@@ -153,7 +155,7 @@ The right end of the toolbar has two controls:
 
 ## See JavaScript errors and console.log output in Live Preview {#javascript-console}
 
-To see what your page prints with `console.log()`, open the **Console** in the browser tab that displays your page. The same console shows JavaScript errors when a button does nothing or a script stops. These steps work in **Phoenix Pro** and **Community (free)**.
+Looking for a **Show Console** button? To see what your page prints with `console.log()`, open the **Console** in the browser tab that displays your page. The same console shows JavaScript errors when a button does nothing or a script stops. These steps work in **Phoenix Pro** and **Community (free)**.
 
 If you're debugging a Phoenix Code extension, use [Phoenix Code Developer Tools](/api/debugging-extensions#phoenix-code-developer-tools) instead.
 

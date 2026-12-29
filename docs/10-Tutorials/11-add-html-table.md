@@ -120,6 +120,13 @@ Open the [current practice stylesheet](pathname:///tutorials/first-website/style
 
 A **cell** is one entry in the table. You'll change the first distance and give the second trail its own row.
 
+<details>
+<summary>Do I need to add table-cell to my CSS?</summary>
+
+No. A browser already lays out each `<td>` or `<th>` as a cell. To put a distance beside a trail name, place both cells inside the same `<tr>` (row). The CSS value [`table-cell`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/display-internal) changes how an element is laid out. It won’t give a visitor using a screen reader the column headings that a table with `<th>` provides.
+
+</details>
+
 <Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
 <TabItem value="pro" label="Phoenix Pro">
 

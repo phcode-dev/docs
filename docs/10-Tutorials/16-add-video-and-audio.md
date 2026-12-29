@@ -1,7 +1,7 @@
 ---
 title: Add video and audio to an HTML page
 slug: /tutorials/add-video-and-audio
-description: Add an MP4 video and an MP3 player to your website in Phoenix Pro or Community. Try the sample files in Live Preview and fix a player stuck at 0:00.
+description: Add MP4 and MP3 files to an HTML page or embed a YouTube or TikTok video. Check playback in Phoenix Code and fix a player stuck at 0:00.
 image: /tutorials/media/lake-html-result.png
 toc_max_heading_level: 2
 ---
@@ -10,9 +10,12 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import embed from '@site/src/data/embed-video.json';
 import players from '@site/src/data/lake-media-videos.json';
 
 Give visitors two **Play** buttons, one for a sunset video and one for a chime track. In **Phoenix Pro**, add the players visually in Design Mode. In **Community (free)**, paste two lines into `index.html`.
+
+Is the video already on **YouTube** or **TikTok**? [Add a player or a link](#embed-video). You can skip the local audio and video files.
 
 Using your own page? Put your files in a folder named `media` beside `index.html`, then [add the players](#add-players) below any heading. Replace the sample filenames with your own, including the extensions.
 
@@ -100,6 +103,45 @@ The `src` value tells the browser where to find the file relative to `index.html
 Both players should show a duration of **0:06**. The sunset video is silent. Start the second player to hear the chimes while you watch.
 
 When you [share the website](/docs/tutorials/share-website), include the `media` folder alongside `index.html`. For your own clips with speech, [add video captions](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video#accessibility) or [provide a transcript for audio](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/audio#accessibility).
+
+## Embed a YouTube or TikTok video in HTML {#embed-video}
+
+A sharing link opens the original post. An **embed** puts the player on your page. A YouTube or TikTok page address won’t work as the file in `<video src="…">`.
+
+### Try a YouTube player in Live Preview {#youtube}
+
+This example uses the HTML editor in both **Phoenix Pro** and **Community (free)**. You’ll need an internet connection.
+
+1. [Open a fresh copy of Lake session](#1-open-the-practice-page). Keep the editor and preview side by side. In Live Preview, open the <TutorialIcon name="modes" label="arrow beside the pen" /> and choose **Preview Mode** so you can click the player.
+2. In `index.html`, select the two lines starting with `<h2>`, from **Watch the sunset** through **Listen to the chimes**. Include both opening and closing tags. Paste this example in their place.
+
+   ```html
+   <h2>See Phoenix Code in action</h2>
+   <iframe title="Live Preview in Phoenix Code"
+     width="320" height="200"
+     src="https://www.youtube.com/embed/MgESh4fOQbk"
+     allowfullscreen></iframe>
+   ```
+
+3. Click <TutorialIcon name="save" label="Save File" />, then the circular **Reload Page** arrow in Live Preview. Press **Play** under **See Phoenix Code in action**. Check that the timer moves.
+
+[![The iframe in index.html and the YouTube play button under See Phoenix Code in action in Live Preview.](/tutorials/media/embed-result.png)](pathname:///tutorials/media/embed-result.png)
+
+<RecordedVideo video={embed} showWatchLink />
+
+### Use your own video or link to the post {#share-or-embed}
+
+Open the video on the service’s website on a computer. Choose **Share → Embed** on [YouTube](https://support.google.com/youtube/answer/171780?hl=en) or the **Share** arrow followed by **Embed** on [TikTok](https://developers.tiktok.com/doc/embed-videos/). Copy the full code supplied by the service.
+
+In your own HTML file, paste the code **inside** `<body>`, below the heading where you want the player. If you tried the example above, replace the whole `<iframe>…</iframe>` and change the heading. Save and test playback again.
+
+If you just want a link, copy the post’s web address and replace the address and link text in this example.
+
+```html
+<a href="https://www.youtube.com/watch?v=MgESh4fOQbk">Watch the Live Preview demo</a>
+```
+
+**No player?** Open the original post in a browser. If it works there but embedding is disabled, use the link. If the service is unavailable in your region, the link may be unavailable too. For a video you own, you can [use an MP4 file instead](#add-players).
 
 ## Need help?
 

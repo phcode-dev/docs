@@ -181,6 +181,13 @@ Yes. Community includes **Highlight Mode**, which lets you click a picture in Li
 
 </details>
 
+<details id="assets-folder">
+<summary>Where is the assets folder for my images?</summary>
+
+An assets folder is a place for pictures and other files your page uses. The practice project calls it `images`. You can keep the name your project already uses. For example, if `index.html` is beside a folder called `assets` and the picture is inside that folder, use `src="assets/photo.jpg"`. If it’s one folder deeper, inside `assets/images`, use `src="assets/images/photo.jpg"`.
+
+</details>
+
 <details id="find-image-html">
 <summary>Why doesn't clicking the picture find its HTML?</summary>
 

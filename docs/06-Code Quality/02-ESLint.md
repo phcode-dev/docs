@@ -39,6 +39,12 @@ more about how to use and configure ESLint, see
 
 ## FAQ
 
+### Where is eslint.config.js? {#configuration-file}
+
+Look in **Files** beside `package.json`. Many projects use `eslint.config.js`, `eslint.config.mjs` or `eslint.config.cjs` for the rules ESLint checks. Older projects may have a file named `.eslintrc` instead. Keep the configuration your project already uses.
+
+If ESLint reports a missing file, check the spelling, including the dot before `config`. Make sure you [opened the project folder](/docs/quick-start-project#open-folder) that contains `package.json`. If you’re setting up a new project, follow the [ESLint configuration guide](https://eslint.org/docs/latest/use/configure/configuration-files) for your version.
+
 ### Q: Which version of ESLint are supported
 
 Phoenix Code supports **ESLint versions 7 and above** only.

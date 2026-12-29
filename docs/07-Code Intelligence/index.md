@@ -131,7 +131,9 @@ These hints work in the desktop app and in the browser:
 
 ### Desktop App
 
-The desktop app also runs **language servers**. A language server understands your whole project, not just the open file, so you get context-aware completion, documentation popups, parameter hints, jump to definition, and project-wide error checking.
+The desktop app also runs **language servers**. These programs read your project so the editor can suggest names from other files, show a function’s parameters and point out errors.
+
+**What is LSP?** The [Language Server Protocol](https://code.visualstudio.com/api/language-extensions/language-server-extension-guide) is how an editor and a language server exchange questions and answers. For example, when you ask where a function is defined, the server can send back a filename and line number. In Phoenix Code, look for [the setting for your language](#language-servers).
 
 | Language server | Languages | What you get |
 | --- | --- | --- |

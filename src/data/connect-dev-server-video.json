@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/connect-dev-server",
+  "guidePath": "/docs/Features/Live%20Preview/live-preview-settings#astro",
+  "topic": "HTML, CSS and JavaScript",
+  "edition": "both",
+  "title": "Preview an Astro project in Phoenix Code",
+  "context": "An Astro project is open in the desktop app with src/pages/index.astro selected. The server is running and its local address has been copied from the terminal.",
+  "source": "/tutorials/media/connect-dev-server.mp4",
+  "poster": "/tutorials/media/connect-dev-server.png",
+  "captions": "/tutorials/media/connect-dev-server.vtt",
+  "width": 1120,
+  "height": 864,
+  "label": "Connect Live Preview to the Astro development server, change the time in index.astro and save the page",
+  "metadata": {
+    "name": "Preview an Astro project in Phoenix Code",
+    "description": "Set the custom server URL in Phoenix Code, enable hot reload and check that saving a change in an Astro page updates Live Preview.",
+    "duration": "PT27S",
+    "dateCreated": "2026-12-30"
+  },
+  "guideLinkText": "Connect your Astro project",
+  "durationLimitSeconds": 30
+}

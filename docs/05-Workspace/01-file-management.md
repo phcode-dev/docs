@@ -14,6 +14,7 @@ import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import copyFile from '@site/src/data/copy-file-to-project-video.json';
 import sortFiles from '@site/src/data/sort-files-video.json';
 import compareFiles from '@site/src/data/compare-files-video.json';
+import asciidoc from '@site/src/data/preview-asciidoc-video.json';
 import windowsDrive from '@site/src/data/windows-drive-video.json';
 
 ## Show open files in the sidebar (Working Files) {#showing-or-hiding-working-files}
@@ -454,6 +455,8 @@ Some files open in another encoding on their own. A file that starts with a UTF-
 
 *When you create a new file, if the file extension is recognized, it is associated with the default language. If the extension is unknown, a generic text file is opened.*
 
+For example, [highlight the HTML tags in a Jinja2 template](/docs/Features/syntax-highlighting#jinja) without changing the filename.
+
 #### Associate a new file type with a language
 To associate a new file type with a specific language in Phoenix Code Editor, use the Language dropdown button in the status bar. For example, if you want files with `.myjs` extension to be treated as JavaScript files, follow these steps:
 1. Create a new file with the desired extension. For our example, we create (newfile.myjs). By default, it will be associated with a Text file.
@@ -469,3 +472,40 @@ Now, files with `.myjs` extension will be treated as JavaScript files.
 <VideoPlayer
   src="https://docs-images.phcode.dev/videos/editing-text/file_association.mp4"
 />
+
+## Preview an AsciiDoc file as HTML {#asciidoc}
+
+If you open a file ending in `.adoc` and see **Nothing to preview!**, keep that file as your editable copy. You can use **Asciidoctor** to make an HTML page that Live Preview can display.
+
+Use the desktop app, **Phoenix Pro** or **Community (free)**. First [install Asciidoctor for Windows, macOS or Linux](https://docs.asciidoctor.org/asciidoctor/latest/install/). The steps below are the same on all three systems.
+
+1. [Open a project folder](/docs/quick-start-project#open-folder). For this example, use a folder without a file called `walks.html`. The command will write to that name.
+2. Choose **File → New File**, paste the text below and choose **File → Save File**. Save it as `walks.adoc` directly inside the project folder.
+
+   ```text
+   = Trail guide
+
+   == Saturday
+
+   Meet beside the lake.
+   ```
+
+3. Choose **View → Terminal**. In the [terminal](/docs/Features/terminal#opening-the-terminal), type the command below and press **Enter** (**Return** on Mac).
+
+   ```sh
+   asciidoctor walks.adoc
+   ```
+
+4. Look in **Files** for **walks.html**. It can appear even if the terminal prints nothing. Open it and click the <TutorialIcon name="preview" label="lightning bolt" /> on the right.
+5. Look for **Trail guide** and **Saturday** without the equals signs. Make future changes in `walks.adoc`, save it and run the same command again. Each run replaces the generated HTML.
+
+<RecordedVideo video={asciidoc} showWatchLink />
+
+[![The original walks.adoc on the left and its generated page with Trail guide and Saturday in Live Preview.](/tutorials/media/asciidoc-preview.png)](pathname:///tutorials/media/asciidoc-preview.png)
+
+If the command is missing, open a new terminal after installation and type `asciidoctor --version`. A version number means the tool is ready. If it can’t find the file, check that you saved `walks.adoc` in the folder where the terminal opened.
+
+## Can I open an EPUB or use a hex editor? {#binary-files}
+
+- **EPUB books.** Open the `.epub` file in an ebook reader to read it. If you’re building a book, [EPUB packages](https://www.w3.org/TR/epub-33/) can contain chapters, styles and pictures. Open the folder containing your source files in Phoenix Code to edit the XHTML and CSS.
+- **Binary files.** Use a dedicated hex editor to inspect the individual bytes of a file. Choosing a different text encoding in Phoenix Code won’t turn it into a byte viewer. If you meant a hex color such as `#245c43`, use the [inline color editor](/docs/editing-colors#inline-color-editor).

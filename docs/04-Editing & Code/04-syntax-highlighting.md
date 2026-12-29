@@ -1,10 +1,13 @@
 ---
 title: Syntax Highlighting
 slug: "/Features/syntax-highlighting"
-description: See how Phoenix Code colors keywords, strings, comments and functions in JavaScript, and compare syntax highlighting in two editor themes.
+description: Choose a language when a file opens as plain text in Phoenix Code. Highlight HTML in a Jinja2 template and check which setting controls the colors.
 ---
 
-**Syntax highlighting** improves code readability by coloring different syntax elements in your code. This feature helps you quickly identify keywords, variables, and other code components, aiding in error detection and code comprehension.
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import template from '@site/src/data/template-language-video.json';
+
+If all the code in a file is the same color, look at the bottom right of **Phoenix Pro** or **Community (free)**. If it says **Text**, [choose a language for this file](#add-syntax-highlighting-for-a-particular-file-type). If the language is right but you want different colors, [change the editor theme](#theme-dependency).
 
 ## How It Works
 
@@ -34,33 +37,29 @@ Syntax Highlighting Example [Theme : `Monokai Dark Soda`]
 Syntax Highlighting Example [Theme : `Material Color Light`]
 ![Syntax Highlighting Material Color Light Theme Image](../images/syntaxHighlighting/syntax-highlighting-material-color-light-theme.png "Syntax Highlighting by Material Color Light Theme") 
 
-To learn more about Themes. [Click Here](../customizing-editor#themes)
-   
+[Change the editor theme](/docs/customizing-editor#themes) to change the colors across your files.
 
-## Add Syntax Highlighting for a Particular File Type
+## Add syntax highlighting for a particular file type
 
-If you create a new file and the file type is not recognized, it will be treated as plain text by default, and no syntax highlighting will be applied. However, you can manually add syntax highlighting for the file in Phoenix.
+1. Open the file. At the bottom right of the editor, click **Text** or the name of the current language, beside the small down arrow.
+2. Select the language that matches the contents. For a long list, start typing the language name.
+3. Check the name at the bottom and the colors in the editor. The filename stays the same.
 
-1. Click on the **Text** Button: Locate the `Text` button in the Status Bar at the bottom of the editor.
-2. Select a Language: From the dropdown list, choose the language whose syntax rules you want to apply for highlighting this file.
+### Highlight HTML in a Jinja2 template {#jinja}
 
-![Adding Syntax Highlighting for a new file type](../images/syntaxHighlighting/syntax-highlighting-add.png "Add Syntax Highlighting for a particular file")
+Suppose `card.j2` contains `<h2>{{ title }}</h2>`. Choose **HTML**. In the light theme shown here, the two heading tags turn blue. You can still see `{{ title }}` between them.
 
-The file will now be treated as the selected language type, and syntax highlighting will be applied accordingly.
+<RecordedVideo video={template} showWatchLink />
 
-To learn more about **File Type Associations**. [Click Here](../file-management#file-type-associations)
+[![The file card.j2 is open. The language list above Text has HTML highlighted.](/tutorials/media/template-menu.png)](pathname:///tutorials/media/template-menu.png)
 
+Your app supplies the actual title when it renders the [Jinja template](https://jinja.palletsprojects.com/en/stable/templates/). To see that result, run your project and [connect Live Preview to its server](/docs/Features/Live%20Preview/live-preview-settings#configuring-your-server).
 
-### Change Syntax Highlighting for a Particular File Type
+### Change syntax highlighting for a particular file type
 
-If you need to change the syntax highlighting for an existing file:
-1. Click on the **Text** Button: Click on the `Text` button in the Status Bar.
-2. Select a New Language: Choose a different language from the list to change the syntax highlighting for the file.
-The syntax highlighting will be updated according to the newly selected language.
-
+Click the language name again to choose a different one. Choose **Text** to return to plain text. If all your files with this ending use the same language, [set a default for the file type](/docs/file-management#file-type-associations).
 
 ## Troubleshooting
 
- * **No Highlighting** : Ensure that the file type is correctly recognized by the editor. Check the file extension and language mode.
- * **Incorrect Colors** : Verify your color scheme settings. You may need to adjust or switch to a different theme.
- * **Missing Language Support** : Install the necessary language extension from the editor’s marketplace.
+- **The language is missing.** You can edit plain text without a matching language. Check [Extension Manager](/docs/extensions) for additional language support.
+- **The bottom bar says there’s no linter for Text.** A linter checks code for mistakes. If this is a web page, check that the name ends in `.html`, then [check HTML linting](/docs/Features/Problems%20Panel/html-lint#no-linter-for-text).

@@ -79,6 +79,12 @@ Use the desktop app if you need the built-in [Terminal](/docs/Features/terminal)
 
 If you used the browser app at phcode.dev before, your projects, settings, and extensions are copied over the first time you open web.phcode.dev. To run the copy again, choose **Help > Migrate My Data From phcode.dev…**. This transfer is not available in Safari or on iOS.
 
+### Can I install Phoenix Code on Android or iPhone? {#phones}
+
+The [download page](https://phcode.dev/downloads) has desktop installers for Windows, macOS and Linux. There’s no Android or iPhone installer on that page.
+
+If you want to see how your site looks on a phone, use [Device Preview](/docs/Pro%20Features/device-preview) in Phoenix Pro to check the layout at phone width. In either edition, open your site’s web address in the phone’s browser. If the site is still on your computer, you can [publish a temporary preview](/docs/tutorials/share-website#publish-a-temporary-preview) for a project you’re comfortable making public.
+
 ## Uninstall Phoenix Code {#uninstall-phoenix-code}
 
 Phoenix Pro and Community (free) use the same desktop app. **Removing the app normally keeps your settings.** If the app won’t start, try [repairing the installation](/docs/startup-crash#reinstall-the-desktop-app) first.
