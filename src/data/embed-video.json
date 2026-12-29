@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/embed-video",
+  "guidePath": "/docs/tutorials/add-video-and-audio#embed-video",
+  "topic": "HTML, CSS and JavaScript",
+  "edition": "both",
+  "title": "Embed a YouTube video in HTML with Phoenix Code",
+  "context": "Start with the original Lake session index.html in Preview Mode. The heading and iframe from the guide are already copied. This example needs an internet connection.",
+  "source": "/tutorials/media/embed-video.mp4",
+  "poster": "/tutorials/media/embed-video.png",
+  "captions": "/tutorials/media/embed-video.vtt",
+  "width": 1120,
+  "height": 864,
+  "label": "Replace two sample headings with a YouTube embed, save index.html and press Play in Live Preview",
+  "metadata": {
+    "name": "Embed a YouTube video in HTML with Phoenix Code",
+    "description": "Paste an iframe into a sample HTML page, save it and test the Phoenix Code channel video in Live Preview. The same HTML editor works in both editions.",
+    "duration": "PT19S",
+    "dateCreated": "2026-12-30"
+  },
+  "guideLinkText": "Copy the YouTube embed example",
+  "durationLimitSeconds": 30
+}

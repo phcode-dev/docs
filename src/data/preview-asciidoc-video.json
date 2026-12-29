@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/preview-asciidoc",
+  "guidePath": "/docs/file-management#asciidoc",
+  "topic": "Projects and files",
+  "edition": "both",
+  "title": "Preview an AsciiDoc file as HTML in Phoenix Code",
+  "context": "Asciidoctor is installed. The desktop editor shows the saved file walks.adoc, with the terminal open in the same project folder.",
+  "source": "/tutorials/media/preview-asciidoc.mp4",
+  "poster": "/tutorials/media/preview-asciidoc.png",
+  "captions": "/tutorials/media/preview-asciidoc.vtt",
+  "width": 1120,
+  "height": 864,
+  "label": "Convert walks.adoc to walks.html in the terminal, open the preview and switch back to the source",
+  "metadata": {
+    "name": "Preview an AsciiDoc file as HTML in Phoenix Code",
+    "description": "Turn an AsciiDoc file into an HTML page with Asciidoctor. Check the headings in Live Preview and return to the original file to keep editing.",
+    "duration": "PT24S",
+    "dateCreated": "2026-12-30"
+  },
+  "guideLinkText": "Try the AsciiDoc example",
+  "durationLimitSeconds": 30
+}

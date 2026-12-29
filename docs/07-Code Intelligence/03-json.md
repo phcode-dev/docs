@@ -22,6 +22,21 @@ Your dependencies are also checked against npm's security advisories, the same d
 The security check runs in the desktop app. The package name, version, and hover hints work everywhere.
 :::
 
+## Can I use JSONPath to find a value? {#jsonpath}
+
+[JSONPath](https://www.rfc-editor.org/rfc/rfc9535.html) is a way to ask for a value inside JSON. For example, suppose your file contains this list of trails.
+
+```json
+{
+  "trails": [
+    { "name": "Pine Loop" },
+    { "name": "Lake Walk" }
+  ]
+}
+```
+
+A JSONPath tool can evaluate `$.trails[0].name` and return **Pine Loop**. The `[0]` means the first item. Phoenix Code’s **Find** box searches the text in your file. Pasting that expression into **Find** won’t run a query. To check both names in the editor, [search the open file](/docs/tutorials/find-and-replace) for `"name"` and step through the two matches.
+
 ## Config File Intelligence
 
 Phoenix Code knows the valid fields of well-known config files like `package.json`, `tsconfig.json`, `.eslintrc`, `.babelrc`, and `.prettierrc`. It suggests fields as you type, shows what each field means on hover, and flags mistakes in the Problems panel.

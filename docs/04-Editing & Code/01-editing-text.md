@@ -1,12 +1,14 @@
 ---
 title: Editing Text
 slug: "/editing-text"
-description: Jump to a line, use multiple cursors, change indentation and edit your Phoenix Code preferences in phcode.json.
+description: Jump to a line, comment out HTML, edit with multiple cursors, change indentation and open your Phoenix Code preferences in phcode.json.
 ---
 
 import React from 'react';
 import VideoPlayer from '@site/src/components/Video/player';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import comment from '@site/src/data/comment-html-video.json';
+import TutorialIcon from '@site/src/components/TutorialIcon';
 import goToLine from '@site/src/data/go-to-line-video.json';
 import preferences from '@site/src/data/edit-preferences-video.json';
 
@@ -30,6 +32,20 @@ If an error points to `index.html:20:9`, open **index.html** and jump to **line 
 **Keyboard shortcut.** In the desktop app, press `Ctrl+G` on Windows or Linux, or `Cmd+L` on macOS. If your shortcut differs, check the keys beside **Go to Line** in the **Navigate** menu.
 
 To cancel a jump, press **Esc** while the field is open. If you can't see the numbers beside your code, turn on **View → Line Numbers**.
+
+## Comment out a line of HTML {#comment-out-code}
+
+A comment lets you hide part of a page while keeping the code. Try it in the code editor in **Phoenix Pro** or **Community (free)**.
+
+1. [Open the Lake session practice page](/docs/tutorials/add-video-and-audio#1-open-the-practice-page) and leave the two headings in place. In `index.html`, click anywhere on the line with `Listen to the chimes`.
+2. Choose **Edit → Toggle Line Comment**. The line turns gray in the light theme, and the heading disappears from Live Preview. The browser skips the text between `<!--` and `-->`.
+3. To bring the heading back, click the same line and choose **Edit → Toggle Line Comment** again. Check that both headings appear, then click <TutorialIcon name="save" label="Save File" />.
+
+[![An HTML comment surrounds the second heading on line 13. Only Watch the sunset remains below Lake session in the preview.](/tutorials/media/comment-result.png)](pathname:///tutorials/media/comment-result.png)
+
+<RecordedVideo video={comment} showWatchLink />
+
+Comments are visible to anyone who reads the page source. Keep private information out of them.
 
 ## Multi Cursor
 Using **Multi-Cursor**, you can place multiple cursors in different locations, allowing you to edit text simultaneously. This feature is especially useful for making quick, consistent changes across multiple lines or sections of a file.

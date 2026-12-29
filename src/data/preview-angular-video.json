@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/preview-angular",
+  "guidePath": "/docs/Features/Live%20Preview/live-preview-settings#angular",
+  "topic": "HTML, CSS and JavaScript",
+  "edition": "both",
+  "title": "Preview an Angular project in Phoenix Code",
+  "context": "The Angular development server is already running. The local address has been copied and the component template src/app/app.html is open in the desktop app.",
+  "source": "/tutorials/media/preview-angular.mp4",
+  "poster": "/tutorials/media/preview-angular.png",
+  "captions": "/tutorials/media/preview-angular.vtt",
+  "width": 1120,
+  "height": 864,
+  "label": "Connect an Angular server in Live Preview Settings, edit the template and check the updated meeting time",
+  "metadata": {
+    "name": "Preview an Angular project in Phoenix Code",
+    "description": "See an Angular component rendered with its styles in Phoenix Code. Connect the local development server and verify a saved change in Live Preview.",
+    "duration": "PT27S",
+    "dateCreated": "2026-12-30"
+  },
+  "guideLinkText": "Connect your Angular project",
+  "durationLimitSeconds": 30
+}

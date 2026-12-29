@@ -54,7 +54,7 @@ A ZIP puts the whole website into one file. Send all the pages and pictures toge
 **If you opened a folder from your computer:**
 
 1. Open that project folder's location in your computer's file manager.
-2. Right-click the folder. On Windows, choose **Compress to ZIP file**. On macOS, choose **Compress**.
+2. Right-click the folder. On Windows, choose **Compress to ZIP file**. On macOS, choose **Compress**. On Linux, choose **Compress…** or **Create Archive…**, then select **ZIP**.
 3. Send the resulting `.zip` file.
 
 For the practice website, compress the `first-website` folder. The archive should include `index.html`, the other pages, `styles.css`, and `images`.

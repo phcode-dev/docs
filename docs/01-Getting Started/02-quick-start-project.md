@@ -95,9 +95,11 @@ If your browser asks to save changes to the folder, choose **Save changes**. The
 
 Next, [change the font](/docs/tutorials/edit-text-fonts) or [replace the picture](/docs/tutorials/add-images).
 
-## Find a project you opened before {#recent-projects}
+## What is the default folder when I open Phoenix Code? {#recent-projects}
 
-If you see a welcome page after an update, check the folder name in **Files**. Click the <TutorialIcon name="startProject" label="folder with a plus sign" /> and select your folder under **Recent Projects**. Check the path if two projects have the same name.
+On the first launch, **Default Project** opens a sample site. When you start the desktop app again, it tries to reopen your last project. If that folder is unavailable, you may see the welcome project instead. To choose a folder each time, [show Start Project at startup](#start-project-dialog).
+
+**To reopen a recent project**, check the folder name under **Files**. Click the <TutorialIcon name="startProject" label="folder with a plus sign" /> and select your folder under **Recent Projects**. Check the path if two projects have the same name.
 
 If yours is missing or you moved it, choose **Open Folder…** and select its current location. Then click the file you were editing.
 
@@ -142,6 +144,12 @@ The older recording shows a GitHub icon. Look for **Get from Git** in the curren
 In the web app, a project marked **Stored in Your Browser** lives in that browser profile. Use **File → Download Project** to keep a ZIP copy before clearing browser data or changing computers. When you open a local folder, **Save File** writes to the folder you chose.
 
 <VideoPlayer src="https://docs-images.phcode.dev/videos/quick-start-project/default-project.mp4" />
+
+### Does my project use cloud sync? {#cloud-sync}
+
+Phoenix Code has no automatic cloud sync switch for local project folders. Saving a file updates the copy on that computer. Signing in on a different computer won’t move the folder there. A folder you already sync with a service such as OneDrive follows that service’s settings.
+
+To work on a second computer, [copy the whole project as a ZIP](/docs/tutorials/share-website?share=zip#package-your-website-files), transfer it, extract it and [open the extracted folder](#open-folder). Check that the page still loads its images and styles. Edits to one copy won’t update the other.
 
 ## Show or hide Start Project at startup {#start-project-dialog}
 

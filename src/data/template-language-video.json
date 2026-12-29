@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/template-language",
+  "guidePath": "/docs/Features/syntax-highlighting#jinja",
+  "topic": "Editor settings",
+  "edition": "both",
+  "title": "Highlight HTML in a Jinja2 template",
+  "context": "The file card.j2 is open in Phoenix Code. The bottom right of the editor says Text and all the code is the same color.",
+  "source": "/tutorials/media/template-language.mp4",
+  "poster": "/tutorials/media/template-language.png",
+  "captions": "/tutorials/media/template-language.vtt",
+  "width": 1120,
+  "height": 936,
+  "label": "Choose HTML from the status bar and see the tags in card.j2 turn blue",
+  "metadata": {
+    "name": "Highlight HTML in a Jinja2 template",
+    "description": "Give HTML tags in a Jinja2 template their own color. Check the language in the status bar and see which parts of the template stay the same.",
+    "duration": "PT15S",
+    "dateCreated": "2026-12-30"
+  },
+  "guideLinkText": "Choose the language for a file",
+  "durationLimitSeconds": 30
+}
