@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Move the arrow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Move the arrow</h1>
+    <button id="trail" type="button" data-side="left"
+            aria-label="Move the arrow">
+      <span aria-hidden="true">➜</span>
+    </button>
+    <output id="result" for="trail">Arrow on the left</output>
+  </main>
+
+<script>
+const button = document.querySelector("#trail");
+const result = document.querySelector("#result");
+
+function move(side) {
+  button.dataset.side = side;
+  result.textContent = "Arrow on the " + side;
+}
+
+button.addEventListener("click", () => {
+  button.focus();
+  move(button.dataset.side === "left" ? "right" : "left");
+});
+
+// Add keyboard controls here
+</script>
+</body>
+</html>

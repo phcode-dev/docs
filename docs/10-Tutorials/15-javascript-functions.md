@@ -66,3 +66,5 @@ The **parameters** are the names in the function definition, `a` and `b`. The **
 ## Why do I see 23 instead of 5?
 
 In `add("2", "3")`, the quotes make the values strings. JavaScript’s `+` joins the two strings to make `"23"`. Remove the quotes from both numbers, save and reload to get `5`.
+
+**Try next.** [Call a function when someone presses an arrow key](/docs/tutorials/javascript-arrow-keys) and watch an icon move inside a button.
