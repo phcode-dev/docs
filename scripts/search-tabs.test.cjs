@@ -51,6 +51,33 @@ test('publishes each edition on its own headings without changing ordinary headi
   assert.deepEqual(result, [undefined, 'edition=pro', 'edition=community', undefined]);
 });
 
+test('publishes OS tab links through the platform picker, including aliased imports', async () => {
+  const result = await annotations(imports + `
+import Computer from '@site/src/components/OperatingSystemTabs';
+
+<Computer groupId="tutorial-os" queryString="os">
+<TabItem value="windows">
+
+### Open File Explorer
+
+</TabItem>
+<TabItem value="macos">
+
+### Open Finder
+
+</TabItem>
+<TabItem value="linux">
+
+### Open Files
+
+</TabItem>
+</Computer>
+
+## Shared steps
+`);
+  assert.deepEqual(result, ['os=windows', 'os=macos', 'os=linux', undefined]);
+});
+
 test('supports import aliases, queryString=true, and literal expression values', async () => {
   const result = await annotations(`
 import PlatformTabs from '@theme/Tabs';
