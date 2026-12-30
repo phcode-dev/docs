@@ -2,13 +2,13 @@
 
 [Open the original page](https://docs.phcode.dev/docs/customizing-editor)
 
-In **Phoenix Pro** and **Community (free)**, start with what you want to change.
+In **Phoenix Pro** and **Community (free)**, you can resize the text in the editor or [switch to a light or dark theme](https://docs.phcode.dev/docs/customizing-editor#switching-the-theme) without changing your website.
 
-- **Menus and file names look small.** [Zoom in on the whole app](https://docs.phcode.dev/docs/customizing-editor#zoom).
-- **Only the code is too small.** [Make the code bigger](https://docs.phcode.dev/docs/customizing-editor#font-size) or [set an exact font size](https://docs.phcode.dev/docs/customizing-editor#font).
-- **The editor is too bright.** [Switch to a dark theme](https://docs.phcode.dev/docs/customizing-editor#switching-the-theme).
+## Make small text easier to read
 
-These settings change your workspace. To change what visitors see, [edit the text on your website](https://docs.phcode.dev/docs/tutorials/edit-text-fonts).
+- **File names and code are too small.** [Zoom in on the whole app](https://docs.phcode.dev/docs/customizing-editor#zoom). The menus get bigger too.
+- **Only the code is too small.** [Make the code bigger](https://docs.phcode.dev/docs/customizing-editor#font-size) or [set an exact font size](https://docs.phcode.dev/docs/customizing-editor#font). The file names stay the same size.
+- **The text in Live Preview is too small.** To make it bigger for visitors, [resize the text on your website](https://docs.phcode.dev/docs/tutorials/edit-text-fonts).
 
 ## Zoom in, zoom out or reset zoom to 100%
 
@@ -232,6 +232,8 @@ Toggle between `No-Distractions` Mode and `Normal` Mode through `View > Menu` op
 #### **Using Keyboard** :
 
 Press `Shift + F11` to toggle between `No-Distractions` Mode and `Normal` Mode.
+
+- [Make small text easier to read](https://docs.phcode.dev/docs/customizing-editor#text-size)
 
 - [Zoom in, zoom out or reset zoom to 100%](https://docs.phcode.dev/docs/customizing-editor#zoom)
   - [Zoom shortcuts](https://docs.phcode.dev/docs/customizing-editor#zoom-shortcuts)

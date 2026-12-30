@@ -11,7 +11,9 @@ Will your links still fit on a phone? Preview your page at different screen size
 
 **Need a practice page?** [Download Trail Notes](https://docs.phcode.dev/tutorials/first-website.zip) and find `first-website.zip` in **Downloads**. Right-click the ZIP and choose **Extract All** on Windows or **Extract Here** on Linux. On Mac, double-click the ZIP. [Open the extracted folder](https://docs.phcode.dev/docs/quick-start-project#open-folder) that contains `index.html`, then open that file. Look for the green hills and the links **Home**, **About** and **Contact**.
 
-## Check the phone preview
+## Switch to a phone or tablet view
+
+The phone preview runs on your computer. As you switch from a desktop view to a mobile view, watch the **Home**, **About** and **Contact** links in Trail Notes.
 
 **Phoenix Pro**
 
@@ -21,7 +23,7 @@ Will your links still fit on a phone? Preview your page at different screen size
 2. At the top right of Live Preview, click the **small down arrow** beside the device icon. Its shape can change with the width of the preview.
 3. Choose **iPhone SE** for a width of **320px**. In Trail Notes, look for the three links below the site name. Can you see all three without scrolling sideways?
 4. Open the same menu and choose **iPad Mini** to try **768px**. The links fit beside the name again.
-5. Choose **Fit to screen** at the top of the menu to fill the available space. Click the **inward arrows** beside **Reload** to bring back the code.
+5. To go back to a wider view, choose **Fit to screen** at the top of the menu. Click the **inward arrows** beside **Reload** to bring back the code.
 
 [![The device menu at the top right of Live Preview shows iPhone SE at 320px and iPad Mini at 768px.](https://docs.phcode.dev/assets/images/preview-device-menu-1641d17633b411b434e9c91b6e5df73f.png)](https://docs.phcode.dev/tutorials/media/preview-device-menu.png)
 
@@ -76,7 +78,7 @@ In [Design Mode](https://docs.phcode.dev/docs/design-mode), drag the left or rig
 
 - [Open your page in Live Preview](https://docs.phcode.dev/docs/Pro%20Features/device-preview#open-your-page-in-live-preview)
 
-- [Check the phone preview](https://docs.phcode.dev/docs/Pro%20Features/device-preview#choosing-a-device-size)
+- [Switch to a phone or tablet view](https://docs.phcode.dev/docs/Pro%20Features/device-preview#choosing-a-device-size)
 
   - [Choose a phone or tablet in Device Preview](https://docs.phcode.dev/docs/Pro%20Features/device-preview#phone-width)
   - [Drag the edge of Live Preview](https://docs.phcode.dev/docs/Pro%20Features/device-preview#drag-the-divider)
