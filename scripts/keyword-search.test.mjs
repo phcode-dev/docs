@@ -169,6 +169,18 @@ test('exact author labels work without a hit and accept a declared edition on ei
   }
 });
 
+test('accept a full page title as well as its short name, without guessing between pages', () => {
+  const target = (q, entries) => searchResults([], q, createCatalog([], origin, {[page]: ['basic']}, entries)).shortcut;
+  assert.equal(target('Make a shape', [entry]).url, page);
+  assert.equal(target('make a SHAPE basic', [entry]).url, page + '?edition=basic');
+  assert.equal(target('basic make a shape', [entry]).url, page + '?edition=basic');
+  assert.equal(target('make a', [entry]), undefined);
+  assert.equal(target(entry.label, [{...entry, title: entry.label}]).url, page);
+  const other = {...entry, path: '/other', title: 'More options', label: entry.title};
+  assert.equal(target(entry.title, [entry, other]), undefined);
+  assert.equal(target(entry.title, [entry, {...other, title: entry.title, label: 'Other'}]), undefined);
+});
+
 test('skip duplicate, external and filtered navigation targets', () => {
   for (const labels of [[entry, {...entry, path: '/other'}], ...['//elsewhere.org', 'https://elsewhere.org',
     '/docs?filter=one', '/docs#steps'].map(path => [{...entry, path}])]) {

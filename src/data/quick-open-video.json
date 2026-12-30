@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/quick-open",
+  "guidePath": "/docs/Features/quick-open",
+  "topic": "Projects and files",
+  "edition": "both",
+  "title": "Find a file by name with Quick Open",
+  "context": "The default project is open in Phoenix Code with index.html on screen. You can use any file in your own project.",
+  "source": "/tutorials/media/quick-open.mp4",
+  "poster": "/tutorials/media/quick-open.png",
+  "captions": "/tutorials/media/quick-open.vtt",
+  "width": 1180,
+  "height": 1076,
+  "label": "Watch how to type sty in Quick Open and open styles.css",
+  "metadata": {
+    "name": "Find a file by name with Quick Open",
+    "description": "Open the Navigate menu in Phoenix Code, choose Quick Open and type sty. Select styles.css and check the filename on the new editor tab.",
+    "duration": "PT13.2S",
+    "dateCreated": "2026-12-31"
+  },
+  "guideLinkText": "Follow the Quick Open steps and keyboard shortcuts",
+  "durationLimitSeconds": 30
+}

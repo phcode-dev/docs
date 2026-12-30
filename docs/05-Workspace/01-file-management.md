@@ -33,6 +33,8 @@ To hide the list, open the same menu and uncheck **Show Working Files**.
 
 The **File Tree** in the sidebar shows the files and folders in your project, including files you haven't opened.
 
+Know the filename but can't remember its folder? [Use Quick Open to open a file by name](/docs/Features/quick-open).
+
 ![File Tree](../images/fileManagement/file-tree.png "File Tree")
 
 ### Open a folder on a Windows network drive {#windows-network-drive}

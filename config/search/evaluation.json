@@ -18,6 +18,8 @@
   {"query":"add video community","expectedPath":"/docs/tutorials/add-video-and-audio?edition=community#add-players","maxRank":1},
   {"query":"quick start community","expectedPath":"/docs/quick-start-project?edition=community","maxRank":1},
   {"query":"quick start pro","expectedPath":"/docs/quick-start-project?edition=pro","maxRank":1},
+  {"query":"quick start guide","expectedPath":"/docs/quick-start-project","maxRank":1},
+  {"query":"quick open","expectedPath":"/docs/Features/quick-open","maxRank":1},
   {"query":"device preview community","expectedPath":"/docs/Pro%20Features/device-preview?edition=community","maxRank":1},
   {"query":"png to pdf quality","expectedPath":"/blog/how-to-convert-png-to-pdf-without-losing-quality","maxRank":3},
   {"query":"png to pdf free online","expectedPath":"/blog/how-to-convert-png-to-pdf-free-online","maxRank":3},

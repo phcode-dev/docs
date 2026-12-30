@@ -12,7 +12,7 @@ import videos from '@site/src/data/find-replace-videos.json';
 
 Looking for a word on your website but unsure which file contains it? **Find in Files** searches the text in your project and takes you to the matching lines.
 
-You'll open a project, search for some words, and open a file from the results. These steps work in **Community (free)** and **Phoenix Pro**.
+These steps work in **Phoenix Pro** and **Community (free)**. If you know the filename, [use Quick Open](/docs/Features/quick-open) to go straight to the file.
 
 ## 1. Open your project
 
