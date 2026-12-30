@@ -63,6 +63,14 @@ It preserves the order of equally good matches and ranks each batch separately
 so loading more never moves earlier results. Keep the highlight markers in the
 DocSearch configuration in sync with both views.
 
+Use `<Tabs queryString="edition">` and literal `TabItem` values in guides
+and articles. The build reads these choices directly from the page. When a
+search names exactly one of the values as a whole word, links to shared
+sections open that tab. Existing tab links keep their destination. When the
+query names neither edition or both, the page keeps its usual behavior.
+This also works on pages without videos. If a page has several edition
+pickers, give them the same choices.
+
 Link a recording to the exact guide, tab and section through its existing
 `guidePath`. For paired editions, list the recordings in the same order as the
 guide's tabs, with Phoenix Pro first. The build checks the first recording

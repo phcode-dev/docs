@@ -171,6 +171,7 @@ const config = {
 	],
 	plugins: [
 		"@docsearch/docusaurus-adapter",
+		"./plugins/search-tabs",
 		"./plugins/tutorial-icons",
 		["./plugins/tutorial-media", {
 			publish: process.env.PHCODE_PUBLISH_TUTORIAL_VIDEOS === "1",
