@@ -1,0 +1,48 @@
+{
+  "zoom": {
+    "watchPath": "/videos/zoom-in-and-out",
+    "guidePath": "/docs/customizing-editor#zoom",
+    "topic": "Editor settings",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Zoom in and out in Phoenix Code",
+    "context": "The Phoenix Code desktop app starts at 100% zoom with a CSS file open. Phoenix Pro and Community (free) use the same View menu.",
+    "source": "/tutorials/media/desktop-zoom.mp4",
+    "poster": "/tutorials/media/desktop-zoom.png",
+    "captions": "/tutorials/media/desktop-zoom.vtt",
+    "width": 744,
+    "height": 820,
+    "label": "Use Zoom In to enlarge the menus and code, then Zoom Out to return to 100%",
+    "metadata": {
+      "name": "Zoom in and out in Phoenix Code",
+      "description": "Use View and Zoom UI and Fonts to make the whole Phoenix Code window easier to read. Check the current zoom and return from 110% to 100%.",
+      "duration": "PT16.8S",
+      "dateCreated": "2026-12-30"
+    },
+    "guideLinkText": "See how to reset zoom to 100%",
+    "durationLimitSeconds": 30
+  },
+  "text": {
+    "watchPath": "/videos/restore-editor-font-size",
+    "guidePath": "/docs/customizing-editor#font-size",
+    "topic": "Editor settings",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Increase or restore the editor font size in Phoenix Code",
+    "context": "A CSS file is open with 16px text in the desktop app. The same font commands work in Phoenix Pro and Community (free).",
+    "source": "/tutorials/media/editor-text-size.mp4",
+    "poster": "/tutorials/media/editor-text-size.png",
+    "captions": "/tutorials/media/editor-text-size.vtt",
+    "width": 744,
+    "height": 820,
+    "label": "Increase the code text size, then restore 12px without changing the size of the menus",
+    "metadata": {
+      "name": "Increase or restore the editor font size in Phoenix Code",
+      "description": "Make just the code bigger in Phoenix Code. Choose Increase Font Size, then Restore Font Size to return to the default 12px.",
+      "duration": "PT16.8S",
+      "dateCreated": "2026-12-30"
+    },
+    "guideLinkText": "See how to change the code size",
+    "durationLimitSeconds": 30
+  }
+}

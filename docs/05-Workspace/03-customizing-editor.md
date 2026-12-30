@@ -1,15 +1,40 @@
 ---
-title: Change editor themes, fonts and layout
+title: Change editor themes, font size and zoom
 slug: "/customizing-editor"
-description: Switch between light and dark themes in Phoenix Code, install more color themes, or adjust the editor font, text size and line height.
+description: Make code easier to read in Phoenix Code. Change the editor font size, zoom in or out, reset zoom to 100% or switch between light and dark themes.
 ---
 
 import React from 'react';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import editorFont from '@site/src/data/editor-font-video.json';
 import editorTheme from '@site/src/data/editor-theme-video.json';
+import sizing from '@site/src/data/editor-sizing-videos.json';
 
-In **Phoenix Pro** and **Community (free)**, open **View → Themes…** to [switch between light and dark themes](#switching-the-theme) or [change the editor font and text size](#font). Your website keeps its own colors and fonts.
+In **Phoenix Pro** and **Community (free)**, start with what you want to change.
+
+- **Menus and file names look small.** [Zoom in on the whole app](#zoom).
+- **Only the code is too small.** [Make the code bigger](#font-size) or [set an exact font size](#font).
+- **The editor is too bright.** [Switch to a dark theme](#switching-the-theme).
+
+These settings change your workspace. To change what visitors see, [edit the text on your website](/docs/tutorials/edit-text-fonts).
+
+## Zoom in, zoom out or reset zoom to 100% {#zoom}
+
+1. In the desktop app, click **View** above the editor. Point to **Zoom UI and Fonts**. A second menu opens.
+2. Check the percentage beside **Zoom In**. The example below shows **110%**.
+3. Click **Zoom In** to make the menus, file names and code bigger together. Click **Zoom Out** to make them smaller. The new percentage appears briefly in the middle of the window.
+
+[![The Zoom UI and Fonts menu shows 110% beside Zoom In, with Zoom Out directly below it.](/tutorials/media/zoom-ui-and-fonts.png)](pathname:///tutorials/media/zoom-ui-and-fonts.png)
+
+**To get back to 100%**, choose **Zoom Out** if the number is above 100%, or **Zoom In** if it’s below. Repeat until you see **100%**. If the menus look right but the code still looks too big, [restore the editor font size](#font-size).
+
+<RecordedVideo video={sizing.zoom} preload="none" showWatchLink />
+
+### Zoom shortcuts
+
+Hold **Ctrl** on Windows or Linux, or **Command** on Mac. Press the plus key (`+`) to zoom in or the minus key (`-`) to zoom out. If `+` shares a key with `=`, press that key without **Shift**.
+
+In [Phoenix Code in a browser](https://web.phcode.dev/), choosing **Zoom In** or **Zoom Out** can open a message called **Use Keyboard Shortcuts to Zoom**. Click **OK**, then use the shortcut shown in the message.
 
 ## Change the editor theme {#themes}
 
@@ -57,30 +82,7 @@ Select **Use Theme Scrollbars** below **Current Theme** to use the theme’s scr
 
 [![Themes Settings with Font Size set to 16px, Font Family set to Fira Code with a monospace fallback, and Done at the bottom right](../images/editingText/editor-font-done.png)](../images/editingText/editor-font-done.png)
 
-If you want visitors to see a different font on your page, follow [Edit text and change fonts on a website](/docs/tutorials/edit-text-fonts).
-
-### Font Size
-
 The default size is `12px`. In **View → Themes…**, use `1px` to `72px` or `0.1em` to `7.2em` and click **Done**. Decimals such as `12.5px` also work.
-
-Keyboard shortcuts to resize the editor text:
-
-| Action | Windows / Linux | macOS |
-| --- | --- | --- |
-| Increase font size | `Ctrl + Shift + +` | `Cmd + Shift + +` |
-| Decrease font size | `Ctrl + Shift + -` | `Cmd + Shift + -` |
-| Restore default | `Ctrl + Shift + (` | `Cmd + Shift + (` |
-
-:::note
-The shortcuts above change only the editor text size. To zoom the entire interface at once, use these:
-
-| Action | Windows / Linux | macOS |
-| --- | --- | --- |
-| Zoom in | `Ctrl + +` | `Cmd + +` |
-| Zoom out | `Ctrl + -` | `Cmd + -` |
-
-The current zoom level is shown next to **Zoom In** under `View > Zoom UI and Fonts`.
-:::
 
 ### Font Family
 
@@ -91,6 +93,34 @@ In **View → Themes…**, enter one font name or a comma-separated list in **Fo
 ```
 
 **Still seeing the same font?** Check that the name matches the font installed on your computer. In the example, if neither Fira Code nor JetBrains Mono is installed, you'll see your system's default monospace font.
+
+## Make just the code bigger or smaller {#font-size}
+
+1. Under **Files**, double-click a file such as `index.html` or `styles.css`.
+2. Click **View** and point to **Zoom UI and Fonts**.
+3. Choose **Increase Font Size** or **Decrease Font Size**. The text in the editor changes size. The menus and file names stay the same.
+
+To return to the default, choose **View → Zoom UI and Fonts → Restore Font Size**. This sets the editor text to `12px` and keeps your [app zoom](#zoom) unchanged. To return to a size you chose earlier, such as `16px`, [enter it in Themes](#font).
+
+<RecordedVideo video={sizing.text} preload="none" showWatchLink />
+
+### Why are the font size controls gray?
+
+The three font commands need an open file. If **Files** is empty, [open a project folder](/docs/quick-start-project#open-folder). Double-click a text file, then open **View → Zoom UI and Fonts** again.
+
+[![With no file open, Increase Font Size, Decrease Font Size and Restore Font Size are gray. Zoom In and Zoom Out are still available.](/tutorials/media/editor-font-disabled.png)](pathname:///tutorials/media/editor-font-disabled.png)
+
+### Editor font size shortcuts
+
+Hold **Ctrl** and **Shift** on Windows or Linux, or **Command** and **Shift** on Mac. Then press one key.
+
+| To change the code size | Press |
+| --- | --- |
+| Increase font size | The plus key (`+`) |
+| Decrease font size | The minus key (`-`) |
+| Restore font size | The opening parenthesis key (`(`) |
+
+For example, if `(` is above `9` on your keyboard, press `Ctrl+Shift+9` on Windows or Linux, or `Cmd+Shift+9` on Mac. If your keyboard layout differs, use the menu.
 
 ## Line Height
 

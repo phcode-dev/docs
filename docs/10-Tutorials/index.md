@@ -48,6 +48,7 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 
 - [Switch between light and dark editor themes](/docs/customizing-editor#switching-the-theme)
 - [Change the editor font and size](/docs/customizing-editor#font)
+- [Zoom in or out and return the menus to 100%](/docs/customizing-editor#zoom)
 - [Enable autosave when you switch apps](/docs/popular-extensions#autosave-files-on-window-blur)
 - [Open or create a project](/docs/quick-start-project)
 - [Install extensions and themes](/docs/extensions)
