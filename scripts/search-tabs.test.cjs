@@ -49,16 +49,18 @@ First
 Second
 </Choice>
 </Picker>`);
-  const page = {source: '@site/guide.md', permalink: '/docs/Some Guide'};
-  const docs = [page, {...page, permalink: '/hidden', unlisted: true}];
+  const page = {source: '@site/guide.md', permalink: '/docs/Some Guide', title: 'Example',
+    frontMatter: {sidebar_label: 'Some label'}};
+  const docs = [page, {...page, permalink: '/hidden', unlisted: true}, {...page, draft: true}];
   const blogPosts = [{metadata: {...page, permalink: '/blog/post'}}, {metadata: {...page, draft: true, permalink: '/draft'}}];
   const allContent = {
-    'docusaurus-plugin-content-docs': {default: {loadedVersions: [{docs}]}},
+    'docusaurus-plugin-content-docs': {default: {loadedVersions: [{docs}, {noIndex: true, docs: [page]}]}},
     'docusaurus-plugin-content-blog': {default: {blogPosts}},
   };
   const files = {};
   await plugin.allContentLoaded({allContent, actions: {createData(name, data) { files[name] = JSON.parse(data); }}});
   assert.deepEqual(files['editions.json'], {'/docs/Some%20Guide': ['one', 'two'], '/blog/post': ['one', 'two']});
+  assert.deepEqual(files['sidebar.json'], [{path: '/docs/Some%20Guide', label: 'Some label', title: 'Example'}]);
 });
 
 async function annotations(source) {

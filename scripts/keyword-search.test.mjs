@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createCatalog, groupModalResponse, groupResults, modalItem} from '../src/components/KeywordSearch/results.mjs';
+import {createCatalog, groupModalResponse, groupResults, modalItem, searchResults} from '../src/components/KeywordSearch/results.mjs';
 
 const origin = 'https://example.org';
 const hit = (url, title, ...parents) => ({url, title, breadcrumbs: ['Guide', ...parents]});
@@ -140,6 +140,76 @@ test('shared headings open the requested tab without requiring a video, highligh
   for (const query of ['basics', 'studio basic', 'make shape', 'other']) {
     assert.equal(groupResults([shared], query, tabs)[0].item, shared);
   }
+});
+
+test('combine a shared guide title with just one declared edition when ranking scattered matches', () => {
+  const tabs = createCatalog([], origin, {[page]: ['Studio', 'Basic']});
+  const other = {...hit('/other', mark('Make')), summary: mark('Basic') + ' ' + mark('options')};
+  const shared = hit(page + '#intro', 'Introduction', task);
+  const items = [other, shared];
+  const first = (query, source = tabs) => groupResults(items, query, source)[0].item.url;
+  assert.equal(first('make shape BASIC'), page + '?edition=Basic#intro');
+  assert.equal(first('make shape basic', catalog), other.url);
+  assert.equal(first('make shape basic studio'), other.url);
+  assert.equal(first('make shape basic options'), other.url);
+  assert.equal(first('basic'), other.url);
+  assert.equal(shared.url, page + '#intro');
+});
+
+const entry = {label: 'First steps', path: page, title: 'Make a shape'};
+const navigation = createCatalog(variants, origin, {[page]: ['studio', 'basic']}, [entry]);
+
+test('exact author labels work without a hit and accept a declared edition on either side', () => {
+  const target = query => searchResults([], query, navigation).shortcut?.url;
+  assert.equal(target('  Ｆirst    STEPS '), page);
+  assert.equal(target('first steps studio'), page + '?edition=studio');
+  assert.equal(target('Basic first steps'), page + '?edition=basic');
+  for (const q of ['', 'first', 'first steps quickly', 'first steps basic studio', 'basics first steps']) {
+    assert.equal(target(q), undefined);
+  }
+});
+
+test('skip duplicate, external and filtered navigation targets', () => {
+  for (const labels of [[entry, {...entry, path: '/other'}], ...['//elsewhere.org', 'https://elsewhere.org',
+    '/docs?filter=one', '/docs#steps'].map(path => [{...entry, path}])]) {
+    const data = createCatalog([], origin, {}, labels);
+    assert.equal(searchResults([], entry.label, data).shortcut, undefined);
+  }
+  assert.equal(searchResults([], entry.label, navigation, {filtered: true}).shortcut, undefined);
+});
+
+test('use the genuine hit and its video when available, keeping the first destination stable across batches', () => {
+  const other = hit('/elsewhere', 'Unrelated');
+  const intro = {...hit(origin + page, 'Make a shape'), objectID: 'real'};
+  const go = items => searchResults(items, 'first steps basic', navigation, {pageSize: 1});
+  assert.equal(go([other]).shortcut.url, page + '?edition=basic');
+  const {groups, shortcut} = go([other, intro]);
+  assert.equal(shortcut, undefined);
+  assert.equal(groups[0].item.objectID, 'real');
+  assert.equal(groups[0].item.url, origin + page + '?edition=basic');
+  assert.deepEqual(groups[0].links.map(link => link.url), [variants[1].watchPath]);
+  assert.equal(groups[1].item, other);
+  assert.equal(intro.url, origin + page);
+  const section = hit(page + '?edition=basic#start', 'Begin');
+  assert.deepEqual(go([section, intro]).groups[0], go([section]).groups[0]);
+  assert.equal(go([section]).shortcut, undefined);
+  assert.equal(go([hit(page + '?edition=studio#start', 'Begin')]).shortcut.url, page + '?edition=basic');
+});
+
+test('local navigation stays separate from Algolia attribution and respects request scope', () => {
+  const result = {query: 'first steps basic', hits: [], nbHits: 0, queryID: 'remote'};
+  const response = {results: [result]};
+  const [local, ranked] = groupModalResponse(response, navigation).results;
+  assert.equal(local.hits[0].url, origin + page + '?edition=basic');
+  assert.equal(local.queryID, undefined);
+  assert.deepEqual(ranked, result);
+  for (const request of [{filters: 'tag:blog'}, {facetFilters: ['tag:blog']}, {numericFilters: ['year > 2020']},
+    {tagFilters: ['tag']}]) {
+    assert.deepEqual(groupModalResponse(response, navigation, [request]), response);
+  }
+  const multiple = {results: [result, result]};
+  assert.deepEqual(groupModalResponse(multiple, navigation), multiple);
+  assert.deepEqual(response.results, [result]);
 });
 
 test('keep explicit destinations, unrelated pages and external results intact', () => {

@@ -51,7 +51,7 @@ export function modalItem(hit) {
 
 // Work only with published catalog links. The order of the recordings in a
 // guide's metadata is the order of its edition tabs.
-export function createCatalog(videos, origin, editions = {}) {
+export function createCatalog(videos, origin, editions = {}, sidebar = []) {
   const watch = new Map();
   const guides = new Map();
   for (const video of videos) {
@@ -62,7 +62,33 @@ export function createCatalog(videos, origin, editions = {}) {
     if (!guides.has(guide.pathname)) guides.set(guide.pathname, []);
     guides.get(guide.pathname).push(entry);
   }
-  return {watch, guides, origin, editions};
+  return {watch, guides, origin, editions, sidebar};
+}
+
+const phrase = text => text.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+
+// An exact sidebar name can identify a page even when none of those
+// words are in its article. Do not guess between ambiguous destinations.
+function sidebarTarget(query, catalog) {
+  if (!query) return;
+  const input = phrase(query);
+  let match;
+  for (const entry of catalog.sidebar) {
+    const label = phrase(entry.label);
+    const values = catalog.editions[entry.path] ?? [];
+    const choices = values.filter(value =>
+      input === label + ' ' + phrase(value) || input === phrase(value) + ' ' + label);
+    if (choices.length > 1) return;
+    const [edition] = choices;
+    if (!edition && input !== label) continue;
+    if (match) return;
+    if (!entry.path.startsWith('/') || entry.path.startsWith('//')) return;
+    const url = new URL(entry.path, catalog.origin);
+    if (url.origin !== catalog.origin || url.search || url.hash) return;
+    if (edition) url.searchParams.set('edition', edition);
+    match = {...entry, url: url.pathname + url.search};
+  }
+  return match;
 }
 
 function describe(item, catalog) {
@@ -185,6 +211,11 @@ function rankBatch(batch, query) {
     if (qualifiers.length) {
       row.score = Math.max(row.score, coverage(title + ' ' + qualifiers.join(' '), terms));
     }
+    // A page can teach the whole task in a tab that isn't named in its
+    // heading. Keep this evidence separate from the score for each section.
+    if (row.requested && terms.length > 1 && terms.includes(phrase(row.requested))) {
+      row.pageScore = coverage(title + ' ' + row.requested, terms);
+    }
     if (!choices?.length) continue;
     const requested = choices.filter(v => terms.includes(v.edition));
     if (requested.length === 1) {
@@ -195,24 +226,27 @@ function rankBatch(batch, query) {
       row.preferred = format.length ? video === choices[0] : !video && !guide.hash && !guide.search;
     }
   }
-  batch.sort((a, b) => b.score - a.score);
+  const relevance = row => Math.max(row.score, row.pageScore ?? 0);
+  batch.sort((a, b) => relevance(b) - relevance(a));
   preferMatchingIntro(batch, terms);
   preferQueryOrder(batch, terms);
   preferSiblings(batch, row => row.choices?.length && {key: row.guide.pathname, preferred: row.preferred});
   return batch.map(row => row.written ?? row);
 }
 
+function requestedEdition({guide, video}, terms, catalog) {
+  const values = guide && !video && catalog.editions[guide.pathname];
+  if (!values || guide.searchParams.has('edition')) return;
+  const matches = values.filter(value => terms.has(value.normalize('NFKC').toLowerCase()));
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
 // A shared heading can be the only hit for a guide. Respect the edition the
 // reader typed, even when the matching word was outside Algolia's snippet.
 // Rank and pair the original hits first. A URL inferred from the query must
 // never affect which results or recordings are considered duplicates.
-function selectEdition({guide, item, video, key}, links, terms, catalog) {
-  const values = guide && !video && catalog.editions[guide.pathname];
-  if (!values || guide.searchParams.has('edition')) return {key, item, links};
-  const matches = values.filter(value => terms.has(value.normalize('NFKC').toLowerCase()));
-  if (matches.length !== 1) return {key, item, links};
-
-  const [edition] = matches;
+function selectEdition({guide, item, requested: edition, key}, links) {
+  if (!edition) return {key, item, links};
   const destination = new URL(guide);
   destination.search += (guide.search ? '&' : '') + new URLSearchParams({edition});
   const path = destination.pathname + destination.search + destination.hash;
@@ -233,6 +267,7 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
   for (let start = 0; start < items.length; start += pageSize) {
     const batch = items.slice(start, start + pageSize).map(item => describe(item, catalog));
     for (const row of batch) {
+      row.requested = requestedEdition(row, terms, catalog);
       if (row.guide) {
         const destination = row.video?.watchPath ?? row.guide.pathname + row.guide.search + row.guide.hash;
         if (!hits.has(destination)) hits.set(destination, row.item);
@@ -262,7 +297,7 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
     }
     // A shared link may now coincide with an explicit tab link. Keep the
     // first result's position and any companion found on the later hit.
-    const result = selectEdition(row, links, terms, catalog);
+    const result = selectEdition(row, links);
     const previous = results.get(result.key);
     if (previous) previous.links.push(...result.links);
     else results.set(result.key, {item: result.item, links: result.links});
@@ -270,18 +305,50 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
   return [...results.values()];
 }
 
+// Prefer the real hit and its companion links. A sidebar-only destination
+// stays separate from the ranked hits so it cannot inherit an Insights ID.
+export function searchResults(items, query, catalog, {pageSize, filtered} = {}) {
+  const groups = groupResults(items, query, catalog, pageSize);
+  const target = !filtered && sidebarTarget(query, catalog);
+  if (!target) return {groups};
+  const absolute = new URL(target.url, catalog.origin).href;
+  // Keep the first section in place if it already opens the correct tab,
+  // including when loading another batch adds the guide's introduction.
+  const matches = url => url === target.url || url === absolute;
+  if (matches(groups[0]?.item.url.split('#')[0])) return {groups};
+  const index = groups.findIndex(({item}) => matches(item.url));
+  if (index === -1) return {groups, shortcut: target};
+  groups.unshift(...groups.splice(index, 1));
+  return {groups};
+}
+
 // Keep any other response types, query IDs and counts returned by the client.
-export function groupModalResponse(response, catalog) {
-  const results = response.results.map(result => {
-    if (!result.query || !result.hits?.every(hit => hit.hierarchy && hit.url)) return result;
-    const groups = groupResults(result.hits.map(modalItem), result.query, catalog);
+export function groupModalResponse(response, catalog, requests = []) {
+  const results = response.results.flatMap((result, index) => {
+    if (!result.query || !Array.isArray(result.hits) || !result.hits.every(hit => hit.hierarchy && hit.url)) return result;
+    const request = requests[index];
+    const filtered = response.results.length !== 1 || result.page > 0 || request?.filters ||
+      request?.facetFilters?.length || request?.numericFilters?.length || request?.tagFilters?.length;
+    const {groups, shortcut} = searchResults(result.hits.map(modalItem), result.query, catalog, {filtered});
     const hits = groups.map(({item, links}) => {
       const hit = item.url === item.hit.url ? item.hit : {...item.hit, url: item.url};
       if (!links.length) return hit;
       const format = links[0].guide ? 'With guide' : 'With video';
       return {...hit, format};
     });
-    return {...result, hits};
+    const ranked = {...result, hits};
+    if (!shortcut) return ranked;
+    // DocSearch excludes local entries without a query ID from Insights.
+    const url = new URL(shortcut.url, catalog.origin).href;
+    const navigation = {
+      index: 'docs-sidebar',
+      nbHits: 1,
+      hits: [{
+        objectID: shortcut.url, type: 'lvl2', url, url_without_anchor: url,
+        hierarchy: {lvl0: 'Docs sidebar', lvl1: shortcut.label, lvl2: shortcut.title},
+      }],
+    };
+    return [navigation, ranked];
   });
   return {...response, results};
 }

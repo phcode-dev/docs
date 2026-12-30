@@ -9,10 +9,18 @@ module.exports = function searchTabs({siteDir, siteConfig}) {
     async allContentLoaded({allContent, actions}) {
       const versions = allContent['docusaurus-plugin-content-docs']?.default?.loadedVersions ?? [];
       const posts = allContent['docusaurus-plugin-content-blog']?.default?.blogPosts ?? [];
-      const pages = [
-        ...versions.filter(v => !v.noIndex).flatMap(v => v.docs),
-        ...posts.map(post => post.metadata),
-      ].filter(page => !page.draft && !page.unlisted);
+      const published = page => !page.draft && !page.unlisted;
+      const docs = versions.filter(v => !v.noIndex).flatMap(v => v.docs).filter(published);
+      const pages = [...docs, ...posts.map(post => post.metadata).filter(published)];
+      const pathname = page => new URL(page.permalink, siteConfig.url).pathname;
+      // The sidebar label is often shorter than the H1 and isn't part of the
+      // indexed article. Use only labels explicitly supplied by the author.
+      const sidebar = docs.flatMap(doc => {
+        const label = doc.frontMatter?.sidebar_label;
+        if (typeof label !== 'string' || !label.trim() || !doc.title) return [];
+        return [{label: label.trim(), title: doc.title, path: pathname(doc)}];
+      });
+      await actions.createData('sidebar.json', JSON.stringify(sidebar));
 
       // Match the site's MDX syntax, including blog truncation comments and
       // custom heading IDs. Parse declarations without executing page code.
@@ -25,7 +33,7 @@ module.exports = function searchTabs({siteDir, siteConfig}) {
         const source = await readFile(file, 'utf8');
         if (!source.includes('@theme/TabItem')) return;
         const values = editionValues(parser.parse({path: file, value: escapeMarkdownHeadingIds(source)}));
-        if (values.length) return [new URL(page.permalink, siteConfig.url).pathname, values];
+        if (values.length) return [pathname(page), values];
       }));
       await actions.createData('editions.json', JSON.stringify(Object.fromEntries(entries.filter(Boolean))));
     },

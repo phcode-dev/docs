@@ -68,8 +68,20 @@ and articles. The build reads these choices directly from the page. When a
 search names exactly one of the values as a whole word, links to shared
 sections open that tab. Existing tab links keep their destination. When the
 query names neither edition or both, the page keeps its usual behavior.
-This also works on pages without videos. If a page has several edition
+When the guide title and the requested edition together cover all matched
+words, the guide can outrank results that scatter those words across unrelated
+fields. This also works on pages without videos. If a page has several edition
 pickers, give them the same choices.
+
+For a shorter name in the docs sidebar, use the guide's `sidebar_label`.
+An unfiltered search for that exact label, optionally preceded or followed
+by a declared edition, leads to the guide when the destination is unique.
+Search keeps a matching first section or moves the guide's own hit to the
+top. If the guide link is missing, a separate **Docs sidebar** link opens
+the page without sending an Algolia click. The build excludes drafts,
+unlisted pages and versions marked `noIndex`. Test these links in both
+search views. They come from the website build and won't appear in a raw
+index query.
 
 Link a recording to the exact guide, tab and section through its existing
 `guidePath`. For paired editions, list the recordings in the same order as the
