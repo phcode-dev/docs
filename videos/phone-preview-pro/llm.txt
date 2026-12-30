@@ -1,0 +1,24 @@
+# Preview a website at phone and tablet widths in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/phone-preview-pro)
+
+21 seconds · On-screen instructions
+
+[Choose iPhone SE and iPad Mini in Device Preview, check the links and return to Fit to screen](https://docs.phcode.dev/tutorials/media/phone-preview-pro.mp4)
+
+The Trail Notes practice page is open beside the code in Live Preview. Watch the three links at the top of the page as the width changes.
+
+[Try Device Preview with the practice website](https://docs.phcode.dev/docs/Pro%20Features/device-preview?edition=pro#phone-width)
+
+**Read the video’s on-screen instructions**
+
+1. Click the expand icon for Design Mode.
+2. Click the arrow beside the device.
+3. Choose iPhone SE (320px).
+4. The links sit below Trail Notes.
+5. Open the device menu again.
+6. Choose iPad Mini (768px).
+7. The links fit beside the name.
+8. Open the device menu.
+9. Choose Fit to screen.
+10. The page fills the preview again.

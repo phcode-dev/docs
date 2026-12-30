@@ -1,0 +1,22 @@
+# Narrow Live Preview in Phoenix Code Community
+
+[Open the original page](https://docs.phcode.dev/videos/phone-preview-community)
+
+15 seconds · On-screen instructions
+
+[Drag the divider right and left to see the links move below the site name and back beside it](https://docs.phcode.dev/tutorials/media/phone-preview-community.mp4)
+
+The Trail Notes practice page and its code are side by side in Phoenix Code Community. The divider is the vertical line between them.
+
+[Try the free preview with the practice website](https://docs.phcode.dev/docs/Pro%20Features/device-preview?edition=community#drag-the-divider)
+
+**Read the video’s on-screen instructions**
+
+1. Point to the divider.
+2. Hold the mouse button down.
+3. Drag right to narrow the page.
+4. Release the mouse button.
+5. The links move below Trail Notes.
+6. Find the divider again.
+7. Drag left to widen the page.
+8. The links sit beside Trail Notes.
