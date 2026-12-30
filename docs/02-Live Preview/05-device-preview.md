@@ -1,47 +1,83 @@
 ---
-title: Device Preview
+title: Preview a website on phone and tablet screens
+sidebar_label: Device Preview
 slug: "/Pro Features/device-preview"
-description: Test your website at phone, tablet and desktop widths in Phoenix Pro. Use the width ruler and CSS breakpoints to check a responsive layout.
+description: Check your website at phone, tablet and desktop widths. Choose a device in Phoenix Pro or drag the edge of Live Preview in Phoenix Code Community.
 ---
 
 import React from 'react';
-import VideoPlayer from '@site/src/components/Video/player';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import TutorialIcon from '@site/src/components/TutorialIcon';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import previews from '@site/src/data/phone-preview-videos.json';
 
-:::info Pro Feature
-[Upgrade to Phoenix Code Pro](https://phcode.dev/pricing) to access this feature.
-:::
+Will your links still fit on a phone? In **Phoenix Pro**, choose a phone in **Device Preview**. In **Community (free)**, drag the edge of **Live Preview** to make the page narrower. Both let you check the layout without changing your files.
 
-**Device Preview** lets you check how your page looks at different screen widths without leaving Phoenix Code. This is useful for testing responsive designs and debugging CSS media queries.
+## Open your page in Live Preview
 
-<VideoPlayer
-  src="https://docs-images.phcode.dev/website/videos/device-size-pro-dialog.mp4"
-/>
+1. [Open your website folder](/docs/quick-start-project#open-folder) in Phoenix Code and double-click `index.html` under **Files**.
+2. Look for your page next to the code. If you only see code, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right to [open Live Preview](/docs/Features/Live%20Preview#showing-or-hiding-live-preview).
 
-## Choosing a device size
+**Need a practice page?** <a href="/tutorials/first-website.zip" download="first-website.zip">Download Trail Notes</a> and find `first-website.zip` in **Downloads**. Right-click the ZIP and choose **Extract All** on Windows or **Extract Here** on Linux. On Mac, double-click the ZIP. [Open the extracted folder](/docs/quick-start-project#open-folder) that contains `index.html`, then open that file. Look for the green hills and the links **Home**, **About** and **Contact**.
 
-The right end of the Live Preview toolbar has a device-size button.
-You can click on the device icon to switch between mobile, tablet and desktop sizes. For more specific sizes, click the dropdown arrow to open a list of predefined devices and CSS breakpoints (from your stylesheets).
+## Check the phone preview {#choosing-a-device-size}
 
-![Device size dropdown showing phone, tablet, and desktop entries with their widths](../images/pro/device-size-dropdown.png "The device size dropdown")
+<Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
+<TabItem value="pro" label="Phoenix Pro">
 
-> Some devices might not be available if your screen is too narrow to fit the Live Preview at that size. In that case, you can try zooming out (`Ctrl/Cmd + -`) to make more space for the preview.
+### Choose a phone or tablet in Device Preview {#phone-width}
+
+1. Click the <TutorialIcon name="expand" label="expand icon" /> beside **Reload** to enter [Design Mode](/docs/design-mode). The page fills the workspace. If it already fills the workspace, skip this step.
+2. At the top right of Live Preview, click the <TutorialIcon name="modes" label="small down arrow" /> beside the device icon. Its shape can change with the width of the preview.
+3. Choose **iPhone SE** for a width of **320px**. In Trail Notes, look for the three links below the site name. Can you see all three without scrolling sideways?
+4. Open the same menu and choose **iPad Mini** to try **768px**. The links fit beside the name again.
+5. Choose **Fit to screen** at the top of the menu to fill the available space. Click the <TutorialIcon name="restore" label="inward arrows" /> beside **Reload** to bring back the code.
+
+[![The device menu at the top right of Live Preview shows iPhone SE at 320px and iPad Mini at 768px.](/tutorials/media/preview-device-menu.png)](pathname:///tutorials/media/preview-device-menu.png)
+
+<RecordedVideo video={previews.pro} preload="none" showWatchLink />
+
+**Device name is gray?** Make the app window wider or [zoom out](/docs/customizing-editor#zoom). Larger sizes need more room. To switch quickly between mobile, tablet and desktop widths, click the device icon itself.
+
+**Seeing a crown or “Available in Phoenix Pro”?** Choose **Not Now**, then follow the [Community steps](/docs/Pro%20Features/device-preview?edition=community#drag-the-divider).
+
+</TabItem>
+<TabItem value="community" label="Community (free)">
+
+### Drag the edge of Live Preview {#drag-the-divider}
+
+1. Look for the thin vertical line between the code and the page. If you only see the page, click the <TutorialIcon name="restore" label="inward arrows" /> beside **Reload** to leave [Design Mode](/docs/design-mode).
+2. Move the pointer over the line until it becomes a double-headed arrow. Hold the left mouse button down, drag to the **right** and let go. The page gets narrower.
+3. In Trail Notes, check that **Home**, **About** and **Contact** move below the site name. Drag the line **left** to widen the page again.
+
+[![The pointer becomes a double-headed arrow over the blue divider between the code and Trail Notes.](/tutorials/media/preview-divider.png)](pathname:///tutorials/media/preview-divider.png)
+
+<RecordedVideo video={previews.community} preload="none" showWatchLink />
+
+Dragging lets you check many widths. The menu of named devices is a [Phoenix Pro feature](https://phcode.dev/pricing).
+
+</TabItem>
+</Tabs>
+
+## What to check on a narrow screen
+
+- Can you see the whole page without scrolling sideways? If part of it disappears, [look for an element with a fixed width](/blog/test-website-on-different-screen-sizes).
+- Do the words fit beside the image? If they get squeezed into a thin column, [let the text move below the photo](/docs/tutorials/image-text-layout).
+- Can you tap each link? Open the published page on a real phone to try the touch controls and keyboard. The preview checks the layout at a particular width.
 
 ## CSS breakpoints
 
-Phoenix Code reads your page's stylesheets and picks up the media-query breakpoints. These show up in two places:
+A **breakpoint** is a width where a CSS rule changes how the page looks. If your stylesheet has a media query such as `@media (max-width: 768px)`, open the device menu in **Phoenix Pro** and choose **@media 768px** near the bottom. Make the page slightly wider and narrower to check both sides of that change.
 
-- In the **device dropdown**, listed at the bottom as `@media 768px` (etc.). Clicking one snaps the Live Preview to that exact width.
-- On the **width ruler**, as colored bands between breakpoints, each labelled with its pixel value.
-
-> When you edit your CSS and change the breakpoints, Phoenix Code updates the device dropdown and width ruler in real time. This makes it easy to test your responsive design as you work.
+Phoenix Pro updates the menu and ruler as you edit the breakpoints. You can still choose a device size if your page has no media queries.
 
 ## Width ruler
 
-While you drag the edge of the Live Preview panel, a ruler appears across the toolbar with tick marks and colored bands for each of your breakpoints. A label above the preview shows the current width and the closest matching device, like `iPad Mini — 768px`.
+In **Phoenix Pro**, drag the edge of the preview. The ruler shows the current width and colored bands between the breakpoints in your stylesheet.
 
-![Width ruler with breakpoint bands and device label"](../images/pro/width-ruler.png "Width ruler with breakpoint bands and device label")
+![Live Preview ruler with colored bands and a label showing the device and width.](../images/pro/width-ruler.png)
 
 ### In Design Mode
 
-In [Design Mode](./live-preview-edit), the Live Preview takes over the full window. In that case, you'll see resize handles directly on the page: drag the left or right handle to change the **width**, or drag the bottom handle to change the **height**. The same ruler appears, and the label now shows both dimensions, like `iPad Mini — 768px × 1024px`.  
-In Design Mode, a **Fit to screen** option is also available in the device dropdown. This resizes the page to fit the available space in the Live Preview.
+In [Design Mode](/docs/design-mode), drag the left or right handle to change the width, or the bottom handle to change the height. The label shows both dimensions. Use **Fit to screen** in the device menu to go back to the available space.
