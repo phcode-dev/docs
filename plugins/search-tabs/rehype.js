@@ -53,6 +53,25 @@ function componentNames(tree, source) {
   return names;
 }
 
+// A query parameter applies to every group on the page. Only offer it for
+// shared headings when all edition pickers declare the same static choices.
+function editionValues(tree) {
+  const tabs = componentNames(tree, '@theme/Tabs');
+  const items = componentNames(tree, '@theme/TabItem');
+  let choices;
+  function visit(node) {
+    if (tabs.has(node.name) && tabQueryKey(node) === 'edition') {
+      const values = node.children.map(child => items.has(child.name) && staticAttribute(child, 'value'));
+      if (values.length < 2 || values.some(value => typeof value !== 'string' || !value)
+        || new Set(values).size !== values.length) return false;
+      if (choices && (choices.length !== values.length || values.some(v => !choices.includes(v)))) return false;
+      choices = values;
+    }
+    return (node.children ?? []).every(visit);
+  }
+  return visit(tree) ? choices ?? [] : [];
+}
+
 function annotateHeading(node, parameters) {
   if (parameters.size === 0) return;
   const value = new URLSearchParams(parameters).toString();
@@ -96,3 +115,5 @@ module.exports = function rehypeSearchTabs() {
     visit(tree, new Map(), null);
   };
 };
+
+module.exports.editionValues = editionValues;

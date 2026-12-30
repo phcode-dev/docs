@@ -129,6 +129,67 @@ test('explicit edition and method matches override the default without a phrase 
   }
 });
 
+test('shared headings open the requested tab without requiring a video, highlight or a new search', () => {
+  const tabs = createCatalog([], origin, {[page]: ['studio', 'basic']});
+  const shared = hit(page + '?os=one&ref=a%20b#setup', task);
+  const [first] = groupResults([shared], 'BASIC, make shape', tabs);
+  assert.equal(first.item.url, page + '?os=one&ref=a%20b&edition=basic#setup');
+  assert.equal(shared.url, page + '?os=one&ref=a%20b#setup');
+  const [second] = groupResults([shared], 'make shape studio', tabs);
+  assert.equal(second.item.url, page + '?os=one&ref=a%20b&edition=studio#setup');
+  for (const query of ['basics', 'studio basic', 'make shape', 'other']) {
+    assert.equal(groupResults([shared], query, tabs)[0].item, shared);
+  }
+});
+
+test('keep explicit destinations, unrelated pages and external results intact', () => {
+  const tabs = createCatalog(variants, origin, {[page]: ['studio', 'basic']});
+  for (const url of [page + '?edition=studio#steps', page + '?edition=basic#steps', '/other',
+    'https://elsewhere.example' + page, 'https://user@example.org' + page, variants[0].watchPath]) {
+    const original = hit(url, task);
+    assert.equal(groupResults([original], 'basic', tabs)[0].item, original);
+  }
+});
+
+test('match companion videos and deduplicate the destination across batches', () => {
+  const tabs = createCatalog(variants, origin, {[page]: ['studio', 'basic']});
+  const [root] = groupResults([hit(page, task)], 'make shape basic', tabs);
+  assert.equal(root.item.url, page + '?edition=basic');
+  assert.deepEqual(root.links.map(link => link.url), [variants[1].watchPath]);
+  const rows = groupResults([hit(page + '#steps', task), hit(variants[1].guidePath, task)], 'basic', tabs, 1);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].item.url, variants[1].guidePath);
+  assert.deepEqual(rows[0].links.map(link => link.url), [variants[1].watchPath]);
+});
+
+test('choosing an edition for a shared result never changes the original guide and video grouping', () => {
+  const tabs = createCatalog(variants, origin, {[page]: ['studio', 'basic']});
+  const root = hit(page, task);
+  const specific = hit(variants[0].guidePath, 'Steps', task);
+  const rows = groupResults([root, specific], 'make shape basic', tabs);
+  assert.deepEqual(rows.map(row => row.item.url), [page + '?edition=basic']);
+  assert.deepEqual(rows[0].links.map(link => link.url), [variants[1].watchPath]);
+
+  const guide = createCatalog(variants.map(v => ({...v, guidePath: v.guidePath.split('#')[0]})), origin,
+    {[page]: ['studio', 'basic']});
+  const section = hit(page + '?edition=basic#watch', 'Watch', task);
+  assert.deepEqual(groupResults([section, root], 'basic', guide).map(row => row.item.url),
+    [section.url, page + '?edition=basic']);
+});
+
+test('popup uses the same tab on each response without mutating the cached hit or losing Insights IDs', () => {
+  const tabs = createCatalog([], origin, {[page]: ['studio', 'basic']});
+  const original = {url: origin + page + '#start', objectID: 'match', hierarchy: {lvl1: 'Example'}};
+  const queries = ['basic', 'studio', 'basic studio'].map(query => ({query, queryID: query, hits: [original]}));
+  const {results} = groupModalResponse({results: queries}, tabs);
+  assert.equal(results[0].hits[0].url, origin + page + '?edition=basic#start');
+  assert.equal(results[1].hits[0].url, origin + page + '?edition=studio#start');
+  assert.equal(results[0].hits[0].objectID, original.objectID);
+  assert.equal(results[0].queryID, queries[0].queryID);
+  assert.equal(results[2].hits[0], original);
+  assert.equal(original.url, origin + page + '#start');
+});
+
 test('a requested recording stays first with a direct guide link, otherwise expose the exact written steps', () => {
   const guide = hit(variants[0].guidePath, 'Steps', task);
   const watch = hit(variants[0].watchPath + '#title', task);

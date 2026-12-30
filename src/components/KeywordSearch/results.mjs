@@ -51,7 +51,7 @@ export function modalItem(hit) {
 
 // Work only with published catalog links. The order of the recordings in a
 // guide's metadata is the order of its edition tabs.
-export function createCatalog(videos, origin) {
+export function createCatalog(videos, origin, editions = {}) {
   const watch = new Map();
   const guides = new Map();
   for (const video of videos) {
@@ -62,7 +62,7 @@ export function createCatalog(videos, origin) {
     if (!guides.has(guide.pathname)) guides.set(guide.pathname, []);
     guides.get(guide.pathname).push(entry);
   }
-  return {watch, guides, origin};
+  return {watch, guides, origin, editions};
 }
 
 function describe(item, catalog) {
@@ -202,8 +202,31 @@ function rankBatch(batch, query) {
   return batch.map(row => row.written ?? row);
 }
 
+// A shared heading can be the only hit for a guide. Respect the edition the
+// reader typed, even when the matching word was outside Algolia's snippet.
+// Rank and pair the original hits first. A URL inferred from the query must
+// never affect which results or recordings are considered duplicates.
+function selectEdition({guide, item, video, key}, links, terms, catalog) {
+  const values = guide && !video && catalog.editions[guide.pathname];
+  if (!values || guide.searchParams.has('edition')) return {key, item, links};
+  const matches = values.filter(value => terms.has(value.normalize('NFKC').toLowerCase()));
+  if (matches.length !== 1) return {key, item, links};
+
+  const [edition] = matches;
+  const destination = new URL(guide);
+  destination.search += (guide.search ? '&' : '') + new URLSearchParams({edition});
+  const path = destination.pathname + destination.search + destination.hash;
+  const url = item.url.startsWith('/') && !item.url.startsWith('//') ? path : destination.href;
+  return {
+    key: path,
+    item: {...item, url},
+    links: links.filter(link => !link.video.edition || link.video.edition === edition),
+  };
+}
+
 export function groupResults(items, query, catalog, pageSize = items.length) {
   if (!items.length) return [];
+  const terms = new Set(words(query));
   const ordered = [];
   const hits = new Map();
   // A new page of results must never reorder the reader's previous page.
@@ -217,10 +240,11 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
     }
     ordered.push(...rankBatch(batch, query));
   }
-  const results = [];
+  const results = new Map();
   const seen = new Set();
   const paired = new Set();
-  for (const {item, key, video, related = []} of ordered) {
+  for (const row of ordered) {
+    const {key, video, related = []} = row;
     if (seen.has(key) || (video && paired.has(video.watchPath))) continue;
     seen.add(key);
     const links = [];
@@ -236,9 +260,14 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
       }
       if (related.length && !links.length && related.some(v => v.guidePath === key)) continue;
     }
-    results.push({item, links});
+    // A shared link may now coincide with an explicit tab link. Keep the
+    // first result's position and any companion found on the later hit.
+    const result = selectEdition(row, links, terms, catalog);
+    const previous = results.get(result.key);
+    if (previous) previous.links.push(...result.links);
+    else results.set(result.key, {item: result.item, links: result.links});
   }
-  return results;
+  return [...results.values()];
 }
 
 // Keep any other response types, query IDs and counts returned by the client.
@@ -247,9 +276,10 @@ export function groupModalResponse(response, catalog) {
     if (!result.query || !result.hits?.every(hit => hit.hierarchy && hit.url)) return result;
     const groups = groupResults(result.hits.map(modalItem), result.query, catalog);
     const hits = groups.map(({item, links}) => {
-      if (!links.length) return item.hit;
+      const hit = item.url === item.hit.url ? item.hit : {...item.hit, url: item.url};
+      if (!links.length) return hit;
       const format = links[0].guide ? 'With guide' : 'With video';
-      return {...item.hit, format};
+      return {...hit, format};
     });
     return {...result, hits};
   });

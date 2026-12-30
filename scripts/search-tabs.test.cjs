@@ -6,6 +6,61 @@ const {onRouteDidUpdate, tabSearchForBookmark} = require('../src/clientModules/s
 
 const imports = "import Tabs from '@theme/Tabs';\nimport TabItem from '@theme/TabItem';\n\n";
 
+test('only publish edition choices that work across the whole page', async () => {
+  const {createProcessor} = await import('@mdx-js/mdx');
+  const parser = createProcessor();
+  const values = mdx => rehypeSearchTabs.editionValues(parser.parse(imports + mdx));
+  const group = `<Tabs queryString groupId="edition">
+<TabItem value="studio">
+First
+</TabItem>
+<TabItem value={'basic'}>
+Second
+</TabItem>
+</Tabs>`;
+  assert.deepEqual(values(group + '\n\n' + group), ['studio', 'basic']);
+  assert.deepEqual(values(group.replace('edition', 'os')), []);
+  assert.deepEqual(values('~~~jsx\n' + group + '\n~~~'), []);
+  assert.deepEqual(values(group.replace("'basic'", 'setting')), []);
+  assert.deepEqual(values(group.replace("'basic'", "'studio'")), []);
+  assert.deepEqual(values(group + '\n\n' + group.replace('studio', 'extra')), []);
+});
+
+test('builds the catalog from published docs and blog routes, including aliases and encoded paths', async t => {
+  const fs = require('node:fs/promises');
+  const path = require('node:path');
+  const siteDir = await fs.mkdtemp(path.join(require('node:os').tmpdir(), 'search-tabs-'));
+  t.after(() => fs.rm(siteDir, {recursive: true, force: true}));
+  const plugin = require('../plugins/search-tabs')({siteDir, siteConfig: {url: 'https://example.org'}});
+  await fs.writeFile(path.join(siteDir, 'guide.md'), `---
+title: A guide
+---
+import Picker from '@theme/Tabs';
+import Choice from '@theme/TabItem';
+
+<!-- truncate -->
+## Introduction {#intro}
+
+<Picker queryString="edition">
+<Choice value="one">
+First
+</Choice>
+<Choice value="two">
+Second
+</Choice>
+</Picker>`);
+  const page = {source: '@site/guide.md', permalink: '/docs/Some Guide'};
+  const docs = [page, {...page, permalink: '/hidden', unlisted: true}];
+  const blogPosts = [{metadata: {...page, permalink: '/blog/post'}}, {metadata: {...page, draft: true, permalink: '/draft'}}];
+  const allContent = {
+    'docusaurus-plugin-content-docs': {default: {loadedVersions: [{docs}]}},
+    'docusaurus-plugin-content-blog': {default: {blogPosts}},
+  };
+  const files = {};
+  await plugin.allContentLoaded({allContent, actions: {createData(name, data) { files[name] = JSON.parse(data); }}});
+  assert.deepEqual(files['editions.json'], {'/docs/Some%20Guide': ['one', 'two'], '/blog/post': ['one', 'two']});
+});
+
 async function annotations(source) {
   // Compile real MDX so tests also exercise the MDX JSX attribute/ESTree shape.
   const {compile} = await import('@mdx-js/mdx');
