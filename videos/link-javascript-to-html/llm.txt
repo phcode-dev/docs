@@ -1,0 +1,23 @@
+# Link JavaScript to HTML in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/link-javascript-to-html)
+
+25 seconds · On-screen instructions
+
+[Try the lighthouse button, link script.js to index.html, save and reload to switch on the light](https://docs.phcode.dev/tutorials/media/link-js-to-html.mp4)
+
+The lighthouse project is open in Phoenix Code with index.html beside Live Preview. Copy the script tag from the guide before you start. The same steps work in Phoenix Pro and Community.
+
+[Read the full guide](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html#add-the-script)
+
+**Read the video’s on-screen instructions**
+
+1. Click the arrow beside the pen.
+2. Choose Preview Mode.
+3. Try the button. The light stays off.
+4. Click the blank line in index.html.
+5. Paste the script tag above the closing head tag.
+6. Click Save File.
+7. Click Reload Page in Live Preview.
+8. Click Turn on the light.
+9. The beam appears. The button now works.

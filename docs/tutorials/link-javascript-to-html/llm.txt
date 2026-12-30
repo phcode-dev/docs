@@ -1,0 +1,73 @@
+# How to link JavaScript to HTML in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html)
+
+To link a JavaScript (JS) file to HTML, add a `<script>` tag just above `</head>` in your HTML file. You’ll use it to make a button turn on a lighthouse in **Phoenix Pro** or **Community (free)**.
+
+## 1. Copy the script tag
+
+Use this line when `script.js` and `index.html` are in the same folder.
+
+```html
+  <script src="script.js" defer></script>
+```
+
+`src` tells the browser where to find the file. [`defer`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer) tells it to wait until it has read the HTML before running the script. That way, the button exists when the script looks for it.
+
+**Try the finished page.** Click **Turn on the light** below. A yellow beam should appear over the water. Click again to turn it off.
+
+[Try the lighthouse button with JavaScript connected](https://docs.phcode.dev/tutorials/link-js/finished.html)
+
+## 2. Open the lighthouse project
+
+Already have both files? [Check the path to your script](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html#script-path), then [add the script tag](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html#add-the-script).
+
+[Download lighthouse project (.zip)](https://docs.phcode.dev/tutorials/link-js.zip)
+
+1. Find `link-js.zip` in **Downloads**. On Windows, right-click it and choose **Extract All…**. On Mac, double-click it. On Linux, right-click it and choose **Extract Here** or **Extract**.
+2. In Phoenix Code, click the **folder with a plus** at the top left. Choose **Open Folder…** and select the extracted `link-js` folder containing `index.html` and `script.js`.
+3. Under **Files**, double-click `index.html`. Keep `finished.html` for comparison. If Live Preview is closed, click the **lightning bolt** on the right. If asked, choose **Trust & Execute Preview** only for a project you trust.
+4. At the top of Live Preview, click the **small arrow beside the pen** and choose **Preview Mode**. Click **Turn on the light**.
+
+The light stays off. The button is there, but the page hasn’t loaded `script.js` yet.
+
+## 3. Add the script tag to index.html
+
+1. In `index.html`, click the blank line just above `</head>` (line 8 in the project). If you’re using your own page, add a blank line there first.
+2. Paste the [script tag](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html#script-tag) with **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. If your file has a different name, replace `script.js` with its [path](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html#script-path).
+3. Click the **Save File icon** to the left of the editor. Click **Reload Page** (the circular arrow at the top left of Live Preview).
+4. Click **Turn on the light** again. Look for the yellow beam and the new button text, **Turn off the light**.
+
+[![The script tag on line 8 of index.html and the yellow beam shining from the lighthouse in Live Preview.](https://docs.phcode.dev/assets/images/link-js-result-6ad78a99bb191fcced9ed3b83d762221.png)](https://docs.phcode.dev/tutorials/media/link-js-result.png)
+
+The recording starts with `index.html` open beside Live Preview and the script tag copied.
+
+[Try the lighthouse button, link script.js to index.html, save and reload to switch on the light](https://docs.phcode.dev/tutorials/media/link-js-to-html.mp4)
+
+[Open video](https://docs.phcode.dev/videos/link-javascript-to-html)
+
+## Which file path goes in src?
+
+Start in the folder containing the **HTML page**. Use forward slashes, even on Windows.
+
+| Where you saved the files | What to use in the script tag |
+| - | - |
+| `index.html` and `script.js` together | `src="script.js"` |
+| `index.html` beside a folder named `js` containing `script.js` | `src="js/script.js"` |
+| `pages/about.html` with `script.js` one folder above `pages` | `src="../script.js"` |
+
+Each HTML page that uses the file needs its own script tag. Keep the closing `</script>` even when the JavaScript is in a separate file.
+
+## Why is my JavaScript not working in HTML?
+
+- **Clicking selects the button.** Switch to **Preview Mode** to use it as a visitor.
+- **The button does nothing.** Check the filename of the external JavaScript file, including capital letters and the `.js` ending. Use `src` for your script. The `href` on the line above it belongs to the [CSS stylesheet](https://docs.phcode.dev/docs/tutorials/link-css-to-html).
+- **Still stuck?** [Open the browser console](https://docs.phcode.dev/docs/Features/Live%20Preview#javascript-console) and reload. A `404` for the script means the browser couldn’t find it at that address. If an error names a line inside `script.js`, the browser found the file. Check that line first.
+
+The lighthouse runs in the browser. For a standalone program that prints a message in the Terminal, follow [Run a JavaScript file with Node.js](https://docs.phcode.dev/docs/run-code#run-js).
+
+- [1. Copy the script tag](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html#script-tag)
+- [2. Open the lighthouse project](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html#2-open-the-lighthouse-project)
+- [3. Add the script tag to index.html](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html#add-the-script)
+- [Which file path goes in src?](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html#script-path)
+- [Why is my JavaScript not working in HTML?](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html#why-is-my-javascript-not-working-in-html)

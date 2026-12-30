@@ -1,8 +1,8 @@
-# Link to another page
+# How to link two HTML pages in Phoenix Code
 
 [Open the original page](https://docs.phcode.dev/docs/tutorials/link-pages)
 
-Make a **Contact me** link on your home page that opens a separate Contact page. You'll also check that visitors can get back to Home.
+Make a **Contact me** link on your home page (`index.html`) that opens `contact.html`. You’ll also check that visitors can get back to Home.
 
 To make a link scroll to a heading on the page you already have open, follow [Link to a section on the same page](https://docs.phcode.dev/docs/tutorials/link-to-section).
 

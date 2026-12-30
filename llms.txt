@@ -10,7 +10,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 
 - [Tutorials](https://docs.phcode.dev/docs/tutorials/llm.txt): Follow a small project from your first photo and page link to a website you can share. Includes Community and Phoenix Pro instructions.
 - [Add an image in Phoenix Code](https://docs.phcode.dev/docs/tutorials/add-images/llm.txt): Add a photo in Phoenix Code using Pro's Image Gallery or free Community Highlight Mode. Follow screenshots, videos, and a downloadable practice website.
-- [Link to another page](https://docs.phcode.dev/docs/tutorials/link-pages/llm.txt): Make a Contact me link open another page of your website. Follow the Community or Phoenix Pro steps using a small practice project.
+- [How to link two HTML pages in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-pages/llm.txt): Link two HTML pages with the chain icon in Phoenix Pro or an anchor tag in Community. Test the Contact me link and return to the home page.
 - [Share your website](https://docs.phcode.dev/docs/tutorials/share-website/llm.txt): Send someone a link to your website or a ZIP of its files. Step-by-step instructions for Community and Phoenix Pro.
 - [How to use Bootstrap in Phoenix Code](https://docs.phcode.dev/docs/tutorials/bootstrap/llm.txt): Download a Bootstrap 5 starter page, change a button in Phoenix Code and use Live Preview to see two columns stack on a phone screen.
 - [How to run a Python file in Phoenix Code](https://docs.phcode.dev/docs/tutorials/run-python/llm.txt): Install Python 3 and run a Python file in Phoenix Code on Windows, macOS or Linux. Learn to read a traceback, find the failing line and fix a NameError.
@@ -28,6 +28,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [Install Node.js and npm for Phoenix Code](https://docs.phcode.dev/docs/tutorials/install-node-js/llm.txt): Install Node.js LTS on Windows, macOS or Linux. Check Node and npm in the Phoenix Code terminal and fix a command that the editor cannot find.
 - [Compile SCSS to CSS in Phoenix Code](https://docs.phcode.dev/docs/tutorials/compile-scss-to-css/llm.txt): Install Sass in a practice project, compile SCSS to CSS and use watch mode to rebuild on save. See a button change color in Phoenix Code Live Preview.
 - [Move an arrow inside a button with JavaScript](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys/llm.txt): Make a button respond to the left and right arrow keys with JavaScript. Try the working example, then add the keyboard controls in Phoenix Code.
+- [How to link JavaScript to HTML in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html/llm.txt): Connect script.js to index.html with a script tag. Light up a lighthouse in Live Preview, then check the file path if your button does nothing.
 
 ## Getting Started
 

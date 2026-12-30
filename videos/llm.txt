@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-109 videos
+110 videos
 
 ## Design and layout
 
@@ -53,6 +53,7 @@
 - [Fix “No linter available for Text” in an HTML file, 17 seconds, Both editions](https://docs.phcode.dev/videos/fix-html-linter)
 - [Generate a favicon and add it to HTML in Phoenix Code, 29 seconds, Both editions · Linux](https://docs.phcode.dev/videos/favicon-html)
 - [Link CSS to HTML in Phoenix Code, 10 seconds, Both editions](https://docs.phcode.dev/videos/link-css-to-html)
+- [Link JavaScript to HTML in Phoenix Code, 25 seconds, Both editions · Computer](https://docs.phcode.dev/videos/link-javascript-to-html)
 - [Make a button respond to the arrow keys in Phoenix Code, 20 seconds, Both editions](https://docs.phcode.dev/videos/javascript-arrow-keys)
 - [Make a CSS tooltip follow its button in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/css-anchor-positioning-tooltip)
 - [Pass arguments to a JavaScript function in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/javascript-functions)
