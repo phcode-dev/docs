@@ -15,7 +15,7 @@ const {readCaptionCues} = require('../plugins/tutorial-media/captions');
 const SITE = path.join(__dirname, '..');
 const ORIGIN = 'https://docs.phcode.dev';
 const WATCH_VIDEOS = readWatchVideos(SITE);
-const GUIDES = ['intro', 'startup-crash', 'tutorials', 'tutorials/add-images', 'tutorials/link-pages',
+const GUIDES = ['intro', 'run-code', 'startup-crash', 'tutorials', 'tutorials/add-images', 'tutorials/link-pages',
   'tutorials/share-website', 'tutorials/bootstrap', 'tutorials/run-python',
   'tutorials/find-and-replace', 'tutorials/replace-in-files', 'Features/find-in-files',
   'tutorials/image-text-layout', 'tutorials/edit-text-fonts', 'tutorials/upload-website-sftp',

@@ -20,7 +20,7 @@ import openProject from '@site/src/data/open-project-videos.json';
 
 In Phoenix Code, your **project** is the folder where you keep your website. If you already have a site, open that folder. You can keep your HTML, CSS and images where they are.
 
-Have [just one HTML file](#one-file)? You can open it directly in the desktop app. To start from scratch, [create an HTML project in Phoenix Code](#create-a-html-project).
+Have [just one HTML file](#one-file)? You can open it directly in the desktop app. To start from scratch, [create an HTML project in Phoenix Code](#create-a-html-project). Already working in another folder? [Switch projects](#recent-projects).
 
 ## Open a folder {#open-folder}
 
@@ -97,17 +97,20 @@ If your browser asks to save changes to the folder, choose **Save changes**. The
 
 Next, [change the font](/docs/tutorials/edit-text-fonts) or [replace the picture](/docs/tutorials/add-images).
 
-## What is the default folder when opening Phoenix Code? {#recent-projects}
+## Switch projects or open another folder {#recent-projects}
+
+Save your work first. To open another folder, click the <TutorialIcon name="startProject" label="folder with a plus sign" /> at the top left.
+
+- **Used this project before?** Select it under **Recent Projects**. If two folders have the same name, check the path under each name.
+- **New or moved folder?** Choose **Open Folder…** and [select the folder on your computer](#folder-picker).
+
+Check the new folder name under **Files** and open the file you want to work on. The **×** beside a recent project removes it from the list. Your files stay in their folder.
+
+[![Recent Projects lists each project’s name and folder path.](../images/quickStartProject/recent-projects.png)](../images/quickStartProject/recent-projects.png)
+
+### What is the default folder when opening Phoenix Code?
 
 On the first launch, **Default Project** opens a sample site. When you start the desktop app again, it tries to reopen your last project. If that folder is unavailable, you may see the welcome project instead. To choose a folder each time, [show Start Project at startup](#start-project-dialog).
-
-**To reopen a recent project**, check the folder name under **Files**. Click the <TutorialIcon name="startProject" label="folder with a plus sign" /> and select your folder under **Recent Projects**. Check the path if two projects have the same name.
-
-If yours is missing or you moved it, choose **Open Folder…** and select its current location. Then click the file you were editing.
-
-The **×** beside a recent project removes it from this list. Your files stay in their folder.
-
-![Recent Projects lists each project’s name and folder path.](../images/quickStartProject/recent-projects.png)
 
 ### Why does Open Folder show my current project? {#folder-picker}
 

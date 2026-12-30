@@ -11,6 +11,7 @@ import VideoPlayer from '@site/src/components/Video/player';
 
 - **Have a website?** [Open the folder that contains your HTML, CSS and images](/docs/quick-start-project#open-folder). This works for [sites you built in Brackets](/blog/brackets-editor-phoenix-code#how-to-switch-from-brackets) too.
 - **Starting from scratch?** [Create an HTML project in Phoenix Code](/docs/quick-start-project#create-a-html-project) or [try the practice website](/docs/tutorials#start-with-a-small-website).
+- **Ready to run your code?** [Choose Live Preview or the Terminal](/docs/run-code) based on the file you have.
 - **Menus in another language?** [Change the display language or switch back to English](/docs/switch-language).
 - **Using Phoenix Code at school?** [Check if you qualify for free Phoenix Pro](/docs/phoenix-pro-school#who-is-eligible).
 

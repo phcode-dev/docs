@@ -1,0 +1,46 @@
+{
+  "html": {
+    "watchPath": "/videos/run-html-live-preview",
+    "guidePath": "/docs/run-code#run-html",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Run HTML and test a button in Live Preview",
+    "context": "The arrow-button practice folder is open in Phoenix Code. The recording starts with Live Preview closed. Use Preview Mode to try the button as a visitor.",
+    "source": "/tutorials/media/run-html-live-preview.mp4",
+    "poster": "/tutorials/media/run-html-live-preview.png",
+    "captions": "/tutorials/media/run-html-live-preview.vtt",
+    "width": 1232,
+    "height": 972,
+    "label": "Open index.html, click the lightning bolt, select Preview Mode, test the green button and reload the page",
+    "metadata": {
+      "name": "Run HTML and test a button in Live Preview",
+      "description": "Open an HTML file in Phoenix Code and test its JavaScript in Preview Mode. Click the green bar to move the yellow arrow, then reload and try again.",
+      "duration": "PT25S",
+      "dateCreated": "2026-12-30"
+    },
+    "durationLimitSeconds": 30
+  },
+  "node": {
+    "watchPath": "/videos/run-javascript-node",
+    "guidePath": "/docs/run-code#run-js",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Run a JavaScript file with Node.js in Phoenix Code",
+    "context": "Node.js is installed and the arrow-button practice folder is open in the desktop app. The Terminal prompt may look different on your computer.",
+    "source": "/tutorials/media/run-javascript-node.mp4",
+    "poster": "/tutorials/media/run-javascript-node.png",
+    "captions": "/tutorials/media/run-javascript-node.vtt",
+    "width": 1232,
+    "height": 972,
+    "label": "Create hello.js, save it, choose View and Terminal, and run node hello.js to see Hello, Phoenix!",
+    "metadata": {
+      "name": "Run a JavaScript file with Node.js in Phoenix Code",
+      "description": "Create and save a short JavaScript file in Phoenix Code. Open the desktop Terminal, run the file with Node.js and check the message printed by console.log.",
+      "duration": "PT27S",
+      "dateCreated": "2026-12-30"
+    },
+    "durationLimitSeconds": 30
+  }
+}
