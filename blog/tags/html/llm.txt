@@ -94,7 +94,7 @@ Co-Founder, Phoenix Code
 
 If you have a Base64-encoded message, paste it into **Base64 Encoded** in the Phoenix decoder and click **Decode**. If you copied something starting with `data:image/png;base64,` from an HTML file, you have a picture. Here’s how to read the message and see the picture.
 
-## [How to Add a Favicon in HTML](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html)
+## [How to add a favicon in HTML with a PNG or ICO file](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html)
 
 November 20, 2026 · 5 min read
 
@@ -104,7 +104,7 @@ November 20, 2026 · 5 min read
 
 Co-Founder, Phoenix Code
 
-A favicon is the small icon beside a page title in a browser tab. If you have `favicon.ico`, put it beside `index.html` and link to it in the page’s `<head>`. If you only have a logo, [make the icon files](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html#make-the-icon-files) first.
+A favicon is the small picture beside a page title in a browser tab. Put your PNG or ICO file in the same folder as `index.html`, then add a link to it inside `<head>`. If you need to turn a logo into icons, [make the icon files](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html#make-the-icon-files) first.
 
 ## [How to Open an HTML File in Chrome](https://docs.phcode.dev/blog/open-an-html-file-in-chrome)
 

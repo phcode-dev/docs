@@ -68,7 +68,7 @@ Co-Founder, Phoenix Code
 
 Suppose you want a label on your website to match the orange on a trail sign. Which orange should you copy, and will white lettering be readable on it? You can answer both questions using the picture itself. In this example the orange is `#FF8C42`. Dark text on it measures **7.75:1** for contrast.
 
-## [How to Add a Favicon in HTML](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html)
+## [How to add a favicon in HTML with a PNG or ICO file](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html)
 
 November 20, 2026 · 5 min read
 
@@ -78,9 +78,9 @@ November 20, 2026 · 5 min read
 
 Co-Founder, Phoenix Code
 
-A favicon is the small icon beside a page title in a browser tab. If you have `favicon.ico`, put it beside `index.html` and link to it in the page’s `<head>`. If you only have a logo, [make the icon files](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html#make-the-icon-files) first.
+A favicon is the small picture beside a page title in a browser tab. Put your PNG or ICO file in the same folder as `index.html`, then add a link to it inside `<head>`. If you need to turn a logo into icons, [make the icon files](https://docs.phcode.dev/blog/how-to-add-a-favicon-in-html#make-the-icon-files) first.
 
-## [Make a Markdown table with aligned columns](https://docs.phcode.dev/blog/make-a-markdown-table)
+## [Markdown table formatting for left, center and right alignment](https://docs.phcode.dev/blog/make-a-markdown-table)
 
 November 20, 2026 · 3 min read
 
@@ -90,7 +90,7 @@ November 20, 2026 · 3 min read
 
 Co-Founder, Phoenix Code
 
-A Markdown table starts with a heading row and a row of dashes. A vertical bar, also called a pipe (`|`), separates the cells. For a numeric column, put a colon after its dashes (`---:`) to line up the values on the right.
+To align a Markdown table column, change the dashes under its heading. Put a colon on the left (`:---`), on both sides (`:---:`) for center, or on the right (`---:`). A vertical bar, also called a pipe (`|`), separates the cells.
 
 Try it with a walking club’s README. The table needs to keep distances in one column and show the meeting point **Gate A | East car park** in a single cell.
 

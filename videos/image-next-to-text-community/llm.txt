@@ -1,0 +1,22 @@
+# Put an image next to text with CSS in Phoenix Code Community
+
+[Open the original page](https://docs.phcode.dev/videos/image-next-to-text-community)
+
+25 seconds · On-screen instructions
+
+[Replace the .feature rule in styles.css, save it and drag the Live Preview divider to see the text wrap under the photo](https://docs.phcode.dev/tutorials/media/community-image-text-layout.mp4)
+
+Open the image-text-layout practice project and index.html with Live Preview beside the editor. Copy the complete .feature rule from the guide. The recording starts with styles.css already scrolled to that rule.
+
+[Read the full guide](https://docs.phcode.dev/docs/tutorials/image-text-layout?edition=community#add-four-css-settings)
+
+**Read the video’s on-screen instructions**
+
+1. Open styles.css in the file list.
+2. Select the whole .feature rule, lines 61 to 64.
+3. Choose Edit → Paste to replace the rule.
+4. The photo and text now sit side by side.
+5. Click Save File beside the editor.
+6. Drag the divider right to narrow Live Preview.
+7. The text wraps below the photo.
+8. Drag left to see the row again.

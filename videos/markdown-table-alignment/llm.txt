@@ -1,0 +1,21 @@
+# Add a Markdown table row and center a column
+
+[Open the original page](https://docs.phcode.dev/videos/markdown-table-alignment)
+
+21 seconds · On-screen instructions
+
+[Paste a table in Markdown Viewer, add the Hill climb row and center the Distance column by adding a colon](https://docs.phcode.dev/tutorials/media/markdown-table-alignment.mp4)
+
+Open the Phoenix Code Markdown Viewer on a computer. Copy the Weekend walks example from the guide. The Hill climb row is in the same guide.
+
+[Read the full guide](https://docs.phcode.dev/blog/make-a-markdown-table#change-the-alignment-or-add-a-row)
+
+**Read the video’s on-screen instructions**
+
+1. Paste the example into Markdown source.
+2. The distances line up on the right.
+3. Click after River path’s last bar.
+4. Press Enter and paste the Hill climb row.
+5. Find the second set of dashes on line 4.
+6. Add a colon before the dashes.
+7. The distances now line up in the center.

@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-105 videos
+107 videos
 
 ## Design and layout
 
@@ -17,6 +17,7 @@
 - [Build an illustrated HTML table in Phoenix Code Community, 34 seconds, Community (free)](https://docs.phcode.dev/videos/add-html-table-phoenix-community)
 - [Center a container horizontally and vertically with CSS, 22 seconds, Community (free)](https://docs.phcode.dev/videos/center-container-on-page)
 - [Center text and buttons with CSS in Phoenix Code Community, 16 seconds, Community (free)](https://docs.phcode.dev/videos/center-text-and-buttons-community)
+- [Put an image next to text with CSS in Phoenix Code Community, 25 seconds, Community (free)](https://docs.phcode.dev/videos/image-next-to-text-community)
 - [Replace an existing image in Phoenix Code Community, 28 seconds, Community (free)](https://docs.phcode.dev/videos/add-image-phoenix-community)
 
 ## AI assistants
@@ -80,6 +81,7 @@
 - [Open a folder and edit HTML in Phoenix Code Community on Linux, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project)
 - [Open a folder and edit HTML in Phoenix Code Community on macOS, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-macos)
 - [Open a folder and edit HTML in Phoenix Code Community on Windows, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-windows)
+- [Add a Markdown table row and center a column, 21 seconds, Computer](https://docs.phcode.dev/videos/markdown-table-alignment)
 
 ## Links and navigation
 

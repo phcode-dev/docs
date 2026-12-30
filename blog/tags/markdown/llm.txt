@@ -32,7 +32,7 @@ To convert a Markdown file to PDF, open it in the [Phoenix Code Markdown to PDF 
 
 Try it with a short project README. The finished handout has a file table and a CSS example on page one, followed by a checklist on page two. You can do this in a browser without installing an editor or extension.
 
-## [Make a Markdown table with aligned columns](https://docs.phcode.dev/blog/make-a-markdown-table)
+## [Markdown table formatting for left, center and right alignment](https://docs.phcode.dev/blog/make-a-markdown-table)
 
 November 20, 2026 · 3 min read
 
@@ -42,6 +42,6 @@ November 20, 2026 · 3 min read
 
 Co-Founder, Phoenix Code
 
-A Markdown table starts with a heading row and a row of dashes. A vertical bar, also called a pipe (`|`), separates the cells. For a numeric column, put a colon after its dashes (`---:`) to line up the values on the right.
+To align a Markdown table column, change the dashes under its heading. Put a colon on the left (`:---`), on both sides (`:---:`) for center, or on the right (`---:`). A vertical bar, also called a pipe (`|`), separates the cells.
 
 Try it with a walking club’s README. The table needs to keep distances in one column and show the meeting point **Gate A | East car park** in a single cell.
