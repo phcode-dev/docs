@@ -77,9 +77,10 @@ For a shorter name in the docs sidebar, use the guide's `sidebar_label`.
 An unfiltered search for that exact label or the full title of the same
 guide leads to the page when the destination is unique. A declared edition
 can appear before or after either name.
-Search keeps a matching first section or moves the guide's own hit to the
-top. If the guide link is missing, a separate **Docs sidebar** link opens
-the page without sending an Algolia click. The build excludes drafts,
+An exact name opens the beginning of the guide. Search moves the guide's
+own introduction to the top and keeps section links below it. If the
+introduction is missing, a separate **Docs sidebar** link opens the page
+without sending an Algolia click. The build excludes drafts,
 unlisted pages and versions marked `noIndex`. Test these links in both
 search views. They come from the website build and won't appear in a raw
 index query.
