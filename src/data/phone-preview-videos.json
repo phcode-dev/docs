@@ -1,0 +1,48 @@
+{
+  "pro": {
+    "watchPath": "/videos/phone-preview-pro",
+    "guidePath": "/docs/Pro%20Features/device-preview?edition=pro#phone-width",
+    "topic": "Design and layout",
+    "edition": "pro",
+    "platform": "computer",
+    "title": "Preview a website at phone and tablet widths in Phoenix Pro",
+    "context": "The Trail Notes practice page is open beside the code in Live Preview. Watch the three links at the top of the page as the width changes.",
+    "source": "/tutorials/media/phone-preview-pro.mp4",
+    "poster": "/tutorials/media/phone-preview-pro.png",
+    "captions": "/tutorials/media/phone-preview-pro.vtt",
+    "width": 948,
+    "height": 840,
+    "label": "Choose iPhone SE and iPad Mini in Device Preview, check the links and return to Fit to screen",
+    "metadata": {
+      "name": "Check a mobile layout in Phoenix Pro Device Preview",
+      "description": "Preview the same page at 320px and 768px in Phoenix Pro. Check how the navigation links wrap, then return to Fit to screen in Design Mode.",
+      "duration": "PT21.1S",
+      "dateCreated": "2026-12-30"
+    },
+    "guideLinkText": "Try Device Preview with the practice website",
+    "durationLimitSeconds": 30
+  },
+  "community": {
+    "watchPath": "/videos/phone-preview-community",
+    "guidePath": "/docs/Pro%20Features/device-preview?edition=community#drag-the-divider",
+    "topic": "Design and layout",
+    "edition": "community",
+    "platform": "computer",
+    "title": "Narrow Live Preview in Phoenix Code Community",
+    "context": "The Trail Notes practice page and its code are side by side in Phoenix Code Community. The divider is the vertical line between them.",
+    "source": "/tutorials/media/phone-preview-community.mp4",
+    "poster": "/tutorials/media/phone-preview-community.png",
+    "captions": "/tutorials/media/phone-preview-community.vtt",
+    "width": 790,
+    "height": 804,
+    "label": "Drag the divider right and left to see the links move below the site name and back beside it",
+    "metadata": {
+      "name": "Check a narrow layout in Phoenix Code Community",
+      "description": "Drag the divider to make Live Preview narrower, see the three links wrap under the site name, then drag left to make the page wider again.",
+      "duration": "PT14.7S",
+      "dateCreated": "2026-12-30"
+    },
+    "guideLinkText": "Try the free preview with the practice website",
+    "durationLimitSeconds": 30
+  }
+}

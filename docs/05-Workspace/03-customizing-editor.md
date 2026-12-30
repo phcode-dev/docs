@@ -1,5 +1,5 @@
 ---
-title: Change editor themes, font size and zoom
+title: Change editor themes, fonts and zoom
 slug: "/customizing-editor"
 description: Make code easier to read in Phoenix Code. Change the editor font size, zoom in or out, reset zoom to 100% or switch between light and dark themes.
 ---
@@ -22,7 +22,7 @@ These settings change your workspace. To change what visitors see, [edit the tex
 
 1. In the desktop app, click **View** above the editor. Point to **Zoom UI and Fonts**. A second menu opens.
 2. Check the percentage beside **Zoom In**. The example below shows **110%**.
-3. Click **Zoom In** to make the menus, file names and code bigger together. Click **Zoom Out** to make them smaller. The new percentage appears briefly in the middle of the window.
+3. Click **Zoom In** to make the menus bigger. The file names and code grow with them. Click **Zoom Out** to make everything smaller. The new percentage appears briefly in the middle of the window.
 
 [![The Zoom UI and Fonts menu shows 110% beside Zoom In, with Zoom Out directly below it.](/tutorials/media/zoom-ui-and-fonts.png)](pathname:///tutorials/media/zoom-ui-and-fonts.png)
 
