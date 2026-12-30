@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.220 line:71% position:50%,center size:94%
+Right-click below the files in your project.
+
+00:00:02.220 --> 00:00:04.280 line:71% position:50%,center size:94%
+Choose New File.
+
+00:00:04.280 --> 00:00:07.300 line:71% position:50%,center size:94%
+Type hello.js and press Enter.
+
+00:00:07.300 --> 00:00:11.210 line:71% position:50%,center size:94%
+Type console.log("Hello, Phoenix!")
+
+00:00:11.210 --> 00:00:13.990 line:71% position:50%,center size:94%
+Click Save File.
+
+00:00:13.990 --> 00:00:16.000 line:71% position:50%,center size:94%
+Open the View menu.
+
+00:00:16.000 --> 00:00:19.000 line:28% position:50%,center size:94%
+Choose Terminal.
+
+00:00:19.000 --> 00:00:21.200 line:71% position:50%,center size:94%
+Click inside the Terminal.
+
+00:00:21.200 --> 00:00:24.250 line:71% position:50%,center size:94%
+Type node hello.js and press Enter.
+
+00:00:24.250 --> 00:00:27.000 line:71% position:50%,center size:94%
+The next line says Hello, Phoenix!
