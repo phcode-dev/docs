@@ -294,6 +294,7 @@ scripts on your computer, open the folder that contains the whole website.
    Preview** only for a project you trust.
 5. If the page still looks plain, [check the stylesheet path in `href`](/docs/tutorials/link-css-to-html#which-path-goes-in-href).
    For a missing photo, [check its `src` path](#keep-local-files-in-the-expected-folders).
+   If a button does nothing, [check the path to your JavaScript file](/docs/tutorials/link-javascript-to-html#script-path).
    Save any corrections with **File > Save File** and check the preview again.
 
 In the practice project, opening `index.html` should show **Plan a woodland walk**,

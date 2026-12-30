@@ -20,7 +20,7 @@ const GUIDES = ['intro', 'run-code', 'startup-crash', 'tutorials', 'tutorials/ad
   'tutorials/find-and-replace', 'tutorials/replace-in-files', 'Features/find-in-files',
   'tutorials/image-text-layout', 'tutorials/edit-text-fonts', 'tutorials/upload-website-sftp',
   'tutorials/add-html-table', 'tutorials/link-to-section', 'tutorials/center-text-and-buttons',
-  'tutorials/link-css-to-html', 'tutorials/javascript-functions', 'tutorials/add-video-and-audio',
+  'tutorials/link-css-to-html', 'tutorials/link-javascript-to-html', 'tutorials/javascript-functions', 'tutorials/add-video-and-audio',
   'tutorials/install-node-js', 'tutorials/compile-scss-to-css', 'tutorials/javascript-arrow-keys'];
 const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-pdf-without-losing-quality',
   'html-preview-missing-css-images-javascript', 'how-to-add-a-favicon-in-html', 'compare-two-json-files',
@@ -178,6 +178,17 @@ function verify(build, release = false) {
   assert.equal(stylesheet, 'styles.css', 'The guide must link the practice stylesheet');
   assert.equal(practice('h1').text(), 'Plant swap');
   assert.match(fs.readFileSync(target(stylesheet, practiceHtml), 'utf8'), /h1\s*\{\s*color:\s*teal;/);
+
+  const scriptGuide = page(target('/docs/tutorials/link-javascript-to-html'));
+  const scriptTag = scriptGuide('article pre code').first().text().trim();
+  const scriptDemo = scriptGuide('article iframe[title]').attr('src');
+  const scriptFiles = projectFiles('link-js');
+  const scriptPage = scriptFiles['index.html'].toString();
+  assert.equal(load(scriptPage)('script').length, 0, 'The starter must leave the script disconnected');
+  const source = load(scriptTag)('script[src][defer]').attr('src');
+  assert(Object.hasOwn(scriptFiles, source), 'The script tag must load a file in the practice ZIP');
+  assert.equal(scriptPage.replace('\n\n</head>', `\n  ${scriptTag}\n</head>`),
+    fs.readFileSync(target(scriptDemo), 'utf8'), 'Pasting the script tag must reproduce the lighthouse demo');
 
   const sassGuide = page(target('/docs/tutorials/compile-scss-to-css'));
   const marketFiles = projectFiles('night-market');

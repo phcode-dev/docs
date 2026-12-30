@@ -1,7 +1,8 @@
 ---
-title: Link to another page
+title: How to link two HTML pages in Phoenix Code
+sidebar_label: Link to another page
 slug: /tutorials/link-pages
-description: Make a Contact me link open another page of your website. Follow the Community or Phoenix Pro steps using a small practice project.
+description: Link two HTML pages with the chain icon in Phoenix Pro or an anchor tag in Community. Test the Contact me link and return to the home page.
 toc_max_heading_level: 2
 ---
 
@@ -9,7 +10,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 
-Make a **Contact me** link on your home page that opens a separate Contact page. You'll also check that visitors can get back to Home.
+Make a **Contact me** link on your home page (`index.html`) that opens `contact.html`. You’ll also check that visitors can get back to Home.
 
 To make a link scroll to a heading on the page you already have open, follow [Link to a section on the same page](/docs/tutorials/link-to-section).
 

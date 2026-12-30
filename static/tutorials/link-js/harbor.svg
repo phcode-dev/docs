@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 284">
+  <title>Striped lighthouse on a rocky coast at dusk</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#111936"/>
+      <stop offset=".58" stop-color="#344e91"/>
+      <stop offset="1" stop-color="#ef9284"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#4073a4"/>
+      <stop offset=".42" stop-color="#16365d"/>
+      <stop offset="1" stop-color="#091932"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v182H0z"/>
+  <g fill="#fff2cf">
+    <path d="M394 15a16 16 0 1 0 15 24 17 17 0 0 1-15-24"/>
+    <path d="M44 39v8m-4-4h8m132 5v6m-3-3h6m105-24v8m-4-4h8m147 39v6m-3-3h6" stroke="#fff2cf" stroke-linecap="round"/>
+    <circle cx="78" cy="71" r="1"/><circle cx="104" cy="27" r="1"/>
+    <circle cx="155" cy="21" r="1"/><circle cx="223" cy="72" r="1.6"/>
+    <circle cx="246" cy="41" r="1"/><circle cx="322" cy="91" r="1.4"/>
+    <circle cx="362" cy="59" r="1.2"/><circle cx="448" cy="32" r="1"/>
+  </g>
+  <path fill="#334575" d="m0 124 20-8 25 9 34 24 78 21 22-6 38 10 69 3 53-14 27 4 37-22 35 4 42-26v59H0z"/>
+  <path fill="#192d58" d="m480 151-34 3-40 16-32 1-35 11h141z"/>
+  <path fill="url(#sea)" d="M0 182h480v102H0z"/>
+  <path stroke="#9ac6de" opacity=".55" stroke-linecap="round" stroke-width="2"
+    d="M192 186h43m8 0h15m51 5h32m-127 6h81m72-11h67m-27 8h53m-82 12h19m-212 12h-38m250 9h67m-67 23h46m-57 12h18M50 250h27m-73 9h55"/>
+  <g stroke="#101c37" stroke-width="3" stroke-linejoin="round">
+    <path fill="#ffffe6" d="M108 108h24l10 74H98z"/>
+    <path fill="#f25942" stroke="none" d="M108 120h24l2 17h-28zm-4 34h32l2 17h-36z"/>
+    <path stroke-width="1" fill="#1c2b45" d="M118 123h5v9h-5zm0 33h5v9h-5z"/>
+    <path d="M120 67V54"/>
+    <path fill="#fc6345" d="m100 81 20-16 20 16z"/>
+    <path fill="#405778" d="M106 82h28v19h-28z"/>
+    <path d="M115 82v19m10-19v19"/>
+    <path fill="#12203e" d="M99 101h42v6H99z"/>
+  </g>
+  <path fill="#0f1b37" d="M0 152l31 9 13 14 24-3 33 7 16-6 41 6 13 14 23 9-59 6-24 10-39 1-32 13-40 1z"/>
+  <path fill="#455579" d="m60 174 15-5 30 9-28-2-18 11 9-11zm57-1 41 6 13 14-17-10-23-2z"/>
+</svg>

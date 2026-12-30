@@ -83,4 +83,4 @@ Want a star beside **Plant swap**? The [`::before` pseudo-element](https://devel
 
 **No star?** Check that `h1::before` has two colons and no spaces, and that the star is inside quotes. To remove it, delete the three lines you added and save.
 
-Next, try [centering text and buttons](/docs/tutorials/center-text-and-buttons) or [linking two HTML pages](/docs/tutorials/link-pages).
+Next, [link JavaScript to HTML](/docs/tutorials/link-javascript-to-html) to make a button work. You can also try [centering text and buttons](/docs/tutorials/center-text-and-buttons) or [linking two HTML pages](/docs/tutorials/link-pages).

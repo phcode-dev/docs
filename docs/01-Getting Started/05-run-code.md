@@ -43,7 +43,9 @@ The recording starts with the practice folder open and Live Preview closed.
 
 ### How do I run JavaScript or CSS that belongs to a page? {#page-files}
 
-Open the **HTML page**. It loads the files it links to. In the practice project, `styles.css` draws the green bar and the code inside `<script>` in `index.html` moves the arrow. You can [add keyboard controls to this button](/docs/tutorials/javascript-arrow-keys#add-the-keys) next.
+Open the **HTML page**. It loads the files it links to. If you have a separate `script.js` file, [link it to your HTML page](/docs/tutorials/link-javascript-to-html) first.
+
+In the practice project, `styles.css` draws the green bar and the code inside `<script>` in `index.html` moves the arrow. You can [add keyboard controls to this button](/docs/tutorials/javascript-arrow-keys#add-the-keys) next.
 
 If your own page is missing a style or a click does nothing, [check the stylesheet and script paths](/blog/html-preview-missing-css-images-javascript). For a message printed by `console.log()` on a web page, [open the browser console](/docs/Features/Live%20Preview#javascript-console).
 
