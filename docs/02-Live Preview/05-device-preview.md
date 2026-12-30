@@ -21,7 +21,9 @@ Will your links still fit on a phone? Preview your page at different screen size
 
 **Need a practice page?** <a href="/tutorials/first-website.zip" download="first-website.zip">Download Trail Notes</a> and find `first-website.zip` in **Downloads**. Right-click the ZIP and choose **Extract All** on Windows or **Extract Here** on Linux. On Mac, double-click the ZIP. [Open the extracted folder](/docs/quick-start-project#open-folder) that contains `index.html`, then open that file. Look for the green hills and the links **Home**, **About** and **Contact**.
 
-## Check the phone preview {#choosing-a-device-size}
+## Switch to a phone or tablet view {#choosing-a-device-size}
+
+The phone preview runs on your computer. As you switch from a desktop view to a mobile view, watch the **Home**, **About** and **Contact** links in Trail Notes.
 
 <Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
 <TabItem value="pro" label="Phoenix Pro">
@@ -32,7 +34,7 @@ Will your links still fit on a phone? Preview your page at different screen size
 2. At the top right of Live Preview, click the <TutorialIcon name="modes" label="small down arrow" /> beside the device icon. Its shape can change with the width of the preview.
 3. Choose **iPhone SE** for a width of **320px**. In Trail Notes, look for the three links below the site name. Can you see all three without scrolling sideways?
 4. Open the same menu and choose **iPad Mini** to try **768px**. The links fit beside the name again.
-5. Choose **Fit to screen** at the top of the menu to fill the available space. Click the <TutorialIcon name="restore" label="inward arrows" /> beside **Reload** to bring back the code.
+5. To go back to a wider view, choose **Fit to screen** at the top of the menu. Click the <TutorialIcon name="restore" label="inward arrows" /> beside **Reload** to bring back the code.
 
 [![The device menu at the top right of Live Preview shows iPhone SE at 320px and iPad Mini at 768px.](/tutorials/media/preview-device-menu.png)](pathname:///tutorials/media/preview-device-menu.png)
 
