@@ -25,6 +25,7 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 - **[Compile SCSS to CSS](/docs/tutorials/compile-scss-to-css).** Turn a coral button gold in Live Preview and have Sass rebuild your CSS on save.
 - **[Add video and audio to an HTML page](/docs/tutorials/add-video-and-audio).** Put a sunset video and a chime track on a page and test both players in Live Preview.
 - **[Link CSS to HTML](/docs/tutorials/link-css-to-html).** Turn a plain page into a Plant swap invitation using a separate stylesheet.
+- **[Link JavaScript to HTML](/docs/tutorials/link-javascript-to-html).** Connect a script to a button and turn on a lighthouse in Live Preview.
 - **[Pass arguments to a JavaScript function](/docs/tutorials/javascript-functions).** Change one number and see a team’s score go from 5 to 10 in Live Preview.
 - **[Make a button respond to the arrow keys](/docs/tutorials/javascript-arrow-keys).** Move an arrow left and right inside a button using four lines of JavaScript.
 - **[Center text and buttons](/docs/tutorials/center-text-and-buttons).** Center a heading and move two buttons to the middle of a box with the Styles Bar or CSS.

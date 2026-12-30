@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/link-javascript-to-html",
+  "guidePath": "/docs/tutorials/link-javascript-to-html#add-the-script",
+  "topic": "HTML, CSS and JavaScript",
+  "edition": "both",
+  "platform": "computer",
+  "title": "Link JavaScript to HTML in Phoenix Code",
+  "context": "The lighthouse project is open in Phoenix Code with index.html beside Live Preview. Copy the script tag from the guide before you start. The same steps work in Phoenix Pro and Community.",
+  "source": "/tutorials/media/link-js-to-html.mp4",
+  "poster": "/tutorials/media/link-js-to-html.png",
+  "captions": "/tutorials/media/link-js-to-html.vtt",
+  "width": 1232,
+  "height": 972,
+  "label": "Try the lighthouse button, link script.js to index.html, save and reload to switch on the light",
+  "metadata": {
+    "name": "Link JavaScript to HTML in Phoenix Code",
+    "description": "Connect an external JavaScript file to an HTML page. Paste the script tag, save, reload and test the lighthouse button in Live Preview.",
+    "duration": "PT24.7S",
+    "dateCreated": "2026-12-30"
+  },
+  "durationLimitSeconds": 30
+}

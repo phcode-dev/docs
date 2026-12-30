@@ -29,6 +29,15 @@
   --docusaurus-highlighted-code-line-bg: rgba(231, 111, 0, 0.2); /* Slightly more visible Orange for code highlights */
 }
 
+/* Let short examples wrap on narrow screens without changing the copied code. */
+.wrap-code pre code {
+  float: none;
+  display: block;
+  padding-inline-end: 3rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 nav[class*="sidebar_"].thin-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
