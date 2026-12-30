@@ -10,13 +10,13 @@ import editorFont from '@site/src/data/editor-font-video.json';
 import editorTheme from '@site/src/data/editor-theme-video.json';
 import sizing from '@site/src/data/editor-sizing-videos.json';
 
-In **Phoenix Pro** and **Community (free)**, start with what you want to change.
+In **Phoenix Pro** and **Community (free)**, you can resize the text in the editor or [switch to a light or dark theme](#switching-the-theme) without changing your website.
 
-- **Menus and file names look small.** [Zoom in on the whole app](#zoom).
-- **Only the code is too small.** [Make the code bigger](#font-size) or [set an exact font size](#font).
-- **The editor is too bright.** [Switch to a dark theme](#switching-the-theme).
+## Make small text easier to read {#text-size}
 
-These settings change your workspace. To change what visitors see, [edit the text on your website](/docs/tutorials/edit-text-fonts).
+- **File names and code are too small.** [Zoom in on the whole app](#zoom). The menus get bigger too.
+- **Only the code is too small.** [Make the code bigger](#font-size) or [set an exact font size](#font). The file names stay the same size.
+- **The text in Live Preview is too small.** To make it bigger for visitors, [resize the text on your website](/docs/tutorials/edit-text-fonts).
 
 ## Zoom in, zoom out or reset zoom to 100% {#zoom}
 
