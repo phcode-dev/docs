@@ -108,7 +108,7 @@ In Chrome, press **Ctrl+O** on Windows or Linux, or **Command+O** on a Mac. Find
 
 ## [Build a responsive CSS Grid sidebar that stacks on phones](https://docs.phcode.dev/blog/responsive-css-grid-sidebar)
 
-November 20, 2026 · 3 min read
+November 20, 2026 · 4 min read
 
 [![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
 
@@ -130,4 +130,4 @@ November 20, 2026 · 4 min read
 
 Co-Founder, Phoenix Code
 
-The **Woodland loop** card below fits on a laptop and a tablet. On a phone, the distance disappears off the right edge. Try the three screen widths in the free Phoenix HTML Viewer, then add one line of CSS to bring **2 miles** back into view.
+If your website scrolls sideways on a phone, a single wide box can be the cause. The **Woodland loop** card below fits on a laptop and a tablet, but the distance disappears off the right edge on a phone. Try the three screen widths in the free Phoenix HTML Viewer, then add one line of CSS to bring **2 miles** back into view.

@@ -1,0 +1,22 @@
+# Stack a CSS Grid sidebar on a phone
+
+[Open the original page](https://docs.phcode.dev/videos/stack-grid-sidebar)
+
+19 seconds · On-screen instructions
+
+[Switch to Mobile in the CSS Grid Generator and turn Stack on small screens off and back on to compare the two layouts](https://docs.phcode.dev/tutorials/media/stack-grid-sidebar.mp4)
+
+In the Phoenix Code CSS Grid Generator on a computer, choose Sidebar, label the three blocks as shown in the guide and select Desktop (960px).
+
+[Build the three-block sidebar](https://docs.phcode.dev/blog/responsive-css-grid-sidebar#check-what-happens-on-a-phone)
+
+**Read the video’s on-screen instructions**
+
+1. Click the arrow beside Desktop.
+2. Choose Mobile (375px).
+3. Walks now sits above Route details.
+4. Uncheck Stack on small screens.
+5. The sidebar gets too narrow.
+6. Select Stack on small screens again.
+7. Walks fills the whole row.
+8. Route details fits underneath.

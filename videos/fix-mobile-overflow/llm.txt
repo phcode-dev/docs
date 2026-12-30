@@ -1,0 +1,22 @@
+# Fix a page that scrolls sideways on a phone
+
+[Open the original page](https://docs.phcode.dev/videos/fix-mobile-overflow)
+
+20 seconds · On-screen instructions
+
+[Switch from Tablet to Mobile in the HTML Viewer and add max-width to bring the distance back into view](https://docs.phcode.dev/tutorials/media/fix-mobile-overflow.mp4)
+
+Paste the Woodland loop example from the guide into HTML source in the Phoenix HTML Viewer on a computer. Choose Tablet under Rendered preview.
+
+[Try the Woodland loop example](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes#fix-the-card-and-test-again)
+
+**Read the video’s on-screen instructions**
+
+1. Open the Tablet width menu.
+2. Choose Mobile (390px).
+3. The distance is off the screen.
+4. Click after width: 720px;
+5. Press Enter for a new line.
+6. Type max-width: 100%;
+7. Check the mobile preview.
+8. 2 miles is visible again.

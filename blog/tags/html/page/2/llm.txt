@@ -14,7 +14,7 @@ November 20, 2026 · 4 min read
 
 Co-Founder, Phoenix Code
 
-The **Woodland loop** card below fits on a laptop and a tablet. On a phone, the distance disappears off the right edge. Try the three screen widths in the free Phoenix HTML Viewer, then add one line of CSS to bring **2 miles** back into view.
+If your website scrolls sideways on a phone, a single wide box can be the cause. The **Woodland loop** card below fits on a laptop and a tablet, but the distance disappears off the right edge on a phone. Try the three screen widths in the free Phoenix HTML Viewer, then add one line of CSS to bring **2 miles** back into view.
 
 ## [Why Your HTML Preview Is Missing CSS, Images or JavaScript](https://docs.phcode.dev/blog/html-preview-missing-css-images-javascript)
 

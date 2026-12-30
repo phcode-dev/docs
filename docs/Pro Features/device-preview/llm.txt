@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/docs/Pro%20Features/device-preview)
 
-Will your links still fit on a phone? In **Phoenix Pro**, choose a phone in **Device Preview**. In **Community (free)**, drag the edge of **Live Preview** to make the page narrower. Both let you check the layout without changing your files.
+Will your links still fit on a phone? Preview your page at different screen sizes without changing your files. In **Phoenix Pro**, choose a phone or tablet in **Device Preview**. In **Community (free)**, drag the edge of **Live Preview** to make the page narrower.
 
 ## Open your page in Live Preview
 
@@ -49,9 +49,12 @@ Will your links still fit on a phone? In **Phoenix Pro**, choose a phone in **De
 
 Dragging lets you check many widths. The menu of named devices is a [Phoenix Pro feature](https://phcode.dev/pricing).
 
-## What to check on a narrow screen
+## What to check in a responsive preview
 
-- Can you see the whole page without scrolling sideways? If part of it disappears, [look for an element with a fixed width](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes).
+A **responsive layout** adjusts to the space available. In the Trail Notes example, the links move below the site name in the mobile view. That’s fine as long as you can still see and use them.
+
+- Does part of the page disappear? If you have to scroll sideways, [check for a box wider than the screen](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes#fix-the-card-and-test-again).
+- Is a sidebar squeezing the main text? [Stack the columns on small screens](https://docs.phcode.dev/blog/responsive-css-grid-sidebar#check-what-happens-on-a-phone).
 - Do the words fit beside the image? If they get squeezed into a thin column, [let the text move below the photo](https://docs.phcode.dev/docs/tutorials/image-text-layout).
 - Can you tap each link? Open the published page on a real phone to try the touch controls and keyboard. The preview checks the layout at a particular width.
 
@@ -78,7 +81,7 @@ In [Design Mode](https://docs.phcode.dev/docs/design-mode), drag the left or rig
   - [Choose a phone or tablet in Device Preview](https://docs.phcode.dev/docs/Pro%20Features/device-preview#phone-width)
   - [Drag the edge of Live Preview](https://docs.phcode.dev/docs/Pro%20Features/device-preview#drag-the-divider)
 
-- [What to check on a narrow screen](https://docs.phcode.dev/docs/Pro%20Features/device-preview#what-to-check-on-a-narrow-screen)
+- [What to check in a responsive preview](https://docs.phcode.dev/docs/Pro%20Features/device-preview#what-to-check-on-a-narrow-screen)
 
 - [CSS breakpoints](https://docs.phcode.dev/docs/Pro%20Features/device-preview#css-breakpoints)
 
