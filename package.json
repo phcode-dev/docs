@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "test:tutorials": "node --test --test-reporter=tap scripts/tutorial-release.test.cjs scripts/site-analytics.test.mjs",
+    "test:tutorials": "node --test --test-reporter=tap scripts/tutorial-release.test.cjs scripts/tutorial-playback.test.mjs scripts/site-analytics.test.mjs",
     "test:links": "node --test --test-reporter=tap scripts/verify-links.test.cjs",
     "test:search": "node --test --test-reporter=tap scripts/search-tabs.test.cjs scripts/search-crawler.test.cjs scripts/docsearch-package.test.cjs scripts/tutorial-icons.test.cjs scripts/ask-ai-video.test.mjs scripts/keyword-search.test.mjs scripts/page-discovery.test.cjs",
     "package:tutorials": "node scripts/package-tutorials.cjs",

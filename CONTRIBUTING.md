@@ -490,6 +490,11 @@ not clipped, the video plays and seeks, keyboard navigation works, reduced motio
 is respected, and the return link selects the correct edition. Also navigate
 from the article to the watch page to catch stale metadata after client navigation.
 
+In WebKit, check autoplay first. Then enable reduced motion, reload and press
+Play. Watch the counter advance for several seconds on each page. A player
+can show the first frame and then stall. On pages with tabs, check that
+hidden recordings wait until their tab is visible.
+
 After deployment, check the live watch URL, MP4, poster, captions, and sitemap.
 Future recordings appear in the same submitted `/sitemap.xml`. Google periodically
 reads it again. Check its last read date and discovered videos in the

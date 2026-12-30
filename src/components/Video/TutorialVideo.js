@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import Head from '@docusaurus/Head';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import {usePluginData} from '@docusaurus/useGlobalData';
+import {observePlayback} from './playback.mjs';
 
 export default function TutorialVideo({children, metadata, ...props}) {
   const ref = useRef(null);
@@ -43,62 +44,7 @@ export default function TutorialVideo({children, metadata, ...props}) {
     };
   }
 
-  useEffect(() => {
-    const video = ref.current;
-    // Native controls still work when automatic visibility tracking is absent.
-    if (!window.IntersectionObserver || !window.matchMedia) return undefined;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let visible = false;
-    let pausedByReader = false;
-    let automaticPausePending = false;
-
-    const pause = () => {
-      if (!video.paused) {
-        automaticPausePending = true;
-        video.pause();
-      }
-    };
-    const syncPlayback = () => {
-      if (!visible || document.hidden) {
-        pause();
-      } else if (!reducedMotion.matches && !pausedByReader && !video.ended) {
-        // Browsers may decline autoplay; native controls remain available.
-        video.play().catch(() => {});
-      }
-    };
-    const onPause = () => {
-      if (!automaticPausePending && !video.ended) pausedByReader = true;
-      automaticPausePending = false;
-    };
-    const onPlay = () => {
-      pausedByReader = false;
-      if (!visible || document.hidden) pause();
-    };
-    const onMotionChange = () => {
-      if (reducedMotion.matches) pause();
-      else syncPlayback();
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
-      syncPlayback();
-    }, {threshold: [0, 0.25]});
-
-    video.muted = true;
-    video.addEventListener('pause', onPause);
-    video.addEventListener('play', onPlay);
-    document.addEventListener('visibilitychange', syncPlayback);
-    reducedMotion.addEventListener('change', onMotionChange);
-    observer.observe(video);
-
-    return () => {
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', syncPlayback);
-      reducedMotion.removeEventListener('change', onMotionChange);
-      video.removeEventListener('pause', onPause);
-      video.removeEventListener('play', onPlay);
-      video.pause();
-    };
-  }, []);
+  useEffect(() => observePlayback(ref.current), []);
 
   return <>
     {structuredData && <Head>
