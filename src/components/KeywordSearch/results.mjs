@@ -312,13 +312,11 @@ export function searchResults(items, query, catalog, {pageSize, filtered} = {}) 
   const target = !filtered && sidebarTarget(query, catalog);
   if (!target) return {groups};
   const absolute = new URL(target.url, catalog.origin).href;
-  // Keep the first section in place if it already opens the correct tab,
-  // including when loading another batch adds the guide's introduction.
-  const matches = url => url === target.url || url === absolute;
-  if (matches(groups[0]?.item.url.split('#')[0])) return {groups};
-  const index = groups.findIndex(({item}) => matches(item.url));
+  // An exact guide name asks for the start of the page. Keep section
+  // links intact below it, even when a later batch supplies the intro.
+  const index = groups.findIndex(({item}) => item.url === target.url || item.url === absolute);
   if (index === -1) return {groups, shortcut: target};
-  groups.unshift(...groups.splice(index, 1));
+  if (index > 0) groups.unshift(...groups.splice(index, 1));
   return {groups};
 }
 

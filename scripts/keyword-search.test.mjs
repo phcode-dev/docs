@@ -203,9 +203,31 @@ test('use the genuine hit and its video when available, keeping the first destin
   assert.equal(groups[1].item, other);
   assert.equal(intro.url, origin + page);
   const section = hit(page + '?edition=basic#start', 'Begin');
-  assert.deepEqual(go([section, intro]).groups[0], go([section]).groups[0]);
-  assert.equal(go([section]).shortcut, undefined);
+  const first = go([section]);
+  assert.equal(first.shortcut.url, page + '?edition=basic');
+  const more = go([section, intro]);
+  assert.equal(more.shortcut, undefined);
+  assert.deepEqual(more.groups[0], groups[0]);
+  assert.deepEqual(more.groups.slice(1), first.groups);
   assert.equal(go([hit(page + '?edition=studio#start', 'Begin')]).shortcut.url, page + '?edition=basic');
+});
+
+test('an exact guide name opens the introduction, while specific and filtered searches keep their sections', () => {
+  const help = hit(page + '#help', 'Troubleshooting', entry.title);
+  const intro = hit(page, entry.title);
+  for (const name of [entry.label, entry.title]) {
+    const {groups, shortcut} = searchResults([help, intro], name, navigation);
+    assert.equal(shortcut, undefined);
+    assert.deepEqual(groups.map(group => group.item), [intro, help]);
+    assert.equal(searchResults([help], name, navigation).shortcut.url, page);
+    for (const result of [
+      searchResults([help, intro], name + ' troubleshooting', navigation),
+      searchResults([help, intro], name, navigation, {filtered: true}),
+    ]) {
+      assert.equal(result.shortcut, undefined);
+      assert.equal(result.groups[0].item, help);
+    }
+  }
 });
 
 test('local navigation stays separate from Algolia attribution and respects request scope', () => {
