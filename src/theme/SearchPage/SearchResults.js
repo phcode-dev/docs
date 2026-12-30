@@ -1,11 +1,8 @@
 // Based on the Docusaurus SearchResultItem (MIT, Facebook, Inc. and affiliates).
-import React, {useMemo} from 'react';
+import React from 'react';
 import Link from '@docusaurus/Link';
 import {decodeHTML} from 'entities';
-import {HITS_PER_PAGE} from '@theme-original/SearchPage/constants';
 import {ResultIcon} from '@theme-original/SearchPage/components/ResultIcon';
-import {useSearchCatalog} from '@site/src/components/KeywordSearch/useSearchCatalog';
-import {groupResults} from '@site/src/components/KeywordSearch/results.mjs';
 import styles from './styles.module.css';
 
 // Only the configured match markers become elements. Code and any other
@@ -29,11 +26,20 @@ function Companion({link: {guide, url, video}, onClick}) {
   );
 }
 
-export function SearchResults({items, query, onSelect}) {
-  const catalog = useSearchCatalog();
-  const groups = useMemo(() => groupResults(items, query, catalog, HITS_PER_PAGE), [items, query, catalog]);
+export function SearchResults({groups, onSelect, shortcut}) {
   return (
     <ol className={styles.resultList}>
+      {shortcut && (
+        <li className={styles.result}>
+          <Link to={shortcut.url} className={styles.resultLink} onClick={() => onSelect()}>
+            <ResultIcon type="lvl1" />
+            <span className={styles.resultContent}>
+              <span className={styles.breadcrumbs}>Docs sidebar › {shortcut.label}</span>
+              <strong>{shortcut.title}</strong>
+            </span>
+          </Link>
+        </li>
+      )}
       {groups.map(({item, links}, index) => (
         <li key={item.objectID} className={styles.result}>
           <Link to={item.url} className={styles.resultLink} onClick={() => onSelect(item, index + 1)}>

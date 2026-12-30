@@ -10,7 +10,7 @@ export default function KeywordSearchBar(props) {
   const transformSearchClient = useCallback(client => ({
     ...client,
     async search(...args) {
-      return groupModalResponse(await client.search(...args), catalog);
+      return groupModalResponse(await client.search(...args), catalog, args[0]?.requests);
     },
   }), [catalog]);
   return <SearchBar {...props} transformSearchClient={transformSearchClient} resultBadgeKey="format" />;

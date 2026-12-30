@@ -12,7 +12,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
 import clsx from 'clsx';
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import { useAlgoliaThemeConfig } from '@docsearch/docusaurus-adapter/client';
 
@@ -23,7 +23,9 @@ import { SearchFacets } from '@theme-original/SearchPage/components/SearchFacets
 import { SearchInput } from '@theme-original/SearchPage/components/SearchInput';
 import { SearchResults } from './SearchResults';
 import { SearchResultsSkeleton } from '@theme-original/SearchPage/components/SearchResultsSkeleton';
-import { TOP_SECTIONS_FACET } from '@theme-original/SearchPage/constants';
+import { HITS_PER_PAGE, TOP_SECTIONS_FACET } from '@theme-original/SearchPage/constants';
+import { useSearchCatalog } from '@site/src/components/KeywordSearch/useSearchCatalog';
+import { searchResults } from '@site/src/components/KeywordSearch/results.mjs';
 import { useRecentSearches } from '@theme-original/SearchPage/hooks/useRecentSearches';
 import { useSearchPage } from '@theme-original/SearchPage/hooks/useSearchPage';
 import { useTopSections } from '@theme-original/SearchPage/hooks/useTopSections';
@@ -103,6 +105,14 @@ function SearchPageContent() {
     contextualSearch && versionHelpers.versioningEnabled;
   const hasSidebar = showVersionSelects || facets.length > 0;
   const isSearching = Boolean(searchQuery) || hasActiveRefinements;
+  const catalog = useSearchCatalog();
+  const { groups, shortcut } = useMemo(
+    () => searchResults(items, searchQuery, catalog, {
+      pageSize: HITS_PER_PAGE,
+      filtered: hasActiveRefinements,
+    }),
+    [items, searchQuery, catalog, hasActiveRefinements]
+  );
 
   const handleSelectResult = (
     item,
@@ -148,10 +158,10 @@ function SearchPageContent() {
       return <SearchResultsSkeleton />;
     }
 
-    if (items.length > 0) {
+    if (items.length > 0 || shortcut) {
       return (
         <>
-          <SearchResults items={items} query={searchQuery} onSelect={handleSelectResult} />
+          <SearchResults groups={groups} shortcut={shortcut} onSelect={handleSelectResult} />
           {hasMore && (
             <div className={styles.loadMoreWrapper}>
               <button
@@ -272,7 +282,7 @@ function SearchPageContent() {
               <div className={styles.resultsMeta}>
                 {totalResults !== null && (
                   <span className={styles.resultsCount}>
-                    {documentsFoundPlural(totalResults)}
+                    {documentsFoundPlural(totalResults + (shortcut ? 1 : 0))}
                   </span>
                 )}
                 <ActiveRefinements
