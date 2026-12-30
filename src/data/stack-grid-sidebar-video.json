@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/stack-grid-sidebar",
+  "guidePath": "/blog/responsive-css-grid-sidebar#check-what-happens-on-a-phone",
+  "topic": "Design and layout",
+  "platform": "computer",
+  "title": "Stack a CSS Grid sidebar on a phone",
+  "context": "In the Phoenix Code CSS Grid Generator on a computer, choose Sidebar, label the three blocks as shown in the guide and select Desktop (960px).",
+  "source": "/tutorials/media/stack-grid-sidebar.mp4",
+  "poster": "/tutorials/media/stack-grid-sidebar.png",
+  "captions": "/tutorials/media/stack-grid-sidebar.vtt",
+  "width": 1172,
+  "height": 1058,
+  "label": "Switch to Mobile in the CSS Grid Generator and turn Stack on small screens off and back on to compare the two layouts",
+  "metadata": {
+    "name": "Stack a CSS Grid sidebar below the header on a phone",
+    "description": "Preview a sidebar at 960 and 375 pixels. See how Stack on small screens gives Walks and Route details a row each in the CSS Grid Generator.",
+    "duration": "PT18.6S",
+    "dateCreated": "2026-12-30"
+  },
+  "guideLinkText": "Build the three-block sidebar",
+  "durationLimitSeconds": 30
+}
