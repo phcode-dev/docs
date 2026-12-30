@@ -1,0 +1,21 @@
+{
+  "watchPath": "/videos/markdown-table-alignment",
+  "guidePath": "/blog/make-a-markdown-table#change-the-alignment-or-add-a-row",
+  "topic": "Projects and files",
+  "platform": "computer",
+  "title": "Add a Markdown table row and center a column",
+  "context": "Open the Phoenix Code Markdown Viewer on a computer. Copy the Weekend walks example from the guide. The Hill climb row is in the same guide.",
+  "source": "/tutorials/media/markdown-table-alignment.mp4",
+  "poster": "/tutorials/media/markdown-table-alignment.png",
+  "captions": "/tutorials/media/markdown-table-alignment.vtt",
+  "width": 1400,
+  "height": 742,
+  "label": "Paste a table in Markdown Viewer, add the Hill climb row and center the Distance column by adding a colon",
+  "metadata": {
+    "name": "Add a Markdown table row and center a column",
+    "description": "Paste the Weekend walks table into Phoenix Code Markdown Viewer. Add a third row and change the alignment of the distances from right to center.",
+    "duration": "PT21S",
+    "dateCreated": "2026-12-30"
+  },
+  "durationLimitSeconds": 30
+}

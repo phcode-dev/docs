@@ -142,6 +142,88 @@ test('a video resuming after buffering does not generate another start', () => {
   assert.deepEqual(events().map(([name]) => name), ['tutorial_video_start', 'tutorial_video_complete']);
 });
 
+function playedRanges(...ranges) {
+  return {length: ranges.length, start: i => ranges[i][0], end: i => ranges[i][1]};
+}
+
+test('video milestones count distinct playback once, including the last update at the end', () => {
+  const {fire, events} = browser();
+  const url = site.url + '/tutorials/media/demo.mp4';
+  const video = {tagName: 'VIDEO', currentSrc: url + '?private=1#t=5', duration: 20};
+  fire('playing', video);
+  for (const seconds of [4, 5, 5, 13, 16]) {
+    video.played = playedRanges([0, seconds]);
+    fire('timeupdate', video);
+  }
+  fire('playing', video);
+  video.played = playedRanges([0, 19.9999]);
+  fire('ended', video);
+  fire('ended', video);
+  assert.deepEqual(events(), [
+    ['tutorial_video_start', {video_url: url}],
+    ...[25, 50, 75, 100].map(n => ['tutorial_video_' + n, {video_url: url, video_percent: n}]),
+    ['tutorial_video_complete', {video_url: url}],
+  ]);
+});
+
+test('a seek to the end counts only the ranges played, even if updates were sparse', () => {
+  const {fire, events} = browser();
+  const video = {tagName: 'VIDEO', currentSrc: site.url + '/tutorials/media/a.mp4',
+    duration: 20, currentTime: 20, played: playedRanges([0, 9], [18, 20])};
+  fire('playing', video);
+  fire('ended', video);
+  assert.deepEqual(events().map(([name]) => name), [
+    'tutorial_video_start', 'tutorial_video_25', 'tutorial_video_50', 'tutorial_video_complete',
+  ]);
+});
+
+test('milestones require a started local video and a finite duration, and follow a new source', () => {
+  const {fire, events} = browser();
+  const video = {tagName: 'VIDEO', currentSrc: site.url + '/tutorials/media/a.mp4',
+    played: playedRanges([0, 4]), duration: 12};
+  fire('timeupdate', video);
+  for (const src of ['https://example.org/tutorials/media/a.mp4', site.url + '/unrelated/a.mp4']) {
+    const other = {...video, currentSrc: src};
+    fire('playing', other);
+    fire('timeupdate', other);
+    fire('ended', other);
+  }
+  assert.deepEqual(events(), []);
+  fire('playing', video);
+  for (const duration of [0, NaN, Infinity, 12]) {
+    video.duration = duration;
+    fire('timeupdate', video);
+  }
+  video.currentSrc = site.url + '/tutorials/media/b.mp4';
+  video.played = playedRanges([0, 7]);
+  fire('timeupdate', video);
+  fire('playing', video);
+  fire('timeupdate', video);
+  assert.deepEqual(events().map(([name, data]) => [name, data.video_url.split('/').pop()]), [
+    ['tutorial_video_start', 'a.mp4'], ['tutorial_video_25', 'a.mp4'],
+    ['tutorial_video_start', 'b.mp4'], ['tutorial_video_25', 'b.mp4'], ['tutorial_video_50', 'b.mp4'],
+  ]);
+});
+
+test('a resumed player and another player on the page have independent coverage', () => {
+  const {fire, events} = browser();
+  const first = {tagName: 'VIDEO', currentSrc: site.url + '/tutorials/media/a.mp4',
+    duration: 20, played: playedRanges([0, 5])};
+  const second = {...first, currentSrc: site.url + '/tutorials/media/b.mp4'};
+  for (const player of [first, second]) {
+    fire('playing', player);
+    fire('timeupdate', player);
+  }
+  first.currentSrc += '#t=5';
+  first.played = playedRanges([0, 10]);
+  fire('playing', first);
+  fire('timeupdate', first);
+  assert.deepEqual(events().map(([name]) => name), [
+    'tutorial_video_start', 'tutorial_video_25', 'tutorial_video_start', 'tutorial_video_25',
+    'tutorial_video_50',
+  ]);
+});
+
 function videoLibrary() {
   const {win, fire, events} = browser();
   const timers = new Map();

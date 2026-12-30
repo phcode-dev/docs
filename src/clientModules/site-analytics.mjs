@@ -20,6 +20,50 @@ function loadScript(doc, src) {
   doc.head.appendChild(script);
 }
 
+function trackVideos(doc, origin, mediaPath, send) {
+  // Capture native events, which don't bubble. A tab or client-side navigation
+  // can reuse a player for a different recording.
+  const players = new WeakMap();
+  doc.addEventListener('playing', ({target}) => {
+    if (target.tagName !== 'VIDEO' || !target.currentSrc) return;
+    const url = new URL(target.currentSrc);
+    if (url.origin !== origin || !url.pathname.startsWith(mediaPath)) return;
+    const videoUrl = url.origin + url.pathname;
+    const previous = players.get(target);
+    if (previous?.videoUrl === videoUrl) {
+      previous.source = target.currentSrc;
+      return;
+    }
+    players.set(target, {source: target.currentSrc, videoUrl, next: 25, ended: false});
+    send('tutorial_video_start', {video_url: videoUrl});
+  }, true);
+
+  function progress({target, type}) {
+    const state = players.get(target);
+    if (!state || target.currentSrc !== state.source) return;
+
+    // played merges overlapping ranges. Skipping ahead and replaying the same
+    // section must not count as watching more of the recording.
+    const {duration, played} = target;
+    if (state.next <= 100 && Number.isFinite(duration) && duration > 0) {
+      let seconds = 0;
+      for (let i = 0; i < played.length; i++) seconds += played.end(i) - played.start(i);
+      // Allow a millisecond for media timestamp rounding.
+      while (state.next <= 100 && seconds + 0.001 >= duration * state.next / 100) {
+        send('tutorial_video_' + state.next, {video_url: state.videoUrl, video_percent: state.next});
+        state.next += 25;
+      }
+    }
+    // Keep the historical end event separate. A seek can reach the end.
+    if (type === 'ended' && !state.ended) {
+      state.ended = true;
+      send('tutorial_video_complete', {video_url: state.videoUrl});
+    }
+  }
+  doc.addEventListener('timeupdate', progress, true);
+  doc.addEventListener('ended', progress, true);
+}
+
 function trackInteractions(win, {baseUrl, customFields}, send) {
   const doc = win.document;
   const assets = baseUrl + 'tutorials/';
@@ -88,18 +132,7 @@ function trackInteractions(win, {baseUrl, customFields}, send) {
     send('practice_file_download', {file_name: name, link_url: link.origin + link.pathname});
   });
 
-  // Native media events don't bubble. Count playback once per player, including
-  // autoplay, without counting buffering or a resume as another start.
-  for (const [event, name] of [['playing', 'tutorial_video_start'], ['ended', 'tutorial_video_complete']]) {
-    const seen = new WeakSet();
-    doc.addEventListener(event, ({target}) => {
-      if (target.tagName !== 'VIDEO' || !target.currentSrc || seen.has(target)) return;
-      const url = new URL(target.currentSrc);
-      if (url.origin !== win.location.origin || !url.pathname.startsWith(assets + 'media/')) return;
-      seen.add(target);
-      send(name, {video_url: url.origin + url.pathname});
-    }, true);
-  }
+  trackVideos(doc, win.location.origin, assets + 'media/', send);
 }
 
 export function installAnalytics(win, site) {

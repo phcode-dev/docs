@@ -2,7 +2,7 @@
 title: Put an image next to text in Phoenix Code
 sidebar_label: Put an image next to text
 slug: /tutorials/image-text-layout
-description: Put an image next to text using Phoenix Pro's Layout controls or CSS in Community. Follow the steps with a practice project, screenshots, and a short video.
+description: Put text beside a photo on a wide screen and below it on a phone. Follow the video for Phoenix Pro’s Layout controls or use CSS in Community.
 image: /tutorials/media/layout-result-desktop.png
 toc_max_heading_level: 2
 ---
@@ -13,20 +13,18 @@ import TutorialIcon from '@site/src/components/TutorialIcon';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import layoutVideos from '@site/src/data/layout-tutorial-videos.json';
 
-To put an image beside text in Phoenix Code, set their shared **container** to **Flex**. A container is the HTML element around both items.
+Start with a photo above a paragraph. You'll move the text beside the photo on a wide screen and let it drop below the photo on a phone.
 
-- **Phoenix Pro:** select the container in Live Preview and use the **Layout** controls.
-- **Community (free):** add four layout settings to your CSS file.
-
-The practice project below includes the photo and HTML. You'll change the layout, then check that the photo and text sit side by side on a wide screen and stack on a phone.
+In **Phoenix Pro**, use the **Layout** controls in Live Preview. In **Community (free)**, paste a CSS rule. Both methods change the **container**, the part of the page that holds the photo and text together.
 
 ## 1. Open the practice project
 
-1. [Download the image and text practice project](/tutorials/image-text-layout.zip).
-2. Extract the ZIP. On Windows, right-click it and choose **Extract All**. On macOS, double-click it. On Linux, use your file manager's **Extract** option.
-3. In Phoenix Code, click the <TutorialIcon name="startProject" label="folder with a plus" /> at the top left. Choose **Open Folder…**, then select the extracted `image-text-layout` folder.
-4. Open `index.html` from the file list. If Live Preview is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right.
-5. If you're asked, choose **Trust & Execute Preview** for this practice project.
+<a className="button button--primary margin-bottom--md" style={{color: 'var(--ifm-color-black)', paddingBlock: '0.7rem', whiteSpace: 'normal'}} href="/tutorials/image-text-layout.zip" download="image-text-layout.zip">Download practice project (.zip)</a>
+
+1. Open your **Downloads** folder and find `image-text-layout.zip`. On Windows, right-click it and choose **Extract All**. On macOS, double-click it. On Linux, right-click it and choose **Extract** or **Extract Here**.
+2. In Phoenix Code, click the <TutorialIcon name="startProject" label="folder with a plus" /> at the top left. Choose **Open Folder…**, then select the extracted `image-text-layout` folder that contains `index.html`.
+3. Open `index.html` from the file list. If Live Preview is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right.
+4. If you're asked, choose **Trust & Execute Preview** for this practice project.
 
 The folder contains `index.html`, `styles.css`, and `images/woodland.jpg`. In the preview, look for **“Plan a woodland walk”** and the woodland photo.
 
@@ -67,7 +65,7 @@ Close the panel with its <TutorialIcon name="close" label="X" />. Keep **index.h
 
 The video starts with the project open in Design Mode and Edit Mode on. Follow along as we select the container, change the layout, and check the result.
 
-<RecordedVideo video={layoutVideos.pro} showWatchLink />
+<RecordedVideo video={layoutVideos.pro} preload="none" showWatchLink />
 
 </TabItem>
 <TabItem value="community" label="Community (free)">
@@ -96,9 +94,7 @@ This HTML is already in the practice project. The example above uses shorter tex
 
 If you've already done the Pro steps, extract a fresh copy of the practice project. The Pro settings saved in `index.html` take priority over the CSS below, so start with the original files.
 
-1. Open `styles.css` from the file list.
-2. Find the `.feature` rule, just below the comment **“Add your layout settings inside this rule”**.
-3. Keep the `padding` and `background` lines. Add the four highlighted lines between the same opening `{` and closing `}`:
+Move the pointer over the code below. Click **Copy** (two overlapping rectangles) at the top right. This copies the whole rule, keeping the padding and background and adding the four highlighted lines.
 
 ```css {4-7}
 .feature {
@@ -111,7 +107,14 @@ If you've already done the Pro steps, extract a fresh copy of the practice proje
 }
 ```
 
-4. Save with **Ctrl+S** on Windows/Linux or **Cmd+S** on macOS. Check Live Preview: the text should now sit next to the photo when there's enough room.
+1. Open `styles.css` from the file list. Scroll to **“Add your layout settings inside this rule”**.
+2. Just below that comment, drag from the dot in `.feature` through the closing `}` on line 64. Leave the next rule, `.feature img`, alone.
+3. Choose **Edit → Paste**. On a wide preview, **Take the scenic route** moves to the right of the photo.
+4. Click <TutorialIcon name="save" label="Save File" /> beside the editor. You can also press **Ctrl+S** on Windows or Linux, or **Cmd+S** on macOS.
+
+The video starts with the code copied and the practice project open. Watch how the text moves when you drag the divider between the editor and Live Preview.
+
+<RecordedVideo video={layoutVideos.community} preload="none" showWatchLink />
 
 [![The four layout settings in styles.css beside the photo and text in Live Preview](/tutorials/media/layout-community-css.png)](/tutorials/media/layout-community-css.png)
 
@@ -120,7 +123,7 @@ If you've already done the Pro steps, extract a fresh copy of the practice proje
 - `align-items: center` keeps the photo and text centered vertically.
 - `gap: 24px` adds 24 pixels of space between them.
 
-The practice project already sets the photo's width and lets the text fill the space beside it.
+On your own page, keep your existing styles. Add just the four highlighted lines inside the rule for the container that holds both items. The practice project already sets the photo's width and lets the text fill the space beside it.
 
 </TabItem>
 </Tabs>
@@ -128,6 +131,8 @@ The practice project already sets the photo's width and lets the text fill the s
 ## 3. Check the result at two sizes
 
 In Pro, turn off the <TutorialIcon name="pen" label="pen button" /> to see the finished page without selection outlines.
+
+If the editor and Live Preview are side by side, drag the divider to the right to narrow the preview. Drag it back to the left to widen it.
 
 - **Wide preview:** photo on the left, text on the right, with a gap between them.
 - **Phone preview:** click the small down arrow next to the device icon in the preview toolbar. Select **iPhone 14 (390px)** or another phone width. The text should sit below the photo, with no need to scroll left or right. Select **Fit to screen** to return to the full preview width.
