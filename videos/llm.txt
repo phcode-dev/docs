@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-110 videos
+112 videos
 
 ## Design and layout
 
@@ -92,6 +92,21 @@
 - [Make a same-page link with Ask AI in desktop Phoenix Code, 21 seconds, Both editions](https://docs.phcode.dev/videos/same-page-link-desktop-ask-ai)
 - [Make a same-page anchor link in Phoenix Code Community, 22 seconds, Community (free)](https://docs.phcode.dev/videos/same-page-link-phoenix-community)
 
+## Editor settings
+
+- [Change a keyboard shortcut in Phoenix Code, 21 seconds, Both editions](https://docs.phcode.dev/videos/change-keyboard-shortcut)
+- [Change a setting in phcode.json in Phoenix Code, 21 seconds, Both editions](https://docs.phcode.dev/videos/edit-preferences)
+- [Change the editor background color in Phoenix Code, 17 seconds, Both editions](https://docs.phcode.dev/videos/change-editor-theme)
+- [Change the editor font and text size in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/change-editor-font)
+- [Change the language of Phoenix Code menus, 20 seconds, Both editions](https://docs.phcode.dev/videos/switch-language)
+- [Comment out a line of HTML in Phoenix Code, 19 seconds, Both editions](https://docs.phcode.dev/videos/comment-html)
+- [Enable autosave when you switch apps in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/enable-autosave)
+- [Highlight HTML in a Jinja2 template, 15 seconds, Both editions](https://docs.phcode.dev/videos/template-language)
+- [Increase or restore the editor font size in Phoenix Code, 17 seconds, Both editions · Computer](https://docs.phcode.dev/videos/restore-editor-font-size)
+- [Install and apply an editor theme in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/install-editor-theme)
+- [Turn off autocomplete in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/turn-off-code-hints)
+- [Zoom in and out in Phoenix Code, 17 seconds, Both editions · Computer](https://docs.phcode.dev/videos/zoom-in-and-out)
+
 ## Photos and PDFs
 
 - [Check a scanned PDF in Files on iPhone, 21 seconds](https://docs.phcode.dev/videos/check-document-scan-crop)
@@ -106,19 +121,6 @@
 - [Remove GPS from a JPEG copy on Android, 28 seconds](https://docs.phcode.dev/videos/remove-gps-from-photo-android)
 - [Share a photo without its location on iPhone, 28 seconds](https://docs.phcode.dev/videos/share-photo-without-location-iphone)
 - [Try JPG to PDF without choosing a personal photo, 16 seconds](https://docs.phcode.dev/videos/jpg-private-copy)
-
-## Editor settings
-
-- [Change a keyboard shortcut in Phoenix Code, 21 seconds, Both editions](https://docs.phcode.dev/videos/change-keyboard-shortcut)
-- [Change a setting in phcode.json in Phoenix Code, 21 seconds, Both editions](https://docs.phcode.dev/videos/edit-preferences)
-- [Change the editor background color in Phoenix Code, 17 seconds, Both editions](https://docs.phcode.dev/videos/change-editor-theme)
-- [Change the editor font and text size in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/change-editor-font)
-- [Change the language of Phoenix Code menus, 20 seconds, Both editions](https://docs.phcode.dev/videos/switch-language)
-- [Comment out a line of HTML in Phoenix Code, 19 seconds, Both editions](https://docs.phcode.dev/videos/comment-html)
-- [Enable autosave when you switch apps in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/enable-autosave)
-- [Highlight HTML in a Jinja2 template, 15 seconds, Both editions](https://docs.phcode.dev/videos/template-language)
-- [Install and apply an editor theme in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/install-editor-theme)
-- [Turn off autocomplete in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/turn-off-code-hints)
 
 ## Find and replace
 

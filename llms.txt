@@ -86,7 +86,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 
 - [File management with Working Files and tabs](https://docs.phcode.dev/docs/file-management/llm.txt): Open a mapped network drive on Windows, copy files into a Phoenix Code project, sort Working Files, compare files side by side and recover unsaved work.
 - [Find In Files](https://docs.phcode.dev/docs/Features/find-in-files/llm.txt): Use the magnifying glass in Phoenix Code to search across files. Filter by folder or file type, preview a match and open the matching line.
-- [Change editor themes, fonts and layout](https://docs.phcode.dev/docs/customizing-editor/llm.txt): Switch between light and dark themes in Phoenix Code, install more color themes, or adjust the editor font, text size and line height.
+- [Change editor themes, font size and zoom](https://docs.phcode.dev/docs/customizing-editor/llm.txt): Make code easier to read in Phoenix Code. Change the editor font size, zoom in or out, reset zoom to 100% or switch between light and dark themes.
 - [Change a keyboard shortcut in Phoenix Code](https://docs.phcode.dev/docs/Features/keyboard-shortcuts/llm.txt): Assign a keyboard shortcut in Phoenix Code, check which command already uses a key combination, and remove a shortcut or reset all custom keys.
 - [Terminal](https://docs.phcode.dev/docs/Features/terminal/llm.txt): Open a terminal in your project folder, switch shells and tabs, and check Arabic and English output in the Phoenix Code desktop app.
 - [Git](https://docs.phcode.dev/docs/Features/git/llm.txt): Clone a repository in Phoenix Code, check the Git diff for a changed file, commit your work and push it to a remote branch.

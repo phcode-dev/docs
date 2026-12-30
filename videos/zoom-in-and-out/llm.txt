@@ -1,0 +1,22 @@
+# Zoom in and out in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/zoom-in-and-out)
+
+17 seconds · On-screen instructions
+
+[Use Zoom In to enlarge the menus and code, then Zoom Out to return to 100%](https://docs.phcode.dev/tutorials/media/desktop-zoom.mp4)
+
+The Phoenix Code desktop app starts at 100% zoom with a CSS file open. Phoenix Pro and Community (free) use the same View menu.
+
+[See how to reset zoom to 100%](https://docs.phcode.dev/docs/customizing-editor#zoom)
+
+**Read the video’s on-screen instructions**
+
+1. Menus too small? Click View.
+2. Point to Zoom UI and Fonts.
+3. Click Zoom In.
+4. Menus and code grow together.
+5. Open View again.
+6. Point to Zoom UI and Fonts.
+7. Click Zoom Out.
+8. The app is back at 100%.

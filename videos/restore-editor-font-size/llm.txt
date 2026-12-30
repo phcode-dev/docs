@@ -1,0 +1,22 @@
+# Increase or restore the editor font size in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/restore-editor-font-size)
+
+17 seconds · On-screen instructions
+
+[Increase the code text size, then restore 12px without changing the size of the menus](https://docs.phcode.dev/tutorials/media/editor-text-size.mp4)
+
+A CSS file is open with 16px text in the desktop app. The same font commands work in Phoenix Pro and Community (free).
+
+[See how to change the code size](https://docs.phcode.dev/docs/customizing-editor#font-size)
+
+**Read the video’s on-screen instructions**
+
+1. Code too small? Click View.
+2. Point to Zoom UI and Fonts.
+3. Click Increase Font Size.
+4. Only the code gets bigger.
+5. Open View again.
+6. Point to Zoom UI and Fonts.
+7. Click Restore Font Size.
+8. The code is back to 12px.
