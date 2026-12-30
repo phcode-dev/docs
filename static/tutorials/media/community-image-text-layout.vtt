@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.670 line:72% position:50%,center size:94%
+Open styles.css in the file list.
+
+00:00:02.670 --> 00:00:06.630 line:72% position:50%,center size:94%
+Select the whole .feature rule, lines 61 to 64.
+
+00:00:06.630 --> 00:00:10.060 line:72% position:50%,center size:94%
+Choose Edit → Paste to replace the rule.
+
+00:00:10.060 --> 00:00:12.300 line:72% position:50%,center size:94%
+The photo and text now sit side by side.
+
+00:00:12.300 --> 00:00:15.000 line:72% position:50%,center size:94%
+Click Save File beside the editor.
+
+00:00:15.000 --> 00:00:18.480 line:24% position:50%,center size:94%
+Drag the divider right to narrow Live Preview.
+
+00:00:18.480 --> 00:00:20.400 line:24% position:50%,center size:94%
+The text wraps below the photo.
+
+00:00:20.400 --> 00:00:25.000 line:24% position:50%,center size:94%
+Drag left to see the row again.

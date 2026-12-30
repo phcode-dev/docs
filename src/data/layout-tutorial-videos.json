@@ -18,5 +18,25 @@
     "width": 1360,
     "height": 964,
     "durationLimitSeconds": 30
+  },
+  "community": {
+    "watchPath": "/videos/image-next-to-text-community",
+    "guidePath": "/docs/tutorials/image-text-layout?edition=community#add-four-css-settings",
+    "topic": "Design and layout",
+    "title": "Put an image next to text with CSS in Phoenix Code Community",
+    "context": "Open the image-text-layout practice project and index.html with Live Preview beside the editor. Copy the complete .feature rule from the guide. The recording starts with styles.css already scrolled to that rule.",
+    "source": "/tutorials/media/community-image-text-layout.mp4",
+    "poster": "/tutorials/media/community-image-text-layout.png",
+    "captions": "/tutorials/media/community-image-text-layout.vtt",
+    "label": "Replace the .feature rule in styles.css, save it and drag the Live Preview divider to see the text wrap under the photo",
+    "metadata": {
+      "name": "Put an image next to text with CSS in Phoenix Code Community",
+      "description": "Paste a Flexbox rule in styles.css to place a woodland photo next to a paragraph. Save the file and narrow Live Preview to see the text move below the image.",
+      "duration": "PT25S",
+      "dateCreated": "2026-12-30"
+    },
+    "width": 1400,
+    "height": 962,
+    "durationLimitSeconds": 30
   }
 }

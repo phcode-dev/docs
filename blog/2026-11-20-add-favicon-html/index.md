@@ -1,7 +1,7 @@
 ---
 slug: how-to-add-a-favicon-in-html
-title: How to Add a Favicon in HTML
-description: Copy the HTML link for a favicon, generate icons from a logo and check the browser tab. Fix paths for local files, subfolders and nested pages.
+title: How to add a favicon in HTML with a PNG or ICO file
+description: Copy the HTML for a PNG or ICO favicon, see where to put the file and check the browser tab. Fix a missing icon on a local page or a page in a subfolder.
 image: /tutorials/media/favicon-generator-tab-previews.png
 date: 2026-11-20
 authors:
@@ -10,7 +10,7 @@ authors:
 tags: [Tools, HTML]
 ---
 
-A favicon is the small icon beside a page title in a browser tab. If you have `favicon.ico`, put it beside `index.html` and link to it in the page’s `<head>`. If you only have a logo, [make the icon files](/blog/how-to-add-a-favicon-in-html#make-the-icon-files) first.
+A favicon is the small picture beside a page title in a browser tab. Put your PNG or ICO file in the same folder as `index.html`, then add a link to it inside `<head>`. If you need to turn a logo into icons, [make the icon files](/blog/how-to-add-a-favicon-in-html#make-the-icon-files) first.
 
 <!-- truncate -->
 
@@ -19,13 +19,23 @@ import video from '@site/src/data/favicon-html-video.json';
 
 ## Add an existing favicon
 
-Open `index.html` in **Phoenix Pro** or **Community (free)**. The HTML steps are the same in both editions. Insert this line just before `</head>`. If a link with `rel="icon"` is already there, update its `href`.
+Open `index.html` in **Phoenix Pro** or **Community (free)**. Find `</head>` near the top of the file. Copy **one** of the following lines just above it. If you already have a line with `rel="icon"`, replace that line.
+
+**PNG example** (`favicon.png`)
+
+```html
+<link rel="icon" type="image/png" href="favicon.png">
+```
+
+**ICO example** (`favicon.ico`)
 
 ```html
 <link rel="icon" href="favicon.ico">
 ```
 
-Save the file and reload the page. This link works when the icon and the HTML file share a folder, including when you [open a local HTML file in Chrome](/blog/open-an-html-file-in-chrome). If your published site has pages in several folders, use [one path that works from every page](#link-the-files-from-each-html-page).
+Match the filename in `href` to yours, including capital letters and the extension. For example, if your file is `Logo.png`, use `href="Logo.png"`. Choose **File → Save File**, reload the page and look for your icon on the tab.
+
+These examples also work when you [open a local HTML file in Chrome](/blog/open-an-html-file-in-chrome). If the icon appears on the home page but is missing from another page, check [how to link it from a subfolder](#link-the-files-from-each-html-page).
 
 ## Make the icon files
 

@@ -1,7 +1,7 @@
 ---
 slug: make-a-markdown-table
-title: Make a Markdown table with aligned columns
-description: Build a GitHub-style Markdown table, line up distances on the right, and put a literal pipe inside a cell. Preview the example and download its HTML.
+title: Markdown table formatting for left, center and right alignment
+description: Copy a Markdown table, align columns left, center or right, and add a row. See how to keep a vertical bar inside a cell and check the result in a preview.
 image: /tutorials/media/markdown-table-preview.png
 date: 2026-11-20
 authors:
@@ -10,13 +10,14 @@ authors:
 tags: [Tools, Markdown]
 ---
 
-A Markdown table starts with a heading row and a row of dashes. A vertical bar, also called a pipe (`|`), separates the cells. For a numeric column, put a colon after its dashes (`---:`) to line up the values on the right.
+To align a Markdown table column, change the dashes under its heading. Put a colon on the left (`:---`), on both sides (`:---:`) for center, or on the right (`---:`). A vertical bar, also called a pipe (`|`), separates the cells.
 
 Try it with a walking club’s README. The table needs to keep distances in one column and show the meeting point **Gate A | East car park** in a single cell.
 
 <!-- truncate -->
 
-Working in an `.html` file? [Add a table to an HTML page in Phoenix Code](/docs/tutorials/add-html-table) to edit a cell and see it change in Live Preview.
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import video from '@site/src/data/markdown-table-video.json';
 
 ## Paste the table into a preview
 
@@ -37,13 +38,23 @@ Look for three columns under **Weekend walks**. The **4** sits directly above th
 
 ## Change the alignment or add a row
 
-The second line of the table controls how each column looks. Use `:---` for left, `:---:` for center, or `---:` for right. Leave a blank line between a preceding paragraph and the table, and keep one stretch of dashes for each heading. [GitHub’s guide to Markdown tables](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables).
-
-To add another walk, put this line immediately after the **River path** row in the source. The preview should gain a third walk, with **7** under the other distances.
+In **Markdown source**, click just after the last `|` on the **River path** line and press **Enter**. Paste this new row. The preview should show **Hill climb** with **7** under the other distances.
 
 ```markdown
 | Hill climb | 7 | West gate |
 ```
+
+To center the distances, find the row of dashes under the headings. In the middle group, change `---:` to `:---:` by adding a colon before the first dash. The numbers **4**, **12** and **7** should move to the middle of the column.
+
+<RecordedVideo video={video} showWatchLink />
+
+| Distances | Replace line 4 with |
+| --- | --- |
+| Left | `\| :--- \| :--- \| :--- \|` |
+| Center | `\| :--- \| :---: \| :--- \|` |
+| Right | `\| :--- \| ---: \| :--- \|` |
+
+If you see plain text instead of a table, leave a blank line above the headings. Check that each heading has its own group of dashes below it. [GitHub’s guide to Markdown tables](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables) shows the same syntax in a README.
 
 If part of a cell disappears, look for a pipe in its text. In this example, changing `\|` to `|` splits the meeting point and puts **East car park** beyond the table’s three columns. Put the backslash back to keep the whole name together.
 
@@ -52,3 +63,5 @@ If part of a cell disappears, look for a pipe in its text. In this example, chan
 For a GitHub README, copy the Markdown source into `README.md`, save it, and use GitHub’s **Preview** when you edit the file there. To share a page someone can open directly in a browser, choose **Download HTML** in the viewer. Open the downloaded file and check the meeting point and distances once more. For a printed handout, [turn your Markdown into a PDF](/blog/convert-markdown-to-pdf-with-page-breaks).
 
 If your table is already in a Word document, you can convert the file and check the cells in the same viewer. [Convert a Word document to Markdown](/blog/convert-word-to-markdown).
+
+Working in an `.html` file? [Add a table to an HTML page in Phoenix Code](/docs/tutorials/add-html-table) to edit a cell and see it change in Live Preview.
