@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-107 videos
+109 videos
 
 ## Design and layout
 
@@ -58,6 +58,8 @@
 - [Pass arguments to a JavaScript function in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/javascript-functions)
 - [Preview an Angular project in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/preview-angular)
 - [Preview an Astro project in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/connect-dev-server)
+- [Run a JavaScript file with Node.js in Phoenix Code, 27 seconds, Both editions · Computer](https://docs.phcode.dev/videos/run-javascript-node)
+- [Run HTML and test a button in Live Preview, 25 seconds, Both editions · Computer](https://docs.phcode.dev/videos/run-html-live-preview)
 - [Turn on HTML linting in Phoenix Code, 23 seconds, Both editions](https://docs.phcode.dev/videos/html-lint-on-save)
 - [Add video and audio in HTML with Phoenix Code, 21 seconds, Community (free)](https://docs.phcode.dev/videos/add-video-audio-html)
 - [Open HTML in Chrome and edit it in Phoenix Code Community, 24 seconds, Community (free) · Linux](https://docs.phcode.dev/videos/chrome-html-community)

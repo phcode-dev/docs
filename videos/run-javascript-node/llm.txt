@@ -1,0 +1,24 @@
+# Run a JavaScript file with Node.js in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/run-javascript-node)
+
+27 seconds · On-screen instructions
+
+[Create hello.js, save it, choose View and Terminal, and run node hello.js to see Hello, Phoenix!](https://docs.phcode.dev/tutorials/media/run-javascript-node.mp4)
+
+Node.js is installed and the arrow-button practice folder is open in the desktop app. The Terminal prompt may look different on your computer.
+
+[Read the full guide](https://docs.phcode.dev/docs/run-code#run-js)
+
+**Read the video’s on-screen instructions**
+
+1. Right-click below the files in your project.
+2. Choose New File.
+3. Type hello.js and press Enter.
+4. Type console.log("Hello, Phoenix!")
+5. Click Save File.
+6. Open the View menu.
+7. Choose Terminal.
+8. Click inside the Terminal.
+9. Type node hello.js and press Enter.
+10. The next line says Hello, Phoenix!

@@ -1,0 +1,22 @@
+# Run HTML and test a button in Live Preview
+
+[Open the original page](https://docs.phcode.dev/videos/run-html-live-preview)
+
+25 seconds · On-screen instructions
+
+[Open index.html, click the lightning bolt, select Preview Mode, test the green button and reload the page](https://docs.phcode.dev/tutorials/media/run-html-live-preview.mp4)
+
+The arrow-button practice folder is open in Phoenix Code. The recording starts with Live Preview closed. Use Preview Mode to try the button as a visitor.
+
+[Read the full guide](https://docs.phcode.dev/docs/run-code#run-html)
+
+**Read the video’s on-screen instructions**
+
+1. Double-click index.html in Files.
+2. If the preview is closed, click the lightning bolt.
+3. Click the arrow beside the pen.
+4. Choose Preview Mode to use the page.
+5. Click the green bar.
+6. JavaScript moves the arrow to the right.
+7. Click Reload Page to start over.
+8. Click the bar again to test the button.

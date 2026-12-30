@@ -1,0 +1,87 @@
+# How to run code in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/docs/run-code)
+
+**Looking for the Run button?** For a web page, open the HTML file and click the **lightning bolt** on the right if the preview is closed. For a program that prints a message, use the **Terminal** in the desktop app.
+
+## Which file do you have?
+
+Look at the end of the filename under **Files** on the left. The steps below work in **Phoenix Pro** and **Community (free)**.
+
+| My file | Where to see the result |
+| - | - |
+| `index.html` or another `.html` file | [Open the page in Live Preview](https://docs.phcode.dev/docs/run-code#run-html). |
+| `styles.css` or a `.js` file used by a web page | [Open the HTML file that uses it](https://docs.phcode.dev/docs/run-code#page-files). |
+| A `.js` file written for Node.js | [Run it in the Terminal](https://docs.phcode.dev/docs/run-code#run-js). |
+| A Python file ending in `.py` | [Run Python on Windows, Mac or Linux](https://docs.phcode.dev/docs/tutorials/run-python). |
+
+## How to run HTML in Live Preview
+
+Already have a website? [Open its folder](https://docs.phcode.dev/docs/quick-start-project#open-folder) and start at step 3. You can use the desktop app or [Phoenix Code in Chrome or Edge](https://web.phcode.dev/) on a computer.
+
+1. [Download the practice button](https://docs.phcode.dev/tutorials/arrow-button.zip). Find `arrow-button.zip` in **Downloads**. On Windows, right-click it and choose **Extract All…**. On Mac, double-click it. On Linux, right-click it and choose **Extract Here** or **Extract**.
+2. In Phoenix Code, click the **folder with a plus** at the top left. Choose **Open Folder…** and select the extracted `arrow-button` folder.
+3. In **Files**, double-click `index.html`. If the page doesn't appear beside the code, click the **lightning bolt** on the right. If asked, choose **Trust & Execute Preview** only for a project you trust.
+4. To use the page as a visitor, click the **small arrow beside the pen** at the top of Live Preview and choose **Preview Mode**.
+
+[![The arrow beside the pen opens the menu with Preview Mode highlighted above the practice button.](https://docs.phcode.dev/assets/images/run-html-preview-mode-743a2f725f0e10b4f804385c93f2b870.png)](https://docs.phcode.dev/tutorials/media/run-html-preview-mode.png)
+
+Click the **green bar**. The yellow arrow moves and the text changes to **Arrow on the right**. That’s the JavaScript in `index.html` responding to your click. Click **Reload Page** (the circular arrow at the top left of Live Preview) to start again.
+
+The recording starts with the practice folder open and Live Preview closed.
+
+[Open index.html, click the lightning bolt, select Preview Mode, test the green button and reload the page](https://docs.phcode.dev/tutorials/media/run-html-live-preview.mp4)
+
+[Open video](https://docs.phcode.dev/videos/run-html-live-preview)
+
+### How do I run JavaScript or CSS that belongs to a page?
+
+Open the **HTML page**. It loads the files it links to. In the practice project, `styles.css` draws the green bar and the code inside `<script>` in `index.html` moves the arrow. You can [add keyboard controls to this button](https://docs.phcode.dev/docs/tutorials/javascript-arrow-keys#add-the-keys) next.
+
+If your own page is missing a style or a click does nothing, [check the stylesheet and script paths](https://docs.phcode.dev/blog/html-preview-missing-css-images-javascript). For a message printed by `console.log()` on a web page, [open the browser console](https://docs.phcode.dev/docs/Features/Live%20Preview#javascript-console).
+
+## How to run a JavaScript file with Node.js
+
+Use this method for a script that runs outside a web page. You’ll need the [desktop app](https://docs.phcode.dev/docs/intro) and [Node.js for Windows, macOS or Linux](https://docs.phcode.dev/docs/tutorials/install-node-js). The **Terminal** is the panel where you type commands and read their output.
+
+**Already have a script?** Save it, right-click its name under **Files** and choose **Open In → Integrated Terminal**. For a file called `app.js`, type `node app.js` and press **Enter**. Use your own filename. Put quotes around it if it contains spaces, as in `node "my script.js"`.
+
+### Try your first script
+
+1. [Open a project folder](https://docs.phcode.dev/docs/quick-start-project#open-folder). You can reuse `arrow-button` from the example above. In **Files**, right-click the empty space below the filenames and choose **New File**. On a Mac you can hold **Control** while you click.
+
+2. Type `hello.js` and press **Enter** (**Return** on Mac). In the empty file, enter this one line.
+
+   ```js
+   console.log("Hello, Phoenix!")
+   ```
+
+3. Click the **Save File button** beside the editor.
+
+4. Choose **View → Terminal**. Click beside the blinking cursor in the panel at the bottom. Type the following command and press **Enter**.
+
+   ```sh
+   node hello.js
+   ```
+
+You should see **Hello, Phoenix!** on the next line. To try a different message, change the words inside the quotes, save the file and run the command again.
+
+[![The saved hello.js file above the Terminal, with Hello, Phoenix! printed below the node hello.js command.](https://docs.phcode.dev/assets/images/run-node-output-00d654ccef0af988d341eefaec5b7b6c.png)](https://docs.phcode.dev/tutorials/media/run-node-output.png)
+
+The recording starts with Node.js installed and the practice folder open.
+
+[Create hello.js, save it, choose View and Terminal, and run node hello.js to see Hello, Phoenix!](https://docs.phcode.dev/tutorials/media/run-javascript-node.mp4)
+
+[Open video](https://docs.phcode.dev/videos/run-javascript-node)
+
+## If you don’t see the result
+
+- **Clicking selects part of the page.** Switch to [Preview Mode](https://docs.phcode.dev/docs/run-code#run-html) to try the button or follow a link.
+- **The Terminal says it cannot find `hello.js`.** Right-click `hello.js` under **Files** and choose **Open In → Integrated Terminal**. This opens the file’s folder. Run `node hello.js` there.
+- **`node` is not recognized or the command is missing.** [Check the Node.js installation](https://docs.phcode.dev/docs/tutorials/install-node-js#help).
+- **`document is not defined`.** If the code uses `document` to find a button or change text on a page, [open that page in Live Preview](https://docs.phcode.dev/docs/run-code#page-files). Node.js has no web page for that code to change.
+
+* [Which file do you have?](https://docs.phcode.dev/docs/run-code#which-file-do-you-have)
+* [How to run HTML in Live Preview](https://docs.phcode.dev/docs/run-code#run-html)
+* [How to run a JavaScript file with Node.js](https://docs.phcode.dev/docs/run-code#run-js)
+* [If you don’t see the result](https://docs.phcode.dev/docs/run-code#troubleshooting)

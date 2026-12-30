@@ -4,7 +4,7 @@
 
 In Phoenix Code, your **project** is the folder where you keep your website. If you already have a site, open that folder. You can keep your HTML, CSS and images where they are.
 
-Have [just one HTML file](https://docs.phcode.dev/docs/quick-start-project#one-file)? You can open it directly in the desktop app. To start from scratch, [create an HTML project in Phoenix Code](https://docs.phcode.dev/docs/quick-start-project#create-a-html-project).
+Have [just one HTML file](https://docs.phcode.dev/docs/quick-start-project#one-file)? You can open it directly in the desktop app. To start from scratch, [create an HTML project in Phoenix Code](https://docs.phcode.dev/docs/quick-start-project#create-a-html-project). Already working in another folder? [Switch projects](https://docs.phcode.dev/docs/quick-start-project#recent-projects).
 
 ## Open a folder
 
@@ -93,17 +93,20 @@ If your browser asks to save changes to the folder, choose **Save changes**. The
 
 Next, [change the font](https://docs.phcode.dev/docs/tutorials/edit-text-fonts) or [replace the picture](https://docs.phcode.dev/docs/tutorials/add-images).
 
-## What is the default folder when opening Phoenix Code?
+## Switch projects or open another folder
+
+Save your work first. To open another folder, click the **folder with a plus sign** at the top left.
+
+- **Used this project before?** Select it under **Recent Projects**. If two folders have the same name, check the path under each name.
+- **New or moved folder?** Choose **Open Folder…** and [select the folder on your computer](https://docs.phcode.dev/docs/quick-start-project#folder-picker).
+
+Check the new folder name under **Files** and open the file you want to work on. The **×** beside a recent project removes it from the list. Your files stay in their folder.
+
+[![Recent Projects lists each project’s name and folder path.](https://docs.phcode.dev/assets/images/recent-projects-b5fe1561288247533c92ef8847c086ff.png)](https://docs.phcode.dev/assets/files/recent-projects-b5fe1561288247533c92ef8847c086ff.png)
+
+### What is the default folder when opening Phoenix Code?
 
 On the first launch, **Default Project** opens a sample site. When you start the desktop app again, it tries to reopen your last project. If that folder is unavailable, you may see the welcome project instead. To choose a folder each time, [show Start Project at startup](https://docs.phcode.dev/docs/quick-start-project#start-project-dialog).
-
-**To reopen a recent project**, check the folder name under **Files**. Click the **folder with a plus sign** and select your folder under **Recent Projects**. Check the path if two projects have the same name.
-
-If yours is missing or you moved it, choose **Open Folder…** and select its current location. Then click the file you were editing.
-
-The **×** beside a recent project removes it from this list. Your files stay in their folder.
-
-![Recent Projects lists each project’s name and folder path.](https://docs.phcode.dev/assets/images/recent-projects-b5fe1561288247533c92ef8847c086ff.png)
 
 ### Why does Open Folder show my current project?
 
@@ -183,7 +186,7 @@ Open **Start Project** with the **folder with a plus sign** or **File → Start 
 
 - [Open a folder](https://docs.phcode.dev/docs/quick-start-project#open-folder)
 - [Change a heading and save it](https://docs.phcode.dev/docs/quick-start-project#save-your-edit)
-- [What is the default folder when opening Phoenix Code?](https://docs.phcode.dev/docs/quick-start-project#recent-projects)
+- [Switch projects or open another folder](https://docs.phcode.dev/docs/quick-start-project#recent-projects)
 - [What if I only have one HTML file?](https://docs.phcode.dev/docs/quick-start-project#one-file)
 - [Create an HTML project](https://docs.phcode.dev/docs/quick-start-project#create-a-html-project)
 - [Open a project from GitHub](https://docs.phcode.dev/docs/quick-start-project#create-a-project-from-github)
