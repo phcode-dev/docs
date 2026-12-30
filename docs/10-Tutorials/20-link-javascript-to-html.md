@@ -6,15 +6,17 @@ description: Connect script.js to index.html with a script tag. Light up a light
 image: /tutorials/media/link-js-result.png
 ---
 
-import Anchor from '@theme/MDXComponents/A';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import video from '@site/src/data/link-js-video.json';
 
-To link JavaScript (JS) to HTML, put this line just above `</head>` in your HTML file. This example assumes `script.js` and `index.html` are in the same folder.
+To link a JavaScript (JS) file to HTML, add a `<script>` tag just above `</head>` in your HTML file. You’ll use it to make a button turn on a lighthouse in **Phoenix Pro** or **Community (free)**.
+
+## 1. Copy the script tag {#script-tag}
+
+Use this line when `script.js` and `index.html` are in the same folder.
 
 <div className="wrap-code">
-<Anchor id="script-tag" style={{display: 'block'}} />
 
 ```html
   <script src="script.js" defer></script>
@@ -32,9 +34,9 @@ To link JavaScript (JS) to HTML, put this line just above `</head>` in your HTML
   style={{display: 'block', width: '100%', maxWidth: '480px', aspectRatio: '480 / 284', margin: '1rem auto', border: 0}}
 />
 
-## 1. Open the lighthouse project
+## 2. Open the lighthouse project
 
-The same steps work in **Phoenix Pro** and **Community (free)**. Already have both files? [Check the path to your script](#script-path), then [add the script tag](#add-the-script).
+Already have both files? [Check the path to your script](#script-path), then [add the script tag](#add-the-script).
 
 <a className="button button--primary margin-bottom--md" style={{color: 'var(--ifm-color-black)', paddingBlock: '0.7rem', whiteSpace: 'normal'}} href="/tutorials/link-js.zip" download="link-js.zip">Download lighthouse project (.zip)</a>
 
@@ -45,10 +47,10 @@ The same steps work in **Phoenix Pro** and **Community (free)**. Already have bo
 
 The light stays off. The button is there, but the page hasn’t loaded `script.js` yet.
 
-## 2. Add the script tag to index.html {#add-the-script}
+## 3. Add the script tag to index.html {#add-the-script}
 
-1. Copy the [script tag](#script-tag) at the top of this guide. In `index.html`, click the blank line just above `</head>` (line 8 in the project). If you’re using your own page, add a blank line there first.
-2. Paste with **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. If your file has a different name, replace `script.js` with its [path](#script-path).
+1. In `index.html`, click the blank line just above `</head>` (line 8 in the project). If you’re using your own page, add a blank line there first.
+2. Paste the [script tag](#script-tag) with **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. If your file has a different name, replace `script.js` with its [path](#script-path).
 3. Click the <TutorialIcon name="save" label="Save File icon" /> to the left of the editor. Click **Reload Page** (the circular arrow at the top left of Live Preview).
 4. Click **Turn on the light** again. Look for the yellow beam and the new button text, **Turn off the light**.
 
