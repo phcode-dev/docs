@@ -12,7 +12,7 @@ import TutorialIcon from '@site/src/components/TutorialIcon';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import previews from '@site/src/data/phone-preview-videos.json';
 
-Will your links still fit on a phone? In **Phoenix Pro**, choose a phone in **Device Preview**. In **Community (free)**, drag the edge of **Live Preview** to make the page narrower. Both let you check the layout without changing your files.
+Will your links still fit on a phone? Preview your page at different screen sizes without changing your files. In **Phoenix Pro**, choose a phone or tablet in **Device Preview**. In **Community (free)**, drag the edge of **Live Preview** to make the page narrower.
 
 ## Open your page in Live Preview
 
@@ -60,9 +60,12 @@ Dragging lets you check many widths. The menu of named devices is a [Phoenix Pro
 </TabItem>
 </Tabs>
 
-## What to check on a narrow screen
+## What to check in a responsive preview {#what-to-check-on-a-narrow-screen}
 
-- Can you see the whole page without scrolling sideways? If part of it disappears, [look for an element with a fixed width](/blog/test-website-on-different-screen-sizes).
+A **responsive layout** adjusts to the space available. In the Trail Notes example, the links move below the site name in the mobile view. That’s fine as long as you can still see and use them.
+
+- Does part of the page disappear? If you have to scroll sideways, [check for a box wider than the screen](/blog/test-website-on-different-screen-sizes#fix-the-card-and-test-again).
+- Is a sidebar squeezing the main text? [Stack the columns on small screens](/blog/responsive-css-grid-sidebar#check-what-happens-on-a-phone).
 - Do the words fit beside the image? If they get squeezed into a thin column, [let the text move below the photo](/docs/tutorials/image-text-layout).
 - Can you tap each link? Open the published page on a real phone to try the touch controls and keyboard. The preview checks the layout at a particular width.
 

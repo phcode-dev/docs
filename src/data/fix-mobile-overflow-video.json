@@ -1,0 +1,22 @@
+{
+  "watchPath": "/videos/fix-mobile-overflow",
+  "guidePath": "/blog/test-website-on-different-screen-sizes#fix-the-card-and-test-again",
+  "topic": "Design and layout",
+  "platform": "computer",
+  "title": "Fix a page that scrolls sideways on a phone",
+  "context": "Paste the Woodland loop example from the guide into HTML source in the Phoenix HTML Viewer on a computer. Choose Tablet under Rendered preview.",
+  "source": "/tutorials/media/fix-mobile-overflow.mp4",
+  "poster": "/tutorials/media/fix-mobile-overflow.png",
+  "captions": "/tutorials/media/fix-mobile-overflow.vtt",
+  "width": 694,
+  "height": 748,
+  "label": "Switch from Tablet to Mobile in the HTML Viewer and add max-width to bring the distance back into view",
+  "metadata": {
+    "name": "Fix horizontal scrolling on mobile with CSS max-width",
+    "description": "See why the distance disappears on a 390-pixel screen. Keep the original width and add max-width to fit the Woodland loop card inside the mobile preview.",
+    "duration": "PT19.5S",
+    "dateCreated": "2026-12-30"
+  },
+  "guideLinkText": "Try the Woodland loop example",
+  "durationLimitSeconds": 30
+}
