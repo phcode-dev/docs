@@ -1,0 +1,50 @@
+# Open a file by name with Quick Open
+
+[Open the original page](https://docs.phcode.dev/docs/Features/quick-open)
+
+Know the filename but unsure which folder it’s in? **Quick Open** finds files by name in your current project. It works the same way in **Phoenix Pro** and **Community (free)**.
+
+## Find a file in your project
+
+Look under **Files** on the left. The folder listed there is your project. If you see **default project**, click `index.html` to start on the same screen as the video. If you have your own [website folder open](https://docs.phcode.dev/docs/quick-start-project#open-folder), use a filename from that folder.
+
+1. Above the code, click **Navigate** and choose **Quick Open**. A search box appears.
+2. Type part of the filename. For example, type `sty` to find `styles.css`. The list gets shorter as you type.
+3. Click **styles.css** in the list. The search box closes and **styles.css** appears on the active tab above the code.
+
+[Watch how to type sty in Quick Open and open styles.css](https://docs.phcode.dev/tutorials/media/quick-open.mp4)
+
+[Open video](https://docs.phcode.dev/videos/quick-open)
+
+If two files have the same name, check the folder path under each result before you open it.
+
+[![Quick Open with sty in the search box and styles.css highlighted below it.](https://docs.phcode.dev/assets/images/quick-open-results-9ecd5ef2c2410a57d925517867236f5b.png)](https://docs.phcode.dev/tutorials/media/quick-open-results.png)
+
+## Use the keyboard
+
+Press **Ctrl + Shift + O** on Windows or Linux, or **Command + Shift + O** on Mac. Type part of the name, use the arrow keys to highlight a file and press **Enter** to open it. Press **Esc** to close the list without opening a file.
+
+If your browser handles the shortcut, use **Navigate → Quick Open**. The menu shows your current shortcut. You can also [change it](https://docs.phcode.dev/docs/Features/keyboard-shortcuts).
+
+## Need help?
+
+### Where is Navigate?
+
+In a narrow window, click the **three horizontal lines** above the code. Point to **Navigate**, then click **Quick Open** at the top of the next menu.
+
+[![The three-line menu above the editor is open. Pointing to Navigate reveals Quick Open as the first command.](https://docs.phcode.dev/assets/images/quick-open-menu-4ea5eae8f4561d0f1c1b373a1788c0d2.png)](https://docs.phcode.dev/tutorials/media/quick-open-menu.png)
+
+### Why can’t I find my file?
+
+Check the folder name under **Files**. If your file is in a different project, [open that folder](https://docs.phcode.dev/docs/quick-start-project#recent-projects) and try again. If you’re in the right folder, try typing just the first few letters of the name.
+
+If you remember words on the page, such as a heading, [use Find in Files](https://docs.phcode.dev/docs/Features/find-in-files) to search the text inside the files.
+
+- [Find a file in your project](https://docs.phcode.dev/docs/Features/quick-open#find-a-file-in-your-project)
+
+- [Use the keyboard](https://docs.phcode.dev/docs/Features/quick-open#use-the-keyboard)
+
+- [Need help?](https://docs.phcode.dev/docs/Features/quick-open#need-help)
+
+  - [Where is Navigate?](https://docs.phcode.dev/docs/Features/quick-open#where-is-navigate)
+  - [Why can’t I find my file?](https://docs.phcode.dev/docs/Features/quick-open#why-cant-i-find-my-file)

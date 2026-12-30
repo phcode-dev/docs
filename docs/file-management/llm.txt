@@ -18,6 +18,8 @@ To hide the list, open the same menu and uncheck **Show Working Files**.
 
 The **File Tree** in the sidebar shows the files and folders in your project, including files you haven't opened.
 
+Know the filename but can't remember its folder? [Use Quick Open to open a file by name](https://docs.phcode.dev/docs/Features/quick-open).
+
 ![File Tree](https://docs.phcode.dev/assets/images/file-tree-892c570f63e758bd6e1b4a24c4658a71.png "File Tree")
 
 ### Open a folder on a Windows network drive

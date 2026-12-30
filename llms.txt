@@ -34,7 +34,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 
 - [What is Phoenix Code?](https://docs.phcode.dev/docs/what-is-phoenix-code/llm.txt): Edit HTML, CSS and JavaScript and see your changes in Live Preview. Open an existing website, try a sample page or compare Phoenix Pro and Community.
 - [Phoenix Code Installation Guide](https://docs.phcode.dev/docs/intro/llm.txt): Install or uninstall the Phoenix Code desktop app on Windows, macOS, or Linux. Learn how to remove the app and keep your saved projects and settings.
-- [Open a website folder and save your first edit](https://docs.phcode.dev/docs/quick-start-project/llm.txt): Open a website folder on Windows, macOS or Linux. Edit a heading on the page in Phoenix Pro or in HTML in Community, then save your work.
+- [Quick start guide](https://docs.phcode.dev/docs/quick-start-project/llm.txt): Open a website folder on Windows, macOS or Linux. Edit a heading on the page in Phoenix Pro or in HTML in Community, then save your work.
 - [Phoenix Code won’t open or crashes on startup](https://docs.phcode.dev/docs/startup-crash/llm.txt): Get the Phoenix Code desktop editor running again on Windows, macOS, or Linux. Copy a startup error, repair the app, and reopen your saved project.
 - [Change the language of Phoenix Code menus](https://docs.phcode.dev/docs/switch-language/llm.txt): Find Switch Language in Phoenix Code, choose a display language and switch back to English even if you can’t read the menus.
 - [How to run code in Phoenix Code](https://docs.phcode.dev/docs/run-code/llm.txt): Run HTML and JavaScript in Live Preview, run a JavaScript file with Node.js in the desktop Terminal, or find the steps for your Python file.
@@ -91,6 +91,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [Terminal](https://docs.phcode.dev/docs/Features/terminal/llm.txt): Open a terminal in your project folder, switch shells and tabs, and check Arabic and English output in the Phoenix Code desktop app.
 - [Git](https://docs.phcode.dev/docs/Features/git/llm.txt): Clone a repository in Phoenix Code, check the Git diff for a changed file, commit your work and push it to a remote branch.
 - [Video & Audio Preview](https://docs.phcode.dev/docs/Features/video-audio-preview/llm.txt): Play a video or audio file from the Phoenix Code file tree. Check its duration, size and location before adding it to your HTML page.
+- [Open a file by name with Quick Open](https://docs.phcode.dev/docs/Features/quick-open/llm.txt): Type part of a filename in Phoenix Code to open it without browsing folders. Find Quick Open in the Navigate menu and check which project you’re searching.
 
 ## Code Quality
 

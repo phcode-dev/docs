@@ -1,0 +1,19 @@
+# Find a file by name with Quick Open
+
+[Open the original page](https://docs.phcode.dev/videos/quick-open)
+
+13 seconds · On-screen instructions
+
+[Watch how to type sty in Quick Open and open styles.css](https://docs.phcode.dev/tutorials/media/quick-open.mp4)
+
+The default project is open in Phoenix Code with index.html on screen. You can use any file in your own project.
+
+[Follow the Quick Open steps and keyboard shortcuts](https://docs.phcode.dev/docs/Features/quick-open)
+
+**Read the video’s on-screen instructions**
+
+1. Click Navigate above the code.
+2. Choose Quick Open.
+3. Type sty to find styles.css.
+4. Click styles.css in the list.
+5. Look for the new styles.css tab.
