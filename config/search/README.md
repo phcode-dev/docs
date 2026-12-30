@@ -74,8 +74,9 @@ fields. This also works on pages without videos. If a page has several edition
 pickers, give them the same choices.
 
 For a shorter name in the docs sidebar, use the guide's `sidebar_label`.
-An unfiltered search for that exact label, optionally preceded or followed
-by a declared edition, leads to the guide when the destination is unique.
+An unfiltered search for that exact label or the full title of the same
+guide leads to the page when the destination is unique. A declared edition
+can appear before or after either name.
 Search keeps a matching first section or moves the guide's own hit to the
 top. If the guide link is missing, a separate **Docs sidebar** link opens
 the page without sending an Algolia click. The build excludes drafts,

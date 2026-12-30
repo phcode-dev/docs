@@ -67,20 +67,20 @@ export function createCatalog(videos, origin, editions = {}, sidebar = []) {
 
 const phrase = text => text.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
 
-// An exact sidebar name can identify a page even when none of those
-// words are in its article. Do not guess between ambiguous destinations.
+// Readers may use either the sidebar name or the full page title.
+// Do not guess between ambiguous destinations.
 function sidebarTarget(query, catalog) {
   if (!query) return;
   const input = phrase(query);
   let match;
   for (const entry of catalog.sidebar) {
-    const label = phrase(entry.label);
+    const names = [phrase(entry.label), phrase(entry.title)];
     const values = catalog.editions[entry.path] ?? [];
-    const choices = values.filter(value =>
-      input === label + ' ' + phrase(value) || input === phrase(value) + ' ' + label);
+    const choices = values.filter(value => names.some(name =>
+      input === name + ' ' + phrase(value) || input === phrase(value) + ' ' + name));
     if (choices.length > 1) return;
     const [edition] = choices;
-    if (!edition && input !== label) continue;
+    if (!edition && !names.includes(input)) continue;
     if (match) return;
     if (!entry.path.startsWith('/') || entry.path.startsWith('//')) return;
     const url = new URL(entry.path, catalog.origin);

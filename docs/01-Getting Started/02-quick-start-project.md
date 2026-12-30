@@ -1,5 +1,5 @@
 ---
-title: Open a website folder and save your first edit
+title: Quick start guide
 sidebar_label: Quick start
 toc_max_heading_level: 2
 slug: "/quick-start-project"
@@ -18,7 +18,9 @@ import TabItem from '@theme/TabItem';
 import chooseFolder from '@site/src/data/choose-project-linux-video.json';
 import openProject from '@site/src/data/open-project-videos.json';
 
-In Phoenix Code, your **project** is the folder where you keep your website. If you already have a site, open that folder. You can keep your HTML, CSS and images where they are.
+Open a website folder and save your first edit in Phoenix Code. You’ll change a heading on your own website or follow along with the practice site below.
+
+Phoenix Code calls the folder that holds your website a **project**. You can leave your HTML, CSS and images where they are.
 
 Have [just one HTML file](#one-file)? You can open it directly in the desktop app. To start from scratch, [create an HTML project in Phoenix Code](#create-a-html-project). Already working in another folder? [Switch projects](#recent-projects).
 
@@ -104,7 +106,7 @@ Save your work first. To open another folder, click the <TutorialIcon name="star
 - **Used this project before?** Select it under **Recent Projects**. If two folders have the same name, check the path under each name.
 - **New or moved folder?** Choose **Open Folder…** and [select the folder on your computer](#folder-picker).
 
-Check the new folder name under **Files** and open the file you want to work on. The **×** beside a recent project removes it from the list. Your files stay in their folder.
+Check the new folder name under **Files**. Click a file to open it or [use Quick Open to find a file by name](/docs/Features/quick-open). The **×** beside a recent project removes it from the list. Your files stay in their folder.
 
 [![Recent Projects lists each project’s name and folder path.](../images/quickStartProject/recent-projects.png)](../images/quickStartProject/recent-projects.png)
 
