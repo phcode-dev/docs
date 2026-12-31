@@ -45,7 +45,9 @@ For the other five services, we checked their published policies in December 202
 | iLovePDF | **Within 2 hours** for both files. You can select **Delete now** on the download page. [iLovePDF’s file policy](https://www.ilovepdf.com/help/security) |
 | FreeConvert | **8 hours** before automatic deletion. You can delete files sooner. [FreeConvert’s privacy policy](https://www.freeconvert.com/privacy) |
 
-<a className="button button--primary margin-bottom--md" style={{color: 'var(--ifm-color-black)', paddingBlock: '0.7rem', whiteSpace: 'normal'}} href="https://phcode.dev/tools/jpg-to-pdf.html">Convert JPG to PDF privately</a>
+<a className="button button--primary margin-bottom--md padding-vert--md" href="https://phcode.dev/tools/jpg-to-pdf.html">
+  <span style={{color: 'var(--ifm-color-black)', whiteSpace: 'normal'}}>Convert JPG to PDF privately</span>
+</a>
 
 ## Convert JPG to PDF without uploading your photos {#make-a-pdf-without-uploading-the-photo}
 
