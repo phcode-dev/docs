@@ -189,7 +189,27 @@ function preferQueryOrder(batch, terms) {
   });
 }
 
-function rankBatch(batch, query) {
+// Parallel edition headings can describe the same task, but a shorter method
+// name earns a higher heading score. Compare only the paired guide sections
+// whose headings match through the last highlighted word.
+function preferDefaultTab(batch, terms, input) {
+  preferSiblings(batch, ({item, guide, video, choices, related}) => {
+    if (video || !choices?.length || !guide.hash || related[0]?.guide.href !== guide.href) return;
+    if (choices.some(choice => input.has(phrase(choice.edition)))) return;
+
+    const last = item.title.lastIndexOf('</mark>');
+    if (last < 0) return;
+    const end = last + '</mark>'.length;
+    const suffix = item.title.slice(end);
+    const method = words(suffix);
+    if (!method.length || /^[\p{L}\p{M}\p{N}_]/u.test(suffix) || method.some(word => input.has(word))) return;
+    const task = [...item.breadcrumbs.slice(1), item.title.slice(0, end)];
+    if (!coverage(task.join(' '), terms)) return;
+    return {key: JSON.stringify([guide.pathname, ...task]), preferred: related[0] === choices[0]};
+  });
+}
+
+function rankBatch(batch, query, input) {
   const terms = matchedTerms(batch.map(row => row.item), query);
   const pages = new Map();
   const written = new Map();
@@ -231,7 +251,10 @@ function rankBatch(batch, query) {
   preferMatchingIntro(batch, terms);
   preferQueryOrder(batch, terms);
   preferSiblings(batch, row => row.choices?.length && {key: row.guide.pathname, preferred: row.preferred});
-  return batch.map(row => row.written ?? row);
+  // A watch hit and its written steps can now be the very same row.
+  const ranked = [...new Set(batch.map(row => row.written ?? row))];
+  preferDefaultTab(ranked, terms, input);
+  return ranked;
 }
 
 function requestedEdition({guide, video}, terms, catalog) {
@@ -273,7 +296,7 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
         if (!hits.has(destination)) hits.set(destination, row.item);
       }
     }
-    ordered.push(...rankBatch(batch, query));
+    ordered.push(...rankBatch(batch, query, terms));
   }
   const results = new Map();
   const seen = new Set();

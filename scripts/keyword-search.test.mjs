@@ -119,6 +119,56 @@ test('edition defaults follow catalog order within the same task and keep both v
   assert.equal(groupResults([root], 'make shape', reversed)[0].links[0].url, variants[1].watchPath);
 });
 
+test('the same task with different method lengths follows tab order in its own slots', () => {
+  const title = 'Projects on ' + mark('paper');
+  const visual = hit(variants[0].guidePath, task + ' in the drawing window', title);
+  const code = hit(variants[1].guidePath, task + ' in code', title);
+  const other = hit('/other', task + ' in another editor', title);
+  const query = 'make shape on paper';
+  const items = [code, other, visual];
+  const rows = results(items, query);
+  assert.deepEqual(rows.map(row => row.item), [visual, other, code]);
+  assert.equal(rows[0].links[0].url, variants[0].watchPath);
+  assert.equal(rows[2].links[0].url, variants[1].watchPath);
+  const reversed = createCatalog([...variants].reverse(), origin);
+  assert.equal(groupResults(items, query, reversed)[0].item, code);
+  assert.equal(results(items, query, 2)[0].item, code);
+  assert.equal(results(items, query + ' basic')[0].item, code);
+  assert.equal(results(items, query + ' code')[0].item, code);
+});
+
+test('resolve the linked steps before comparing headings, retaining original popup hits', () => {
+  const record = (url, name, id) => ({
+    url: origin + url, objectID: id, hierarchy: {lvl1: 'Projects'},
+    _highlightResult: {hierarchy: {lvl0: {value: 'Guide'}, lvl1: {value: 'Projects'}, lvl2: {value: name}}},
+  });
+  const visual = record(variants[0].guidePath, task + ' with drawing tools', 'visual');
+  const code = record(variants[1].guidePath, task + ' with code', 'code');
+  const watch = record(variants[1].watchPath, task, 'film');
+  const hits = [watch, code, visual];
+  const {results: [popup]} = groupModalResponse({results: [{query: 'make shape', hits}]}, catalog);
+  assert.deepEqual(popup.hits.map(r => [r.objectID, r.format]), [
+    ['visual', 'With video'], ['code', 'With video'],
+  ]);
+  assert.equal(popup.hits[0].url, visual.url);
+  assert.equal(popup.hits[1].url, code.url);
+  assert.equal(hits[0].objectID, 'film');
+});
+
+test('keep an exact heading, distinct tasks and unmatched sections in their own order', () => {
+  const visual = hit(variants[0].guidePath, task + ' in the drawing window', 'Examples');
+  for (const specific of [
+    hit(variants[1].guidePath, task, 'Examples'),
+    hit(variants[1].guidePath, mark('Make') + ' each ' + mark('shape') + ' smaller', 'Examples'),
+    hit(variants[1].guidePath, task + ' in code', 'Other examples'),
+    hit(page + '?edition=basic#different', task + ' in code', 'Examples'),
+    hit(variants[1].guidePath, task + ' in ' + mark('code'), 'Examples'),
+  ]) {
+    const query = specific.title.includes(mark('code')) ? 'make shape code' : 'make shape';
+    assert.equal(results([specific, visual], query)[0].item, specific);
+  }
+});
+
 test('explicit edition and method matches override the default without a phrase list', () => {
   const root = hit(page, task);
   const basic = hit(variants[1].guidePath, task + ' with ' + mark('polygons') + ' (' + mark('Basic') + ')', task);
