@@ -1,0 +1,23 @@
+{
+  "watchPath": "/videos/word-wrap",
+  "guidePath": "/docs/editing-text#word-wrap",
+  "topic": "Editor settings",
+  "edition": "both",
+  "platform": "computer",
+  "title": "Wrap long lines in the Phoenix Code editor",
+  "context": "The recording starts with about.html open in the Trail Notes practice website. The end of the paragraph on line 21 is out of view.",
+  "source": "/tutorials/media/word-wrap.mp4",
+  "poster": "/tutorials/media/word-wrap.png",
+  "captions": "/tutorials/media/word-wrap.vtt",
+  "width": 636,
+  "height": 820,
+  "label": "Choose Word Wrap from the View menu and check that the paragraph on line 21 fits in the editor without adding line breaks",
+  "metadata": {
+    "name": "Wrap long lines in the Phoenix Code editor",
+    "description": "Turn on View → Word Wrap to read a long paragraph without scrolling sideways. Check the line numbers to see that the text still occupies one line in the file.",
+    "duration": "PT13.4S",
+    "dateCreated": "2026-12-31"
+  },
+  "guideLinkText": "Turn Word Wrap on or off",
+  "durationLimitSeconds": 30
+}

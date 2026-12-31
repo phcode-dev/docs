@@ -1,7 +1,7 @@
 ---
 title: Editing Text
 slug: "/editing-text"
-description: Jump to a line, comment out HTML, edit with multiple cursors, change indentation and open your Phoenix Code preferences in phcode.json.
+description: Jump to a line, turn Word Wrap on or off, comment out HTML, use multiple cursors, change indentation and edit your Phoenix Code preferences.
 ---
 
 import React from 'react';
@@ -10,11 +10,12 @@ import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import comment from '@site/src/data/comment-html-video.json';
 import TutorialIcon from '@site/src/components/TutorialIcon';
 import goToLine from '@site/src/data/go-to-line-video.json';
+import wordWrap from '@site/src/data/word-wrap-video.json';
 import preferences from '@site/src/data/edit-preferences-video.json';
 
 Use [Go to Line](#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](#multi-cursor). To change what the **Tab** key inserts, see [Tabs and spaces](#auto-space-detection).
 
-Looking for a setting in `phcode.json`? [Open the editor preferences](#open-the-preferences-file).
+If a line runs off the screen, [turn on Word Wrap](#word-wrap). To change a setting in `phcode.json`, [open the editor preferences](#open-the-preferences-file).
 
 ## Go to a line number or column {#go-to-line}
 
@@ -32,6 +33,26 @@ If an error points to `index.html:20:9`, open **index.html** and jump to **line 
 **Keyboard shortcut.** In the desktop app, press `Ctrl+G` on Windows or Linux, or `Cmd+L` on macOS. If your shortcut differs, check the keys beside **Go to Line** in the **Navigate** menu.
 
 To cancel a jump, press **Esc** while the field is open. If you can't see the numbers beside your code, turn on **View → Line Numbers**.
+
+## Turn Word Wrap on or off {#word-wrap}
+
+In **Phoenix Pro** and **Community (free)**, use **View → Word Wrap** to read long lines without scrolling sideways. Word Wrap adds no line breaks to your file. Live Preview stays the same.
+
+1. Open a file and find a line that runs past the right edge of the editor.
+2. Click **View** above the code. If you see **three horizontal lines** instead, click them and point to **View**.
+3. Click **Word Wrap** just below **Line Numbers**. The rest of the line continues on the row below.
+
+**To turn off Word Wrap**, choose **View → Word Wrap** again. A check mark beside **Word Wrap** means it’s on.
+
+To try the video example, [open the Trail Notes practice website](/docs/quick-start-project#practice-site). Under **Files**, double-click `about.html` and look at line **21**. If the whole paragraph already fits, make the window narrower.
+
+<div style={{width: 'min(100%, 61vh)', maxWidth: wordWrap.width, marginInline: 'auto'}}>
+  <RecordedVideo video={wordWrap} preload="none" showWatchLink />
+</div>
+
+**Did the file gain extra lines?** Check the numbers on the left. Here, line **21** takes up three rows, and **22** still starts with the next heading. Only the first row of a wrapped line has a number.
+
+[![Line 21 in about.html shows the whole Trail Notes paragraph across three rows. Line 22 starts with the heading Make it yours.](/tutorials/media/word-wrap-lines.png)](pathname:///tutorials/media/word-wrap-lines.png)
 
 ## Comment out a line of HTML {#comment-out-code}
 
