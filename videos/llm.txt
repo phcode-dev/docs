@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-119 videos
+121 videos
 
 ## Design and layout
 
@@ -43,6 +43,7 @@
 
 ## HTML, CSS and JavaScript
 
+- [Add a copyright symbol in Phoenix Pro, 16 seconds, Computer](https://docs.phcode.dev/videos/add-copyright-symbol-in-live-preview)
 - [Add an MP3 audio player in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/add-audio-phoenix-pro)
 - [Add an MP4 video to a page in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/add-video-phoenix-pro)
 - [Open HTML in Chrome and edit the page in Phoenix Pro, 25 seconds, Linux](https://docs.phcode.dev/videos/chrome-html-pro)
@@ -70,6 +71,7 @@
 - [Turn on HTML linting in Phoenix Code, 23 seconds, Both editions](https://docs.phcode.dev/videos/html-lint-on-save)
 - [Add video and audio in HTML with Phoenix Code, 21 seconds, Community (free)](https://docs.phcode.dev/videos/add-video-audio-html)
 - [Open HTML in Chrome and edit it in Phoenix Code Community, 24 seconds, Community (free) · Linux](https://docs.phcode.dev/videos/chrome-html-community)
+- [Type a copyright symbol in HTML with Phoenix Code, 16 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/type-copyright-symbol-in-html)
 - [Load hosted CSS and images in HTML Viewer, 11 seconds](https://docs.phcode.dev/videos/html-viewer-hosted-resources)
 - [Test inline JavaScript in HTML Viewer, 18 seconds](https://docs.phcode.dev/videos/html-viewer-inline-javascript)
 

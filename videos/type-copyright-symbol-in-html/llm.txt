@@ -1,0 +1,20 @@
+# Type a copyright symbol in HTML with Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/type-copyright-symbol-in-html)
+
+16 seconds · On-screen instructions
+
+[Select the footer text, type \&cop, choose the © suggestion and check the result in Live Preview](https://docs.phcode.dev/tutorials/media/html-symbols-community.mp4)
+
+The bottom of index.html is open beside the Trail Notes footer in Live Preview. The recording uses Phoenix Code Community.
+
+[Try the HTML example in Community](https://docs.phcode.dev/docs/tutorials/html-special-characters?edition=community#community-copyright)
+
+**Read the video’s on-screen instructions**
+
+1. Select only the words inside the footer.
+2. Type an ampersand followed by cop.
+3. Click the suggestion with ©.
+4. Add a space, then type Trail Notes.
+5. Save index.html.
+6. Check for © Trail Notes in Live Preview.

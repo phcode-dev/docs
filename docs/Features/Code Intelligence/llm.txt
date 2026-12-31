@@ -118,7 +118,7 @@ These hints work in the desktop app and in the browser:
 | Language or context | What you get |
 | - | - |
 | HTML | Tag names, attribute names and values |
-| HTML entities | Special characters like `&amp;` and `&nbsp;` |
+| HTML entities | Type `&cop` and choose `&copy;` to [add © to a web page](https://docs.phcode.dev/docs/tutorials/html-special-characters?edition=community#community-copyright). Other examples include `&amp;` and `&nbsp;`. |
 | CSS, LESS, SCSS | Property names and property values |
 | SVG | Tag and attribute hints |
 | JavaScript | Symbol completion |
