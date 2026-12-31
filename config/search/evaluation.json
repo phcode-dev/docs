@@ -2,7 +2,7 @@
   {"query":"text color","expectedPath":"/docs/Pro%20Features/styles-bar#text-color","maxRank":3},
   {"query":"text colour","expectedPath":"/docs/Pro%20Features/styles-bar#text-color","maxRank":3},
   {"query":"change font size","expectedPath":"/docs/tutorials/edit-text-fonts?edition=pro#pro-change-font","maxRank":3},
-  {"query":"change font size on a web page","expectedPath":"/docs/tutorials/edit-text-fonts","maxRank":1},
+  {"query":"change font size on a web page","expectedPath":"/docs/tutorials/edit-text-fonts?edition=pro#pro-change-font","maxRank":1},
   {"query":"change font size in CSS","expectedPath":"/docs/tutorials/edit-text-fonts?edition=community#community-change-font","maxRank":1},
   {"query":"change editor font size","expectedPath":"/docs/customizing-editor#font","maxRank":1},
   {"query":"python terminal","expectedPath":"/docs/tutorials/run-python#3-open-the-terminal","maxRank":3},

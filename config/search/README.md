@@ -60,9 +60,9 @@ It uses Algolia's highlighted terms to favor headings that cover the search.
 When sections of the same guide and tab match the same words in opposite orders,
 it prefers the order the reader typed. It compares headings with headings and
 snippets with snippets, requiring a match in the section title in either case.
-It preserves the order of equally good matches and ranks each batch separately
-so loading more never moves earlier results. Keep the highlight markers in the
-DocSearch configuration in sync with both views.
+It ranks each batch separately so loading more never moves earlier results.
+Keep the highlight markers in the DocSearch configuration in sync with both
+views.
 
 Use `<Tabs queryString="edition">` and literal `TabItem` values in guides
 and articles. The build reads these choices directly from the page. When a
@@ -89,8 +89,10 @@ index query.
 Link a recording to the exact guide, tab and section through its existing
 `guidePath`. For paired editions, list the recordings in the same order as the
 guide's tabs, with Phoenix Pro first. The build checks the first recording
-against the visible tab. A general search can show both choices. A matching
-edition or more specific heading can take readers directly to those steps.
+against the visible tab. When paired sections match the same task and only
+the method names at the end of the headings differ, the default tab comes
+first. Naming an edition or method preserves the more specific result.
+This comparison only applies to sections linked directly from the recordings.
 Keep device parameters and anchors intact. Avoid query lists, per-page boosts
 and manual video mappings.
 
