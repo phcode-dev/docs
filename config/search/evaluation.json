@@ -14,6 +14,7 @@
   {"query":"find and replace","expectedPath":"/docs/tutorials/find-and-replace","maxRank":3},
   {"query":"add special characters in HTML","expectedPath":"/docs/tutorials/html-special-characters","maxRank":3},
   {"query":"copyright symbol","expectedPath":"/docs/tutorials/html-special-characters","maxRank":3},
+  {"query":"insert a copyright symbol","expectedPath":"/docs/tutorials/html-special-characters","maxRank":3},
   {"query":"replace special characters","expectedPath":"/docs/tutorials/find-and-replace#special-characters","maxRank":3},
   {"query":"run python","expectedPath":"/docs/tutorials/run-python","maxRank":3},
   {"query":"save automatically","expectedPath":"/docs/popular-extensions#autosave-files-on-window-blur","maxRank":3},
