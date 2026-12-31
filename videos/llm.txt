@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-121 videos
+123 videos
 
 ## Design and layout
 
@@ -26,27 +26,13 @@
 - [Fix a page that scrolls sideways on a phone, 20 seconds, Computer](https://docs.phcode.dev/videos/fix-mobile-overflow)
 - [Stack a CSS Grid sidebar on a phone, 19 seconds, Computer](https://docs.phcode.dev/videos/stack-grid-sidebar)
 
-## AI assistants
-
-- [Add OpenRouter to the Codex tab in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/openrouter-codex)
-- [Change a heading with Ask AI in Phoenix Pro, 23 seconds](https://docs.phcode.dev/videos/edit-heading-with-visual-ai)
-- [Check which model answered Codex in OpenRouter Logs, 12 seconds, Phoenix Pro](https://docs.phcode.dev/videos/openrouter-codex-check)
-- [Set DeepSeek as the default model for Codex CLI in Phoenix Code, 26 seconds, Phoenix Pro](https://docs.phcode.dev/videos/openrouter-codex-default)
-- [Set up Codex CLI in Phoenix Pro, 29 seconds](https://docs.phcode.dev/videos/set-up-codex-cli)
-- [Check DeepSeek’s edits to a day and night trail card, 26 seconds, Both editions](https://docs.phcode.dev/videos/phoenix-ai-trail-card)
-- [Connect Visual AI to OpenRouter in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/openrouter-claude)
-- [Set DeepSeek as the default for all projects in Visual AI, 25 seconds, Both editions](https://docs.phcode.dev/videos/visual-ai-default-model)
-- [Set up a DeepSeek project in Phoenix Code, 30 seconds, Both editions](https://docs.phcode.dev/videos/openrouter-setup)
-- [Set up Claude Code for Visual AI in Phoenix Code, 30 seconds, Both editions](https://docs.phcode.dev/videos/set-up-claude-code)
-- [Verify that DeepSeek answered in Visual AI, 30 seconds, Both editions](https://docs.phcode.dev/videos/openrouter-check)
-- [Edit a CSS button rule with Ask AI in Phoenix Code, 24 seconds, Community (free)](https://docs.phcode.dev/videos/edit-css-with-visual-ai)
-
 ## HTML, CSS and JavaScript
 
 - [Add a copyright symbol in Phoenix Pro, 29 seconds, Computer](https://docs.phcode.dev/videos/add-copyright-symbol-in-live-preview)
 - [Add an MP3 audio player in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/add-audio-phoenix-pro)
 - [Add an MP4 video to a page in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/add-video-phoenix-pro)
 - [Open HTML in Chrome and edit the page in Phoenix Pro, 25 seconds, Linux](https://docs.phcode.dev/videos/chrome-html-pro)
+- [Wrap a heading in a div in Phoenix Pro, 25 seconds, Computer](https://docs.phcode.dev/videos/wrap-in-div-live-preview)
 - [Add a star before a heading with CSS ::before, 18 seconds, Both editions](https://docs.phcode.dev/videos/css-before)
 - [Change an SCSS color in Live Preview, 19 seconds, Both editions](https://docs.phcode.dev/videos/scss-live-preview)
 - [Check Node.js and npm in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/check-node-js-npm)
@@ -72,8 +58,24 @@
 - [Add video and audio in HTML with Phoenix Code, 21 seconds, Community (free)](https://docs.phcode.dev/videos/add-video-audio-html)
 - [Open HTML in Chrome and edit it in Phoenix Code Community, 24 seconds, Community (free) · Linux](https://docs.phcode.dev/videos/chrome-html-community)
 - [Type a copyright symbol in HTML with Phoenix Code, 16 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/type-copyright-symbol-in-html)
+- [Wrap an HTML heading in a div in Community, 20 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/wrap-in-div-html)
 - [Load hosted CSS and images in HTML Viewer, 11 seconds](https://docs.phcode.dev/videos/html-viewer-hosted-resources)
 - [Test inline JavaScript in HTML Viewer, 18 seconds](https://docs.phcode.dev/videos/html-viewer-inline-javascript)
+
+## AI assistants
+
+- [Add OpenRouter to the Codex tab in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/openrouter-codex)
+- [Change a heading with Ask AI in Phoenix Pro, 23 seconds](https://docs.phcode.dev/videos/edit-heading-with-visual-ai)
+- [Check which model answered Codex in OpenRouter Logs, 12 seconds, Phoenix Pro](https://docs.phcode.dev/videos/openrouter-codex-check)
+- [Set DeepSeek as the default model for Codex CLI in Phoenix Code, 26 seconds, Phoenix Pro](https://docs.phcode.dev/videos/openrouter-codex-default)
+- [Set up Codex CLI in Phoenix Pro, 29 seconds](https://docs.phcode.dev/videos/set-up-codex-cli)
+- [Check DeepSeek’s edits to a day and night trail card, 26 seconds, Both editions](https://docs.phcode.dev/videos/phoenix-ai-trail-card)
+- [Connect Visual AI to OpenRouter in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/openrouter-claude)
+- [Set DeepSeek as the default for all projects in Visual AI, 25 seconds, Both editions](https://docs.phcode.dev/videos/visual-ai-default-model)
+- [Set up a DeepSeek project in Phoenix Code, 30 seconds, Both editions](https://docs.phcode.dev/videos/openrouter-setup)
+- [Set up Claude Code for Visual AI in Phoenix Code, 30 seconds, Both editions](https://docs.phcode.dev/videos/set-up-claude-code)
+- [Verify that DeepSeek answered in Visual AI, 30 seconds, Both editions](https://docs.phcode.dev/videos/openrouter-check)
+- [Edit a CSS button rule with Ask AI in Phoenix Code, 24 seconds, Community (free)](https://docs.phcode.dev/videos/edit-css-with-visual-ai)
 
 ## Projects and files
 

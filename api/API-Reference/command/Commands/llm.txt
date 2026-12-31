@@ -226,6 +226,24 @@ Opens new window
 
 **Kind**: global variable
 
+## FILE_NEW_PROJECT_TAB
+
+Opens a new project tab with the default project (desktop app with project tabs)
+
+**Kind**: global variable
+
+## FILE_NEXT_PROJECT_TAB
+
+Shows the next project tab of the window (desktop app with project tabs)
+
+**Kind**: global variable
+
+## FILE_PREVIOUS_PROJECT_TAB
+
+Shows the previous project tab of the window (desktop app with project tabs)
+
+**Kind**: global variable
+
 ## FILE_CLOSE_WINDOW
 
 Closes current window
@@ -1247,6 +1265,9 @@ Toggles file history view in history panel
 - [FILE_OPEN_PREFERENCES](https://docs.phcode.dev/api/API-Reference/command/Commands#file_open_preferences)
 - [FILE_OPEN_KEYMAP](https://docs.phcode.dev/api/API-Reference/command/Commands#file_open_keymap)
 - [FILE_NEW_WINDOW](https://docs.phcode.dev/api/API-Reference/command/Commands#file_new_window)
+- [FILE_NEW_PROJECT_TAB](https://docs.phcode.dev/api/API-Reference/command/Commands#file_new_project_tab)
+- [FILE_NEXT_PROJECT_TAB](https://docs.phcode.dev/api/API-Reference/command/Commands#file_next_project_tab)
+- [FILE_PREVIOUS_PROJECT_TAB](https://docs.phcode.dev/api/API-Reference/command/Commands#file_previous_project_tab)
 - [FILE_CLOSE_WINDOW](https://docs.phcode.dev/api/API-Reference/command/Commands#file_close_window)
 - [FILE_QUIT](https://docs.phcode.dev/api/API-Reference/command/Commands#file_quit)
 - [EDIT_UNDO](https://docs.phcode.dev/api/API-Reference/command/Commands#edit_undo)

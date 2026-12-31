@@ -1,0 +1,22 @@
+# Wrap an HTML heading in a div in Community
+
+[Open the original page](https://docs.phcode.dev/videos/wrap-in-div-html)
+
+20 seconds · On-screen instructions
+
+[Cut the heading and its h1 tags, type the opening div tag, paste the heading inside the new container and save](https://docs.phcode.dev/tutorials/media/wrap-div-community.mp4)
+
+The code editor shows index.html from the first-website folder. The heading on the Trail Notes home page is on line 20.
+
+[Try the HTML steps in Community](https://docs.phcode.dev/docs/tutorials/wrap-in-div?edition=community#community-wrap)
+
+**Read the video’s on-screen instructions**
+
+1. Select the heading and both tags.
+2. Choose Edit, then Cut.
+3. Type an opening div tag on the empty line.
+4. Look for the closing tag.
+5. Choose Edit, then Paste.
+6. The heading is inside the div.
+7. Save index.html.
+8. Check both ends of the line.

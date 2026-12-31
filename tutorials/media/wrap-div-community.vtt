@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.350 line:25% position:50%,center size:94%
+Select the heading and both tags.
+
+00:00:03.350 --> 00:00:06.400 line:43% position:50%,center size:94%
+Choose Edit, then Cut.
+
+00:00:06.400 --> 00:00:08.780 line:25% position:50%,center size:94%
+Type an opening div tag on the empty line.
+
+00:00:08.780 --> 00:00:10.350 line:25% position:50%,center size:94%
+Look for the closing tag.
+
+00:00:10.350 --> 00:00:13.350 line:43% position:50%,center size:94%
+Choose Edit, then Paste.
+
+00:00:13.350 --> 00:00:15.300 line:25% position:50%,center size:94%
+The heading is inside the div.
+
+00:00:15.300 --> 00:00:17.600 line:43% position:50%,center size:94%
+Save index.html.
+
+00:00:17.600 --> 00:00:20.200 line:25% position:50%,center size:94%
+Check both ends of the line.

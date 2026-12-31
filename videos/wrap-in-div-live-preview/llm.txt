@@ -1,0 +1,25 @@
+# Wrap a heading in a div in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/wrap-in-div-live-preview)
+
+25 seconds · On-screen instructions
+
+[Select the Trail Notes heading in Design Mode, choose Wrap and Div in Insert Element, then save and check the HTML](https://docs.phcode.dev/tutorials/media/wrap-div-pro.mp4)
+
+The Trail Notes home page is open beside index.html in Phoenix Pro. The pen starts out gray.
+
+[Try wrapping a heading in Phoenix Pro](https://docs.phcode.dev/docs/tutorials/wrap-in-div?edition=pro#pro-wrap)
+
+**Read the video’s on-screen instructions**
+
+1. Open Design Mode.
+2. Click the pen if it’s gray.
+3. Click the heading once.
+4. Click + on the blue toolbar.
+5. Click Wrap at the top right.
+6. Click Div.
+7. The label changes to div.
+8. Save index.html.
+9. Return to the code.
+10. The div starts above the heading.
+11. It ends below the heading.

@@ -177,6 +177,8 @@ At the top of the panel, four position buttons control where the new element wil
 - **Inside**: Inserts the new element as the last child of the selected element
 - **Wrap**: Wraps the selected element inside the new element
 
+To keep a heading and put a container around it, [wrap the heading in a div](https://docs.phcode.dev/docs/tutorials/wrap-in-div?edition=pro#pro-wrap).
+
 > The **Inside** option is disabled for void elements (like `<img>` or `<br>`) since they cannot have children. The **Wrap** option only shows container elements (like `<div>`, `<section>`, `<form>`, etc.).
 
 ### Picking an Element

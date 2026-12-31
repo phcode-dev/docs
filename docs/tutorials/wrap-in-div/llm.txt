@@ -1,0 +1,82 @@
+# Wrap an HTML element in a div
+
+[Open the original page](https://docs.phcode.dev/docs/tutorials/wrap-in-div)
+
+A `<div>` is a container you can use to group and style parts of a web page. **Wrapping a heading** puts the whole heading, including its `<h1>` and `</h1>` tags, inside that container.
+
+In **Phoenix Pro**, select the heading in Live Preview and choose **+ → Wrap → Div**. In **Community (free)**, move the heading between `<div>` and `</div>` in the HTML.
+
+## 1. Open the practice website
+
+Already have a page open? [Start with your own heading](https://docs.phcode.dev/docs/tutorials/wrap-in-div#wrap-the-heading).
+
+1. [Download Trail Notes (ZIP)](https://docs.phcode.dev/tutorials/first-website.zip). In **Downloads**, find `first-website.zip`. On Windows, right-click it and choose **Extract All… → Extract**. On Mac, double-click it. On Linux, right-click it and choose **Extract Here**.
+2. In Phoenix Code, click the **folder with a plus sign** at the top left and choose **Open Folder…**. Open the extracted **first-website** folder. If you see another **first-website** inside, open that one too.
+3. When you see **images**, stay in **first-website**. Click **Select Folder** on Windows, **Open** on Mac, or **Select** or **Open** on Linux. In a browser, click **Allow** if asked to view this folder.
+4. Under **Files** on the left, double-click `index.html`. If Live Preview is closed, click the **lightning bolt** on the right. If asked, choose **Trust & Execute Preview** for this practice site.
+
+Look for **A little time outside.** above the hills. If you see **Sunday walks**, you opened the Visual AI example. [Watch how to open Trail Notes on Windows, Mac or Linux](https://docs.phcode.dev/docs/quick-start-project#practice-site).
+
+## 2. Wrap the heading
+
+**Phoenix Pro**
+
+### Wrap with the Insert Element menu in Phoenix Pro
+
+1. Click the **maximize icon** at the top of Live Preview to enter **Design Mode**. If the **pen** is gray, click it to turn on **Edit Mode**. The pen turns orange.
+
+2. Click **A little time outside.** once. Check that the blue toolbar above the heading says **h1**.
+
+3. On that toolbar, click the **plus sign** to open **Insert Element**. At the top right of the panel, click **Wrap**. The list changes.
+
+   [![Insert Element with Wrap selected and Div first in the list below the heading.](https://docs.phcode.dev/assets/images/wrap-div-menu-ab0046dcc0848dd7392a84cd232f2c33.png)](https://docs.phcode.dev/tutorials/media/wrap-div-menu.png)
+
+4. Click **Div** at the top left of the list. The blue toolbar now says **div** because the new container is selected. The heading stays in place.
+
+5. Click the **Save File icon** on the left. If your browser asks for permission, choose **Save changes**.
+
+6. Click the **restore icon** at the top of the preview to see the code. Look for `<div>` above the heading and `</div>` below it.
+
+[Select the Trail Notes heading in Design Mode, choose Wrap and Div in Insert Element, then save and check the HTML](https://docs.phcode.dev/tutorials/media/wrap-div-pro.mp4)
+
+[Open video](https://docs.phcode.dev/videos/wrap-in-div-live-preview)
+
+**See the word “Content” below the heading?** You added a separate div with **After**, the default choice. If that was your last edit, press **Ctrl+Z** on Windows or Linux, or **Cmd+Z** on Mac. Click the heading again and choose **+ → Wrap → Div**.
+
+**Community (free)**
+
+### Wrap the heading in HTML in Community
+
+1. In the code editor, find `<h1>A little time outside.</h1>` in `index.html`. Drag from just before `<h1>` to just after `</h1>` to select the heading and both tags.
+
+2. Choose **Edit → Cut** (**Ctrl+X** on Windows or Linux, **Cmd+X** on Mac). The heading disappears for a moment. Leave the cursor on that line.
+
+3. Type `<div>` yourself. Copying it would replace the heading you just cut. Phoenix Code adds `</div>` and leaves the cursor between the tags.
+
+   [![The cursor between the opening and closing div tags on line 20 of index.html.](https://docs.phcode.dev/assets/images/wrap-div-caret-4b9a6e0edc5a2f3b694cc470d66db911.png)](https://docs.phcode.dev/tutorials/media/wrap-div-caret.png)
+
+4. Choose **Edit → Paste** (**Ctrl+V** on Windows or Linux, **Cmd+V** on Mac). The heading returns, with `<div>` at the start and `</div>` at the end of the line.
+
+5. Click the **Save File icon** on the left to save `index.html`. Check that the heading still appears once in Live Preview.
+
+[Cut the heading and its h1 tags, type the opening div tag, paste the heading inside the new container and save](https://docs.phcode.dev/tutorials/media/wrap-div-community.mp4)
+
+[Open video](https://docs.phcode.dev/videos/wrap-in-div-html)
+
+**No closing tag?** If you only see `<div>`, paste the heading immediately after it. Then type `</div>` after `</h1>` and save.
+
+## 3. Check the saved HTML
+
+The page can look exactly the same. A plain [div](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/div) has no visible border or background. In `index.html`, check that the heading is inside the two tags and the paragraph beginning **Welcome to Trail Notes** is still outside them.
+
+```html
+<div>
+  <h1>A little time outside.</h1>
+</div>
+```
+
+The same HTML works on one line. To see how a container can control the position of several items, try [centering two buttons together](https://docs.phcode.dev/docs/tutorials/center-text-and-buttons).
+
+- [1. Open the practice website](https://docs.phcode.dev/docs/tutorials/wrap-in-div#open-the-page)
+- [2. Wrap the heading](https://docs.phcode.dev/docs/tutorials/wrap-in-div#wrap-the-heading)
+- [3. Check the saved HTML](https://docs.phcode.dev/docs/tutorials/wrap-in-div#check-the-html)
