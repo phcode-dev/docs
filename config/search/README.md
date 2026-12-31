@@ -114,6 +114,10 @@ the developer reference and blog results in the checks.
   under the nearest level-two heading, API entries keep their own anchors,
   and each blog article or watch page groups its sections together. The best
   match retains its precise destination, including tab parameters.
+- Keyword search reads table headings and cells in page order. In the URL
+  Tester, check that a term found only in a table appears under the right
+  section, with a space between neighboring values. Check the keyword record
+  itself. A match in the AI index alone can hide a missing keyword result.
 - The keyword extractor temporarily adds qualified calls such as `object.method`
   from standalone code blocks beside their original examples. In the URL
   Tester, check that the method appears in the correct section and that the
