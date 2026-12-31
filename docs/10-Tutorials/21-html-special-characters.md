@@ -26,27 +26,27 @@ Already have your page open? [Add the symbol](#copyright) or [look up the HTML c
 3. Double-click `index.html` in the file list. If the website is hidden, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right. If asked, choose **Trust & Execute Preview** for this practice site.
 4. Scroll to the bottom of **Live Preview**. Look below **Read about this project →** for the footer.
 
-## 2. Add a copyright symbol {#copyright}
+## 2. Insert a copyright symbol in the footer {#copyright}
 
 <Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
 <TabItem value="pro" label="Phoenix Pro">
 
-### Paste © in Live Preview {#pro-copyright}
+### Edit footer text in Live Preview {#pro-copyright}
 
-Copy this line using the copy button in the box.
+In **Phoenix Pro**, use **Edit Text** to insert a special character without typing HTML. Copy just **©** for your own page, or use the copy button to copy the whole line for the practice page.
 
 ```text
 © Trail Notes
 ```
 
 1. Click the <TutorialIcon name="expand" label="maximize icon" /> in the preview toolbar for **Design Mode**. If the <TutorialIcon name="pen" label="pen" /> is gray, click it to turn on **Edit Mode**. The pen turns orange.
-2. Click **Made with Phoenix Code.** once. Look for the blue toolbar marked **footer**. Click the pencil beside the **+** on that toolbar.
+2. Click the footer text once (**Made with Phoenix Code.** on the practice page). On the blue toolbar marked **footer**, click **Edit Text** (the pencil beside **+**).
 
    [![The blue footer toolbar in Phoenix Pro with the pencil between the plus and duplicate buttons](/tutorials/media/html-symbols-pro-tools.png)](pathname:///tutorials/media/html-symbols-pro-tools.png)
 
    If the dark **Styles Bar** covers the footer, click the button at its far right to move the bar to the top.
 
-3. When the **B**, **I** and **U** buttons appear, select the footer text. Press **Ctrl+A** on Windows or Linux, or **Cmd+A** on Mac. Only the words in the footer should be highlighted.
+3. When the **B**, **I** and **U** buttons appear, click where you want to insert **©**. To replace the whole practice footer instead, press **Ctrl+A** on Windows or Linux, or **Cmd+A** on Mac. Only the words in the footer should be highlighted.
 4. Paste with **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. Press **Enter** to apply the change.
 5. Click the <TutorialIcon name="save" label="floppy disk" /> on the left to save `index.html`. Click the orange pen to turn off **Edit Mode** and check for **© Trail Notes**.
 
@@ -58,6 +58,8 @@ Copy this line using the copy button in the box.
 <TabItem value="community" label="Community (free)">
 
 ### Type the copyright symbol in HTML {#community-copyright}
+
+To keep the existing text in **Community (free)**, put the cursor where you want **©** and type `&copy;`. To replace the whole practice footer, follow these steps.
 
 1. In the code editor, scroll to the bottom of `index.html`. If the preview fills the workspace, click the <TutorialIcon name="restore" label="restore icon" /> in its toolbar to bring back the code.
 2. Find `<footer>Made with Phoenix Code.</footer>`. Drag across **Made with Phoenix Code.** including the period. Leave `<footer>` and `</footer>` in place.
@@ -86,7 +88,11 @@ Copy this line using the copy button in the box.
 
 ## HTML entities for other special characters {#html-entities}
 
-An **HTML entity** is a code that a browser displays as a character. Use these codes in the HTML editor. When you edit the words directly in Live Preview, paste the character you want people to see.
+An **HTML entity** is a code that a browser displays as a character. When you edit the words directly in Live Preview, paste the character you want people to see.
+
+### Display an ampersand or angle brackets in HTML
+
+In the HTML editor, use `&amp;` for **&amp;**. To display **&lt;** and **&gt;** on the page, type `&lt;` and `&gt;`. Keep the semicolon at the end of each code.
 
 | Character | Type in HTML | What visitors see |
 | --- | --- | --- |

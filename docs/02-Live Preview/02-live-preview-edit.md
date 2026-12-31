@@ -199,11 +199,11 @@ After inserting an element, Phoenix Code automatically selects it in the Live Pr
 
 ## Inline Text Editing
 
-The **Inline Text Editing** feature lets you modify text content directly in the Live Preview, with all changes automatically synced to the source code.
+In **Phoenix Pro**, turn on **Edit Mode** with the pen in the Live Preview toolbar. Click the words you want to change once, then click **Edit Text** (the pencil beside **+**) on the blue toolbar. You can also double-click the words. Look for the **B**, **I** and **U** buttons before typing.
 
-To start editing, **double-click** an element in the Live Preview or click the **Edit Text** button *(pen icon)* in the Control Box.  
-Edit the text as needed, then press `Enter` to save or `Esc` to cancel.  
-To insert a line break, press `Shift + Enter`.
+To keep the existing words, click between them and type or paste the new text. To replace words, select them first. For example, you can [put © before your name in a footer](/docs/tutorials/html-special-characters?edition=pro#pro-copyright).
+
+Press `Enter` to apply the edit or `Esc` to cancel. Use `Shift + Enter` to insert a line break. Save the HTML file after you apply the change.
 
 <VideoPlayer
   src="https://docs-images.phcode.dev/videos/live-preview-edit/inline-text-editing.mp4"
