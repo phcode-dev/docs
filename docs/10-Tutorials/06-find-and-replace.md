@@ -62,9 +62,11 @@ A **match** is one place where the old text appears. Phoenix Code highlights a m
 
 ## Find and replace special characters {#special-characters}
 
+Adding a new symbol to a web page? [Insert a copyright symbol or another special character in HTML](/docs/tutorials/html-special-characters). Use the steps below to replace text that’s already there.
+
 In [Find → Replace](#2-enter-the-old-and-new-text), leave **Regular Expression** (`.*`) off to search for punctuation exactly as you typed it.
 
-- **Insert a copyright symbol.** Type `(c)` in **Find…** and paste `©` into **Replace with…**. This changes `Trail (c)` to `Trail ©`.
+- **Replace `(c)` with ©.** Type `(c)` in **Find…** and paste `©` into **Replace with…**. This changes `Trail (c)` to `Trail ©`.
 - **Change punctuation.** To change `Hello.` to `Hello!`, enter `.` in **Find…** and `!` in **Replace with…**. With regular expressions on, a period can match almost any character.
 
 Check the highlighted match and click **Replace** once before changing the rest of the file.

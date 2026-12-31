@@ -38,6 +38,7 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 
 ## Work with text
 
+- **[Add special characters in HTML](/docs/tutorials/html-special-characters).** Put © in a footer or show a tag like `<h1>` as text on a web page.
 - **[Compare two files](/docs/file-management#compare-two-files).** Open two stylesheets side by side or use Git to find the exact lines that changed.
 - **[Edit text and change fonts](/docs/tutorials/edit-text-fonts):** change a heading, choose its font, and adjust its size using Pro's visual controls or Community's HTML and CSS steps.
 - **[Find in Files](/docs/Features/find-in-files):** search across your project and open a matching line.
