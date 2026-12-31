@@ -22,7 +22,7 @@ const GUIDES = ['intro', 'run-code', 'startup-crash', 'tutorials', 'tutorials/ad
   'tutorials/add-html-table', 'tutorials/link-to-section', 'tutorials/center-text-and-buttons',
   'tutorials/link-css-to-html', 'tutorials/link-javascript-to-html', 'tutorials/javascript-functions', 'tutorials/add-video-and-audio',
   'tutorials/install-node-js', 'tutorials/compile-scss-to-css', 'tutorials/javascript-arrow-keys',
-  'tutorials/html-special-characters'];
+  'tutorials/html-special-characters', 'tutorials/wrap-in-div'];
 const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-pdf-without-losing-quality',
   'html-preview-missing-css-images-javascript', 'how-to-add-a-favicon-in-html', 'compare-two-json-files',
   'convert-markdown-to-pdf-with-page-breaks', 'open-an-html-file-in-chrome',
