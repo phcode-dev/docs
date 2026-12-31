@@ -110,7 +110,9 @@ function extractSearchRecords({$, url, helpers}, format, resolveTabUrl) {
         lvl4: ['article h4', 'main h4', 'h4'],
         lvl5: ['article h5', 'main h5', 'h5'],
         lvl6: ['article h6', 'main h6', 'h6'],
-        content: contentSelector + ' p, ' + contentSelector + ' li',
+        // Separate cells keep adjacent values from running together. A cell
+        // inside a list item, or text inside a cell, is already covered.
+        content: contentSelector + ' :is(p, li, th, td):not(th *, td *, li th, li td)',
       },
       aggregateContent: true,
       recordVersion: 'v3',

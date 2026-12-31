@@ -60,6 +60,27 @@ test('keyword and AI extraction keep the article without navigation or the next 
   }
 });
 
+test('keyword search reads each table cell separately in its own article section', () => {
+  const html = '<main><article><h1>Guide</h1><h2 id="keys">Shortcuts</h2><p>Open the menu.</p>' +
+    '<table><thead><tr><th>Action</th><th>Key</th></tr></thead>' +
+    '<tbody><tr><th scope="row"><a href="/run">Run</a></th><td><code>F5</code></td></tr>' +
+    '<tr><td>Stop</td><td><p>Shift + F5</p></td></tr></tbody></table>' +
+    '<ul><li>See also <table><tr><td>Other controls</td></tr></table></li></ul></article>' +
+    '<aside><table><tr><td>Outside the guide</td></tr></table></aside></main>';
+  const context = fixture('https://docs.phcode.dev/docs/example', html);
+  const original = context.$.html();
+  context.helpers.docsearch = ({recordProps, aggregateContent}) => {
+    const selected = context.$(recordProps.content);
+    assert.equal(aggregateContent, true);
+    assert.deepEqual(selected.map((_, node) => context.$(node).text()).get(), [
+      'Open the menu.', 'Action', 'Key', 'Run', 'F5', 'Stop', 'Shift + F5', 'See also Other controls',
+    ]);
+    return [];
+  };
+  extractDocSearchRecords(context);
+  assert.equal(context.$.html(), original);
+});
+
 test('section links select the edition without losing encoded paths, unrelated query parameters or fragments', () => {
   const url = 'https://docs.phcode.dev/docs/A%20Guide?lang=en#copy-your-picture';
   const context = fixture('https://docs.phcode.dev/docs/A%20Guide', '<main><h3 id="copy-your-picture" data-search-params="edition=community">Copy your picture</h3></main>', [
