@@ -31,7 +31,7 @@ Create an [OpenRouter API key](https://openrouter.ai/settings/keys) with a small
 
 ## 1. Open a practice project {#practice}
 
-1. <a href="/tutorials/trail-notes.zip" download>Download Trail Notes</a> and extract the ZIP.
+1. <a href="/tutorials/trail-notes.zip" download>Download the Sunday walks example</a> and extract `trail-notes.zip`.
 2. In Phoenix Code, choose [**File → Open Folder**](/docs/quick-start-project#open-folder). Select the folder containing `index.html`, `ridge.svg` and `example.html`.
 3. In **Files**, open **index.html**. Look for the heading **Sunday walks**.
 

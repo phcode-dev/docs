@@ -21,13 +21,13 @@ import {Walkthrough, Prompt} from './_steps';
 
 In **Phoenix Pro** and **Community (free)**, you can use your current Visual AI model. The video replays two edits made by [DeepSeek through OpenRouter](./01-visual-ai.md). Your design may look different.
 
-## 1. Open Trail Notes {#practice}
+## 1. Open the Sunday walks example {#practice}
 
 <Walkthrough video={videos.edit}>
 
 Already have the original **Sunday walks** page open? [Skip to the first prompt](#edit).
 
-1. <a href="/tutorials/trail-notes.zip" download>Download Trail Notes</a> and extract the ZIP.
+1. <a href="/tutorials/trail-notes.zip" download>Download the Sunday walks example</a> and extract `trail-notes.zip`.
 2. In the [desktop app](/docs/intro), choose **File → Open Folder**. Select the folder containing `index.html`, `ridge.svg` and `example.html`.
 3. Open **index.html**. Click the <TutorialIcon name="preview" label="lightning bolt" /> on the right to open **Live Preview**. You should see **Sunday walks** and **Next walk at 9 am**.
 
