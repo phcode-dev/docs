@@ -3,7 +3,7 @@
     "watchPath": "/videos/open-project-pro-windows",
     "guidePath": "/docs/quick-start-project?os=windows&edition=pro#open-folder",
     "topic": "Projects and files",
-    "title": "Edit a heading in Phoenix Pro Design Mode on Windows",
+    "title": "Open a project in Phoenix Pro on Windows",
     "context": "The Trail Notes website is in Documents on Windows. The orange pen shows that Edit Mode is already on. If your pen is gray, click it before editing the heading.",
     "source": "/tutorials/media/open-project-pro-windows.mp4",
     "poster": "/tutorials/media/open-project-pro-windows.jpg",
@@ -12,19 +12,19 @@
     "height": 1008,
     "label": "Open first-website in Phoenix Pro on Windows, double-click the heading in Design Mode and save the new text to index.html",
     "metadata": {
-      "name": "Edit a heading in Phoenix Pro Design Mode on Windows",
-      "description": "Use Select Folder in Phoenix Pro on Windows. Double-click the heading in Design Mode, change “outside” to “away” and save index.html.",
+      "name": "Open a project in Phoenix Pro on Windows",
+      "description": "Open a local project in Phoenix Pro on Windows. Double-click a heading in Design Mode, change “outside” to “away” and save index.html.",
       "duration": "PT29.3S",
       "dateCreated": "2026-12-18"
     },
-    "guideLinkText": "Download the practice website and follow the steps",
+    "guideLinkText": "Open your own folder or try the practice website",
     "durationLimitSeconds": 30
   },
   "windows": {
     "watchPath": "/videos/open-project-windows",
     "guidePath": "/docs/quick-start-project?os=windows&edition=community#open-folder",
     "topic": "Projects and files",
-    "title": "Open a folder and edit HTML in Phoenix Code Community on Windows",
+    "title": "Open a project in Community on Windows",
     "context": "The Trail Notes practice website is in Documents on Windows. This recording shows the code editor steps available in Community (free) and Phoenix Pro.",
     "source": "/tutorials/media/open-project-windows.mp4",
     "poster": "/tutorials/media/open-project-windows.jpg",
@@ -33,19 +33,19 @@
     "height": 1008,
     "label": "Open first-website on Windows, edit the heading in index.html, check Live Preview and save the file",
     "metadata": {
-      "name": "Open a folder and edit HTML in Phoenix Code Community on Windows",
-      "description": "Use Select Folder on Windows to open a site in Phoenix Code Community. Edit a heading in index.html, check Live Preview and press Ctrl+S.",
+      "name": "Open a project in Community on Windows",
+      "description": "Open a local project in Phoenix Code Community on Windows. Edit a heading in index.html, check Live Preview and press Ctrl+S.",
       "duration": "PT26.6S",
       "dateCreated": "2026-12-18"
     },
-    "guideLinkText": "Download the practice website and follow the steps",
+    "guideLinkText": "Open your own folder or try the practice website",
     "durationLimitSeconds": 30
   },
   "proMacos": {
     "watchPath": "/videos/open-project-pro-macos",
     "guidePath": "/docs/quick-start-project?os=macos&edition=pro#open-folder",
     "topic": "Projects and files",
-    "title": "Edit a heading in Phoenix Pro Design Mode on macOS",
+    "title": "Open a project in Phoenix Pro on macOS",
     "context": "The Trail Notes website is in Documents on macOS. The orange pen shows that Edit Mode is already on. If your pen is gray, click it before editing the heading.",
     "source": "/tutorials/media/open-project-pro-macos.mp4",
     "poster": "/tutorials/media/open-project-pro-macos.jpg",
@@ -54,19 +54,19 @@
     "height": 1008,
     "label": "Open first-website in Phoenix Pro on macOS, double-click the heading in Design Mode and save the new text to index.html",
     "metadata": {
-      "name": "Edit a heading in Phoenix Pro Design Mode on macOS",
-      "description": "Open a website in Phoenix Pro on macOS. In Design Mode, double-click the heading, change “outside” to “away” and save index.html.",
+      "name": "Open a project in Phoenix Pro on macOS",
+      "description": "Open a local project in Phoenix Pro on macOS. Double-click a heading in Design Mode, change “outside” to “away” and save index.html.",
       "duration": "PT29.3S",
       "dateCreated": "2026-12-18"
     },
-    "guideLinkText": "Download the practice website and follow the steps",
+    "guideLinkText": "Open your own folder or try the practice website",
     "durationLimitSeconds": 30
   },
   "macos": {
     "watchPath": "/videos/open-project-macos",
     "guidePath": "/docs/quick-start-project?os=macos&edition=community#open-folder",
     "topic": "Projects and files",
-    "title": "Open a folder and edit HTML in Phoenix Code Community on macOS",
+    "title": "Open a project in Community on macOS",
     "context": "The Trail Notes practice website is in Documents on macOS. This recording shows the code editor steps available in Community (free) and Phoenix Pro.",
     "source": "/tutorials/media/open-project-macos.mp4",
     "poster": "/tutorials/media/open-project-macos.jpg",
@@ -75,19 +75,19 @@
     "height": 1008,
     "label": "Open first-website on macOS, edit the heading in index.html, check Live Preview and save the file",
     "metadata": {
-      "name": "Open a folder and edit HTML in Phoenix Code Community on macOS",
-      "description": "Open a website folder on macOS in Phoenix Code Community. Edit index.html, check the new heading in Live Preview and press Command+S.",
+      "name": "Open a project in Community on macOS",
+      "description": "Open a local project in Phoenix Code Community on macOS. Edit a heading in index.html, check Live Preview and press Command+S.",
       "duration": "PT26.6S",
       "dateCreated": "2026-12-18"
     },
-    "guideLinkText": "Download the practice website and follow the steps",
+    "guideLinkText": "Open your own folder or try the practice website",
     "durationLimitSeconds": 30
   },
   "proLinux": {
     "watchPath": "/videos/open-project-pro-linux",
     "guidePath": "/docs/quick-start-project?os=linux&edition=pro#open-folder",
     "topic": "Projects and files",
-    "title": "Edit a heading in Phoenix Pro Design Mode on Linux",
+    "title": "Open a project in Phoenix Pro on Linux",
     "context": "The Trail Notes website is in Documents on Linux. The orange pen shows that Edit Mode is already on. If your pen is gray, click it before editing the heading.",
     "source": "/tutorials/media/open-project-pro-linux.mp4",
     "poster": "/tutorials/media/open-project-pro-linux.jpg",
@@ -96,19 +96,19 @@
     "height": 1088,
     "label": "Open first-website in Phoenix Pro on Linux, double-click the heading in Design Mode and save the new text to index.html",
     "metadata": {
-      "name": "Edit a heading in Phoenix Pro Design Mode on Linux",
-      "description": "Open a website in Phoenix Pro on Linux. In Design Mode, double-click the heading, change “outside” to “away” and save index.html.",
+      "name": "Open a project in Phoenix Pro on Linux",
+      "description": "Open a local project in Phoenix Pro on Linux. Double-click a heading in Design Mode, change “outside” to “away” and save index.html.",
       "duration": "PT29.3S",
       "dateCreated": "2026-12-18"
     },
-    "guideLinkText": "Download the practice website and follow the steps",
+    "guideLinkText": "Open your own folder or try the practice website",
     "durationLimitSeconds": 30
   },
   "linux": {
     "watchPath": "/videos/open-project",
     "guidePath": "/docs/quick-start-project?os=linux&edition=community#open-folder",
     "topic": "Projects and files",
-    "title": "Open a folder and edit HTML in Phoenix Code Community on Linux",
+    "title": "Open a project in Community on Linux",
     "context": "The Trail Notes practice website is in Documents on Linux. This recording shows the code editor steps available in Community (free) and Phoenix Pro.",
     "source": "/tutorials/media/open-project.mp4",
     "poster": "/tutorials/media/open-project.jpg",
@@ -117,12 +117,12 @@
     "height": 948,
     "label": "Open first-website on Linux, edit the heading in index.html, check Live Preview and save the file",
     "metadata": {
-      "name": "Open a folder and edit HTML in Phoenix Code Community on Linux",
-      "description": "Open a website folder on Linux in Phoenix Code Community. Edit the heading in index.html, check Live Preview and choose File → Save File.",
+      "name": "Open a project in Community on Linux",
+      "description": "Open a local project in Phoenix Code Community on Linux. Edit a heading in index.html, check Live Preview and choose File → Save File.",
       "duration": "PT26.5S",
       "dateCreated": "2026-12-18"
     },
-    "guideLinkText": "Download the practice website and follow the steps",
+    "guideLinkText": "Open your own folder or try the practice website",
     "durationLimitSeconds": 30
   }
 }

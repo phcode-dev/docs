@@ -3,7 +3,7 @@ title: Quick start guide
 sidebar_label: Quick start
 toc_max_heading_level: 2
 slug: "/quick-start-project"
-description: Open a website folder on Windows, macOS or Linux. Edit a heading on the page in Phoenix Pro or in HTML in Community, then save your work.
+description: Open an existing project in Phoenix Code on Windows, Mac or Linux. Preview your website, change a heading and save it in Phoenix Pro or Community.
 image: /tutorials/media/open-project-pro-windows.jpg
 ---
 
@@ -18,17 +18,33 @@ import TabItem from '@theme/TabItem';
 import chooseFolder from '@site/src/data/choose-project-linux-video.json';
 import openProject from '@site/src/data/open-project-videos.json';
 
-Open a website folder and save your first edit in Phoenix Code. You’ll change a heading on your own website or follow along with the practice site below.
+Phoenix Code calls the folder that holds your website a **project**. You can open an existing website from your computer and edit it right where it is.
 
-Phoenix Code calls the folder that holds your website a **project**. You can leave your HTML, CSS and images where they are.
+Starting from scratch? [Create a new HTML project](#create-a-html-project) or [follow the videos with a practice website](#practice-site). If you have [just one HTML file](#one-file), you can open it directly in the desktop app.
 
-Have [just one HTML file](#one-file)? You can open it directly in the desktop app. To start from scratch, [create an HTML project in Phoenix Code](#create-a-html-project). Already working in another folder? [Switch projects](#recent-projects).
+## Open a local project folder {#open-folder}
 
-## Open a folder {#open-folder}
+To open an existing project in **Phoenix Pro** or **Community (free)**, choose **File → Open Folder…**. This works in the [desktop app](/docs/intro) and at [web.phcode.dev](https://web.phcode.dev/) in Chrome or Edge on a computer.
 
-In **Phoenix Pro**, you can change a heading directly on the page. In **Community (free)**, edit the HTML and watch Live Preview update. Both methods save the change in `index.html`.
+If you’re on the **Start Project** screen, click the yellow **Open Folder…** icon. You can bring this window back with the <TutorialIcon name="startProject" label="folder with a plus sign" /> at the top left.
 
-Use the [desktop app](/docs/intro) or open [web.phcode.dev](https://web.phcode.dev/) in Chrome or Edge on a computer. To follow the videos, [download the practice website](pathname:///tutorials/first-website.zip).
+[![In Start Project, Open Folder is the yellow folder below Default Project.](/tutorials/media/start-project-open-folder.png)](pathname:///tutorials/media/start-project-open-folder.png)
+
+1. Find the folder that holds your website. For example, if `index.html`, `styles.css` and an `images` folder are all inside `first-website`, select **first-website**.
+2. On Windows, click **Select Folder**. On Mac, click **Open**. On Linux, look for **Select** or **Open**.
+3. If your browser asks to view the files, check the folder name before you click **Allow**. If it shows the wrong folder, decline and choose again.
+
+### Open your website in Live Preview {#open-the-site}
+
+Look under **Files** on the left. You should see your folder’s name and the files inside it. If you see **default project** or `phoenix-pro.html`, open **Start Project** again. [Choose your folder under Recent Projects](#recent-projects) or click **Open Folder…** if it isn’t listed.
+
+[![The first-website project in Files with index.html selected alongside about.html, contact.html and styles.css.](/tutorials/media/first-website-files.png)](pathname:///tutorials/media/first-website-files.png)
+
+Click the HTML page you want to see, often `index.html`. If **Live Preview** is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right. Choose **Trust & Execute Preview** only if you trust the project’s source. You can now [edit a heading](#save-your-edit).
+
+### Try the practice website {#practice-site}
+
+[Download Trail Notes (ZIP)](pathname:///tutorials/first-website.zip) to follow the videos. Look in **Downloads** for `first-website.zip`. Extract it to get a folder you can open in Phoenix Code.
 
 <OperatingSystemTabs groupId="tutorial-os" queryString="os">
 
@@ -58,16 +74,11 @@ In your file manager, move the ZIP to **Documents**, right-click it and choose *
 
 </OperatingSystemTabs>
 
-### Open the site in Phoenix Code {#open-the-site}
-
-1. Click the <TutorialIcon name="startProject" label="folder with a plus sign" /> at the top left to open **Start Project**. If the window is already open, go to step 2.
-2. Choose **Open Folder…**. Select the folder that contains `index.html`, then confirm. For the practice site, choose `first-website`. If your browser asks to view the folder, check its name before allowing access.
-3. In **Files** on the left, check that you see your folder's name. If you see **default project** or `phoenix-pro.html`, [reopen your folder](#recent-projects).
-4. Click `index.html`. If **Live Preview** is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right. Choose **Trust & Execute Preview** only for a project you trust.
-
-The practice page shows **Trail Notes** and the heading **A little time outside.**
+Click `index.html` under **Files**. Look for **Trail Notes** and the heading **A little time outside.** in [Live Preview](#open-the-site).
 
 ## Change a heading and save it {#save-your-edit}
+
+In **Phoenix Pro**, edit the heading directly on the page. In **Community (free)**, edit the HTML. On your own site, choose a heading you want to change and use your own text.
 
 <Tabs groupId="tutorial-edition" queryString="edition" defaultValue="pro">
 
@@ -118,19 +129,19 @@ On the first launch, **Default Project** opens a sample site. When you start the
 
 In the desktop app, your current project can be the default folder when **Open Folder…** brings up the file picker. You can go back to **Documents** to choose a different project.
 
-Save your work in **Phoenix Pro** or **Community (free)**, then choose **File → Open Folder…**. These steps assume you [extracted the practice site](#open-folder) into **Documents**.
+Save your work in **Phoenix Pro** or **Community (free)**, then choose **File → Open Folder…**. These steps assume you [extracted the practice site](#practice-site) into **Documents**.
 
 <OperatingSystemTabs groupId="tutorial-os" queryString="os">
 
 <TabItem value="windows" label="Windows">
 
-Choose **Documents** on the left. Click `first-website` once, then click **Select Folder**. [Watch the Windows steps](#open-folder).
+Choose **Documents** on the left. Click `first-website` once, then click **Select Folder**. [Watch the Windows steps](#practice-site).
 
 </TabItem>
 
 <TabItem value="macos" label="macOS">
 
-Click **Documents** in the sidebar. Select `first-website` and click **Open**. [Watch the Mac steps](#open-folder).
+Click **Documents** in the sidebar. Select `first-website` and click **Open**. [Watch the Mac steps](#practice-site).
 
 </TabItem>
 
@@ -148,13 +159,13 @@ Click **Documents** in the path at the top of the window. If you don’t see it,
 
 Look for `first-website` under **Files**. If Live Preview says **Nothing to preview!**, click `index.html` in that list. You should see **Trail Notes**.
 
-## What if I only have one HTML file? {#one-file}
+## Open one HTML file {#one-file}
 
 In the desktop app, choose **File → Open Files…** and select the HTML file. In the web app, [open its folder](#open-folder) and select the file in **Files**.
 
 If the page looks plain or pictures are missing, check that you have the files it links to. [Find the missing CSS, images or JavaScript](/blog/html-preview-missing-css-images-javascript#keep-local-files-in-the-expected-folders).
 
-## Create an HTML project {#create-a-html-project}
+## Create a new HTML project {#create-a-html-project}
 
 1. Click the <TutorialIcon name="startProject" label="folder with a plus sign" /> at the top left. In **Start Project**, choose **HTML5**.
 2. Enter a **Project name** and check the **Location** where Phoenix Code will create the folder. Choose a location you can find again.
