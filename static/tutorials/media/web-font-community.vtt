@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.920 line:31% position:50%,center size:94%
+In styles.css, open the Find menu.
+
+00:00:01.920 --> 00:00:03.530 line:31% position:50%,center size:94%
+Choose Find.
+
+00:00:03.530 --> 00:00:06.500 line:31% position:50%,center size:94%
+Type h1 to find the heading rule.
+
+00:00:06.500 --> 00:00:07.900 line:31% position:50%,center size:94%
+Press Esc to close Find.
+
+00:00:07.900 --> 00:00:11.300 line:31% position:50%,center size:94%
+Select the two font lines.
+
+00:00:11.300 --> 00:00:14.950 line:31% position:50%,center size:94%
+Paste both lines for Arial at 40px.
+
+00:00:14.950 --> 00:00:17.200 line:31% position:50%,center size:94%
+Click Save File on the left.
+
+00:00:17.200 --> 00:00:19.600 line:31% position:50%,center size:94%
+Check the new heading in Live Preview.
