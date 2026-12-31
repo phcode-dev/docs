@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.170 line:27% position:50%,center size:94%
+Line 21 runs off the screen.
+
+00:00:02.170 --> 00:00:04.420 line:34% position:50%,center size:94%
+Click View above the code.
+
+00:00:04.420 --> 00:00:07.140 line:34% position:50%,center size:94%
+Click Word Wrap.
+
+00:00:07.140 --> 00:00:10.360 line:27% position:50%,center size:94%
+Line 21 now fits on three rows.
+
+00:00:10.360 --> 00:00:13.400 line:27% position:50%,center size:94%
+The next line is still 22.

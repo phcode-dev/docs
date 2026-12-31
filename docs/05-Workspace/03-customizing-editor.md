@@ -16,6 +16,7 @@ In **Phoenix Pro** and **Community (free)**, you can resize the text in the edit
 
 - **File names and code are too small.** [Zoom in on the whole app](#zoom). The menus get bigger too.
 - **Only the code is too small.** [Make the code bigger](#font-size) or [set an exact font size](#font). The file names stay the same size.
+- **Long lines run off the screen after zooming in.** [Turn on Word Wrap](/docs/editing-text#word-wrap) to keep the larger text and read the whole line.
 - **The text in Live Preview is too small.** To make it bigger for visitors, [resize the text on your website](/docs/tutorials/edit-text-fonts).
 
 ## Zoom in, zoom out or reset zoom to 100% {#zoom}
