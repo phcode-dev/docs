@@ -19,25 +19,32 @@ The file picker looks much the same on most sites. Check the tool’s privacy no
 - **Conversion in your browser.** Your device downloads the software and builds the PDF. Look for a statement that your photos stay on your device while you use this specific tool.
 - **Conversion on a server.** The service receives your photo and returns a PDF. Check when it deletes both files and whether creating an account or a share link changes that period.
 
-On [Phoenix Code’s JPG to PDF page](https://phcode.dev/tools/jpg-to-pdf.html), look for the shield labeled **Your files stay on your device** above the file buttons. In our test with a sample photo and analytics blocked, the browser downloaded the software it needed to make the PDF. We saw no photo upload between choosing the JPG and saving the PDF.
+On [Phoenix Code’s JPG to PDF page](https://phcode.dev/tools/jpg-to-pdf.html), look for the green shield above **Choose JPG files**. It says **Your photos stay in this browser**. You can select **Try an example** to see how it works before choosing a personal photo.
 
-If another site says it uses HTTPS, that tells you the connection is encrypted. Uploading a document still gives the service a copy. If you need a private PDF converter and the site doesn’t explain where it processes files, use [the PDF tools built into Windows, Mac, iPhone or Android](https://docs.phcode.dev/blog/combine-photos-into-one-pdf#use-the-tools-on-your-device). For a work or school document, check which tools your organization allows.
+[![The green shield above Choose JPG files and Try an example on Phoenix Code’s JPG to PDF page.](https://docs.phcode.dev/assets/images/jpg-private-copy-3f3d65221e2a02855b0c84b5e963002d.jpg)](https://docs.phcode.dev/assets/files/jpg-private-copy-3f3d65221e2a02855b0c84b5e963002d.jpg)
+
+If a site says it uses HTTPS, that tells you the connection is encrypted. Uploading a document still gives the service a copy. If you need a private PDF converter and the site doesn’t explain where it processes files, use [the PDF tools built into Windows, Mac, iPhone or Android](https://docs.phcode.dev/blog/combine-photos-into-one-pdf#use-the-tools-on-your-device). For a work or school document, check which tools your organization allows.
 
 ## How long do services keep uploaded files?
 
-We checked these providers’ published policies for ordinary file conversion in December 2026. Account storage and signature services can have different rules. Check the policy for the feature you’re about to use.
+We tested Phoenix Code in Chrome with analytics blocked. We checked every network request from choosing a sample JPG to saving the PDF. Chrome downloaded the converter’s software and didn’t upload the photo or the PDF.
 
-| Service | What the provider says |
+For the other five services, we checked their published policies in December 2026. These times apply to ordinary conversions. Saving files to an account or sending them for signatures can change how long the service keeps them.
+
+| Converter | How long does it keep a copy? |
 | - | - |
-| Smallpdf | Ordinary free-tool files are deleted after one hour. Files saved to account storage and documents sent for signature have different rules. [Smallpdf’s retention policy](https://smallpdf.com/blog/is-smallpdf-safe) |
-| PDF24 | Its JPG to PDF tool lists servers in Germany and says it removes JPGs and results within one hour of their last use. [PDF24’s JPG tool](https://tools.pdf24.org/en/jpg-to-pdf) |
-| jpg2pdf.com | The converter says it automatically deletes files after one hour. [jpg2pdf.com’s file policy](https://jpg2pdf.com/) |
-| FreeConvert | Its JPG to PDF tool says it uploads over HTTPS and automatically deletes files after eight hours. [FreeConvert’s JPG tool](https://www.freeconvert.com/jpg-to-pdf) |
-| iLovePDF | Ordinary uploads and results are deleted within two hours. You can choose **Delete now** on the download page. Signed documents have separate rules. [iLovePDF’s file policy](https://www.ilovepdf.com/help/security) |
+| **Phoenix Code** | **No upload.** Your browser makes the PDF on your device. |
+| Smallpdf | **1 hour** before automatic deletion for free tools. [Smallpdf’s file policy](https://smallpdf.com/blog/is-smallpdf-safe) |
+| PDF24 | **Within 1 hour** after processing on servers in the EU. [PDF24 FAQ](https://tools.pdf24.org/en/faq) |
+| JPG2PDF | **Up to 1 hour** for both the photo and the PDF. [JPG2PDF terms, section 9](https://jpg2pdf.com/terms) |
+| iLovePDF | **Within 2 hours** for both files. You can select **Delete now** on the download page. [iLovePDF’s file policy](https://www.ilovepdf.com/help/security) |
+| FreeConvert | **8 hours** before automatic deletion. You can delete files sooner. [FreeConvert’s privacy policy](https://www.freeconvert.com/privacy) |
+
+[Convert JPG to PDF privately](https://phcode.dev/tools/jpg-to-pdf.html)
 
 ## Convert JPG to PDF without uploading your photos
 
-1. Open [Phoenix Code’s JPG to PDF converter](https://phcode.dev/tools/jpg-to-pdf.html). Select **Try an example** to practice with two sample photos, or **Choose JPG files** to use your own.
+1. In Phoenix Code’s JPG to PDF converter, select **Try an example** to practice with two sample photos, or **Choose JPG files** to use your own.
 2. Check the thumbnails under **Your pages**. Select **Create PDF**, then **Download PDF** when it appears.
 3. Open the saved PDF and check each page before sharing it. In our test, the converter left out the JPEG’s camera and GPS tags. A printed address or account number is still visible. If the recipient shouldn’t see it, remove it from the photo you use and make the PDF again.
 

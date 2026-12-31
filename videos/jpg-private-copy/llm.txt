@@ -12,7 +12,7 @@ Start on Phoenix Code’s JPG to PDF page. Find the privacy shield above the fil
 
 **Read the video’s on-screen instructions**
 
-1. Look for “Your files stay on your device.”
+1. Look for “Your photos stay in this browser.”
 2. Select Try an example to use the sample photos.
 3. Under Your pages, select Create PDF.
 4. Select Download PDF to save your copy.

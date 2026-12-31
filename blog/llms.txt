@@ -2,7 +2,7 @@
 
 ## Blog articles
 
-- [Is It Safe to Upload Documents to Online PDF Converters?](https://docs.phcode.dev/blog/are-online-pdf-converters-safe/llm.txt): Check where an online PDF converter processes your photos, how long five services keep uploads and how to make a PDF on your own device.
+- [Is It Safe to Upload Documents to Online PDF Converters?](https://docs.phcode.dev/blog/are-online-pdf-converters-safe/llm.txt): Compare how six JPG to PDF converters handle your photos, when they delete uploads and how to make a PDF on your device without uploading files.
 - [How to Combine Multiple Photos into One PDF on Any Device](https://docs.phcode.dev/blog/combine-photos-into-one-pdf/llm.txt): Turn several JPG photos into a single PDF on Windows, Mac, iPhone or Android – with built-in tools or a free browser converter. Step-by-step guide.
 - [How to Prepare Document Photos for Online Applications](https://docs.phcode.dev/blog/prepare-documents-for-online-applications/llm.txt): Job, visa and college portals reject blurry, sideways or oversized files. How to photograph documents, combine them into one PDF and meet upload size limits.
 - [What Your Photos Reveal and How to Remove Location Data Before Sharing](https://docs.phcode.dev/blog/remove-location-data-from-photos/llm.txt): Remove GPS location data from photos on iPhone, Android, Windows or Mac. Check the EXIF metadata in the exact JPG you plan to share.
