@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import TutorialVideo from './TutorialVideo';
 
 /**
  * VideoPlayer Component
- * A responsive video player that dynamically displays titles based on the user's operating system.
- * It is designed to provide an optimal viewing experience with auto-play, mute, and loop features,
- * along with custom OS-based title overlays to accommodate instructional content.
+ * Older clips use the same playback controls as the tutorial recordings,
+ * with an optional shortcut label for the reader's operating system.
  *
  * Props:
  *   src (string): The URL of the video to be played, typically hosted on a CDN or local server.
@@ -50,8 +50,10 @@ const VideoPlayer = ({ src, winLinuxTitle, macTitle }) => {
 
   // CSS for the video element itself
   const videoStyle = {
-    height: '90%',           // Video takes up 90% of the container's height
-    width: '100%'            // Video takes up the full width of the container
+    width: '100%',
+    height: 'auto',
+    // Reserve space until the clip is visible and its dimensions are known.
+    aspectRatio: 'auto 16 / 9'
   };
 
   // CSS for the title that appears below the video
@@ -65,10 +67,10 @@ const VideoPlayer = ({ src, winLinuxTitle, macTitle }) => {
 
   return (
     <div style={containerStyle}>
-      <video style={videoStyle} controls autoPlay muted loop>
+      <TutorialVideo style={videoStyle} preload="none" aria-label={title || undefined}>
         <source src={src} type="video/mp4"/>
         Your browser does not support the video tag.
-      </video>
+      </TutorialVideo>
       <div style={titleStyle}>{title}</div>
     </div>
   );

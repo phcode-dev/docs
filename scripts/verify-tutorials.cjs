@@ -274,9 +274,13 @@ function verify(build, release = false) {
     const document = page(target(route));
     const schemas = document('script[type="application/ld+json"]').toArray()
       .map(element => JSON.parse(document(element).text())).filter(schema => schema['@type'] === 'VideoObject');
+    // Native autoplay can start offscreen before the player checks reduced motion.
+    const players = document('article video');
+    assert.equal(players.filter('[autoplay], [loop]').length, 0, `Unconditional video playback: ${route}`);
+    assert.equal(players.not('[controls][muted][playsinline]').length, 0, `Missing video controls or inline playback: ${route}`);
     // Legacy clips live in several folders on the external media host.
     // Keep checking every local recording, even if it has no metadata yet.
-    const recordings = document('article video').not(':has(source[src^="https://docs-images.phcode.dev/"])');
+    const recordings = players.not(':has(source[src^="https://docs-images.phcode.dev/"])');
     assert.equal(schemas.length, recordings.length, `Video metadata missing: ${route}`);
     return schemas.map(schema => ({schema, document, route}));
   });
