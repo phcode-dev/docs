@@ -2,21 +2,25 @@
 
 [Open the original page](https://docs.phcode.dev/videos/add-copyright-symbol-in-live-preview)
 
-16 seconds · On-screen instructions
+29 seconds · On-screen instructions
 
-[Select the footer in Live Preview, click its pencil, paste © Trail Notes and save index.html](https://docs.phcode.dev/tutorials/media/html-symbols-pro.mp4)
+[Copy © Trail Notes from the guide, open Design Mode in Phoenix Pro, replace the footer text and save index.html](https://docs.phcode.dev/tutorials/media/html-symbols-pro.mp4)
 
-The Trail Notes footer is visible in Design Mode with the orange pen on. The words “© Trail Notes” are already copied from the guide.
+Open the first-website folder in Phoenix Pro, then open index.html. When you see the Trail Notes home page in Live Preview, return to the guide to copy the new footer.
 
 [Copy the footer text and try it in Phoenix Pro](https://docs.phcode.dev/docs/tutorials/html-special-characters?edition=pro#pro-copyright)
 
 **Read the video’s on-screen instructions**
 
-1. Click the footer text.
-2. Click the pencil above it.
-3. Select all the words.
-4. Paste © Trail Notes.
-5. Press Enter.
-6. Save the page.
-7. Turn off Edit Mode.
-8. The footer now says © Trail Notes.
+1. Copy © Trail Notes from the guide.
+2. In Pro, open Design Mode.
+3. If the pen is gray, click it.
+4. Scroll to the bottom of the page.
+5. Click “Made with Phoenix Code.”
+6. Click the pencil beside +.
+7. Select all with Ctrl+A (Cmd+A on Mac).
+8. Paste with Ctrl+V (Cmd+V on Mac).
+9. Press Enter.
+10. Click Save on the left.
+11. Click the pen to finish.
+12. The footer now says © Trail Notes.

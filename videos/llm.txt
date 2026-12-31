@@ -43,7 +43,7 @@
 
 ## HTML, CSS and JavaScript
 
-- [Add a copyright symbol in Phoenix Pro, 16 seconds, Computer](https://docs.phcode.dev/videos/add-copyright-symbol-in-live-preview)
+- [Add a copyright symbol in Phoenix Pro, 29 seconds, Computer](https://docs.phcode.dev/videos/add-copyright-symbol-in-live-preview)
 - [Add an MP3 audio player in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/add-audio-phoenix-pro)
 - [Add an MP4 video to a page in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/add-video-phoenix-pro)
 - [Open HTML in Chrome and edit the page in Phoenix Pro, 25 seconds, Linux](https://docs.phcode.dev/videos/chrome-html-pro)
