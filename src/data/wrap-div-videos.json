@@ -1,0 +1,48 @@
+{
+  "pro": {
+    "watchPath": "/videos/wrap-in-div-live-preview",
+    "guidePath": "/docs/tutorials/wrap-in-div?edition=pro#pro-wrap",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "pro",
+    "platform": "computer",
+    "title": "Wrap a heading in a div in Phoenix Pro",
+    "context": "The Trail Notes home page is open beside index.html in Phoenix Pro. The pen starts out gray.",
+    "source": "/tutorials/media/wrap-div-pro.mp4",
+    "poster": "/tutorials/media/wrap-div-pro.png",
+    "captions": "/tutorials/media/wrap-div-pro.vtt",
+    "width": 680,
+    "height": 758,
+    "label": "Select the Trail Notes heading in Design Mode, choose Wrap and Div in Insert Element, then save and check the HTML",
+    "metadata": {
+      "name": "Wrap a heading in a div in Phoenix Pro",
+      "description": "Use the plus sign above the heading in Live Preview. Choose Wrap and Div, save index.html and see the new tags around the original heading.",
+      "duration": "PT24.6S",
+      "dateCreated": "2026-12-31"
+    },
+    "guideLinkText": "Try wrapping a heading in Phoenix Pro",
+    "durationLimitSeconds": 30
+  },
+  "community": {
+    "watchPath": "/videos/wrap-in-div-html",
+    "guidePath": "/docs/tutorials/wrap-in-div?edition=community#community-wrap",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "community",
+    "platform": "computer",
+    "title": "Wrap an HTML heading in a div in Community",
+    "context": "The code editor shows index.html from the first-website folder. The heading on the Trail Notes home page is on line 20.",
+    "source": "/tutorials/media/wrap-div-community.mp4",
+    "poster": "/tutorials/media/wrap-div-community.png",
+    "captions": "/tutorials/media/wrap-div-community.vtt",
+    "width": 572,
+    "height": 604,
+    "label": "Cut the heading and its h1 tags, type the opening div tag, paste the heading inside the new container and save",
+    "metadata": {
+      "name": "Wrap an HTML heading in a div in Community",
+      "description": "Move a heading inside a div in Phoenix Code Community. Cut the full h1 element and paste it between the two div tags in index.html.",
+      "duration": "PT20.2S",
+      "dateCreated": "2026-12-31"
+    },
+    "guideLinkText": "Try the HTML steps in Community",
+    "durationLimitSeconds": 30
+  }
+}
