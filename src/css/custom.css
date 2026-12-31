@@ -38,6 +38,13 @@
   overflow-wrap: anywhere;
 }
 
+/* Keep the control visible when a step asks the reader to copy a short example. */
+@media screen {
+  .show-copy-button .theme-code-block button:enabled {
+    opacity: 1;
+  }
+}
+
 nav[class*="sidebar_"].thin-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
