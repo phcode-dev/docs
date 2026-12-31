@@ -42,6 +42,8 @@ Click any screenshot to open it at full size.
 
 Use **Shift+Enter** for a line break while editing text.
 
+If double-clicking selects the element but you can’t type, click the **Edit Text** pencil beside **+** on the blue toolbar. [See where to click when editing a footer](https://docs.phcode.dev/docs/tutorials/html-special-characters?edition=pro#pro-copyright).
+
 ### Change the font size in Live Preview
 
 1. With **Edit Mode** on, click the heading once. The **Styles Bar** appears at the bottom of Live Preview.

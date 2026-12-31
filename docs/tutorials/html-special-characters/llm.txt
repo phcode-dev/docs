@@ -15,13 +15,13 @@ Already have your page open? [Add the symbol](https://docs.phcode.dev/docs/tutor
 3. Double-click `index.html` in the file list. If the website is hidden, click the **lightning bolt** on the right. If asked, choose **Trust & Execute Preview** for this practice site.
 4. Scroll to the bottom of **Live Preview**. Look below **Read about this project →** for the footer.
 
-## 2. Add a copyright symbol
+## 2. Insert a copyright symbol in the footer
 
 **Phoenix Pro**
 
-### Paste © in Live Preview
+### Edit footer text in Live Preview
 
-Copy this line using the copy button in the box.
+In **Phoenix Pro**, use **Edit Text** to insert a special character without typing HTML. Copy just **©** for your own page, or use the copy button to copy the whole line for the practice page.
 
 ```text
 © Trail Notes
@@ -29,13 +29,13 @@ Copy this line using the copy button in the box.
 
 1. Click the **maximize icon** in the preview toolbar for **Design Mode**. If the **pen** is gray, click it to turn on **Edit Mode**. The pen turns orange.
 
-2. Click **Made with Phoenix Code.** once. Look for the blue toolbar marked **footer**. Click the pencil beside the **+** on that toolbar.
+2. Click the footer text once (**Made with Phoenix Code.** on the practice page). On the blue toolbar marked **footer**, click **Edit Text** (the pencil beside **+**).
 
    [![The blue footer toolbar in Phoenix Pro with the pencil between the plus and duplicate buttons](https://docs.phcode.dev/assets/images/html-symbols-pro-tools-c636dff333c81257464df93dcbea974b.png)](https://docs.phcode.dev/tutorials/media/html-symbols-pro-tools.png)
 
    If the dark **Styles Bar** covers the footer, click the button at its far right to move the bar to the top.
 
-3. When the **B**, **I** and **U** buttons appear, select the footer text. Press **Ctrl+A** on Windows or Linux, or **Cmd+A** on Mac. Only the words in the footer should be highlighted.
+3. When the **B**, **I** and **U** buttons appear, click where you want to insert **©**. To replace the whole practice footer instead, press **Ctrl+A** on Windows or Linux, or **Cmd+A** on Mac. Only the words in the footer should be highlighted.
 
 4. Paste with **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. Press **Enter** to apply the change.
 
@@ -48,6 +48,8 @@ Copy this line using the copy button in the box.
 **Community (free)**
 
 ### Type the copyright symbol in HTML
+
+To keep the existing text in **Community (free)**, put the cursor where you want **©** and type `&copy;`. To replace the whole practice footer, follow these steps.
 
 1. In the code editor, scroll to the bottom of `index.html`. If the preview fills the workspace, click the **restore icon** in its toolbar to bring back the code.
 
@@ -73,7 +75,11 @@ Copy this line using the copy button in the box.
 
 ## HTML entities for other special characters
 
-An **HTML entity** is a code that a browser displays as a character. Use these codes in the HTML editor. When you edit the words directly in Live Preview, paste the character you want people to see.
+An **HTML entity** is a code that a browser displays as a character. When you edit the words directly in Live Preview, paste the character you want people to see.
+
+### Display an ampersand or angle brackets in HTML
+
+In the HTML editor, use `&amp;` for **&**. To display **<** and **>** on the page, type `&lt;` and `&gt;`. Keep the semicolon at the end of each code.
 
 | Character | Type in HTML | What visitors see |
 | - | - | - |
@@ -97,5 +103,5 @@ Live Preview should show **Use `<h1>` for the main heading.**
 To change every `(c)` in a file to **©**, use [Find and Replace](https://docs.phcode.dev/docs/tutorials/find-and-replace#special-characters).
 
 - [1. Open the practice page](https://docs.phcode.dev/docs/tutorials/html-special-characters#1-open-the-practice-page)
-- [2. Add a copyright symbol](https://docs.phcode.dev/docs/tutorials/html-special-characters#copyright)
+- [2. Insert a copyright symbol in the footer](https://docs.phcode.dev/docs/tutorials/html-special-characters#copyright)
 - [HTML entities for other special characters](https://docs.phcode.dev/docs/tutorials/html-special-characters#html-entities)

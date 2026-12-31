@@ -56,7 +56,7 @@ A **match** is one place where the old text appears. Phoenix Code highlights a m
 
 ## Find and replace special characters
 
-Adding a new symbol to a web page? [Insert a copyright symbol or another special character in HTML](https://docs.phcode.dev/docs/tutorials/html-special-characters). Use the steps below to replace text that’s already there.
+To [add a symbol to a web page](https://docs.phcode.dev/docs/tutorials/html-special-characters), you can paste it directly in Phoenix Pro or type its HTML code. Use the steps below to replace text that’s already there.
 
 In [Find → Replace](https://docs.phcode.dev/docs/tutorials/find-and-replace#2-enter-the-old-and-new-text), leave **Regular Expression** (`.*`) off to search for punctuation exactly as you typed it.
 
