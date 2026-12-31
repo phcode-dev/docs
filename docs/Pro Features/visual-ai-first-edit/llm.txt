@@ -6,11 +6,11 @@
 
 In **Phoenix Pro** and **Community (free)**, you can use your current Visual AI model. The video replays two edits made by [DeepSeek through OpenRouter](https://docs.phcode.dev/docs/Pro%20Features/openrouter). Your design may look different.
 
-## 1. Open Trail Notes
+## 1. Open the Sunday walks example
 
 Already have the original **Sunday walks** page open? [Skip to the first prompt](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#edit).
 
-1. [Download Trail Notes](https://docs.phcode.dev/tutorials/trail-notes.zip) and extract the ZIP.
+1. [Download the Sunday walks example](https://docs.phcode.dev/tutorials/trail-notes.zip) and extract `trail-notes.zip`.
 2. In the [desktop app](https://docs.phcode.dev/docs/intro), choose **File → Open Folder**. Select the folder containing `index.html`, `ridge.svg` and `example.html`.
 3. Open **index.html**. Click the **lightning bolt** on the right to open **Live Preview**. You should see **Sunday walks** and **Next walk at 9 am**.
 
@@ -76,7 +76,7 @@ In Visual AI, review the latest **files changed** card and use [Undo](https://do
 
 If the request failed before you got a reply, try the [Visual AI FAQ](https://docs.phcode.dev/docs/Pro%20Features/openrouter#troubleshooting) or the [Codex CLI FAQ](https://docs.phcode.dev/docs/Pro%20Features/openrouter-codex?edition=pro#troubleshooting).
 
-- [1. Open Trail Notes](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#practice)
+- [1. Open the Sunday walks example](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#practice)
 - [2. Add the day and night switch](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#edit)
 - [3. Change just the evening time](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#change-time)
 - [Troubleshooting FAQ](https://docs.phcode.dev/docs/Pro%20Features/visual-ai-first-edit#troubleshooting)

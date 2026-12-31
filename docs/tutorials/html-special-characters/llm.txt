@@ -10,7 +10,7 @@ Already working on your own website? [Add the symbol to your text](https://docs.
 
 ## 1. Open Trail Notes in Phoenix Code
 
-1. [Download the Trail Notes practice website (ZIP)](https://docs.phcode.dev/tutorials/first-website.zip). Open **Downloads** on your computer and look for `first-website.zip`.
+1. [Download the Trail Notes website (ZIP)](https://docs.phcode.dev/tutorials/first-website.zip). Open **Downloads** on your computer and look for `first-website.zip`.
 2. Unpack the ZIP to get a folder called **first-website**. On Windows, right-click it and choose **Extract All…**, then **Extract**. On Mac, double-click it. On Linux, right-click it and choose **Extract Here**.
 3. In Phoenix Code, click the **folder with a plus sign** at the top left, then **Open Folder…**. Open **first-website**. If you see another folder with the same name inside, open that one too.
 4. When you see the **images** folder, stay in **first-website**. The folder picker may hide `index.html`. Click **Select Folder** on Windows, **Open** on Mac, or **Select** or **Open** on Linux. In a browser, click **Allow** if it asks to view the files in **first-website**.
@@ -20,6 +20,8 @@ Already working on your own website? [Add the symbol to your text](https://docs.
 Look for **Trail Notes** above **A little time outside.** in Live Preview. [Watch how to open Trail Notes on Windows, Mac or Linux](https://docs.phcode.dev/docs/quick-start-project#practice-site).
 
 [![The first-website folder under Files and the Trail Notes home page in Phoenix Pro](https://docs.phcode.dev/assets/images/html-symbols-trail-notes-b353055a6f6f1bf2454f74bb8e23d66e.png)](https://docs.phcode.dev/tutorials/media/html-symbols-trail-notes.png)
+
+**Seeing Sunday walks?** That’s the Visual AI example. For this footer, [download the Trail Notes website](https://docs.phcode.dev/tutorials/first-website.zip), extract `first-website.zip` and open the **first-website** folder.
 
 ## 2. Insert a copyright symbol in the footer
 

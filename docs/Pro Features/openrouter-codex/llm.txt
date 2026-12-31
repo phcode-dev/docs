@@ -16,8 +16,8 @@ Check your Codex profile first
 
 Changing `config.toml` affects **every Codex session** that uses that file. If you already use `OPENAI_API_KEY` for another service, a session outside Phoenix Code could send that key to OpenRouter. In that case, [use Visual AI](https://docs.phcode.dev/docs/Pro%20Features/openrouter) and keep your Codex settings unchanged.
 
-1. [Download Trail Notes](https://docs.phcode.dev/tutorials/trail-notes.zip) and extract the ZIP. In the [desktop app](https://docs.phcode.dev/docs/intro), choose **File → Open Folder** and select the folder containing `index.html`, `ridge.svg` and `example.html`.
-2. Open **index.html**. Click the **AI tab** beside **Files** at the top left. [Sign in to Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/ai-setup#step-1-sign-in-to-phoenix-code) if asked.
+1. [Download the Sunday walks example](https://docs.phcode.dev/tutorials/trail-notes.zip) and extract `trail-notes.zip`. In the [desktop app](https://docs.phcode.dev/docs/intro), choose **File → Open Folder** and select the folder containing `index.html`, `ridge.svg` and `example.html`.
+2. Open **index.html** and look for **Sunday walks**. Click the **AI tab** beside **Files** at the top left. [Sign in to Phoenix Code](https://docs.phcode.dev/docs/Pro%20Features/ai-setup#step-1-sign-in-to-phoenix-code) if asked.
 3. Look under **Command-line tools**. If hidden, click **Use a CLI instead**. If **Codex CLI** says **Set up**, [install Codex CLI](https://docs.phcode.dev/docs/Pro%20Features/set-up-codex?edition=pro#set-up-codex-cli) and return here. Stop any running Codex session before changing its settings.
 4. If you haven’t added OpenRouter for Codex yet, create a test key in [OpenRouter Keys](https://openrouter.ai/settings/keys). Set a small spending limit. OpenRouter bills these requests separately.
 
