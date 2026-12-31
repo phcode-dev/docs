@@ -67,9 +67,13 @@ Copy this line using the copy button in the box.
 
 4. After the semicolon, press **Space** once and type `Trail Notes`. Your line should look like this.
 
+   <div className="wrap-code">
+
    ```html
    <footer>&copy; Trail Notes</footer>
    ```
+
+   </div>
 
 5. Choose **File → Save**. You can also press **Ctrl+S** on Windows or Linux, or **Cmd+S** on Mac. Check that Live Preview shows **© Trail Notes**.
 
@@ -95,9 +99,13 @@ An **HTML entity** is a code that a browser displays as a character. Use these c
 
 If you type `<h1>` in the code, the browser starts a heading. To show the tag itself, replace the angle brackets with `&lt;` and `&gt;`. For example, add this line just above `</main>` in `index.html` and save.
 
+<div className="wrap-code">
+
 ```html
 <p>Use &lt;h1&gt; for the main heading.</p>
 ```
+
+</div>
 
 Live Preview should show **Use `<h1>` for the main heading.**
 
