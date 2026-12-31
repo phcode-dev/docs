@@ -75,9 +75,9 @@
 
 ## Projects and files
 
-- [Edit a heading in Phoenix Pro Design Mode on Linux, 29 seconds](https://docs.phcode.dev/videos/open-project-pro-linux)
-- [Edit a heading in Phoenix Pro Design Mode on macOS, 29 seconds](https://docs.phcode.dev/videos/open-project-pro-macos)
-- [Edit a heading in Phoenix Pro Design Mode on Windows, 29 seconds](https://docs.phcode.dev/videos/open-project-pro-windows)
+- [Open a project in Phoenix Pro on Linux, 29 seconds](https://docs.phcode.dev/videos/open-project-pro-linux)
+- [Open a project in Phoenix Pro on macOS, 29 seconds](https://docs.phcode.dev/videos/open-project-pro-macos)
+- [Open a project in Phoenix Pro on Windows, 29 seconds](https://docs.phcode.dev/videos/open-project-pro-windows)
 - [Compare two files side by side in Phoenix Code, 14 seconds, Both editions](https://docs.phcode.dev/videos/compare-two-files)
 - [Copy a photo into a Phoenix Code project on Linux, 15 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project)
 - [Copy a photo into a Phoenix Code project on macOS, 16 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project-macos)
@@ -88,9 +88,9 @@
 - [Open a network folder in Phoenix Code on Windows, 29 seconds, Both editions](https://docs.phcode.dev/videos/map-windows-network-drive)
 - [Preview an AsciiDoc file as HTML in Phoenix Code, 24 seconds, Both editions](https://docs.phcode.dev/videos/preview-asciidoc)
 - [Sort open files and project folders in Phoenix Code, 20 seconds, Both editions](https://docs.phcode.dev/videos/sort-files)
-- [Open a folder and edit HTML in Phoenix Code Community on Linux, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project)
-- [Open a folder and edit HTML in Phoenix Code Community on macOS, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-macos)
-- [Open a folder and edit HTML in Phoenix Code Community on Windows, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-windows)
+- [Open a project in Community on Linux, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project)
+- [Open a project in Community on macOS, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-macos)
+- [Open a project in Community on Windows, 27 seconds, Community (free)](https://docs.phcode.dev/videos/open-project-windows)
 - [Add a Markdown table row and center a column, 21 seconds, Computer](https://docs.phcode.dev/videos/markdown-table-alignment)
 
 ## Links and navigation

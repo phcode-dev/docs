@@ -1,4 +1,4 @@
-# Edit a heading in Phoenix Pro Design Mode on Windows
+# Open a project in Phoenix Pro on Windows
 
 [Open the original page](https://docs.phcode.dev/videos/open-project-pro-windows)
 
@@ -8,7 +8,7 @@
 
 The Trail Notes website is in Documents on Windows. The orange pen shows that Edit Mode is already on. If your pen is gray, click it before editing the heading.
 
-[Download the practice website and follow the steps](https://docs.phcode.dev/docs/quick-start-project?os=windows\&edition=pro#open-folder)
+[Open your own folder or try the practice website](https://docs.phcode.dev/docs/quick-start-project?os=windows\&edition=pro#open-folder)
 
 **Read the video’s on-screen instructions**
 

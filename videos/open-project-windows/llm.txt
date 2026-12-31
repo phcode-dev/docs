@@ -1,4 +1,4 @@
-# Open a folder and edit HTML in Phoenix Code Community on Windows
+# Open a project in Community on Windows
 
 [Open the original page](https://docs.phcode.dev/videos/open-project-windows)
 
@@ -8,7 +8,7 @@
 
 The Trail Notes practice website is in Documents on Windows. This recording shows the code editor steps available in Community (free) and Phoenix Pro.
 
-[Download the practice website and follow the steps](https://docs.phcode.dev/docs/quick-start-project?os=windows\&edition=community#open-folder)
+[Open your own folder or try the practice website](https://docs.phcode.dev/docs/quick-start-project?os=windows\&edition=community#open-folder)
 
 **Read the video’s on-screen instructions**
 
