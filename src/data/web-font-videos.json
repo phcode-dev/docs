@@ -1,0 +1,48 @@
+{
+  "pro": {
+    "watchPath": "/videos/change-heading-font-in-live-preview",
+    "guidePath": "/docs/tutorials/edit-text-fonts?edition=pro#pro-change-font",
+    "topic": "Design and layout",
+    "edition": "pro",
+    "platform": "computer",
+    "title": "Change a heading’s font and size in Phoenix Pro",
+    "context": "The Trail Notes website is open in Design Mode with the orange pen on. The heading already reads “Plan your next walk.”",
+    "source": "/tutorials/media/web-font-pro.mp4",
+    "poster": "/tutorials/media/web-font-pro.png",
+    "captions": "/tutorials/media/web-font-pro.vtt",
+    "width": 876,
+    "height": 918,
+    "label": "Select the heading in Live Preview, choose Arial, set the size to 40px and save index.html",
+    "metadata": {
+      "name": "Set a heading to Arial at 40px in Phoenix Pro",
+      "description": "Select a heading in Live Preview, choose Arial from the Styles Bar and set the size to 40px. Save the page and check the heading with Edit Mode off.",
+      "duration": "PT23.9S",
+      "dateCreated": "2026-12-31"
+    },
+    "guideLinkText": "Try the Styles Bar in Phoenix Pro",
+    "durationLimitSeconds": 30
+  },
+  "community": {
+    "watchPath": "/videos/change-heading-font-in-css",
+    "guidePath": "/docs/tutorials/edit-text-fonts?edition=community#community-change-font",
+    "topic": "Design and layout",
+    "edition": "community",
+    "platform": "computer",
+    "title": "Change a heading’s font and size with CSS",
+    "context": "The Trail Notes website is open in Live Preview beside styles.css. The heading already reads “Plan your next walk.” The two replacement lines are copied from the guide.",
+    "source": "/tutorials/media/web-font-community.mp4",
+    "poster": "/tutorials/media/web-font-community.png",
+    "captions": "/tutorials/media/web-font-community.vtt",
+    "width": 1060,
+    "height": 670,
+    "label": "Find the h1 rule in styles.css, replace two lines, save and check the heading in Live Preview",
+    "metadata": {
+      "name": "Set a heading to Arial at 40px in Phoenix Code Community",
+      "description": "Find the h1 rule in styles.css, change font-family and font-size, then save the file. Watch the heading update in Live Preview beside the code.",
+      "duration": "PT19.6S",
+      "dateCreated": "2026-12-31"
+    },
+    "guideLinkText": "Get the CSS for the heading",
+    "durationLimitSeconds": 30
+  }
+}

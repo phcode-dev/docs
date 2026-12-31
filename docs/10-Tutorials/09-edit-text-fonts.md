@@ -1,27 +1,29 @@
 ---
-title: Edit text and change fonts in Phoenix Code
+title: Edit text and fonts on a web page
 sidebar_label: Edit text and fonts
 slug: /tutorials/edit-text-fonts
-description: Edit a heading, change its font and size, and color one word in HTML. Practice in Phoenix Pro or Community with the Trail Notes website.
-image: /tutorials/media/text-font-pro-font-picker.png
+description: Change a heading’s text, font and size on your website. Use the Styles Bar in Phoenix Pro or edit the CSS in Community, then check the result in Live Preview.
+image: /tutorials/media/web-font-pro-size.png
 toc_max_heading_level: 2
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import TutorialIcon from '@site/src/components/TutorialIcon';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import webFonts from '@site/src/data/web-font-videos.json';
 
-To change the **words** on a website, edit its HTML. To change how those words **look**, change their CSS styles. Phoenix Pro lets you do both visually in Live Preview; Community (free) lets you edit the code beside the preview.
+Want to make text bigger or smaller on your web page? In **Phoenix Pro**, click the heading in Live Preview and use the **Styles Bar**. In **Community (free)**, change `font-size` in your CSS file. Both methods change what visitors see.
 
-In this guide, you'll change a heading to **“Plan your next walk.”**, set its font to **Arial**, and set its font size to **40 pixels**.
+On the practice website, you’ll change the heading to **“Plan your next walk.”** and set it to **Arial, 40 pixels**. To change just the size, leave the words and font name as they are.
 
 To style just part of a sentence, you can [change the color of one word](#change-the-color-of-one-word-in-html) or [make one word bold](/blog/how-to-bold-text-in-html).
 
-To change the **code editor itself**, open [View → Themes…](/docs/customizing-editor#font), change **Font Size** or **Font Family**, then click **Done**.
+**Is the code too small while you type?** [Change the editor font size](/docs/customizing-editor#font) to make the code easier to read. Your website stays the same.
 
 ## 1. Open the practice website
 
-1. [Download the practice website](/tutorials/first-website.zip).
+1. <a href="/tutorials/first-website.zip" download="first-website.zip">Download the practice website</a>. Look for `first-website.zip` in your **Downloads** folder.
 2. Extract the ZIP. On Windows, right-click it and choose **Extract All**. On macOS, double-click it. On Linux, use your file manager's **Extract** option.
 3. In Phoenix Code, click the <TutorialIcon name="startProject" label="folder with a plus" /> at the top left. Choose **Open Folder…** and select the extracted `first-website` folder.
 4. Double-click `index.html` in the file list. If Live Preview is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right.
@@ -33,7 +35,7 @@ Use the desktop app or the web app in Chrome or Edge to open a local folder. See
 
 ## 2. Change the heading and its font
 
-Choose your edition below. If you want to try both methods, use a fresh copy of the practice project for each: Pro's inline font settings take priority over the Community stylesheet settings.
+Choose your edition. If you try both methods, open a fresh copy of the practice website for each one. Otherwise, the font saved in the HTML by Phoenix Pro can override your changes in `styles.css`.
 
 Click any screenshot to open it at full size.
 
@@ -50,17 +52,19 @@ Click any screenshot to open it at full size.
 
 [![Editing the Trail Notes heading directly in Phoenix Pro Design Mode](/tutorials/media/text-font-pro-edit.png)](/tutorials/media/text-font-pro-edit.png)
 
-Use **Shift+Enter** for a line break while editing text. Changing the words here updates the HTML; changing the font is a separate step below.
+Use **Shift+Enter** for a line break while editing text.
 
-### Choose the font and size {#pro-change-font}
+### Change the font size in Live Preview {#pro-change-font}
 
-1. Click the heading once to select the whole element. The **Styles Bar** appears at the bottom of the preview.
+1. With **Edit Mode** on, click the heading once. The **Styles Bar** appears at the bottom of Live Preview.
 2. Keep **Save changes to** set to **Inline**, the default. This applies the font settings to this heading in `index.html`.
-3. Click the current font name, **Georgia**, in the Styles Bar. Its tooltip is **Font family**. In the font picker, choose **System**, then **Arial**.
-4. Close the picker with its <TutorialIcon name="close" label="X" /> (**Done**). Click the font-size control beside the font name. Enter **40**, leave the unit as **px**, and press **Enter**. If a different unit is shown, click the unit button until it reads **px**, then enter **40**.
+3. To change the font, click the current font name (**Georgia** in this example). Under **System**, type `Arial` in **Search fonts…**, then click **Arial**. Click the <TutorialIcon name="close" label="X" /> (**Done**) to close the font picker.
+4. To resize the heading, click the number beside the font name in the Styles Bar. If the unit isn’t **px**, click the unit until it reads **px**. Replace the number with **40** and press **Enter**.
 5. Close the size control with its <TutorialIcon name="close" label="X" />. After the heading updates, click the <TutorialIcon name="save" label="floppy-disk icon" /> to save `index.html` again.
 
-[![The System font picker for the selected heading in Phoenix Pro, with Arial available](/tutorials/media/text-font-pro-font-picker.png)](/tutorials/media/text-font-pro-font-picker.png)
+[![The selected heading in Phoenix Pro with Arial and the Font size box set to 40 px at the bottom of Live Preview](/tutorials/media/web-font-pro-size.png)](pathname:///tutorials/media/web-font-pro-size.png)
+
+<RecordedVideo video={webFonts.pro} preload="none" showWatchLink />
 
 The font picker also has **Google** and **Manual** tabs. Use Google to choose a Google Font, or Manual to enter a font name or upload your own font file. See [Font Family](/docs/Pro%20Features/styles-bar#font-family) for those options.
 
@@ -86,26 +90,24 @@ For a font change that should affect several elements, use **Save changes to** t
 
 Keep both the opening `<h1>` and closing `</h1>` tags. The words between them are the text visitors see. You can use the same approach for a paragraph between `<p>` and `</p>`.
 
-### Change the font in CSS {#community-change-font}
+### Change the font size in CSS {#community-change-font}
 
 1. Open `styles.css` from the file list.
-2. Find the `h1` rule. It already contains `font-family: Georgia, serif;` and a `font-size` line using `clamp(...)`.
-3. Replace those two lines with the highlighted lines below. Keep the existing `margin` and `line-height` lines, and both braces:
+2. Choose **Find → Find** above the code. Type `h1` and press **Esc** to close Find. Look for the block that starts with `h1 {` and contains the `font-family` and `font-size` lines.
+3. Copy the two lines below. In `styles.css`, select both font lines, including the spaces before `font-family` and the semicolon after `clamp(...)`. Paste over the selection.
 
-```css {3-4}
-h1 {
-  margin: 12px 0 20px;
-  font-family: Arial, sans-serif;
-  font-size: 40px;
-  line-height: 1.15;
-}
-```
+   ```css
+     font-family: Arial, sans-serif;
+     font-size: 40px;
+   ```
 
-4. Save `styles.css` with **Ctrl+S** or **Cmd+S**. Check that the heading in Live Preview changes its appearance.
+4. Click the <TutorialIcon name="save" label="floppy-disk icon" /> to save `styles.css`. Check the heading in Live Preview.
 
-[![The h1 font-family and font-size settings in styles.css beside the updated heading](/tutorials/media/text-font-community-css.png)](/tutorials/media/text-font-community-css.png)
+[![The h1 rule in styles.css with Arial and 40px beside the updated heading in Live Preview](/tutorials/media/web-font-community-rule.png)](pathname:///tutorials/media/web-font-community-rule.png)
 
-`Arial` is the first font choice; `sans-serif` is the fallback if Arial is unavailable. `40px` sets the font size to 40 pixels. This rule affects every `<h1>` on a page that loads this stylesheet, including the practice site's About and Contact pages.
+<RecordedVideo video={webFonts.community} preload="none" showWatchLink />
+
+**Only changing the size?** Keep the `font-family` line and replace just the `font-size` line. The `h1` rule affects the heading on every page that uses `styles.css`, including About and Contact.
 
 </TabItem>
 </Tabs>
@@ -114,8 +116,9 @@ h1 {
 
 In Pro, turn off the <TutorialIcon name="pen" label="pen button" /> to see the page without editing outlines. In Community, choose **Preview Mode** from the arrow beside the pen.
 
-- The heading should read **“Plan your next walk.”** The paragraph below it should keep its original text and font.
-- Try a narrow preview: open **All device sizes**, the down arrow beside the device icon, and choose **iPhone 14 (390px)** or another phone width. The heading may wrap onto another line; it should not run off the page. Choose **Fit to screen** to return to the wider view.
+- **“Plan your next walk.”** should now be **40px**. The original size depended on the preview width, so the heading may grow or shrink when you change it. The paragraph below it should stay the same.
+- If Arial isn’t installed, the browser uses another sans-serif font.
+- [Try a narrower preview](/docs/Pro%20Features/device-preview). The heading may wrap onto another line. All the words should stay on the page.
 - Use the preview's **Reload Page** button after saving. Your new words and font should remain.
 
 ## Change the color of one word in HTML {#change-the-color-of-one-word-in-html}
@@ -141,7 +144,7 @@ Only **walks** should appear burgundy. The comma and **quiet views** keep their 
 <details>
 <summary>Why did the words change but the font stay the same?</summary>
 
-Text editing changes the HTML content. Use the separate **Choose the font and size** or **Change the font in CSS** steps to change its appearance. In Community, save `styles.css` as well as `index.html`.
+HTML sets the words on the page. To change how they look, use the [Styles Bar in Phoenix Pro](/docs/tutorials/edit-text-fonts?edition=pro#pro-change-font) or [edit the CSS in Community](/docs/tutorials/edit-text-fonts?edition=community#community-change-font). In Community, save `styles.css` as well as `index.html`.
 
 </details>
 
