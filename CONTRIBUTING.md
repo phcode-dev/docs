@@ -275,6 +275,24 @@ Answer problems observed while following these steps.
   emphasizes useful, reliable content for people. A style score, FAQ, video,
   metadata field, or `llms.txt` file is not proof that Google has indexed a page.
 
+## Compare products fairly
+
+Start with the decision a reader needs to make. When comparing Phoenix Code
+with other tools, show its verified behavior first and use the same criteria
+for every product. Separate what you tested from what a provider says.
+For claims that can change, include the date checked and any limits, such as
+the plan or feature covered.
+
+Link each claim to the most specific source that supports it. Prefer a policy,
+FAQ or technical guide over a product landing page when it answers the question.
+Keep useful editorial citations as ordinary links. Follow
+[Google’s link guidance](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
+for paid placements and other special cases. Avoid blanket `nofollow` rules.
+
+If readers can try the task in Phoenix Code, put one clearly labeled action
+below the comparison. Link directly to the tool or the first step. Check the
+table and the action on a phone as well as a desktop.
+
 ## Review, release, and hand off
 
 For published tutorial or blog changes, follow the
