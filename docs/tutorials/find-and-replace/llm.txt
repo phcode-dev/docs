@@ -95,7 +95,7 @@ For another separator, such as a semicolon, select that character instead of the
 
 ## Replace line breaks with commas
 
-**Start with one item per line.** To put a list on one line, replace the line breaks (newlines) between items with commas. Check the line numbers on the left first. If a long line wraps across the screen, the next row has no new line number and there’s no break to replace.
+**Start with one item per line.** To put a list on one line, replace the line breaks (newlines) between items with commas. Check the line numbers on the left first. If [Word Wrap](https://docs.phcode.dev/docs/editing-text#word-wrap) moves part of a line to the next row, that row has no new line number and there’s no break to replace.
 
 Try it with `red`, `green` and `blue` on three separate lines, with no empty line after `blue`. Use `\n` in **Find…** to match an existing line break.
 

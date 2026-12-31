@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-123 videos
+124 videos
 
 ## Design and layout
 
@@ -116,6 +116,7 @@
 - [Increase or restore the editor font size in Phoenix Code, 17 seconds, Both editions · Computer](https://docs.phcode.dev/videos/restore-editor-font-size)
 - [Install and apply an editor theme in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/install-editor-theme)
 - [Turn off autocomplete in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/turn-off-code-hints)
+- [Wrap long lines in the Phoenix Code editor, 13 seconds, Both editions · Computer](https://docs.phcode.dev/videos/word-wrap)
 - [Zoom in and out in Phoenix Code, 17 seconds, Both editions · Computer](https://docs.phcode.dev/videos/zoom-in-and-out)
 
 ## Photos and PDFs

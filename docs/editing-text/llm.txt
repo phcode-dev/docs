@@ -4,7 +4,7 @@
 
 Use [Go to Line](https://docs.phcode.dev/docs/editing-text#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](https://docs.phcode.dev/docs/editing-text#multi-cursor). To change what the **Tab** key inserts, see [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection).
 
-Looking for a setting in `phcode.json`? [Open the editor preferences](https://docs.phcode.dev/docs/editing-text#open-the-preferences-file).
+If a line runs off the screen, [turn on Word Wrap](https://docs.phcode.dev/docs/editing-text#word-wrap). To change a setting in `phcode.json`, [open the editor preferences](https://docs.phcode.dev/docs/editing-text#open-the-preferences-file).
 
 ## Go to a line number or column
 
@@ -24,6 +24,26 @@ If an error points to `index.html:20:9`, open **index.html** and jump to **line 
 **Keyboard shortcut.** In the desktop app, press `Ctrl+G` on Windows or Linux, or `Cmd+L` on macOS. If your shortcut differs, check the keys beside **Go to Line** in the **Navigate** menu.
 
 To cancel a jump, press **Esc** while the field is open. If you can't see the numbers beside your code, turn on **View → Line Numbers**.
+
+## Turn Word Wrap on or off
+
+In **Phoenix Pro** and **Community (free)**, use **View → Word Wrap** to read long lines without scrolling sideways. Word Wrap adds no line breaks to your file. Live Preview stays the same.
+
+1. Open a file and find a line that runs past the right edge of the editor.
+2. Click **View** above the code. If you see **three horizontal lines** instead, click them and point to **View**.
+3. Click **Word Wrap** just below **Line Numbers**. The rest of the line continues on the row below.
+
+**To turn off Word Wrap**, choose **View → Word Wrap** again. A check mark beside **Word Wrap** means it’s on.
+
+To try the video example, [open the Trail Notes practice website](https://docs.phcode.dev/docs/quick-start-project#practice-site). Under **Files**, double-click `about.html` and look at line **21**. If the whole paragraph already fits, make the window narrower.
+
+[Choose Word Wrap from the View menu and check that the paragraph on line 21 fits in the editor without adding line breaks](https://docs.phcode.dev/tutorials/media/word-wrap.mp4)
+
+[Open video](https://docs.phcode.dev/videos/word-wrap)
+
+**Did the file gain extra lines?** Check the numbers on the left. Here, line **21** takes up three rows, and **22** still starts with the next heading. Only the first row of a wrapped line has a number.
+
+[![Line 21 in about.html shows the whole Trail Notes paragraph across three rows. Line 22 starts with the heading Make it yours.](https://docs.phcode.dev/assets/images/word-wrap-lines-a97b55a02fa947f278d3aada9ef2b140.png)](https://docs.phcode.dev/tutorials/media/word-wrap-lines.png)
 
 ## Comment out a line of HTML
 
@@ -206,6 +226,8 @@ With **phcode.json** active, choose **File → Save File**. Click your original 
 For another example, see [how to turn off autocomplete and check the result](https://docs.phcode.dev/docs/Features/Code%20Intelligence#turn-off-autocomplete).
 
 - [Go to a line number or column](https://docs.phcode.dev/docs/editing-text#go-to-line)
+
+- [Turn Word Wrap on or off](https://docs.phcode.dev/docs/editing-text#word-wrap)
 
 - [Comment out a line of HTML](https://docs.phcode.dev/docs/editing-text#comment-out-code)
 

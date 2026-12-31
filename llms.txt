@@ -75,7 +75,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 
 ## Editing & Code
 
-- [Editing Text](https://docs.phcode.dev/docs/editing-text/llm.txt): Jump to a line, comment out HTML, edit with multiple cursors, change indentation and open your Phoenix Code preferences in phcode.json.
+- [Editing Text](https://docs.phcode.dev/docs/editing-text/llm.txt): Jump to a line, turn Word Wrap on or off, comment out HTML, use multiple cursors, change indentation and edit your Phoenix Code preferences.
 - [Editing Colors](https://docs.phcode.dev/docs/editing-colors/llm.txt): Change the text color of an input, preview a CSS color and use the inline color editor or color hints in Phoenix Code.
 - [Quick Edit](https://docs.phcode.dev/docs/Features/quick-edit/llm.txt): Use Quick Edit in Phoenix Code to change an element’s CSS while working in HTML. Check the result in Live Preview without switching files.
 - [Syntax Highlighting](https://docs.phcode.dev/docs/Features/syntax-highlighting/llm.txt): Choose a language when a file opens as plain text in Phoenix Code. Highlight HTML in a Jinja2 template and check which setting controls the colors.

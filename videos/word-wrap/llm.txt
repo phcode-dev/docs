@@ -1,0 +1,19 @@
+# Wrap long lines in the Phoenix Code editor
+
+[Open the original page](https://docs.phcode.dev/videos/word-wrap)
+
+13 seconds · On-screen instructions
+
+[Choose Word Wrap from the View menu and check that the paragraph on line 21 fits in the editor without adding line breaks](https://docs.phcode.dev/tutorials/media/word-wrap.mp4)
+
+The recording starts with about.html open in the Trail Notes practice website. The end of the paragraph on line 21 is out of view.
+
+[Turn Word Wrap on or off](https://docs.phcode.dev/docs/editing-text#word-wrap)
+
+**Read the video’s on-screen instructions**
+
+1. Line 21 runs off the screen.
+2. Click View above the code.
+3. Click Word Wrap.
+4. Line 21 now fits on three rows.
+5. The next line is still 22.

@@ -8,6 +8,7 @@ In **Phoenix Pro** and **Community (free)**, you can resize the text in the edit
 
 - **File names and code are too small.** [Zoom in on the whole app](https://docs.phcode.dev/docs/customizing-editor#zoom). The menus get bigger too.
 - **Only the code is too small.** [Make the code bigger](https://docs.phcode.dev/docs/customizing-editor#font-size) or [set an exact font size](https://docs.phcode.dev/docs/customizing-editor#font). The file names stay the same size.
+- **Long lines run off the screen after zooming in.** [Turn on Word Wrap](https://docs.phcode.dev/docs/editing-text#word-wrap) to keep the larger text and read the whole line.
 - **The text in Live Preview is too small.** To make it bigger for visitors, [resize the text on your website](https://docs.phcode.dev/docs/tutorials/edit-text-fonts).
 
 ## Zoom in, zoom out or reset zoom to 100%
