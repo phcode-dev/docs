@@ -32,8 +32,8 @@ Connect **Codex CLI** to OpenRouter in the **Phoenix Pro** AI panel. You’ll ty
 Changing `config.toml` affects **every Codex session** that uses that file. If you already use `OPENAI_API_KEY` for another service, a session outside Phoenix Code could send that key to OpenRouter. In that case, [use Visual AI](./01-visual-ai.md) and keep your Codex settings unchanged.
 :::
 
-1. <a href="/tutorials/trail-notes.zip" download>Download Trail Notes</a> and extract the ZIP. In the [desktop app](/docs/intro), choose **File → Open Folder** and select the folder containing `index.html`, `ridge.svg` and `example.html`.
-2. Open **index.html**. Click the <TutorialIcon name="askAI" label="AI tab" /> beside **Files** at the top left. [Sign in to Phoenix Code](../01-ai-setup.md#step-1-sign-in-to-phoenix-code) if asked.
+1. <a href="/tutorials/trail-notes.zip" download>Download the Sunday walks example</a> and extract `trail-notes.zip`. In the [desktop app](/docs/intro), choose **File → Open Folder** and select the folder containing `index.html`, `ridge.svg` and `example.html`.
+2. Open **index.html** and look for **Sunday walks**. Click the <TutorialIcon name="askAI" label="AI tab" /> beside **Files** at the top left. [Sign in to Phoenix Code](../01-ai-setup.md#step-1-sign-in-to-phoenix-code) if asked.
 3. Look under **Command-line tools**. If hidden, click **Use a CLI instead**. If **Codex CLI** says **Set up**, [install Codex CLI](../01-codex-setup.md?edition=pro#set-up-codex-cli) and return here. Stop any running Codex session before changing its settings.
 4. If you haven’t added OpenRouter for Codex yet, create a test key in [OpenRouter Keys](https://openrouter.ai/settings/keys). Set a small spending limit. OpenRouter bills these requests separately.
 
