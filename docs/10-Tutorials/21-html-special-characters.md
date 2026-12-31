@@ -42,9 +42,9 @@ Copy this line using the copy button in the box.
 1. Click the <TutorialIcon name="expand" label="maximize icon" /> in the preview toolbar for **Design Mode**. If the <TutorialIcon name="pen" label="pen" /> is gray, click it to turn on **Edit Mode**. The pen turns orange.
 2. Click **Made with Phoenix Code.** once. Look for the blue toolbar marked **footer**. Click the pencil beside the **+** on that toolbar.
 
-[![The blue footer toolbar in Phoenix Pro with the pencil between the plus and duplicate buttons](/tutorials/media/html-symbols-pro-tools.png)](pathname:///tutorials/media/html-symbols-pro-tools.png)
+   [![The blue footer toolbar in Phoenix Pro with the pencil between the plus and duplicate buttons](/tutorials/media/html-symbols-pro-tools.png)](pathname:///tutorials/media/html-symbols-pro-tools.png)
 
-If the dark **Styles Bar** covers the footer, click the button at its far right to move the bar to the top.
+   If the dark **Styles Bar** covers the footer, click the button at its far right to move the bar to the top.
 
 3. When the **B**, **I** and **U** buttons appear, select the footer text. Press **Ctrl+A** on Windows or Linux, or **Cmd+A** on Mac. Only the words in the footer should be highlighted.
 4. Paste with **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. Press **Enter** to apply the change.
@@ -63,13 +63,13 @@ If the dark **Styles Bar** covers the footer, click the button at its far right 
 2. Find `<footer>Made with Phoenix Code.</footer>`. Drag across **Made with Phoenix Code.** including the period. Leave `<footer>` and `</footer>` in place.
 3. Type `&cop`. Click the suggestion that shows `&copy;` beside **©**. The red mark next to the unfinished code should disappear.
 
-[![Phoenix Code shows the copyright symbol beside its HTML code in the suggestions for the footer](/tutorials/media/html-symbols-community-hint.png)](pathname:///tutorials/media/html-symbols-community-hint.png)
+   [![Phoenix Code shows the copyright symbol beside its HTML code in the suggestions for the footer](/tutorials/media/html-symbols-community-hint.png)](pathname:///tutorials/media/html-symbols-community-hint.png)
 
 4. After the semicolon, press **Space** once and type `Trail Notes`. Your line should look like this.
 
-```html
-<footer>&copy; Trail Notes</footer>
-```
+   ```html
+   <footer>&copy; Trail Notes</footer>
+   ```
 
 5. Choose **File → Save**. You can also press **Ctrl+S** on Windows or Linux, or **Cmd+S** on Mac. Check that Live Preview shows **© Trail Notes**.
 
