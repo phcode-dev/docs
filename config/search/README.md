@@ -41,7 +41,8 @@ this directory.
    **Synonyms**, and target its `.tmp` index. Verify the destination and its
    existing synonyms first. Recheck the live settings, synonyms, and representative
    queries after publication; do not assume record counts establish search quality.
-8. Repeat [evaluation.json](evaluation.json) against the refreshed index and
+8. After a change to the AI index, [check a new Ask AI conversation](#check-the-answer-cache-after-a-crawl).
+   Repeat [evaluation.json](evaluation.json) against the refreshed index and
    inspect the actual browser results. Use `analytics: false` and
    `clickAnalytics: false` for API diagnostics so test queries do not pollute
    customer analytics. Test one real browser result click separately to confirm
@@ -175,19 +176,44 @@ The search page uses `name="robots" content="noindex, follow"`. This applies to
 the internal search page, not the documentation articles. An Algolia recrawl
 does not request Google indexing.
 
+## Check the answer cache after a crawl
+
+First verify the new passage in the published `markdown-index`. A crawl can
+update the index while Agent Studio still serves an older answer to the same
+opening question. A follow-up skips the cache and can hide this problem.
+
+Put one non-sensitive test question on a single line in a file outside the repository.
+Use the same wording before and after the crawl. From the repo root, run
+the following command with the expected page path and your file.
+
+```sh
+node scripts/check-ask-ai.cjs /path/to/guide < ../test-question.txt
+```
+
+This sends the question to the live agent. It makes one extra, uncached
+request only if the first response was a cache hit and lacked the expected
+page. These checks can incur model costs. CI uses offline fixtures.
+
+- The command succeeds only if the ordinary response retrieved that page.
+  Check the actual passage, edition, steps, citations and media in the UI.
+  A page match alone cannot verify a change at an existing URL.
+- If only the uncached request found the guide, compare the two sources.
+  A bypass leaves the cached answer intact. For confirmed stale data after
+  an index update, use [Algolia's cache invalidation instructions](https://www.algolia.com/doc/guides/algolia-ai/agent-studio/how-to/caching#cache-invalidation)
+  for this agent. Use the narrowest cutoff that covers the stale entry.
+  The `before` date excludes that day. Keep credentials with `editSettings`
+  access outside the website and repository. Recheck the original question.
+- If a fresh request also misses, inspect the search terms and retrieved
+  passages. Compare a shorter phrase that keeps the reader's intended task.
+  Changing the cache cannot fix missing evidence in the index.
+
 ## Answer usefulness checks
 
 After changing agent instructions, test a fresh conversation as well as a
-follow-up. Judge whether a beginner can finish the task, not just answer length.
-Algolia caches identical first messages for the same agent configuration, so
-repeating one opening question is not an independent quality sample. Include
-different natural phrasings and verify that the retrieved text contains the
-current extraction metadata after a crawl.
-When correcting an answer reported by a reader, also replay their exact
-wording in a new conversation. A fresh paraphrase can use the corrected
-index while the original wording still returns an older answer. After
-publishing a relevant agent configuration change, retest both wordings.
-See [how Agent Studio caches opening messages](https://www.algolia.com/blog/product/guardrails-agent-studio).
+follow-up. Judge whether a beginner can finish the task. Include different
+natural phrasings. Repeating a cached opening is not an independent sample.
+Publishing a changed prompt gives the agent a new cache key. Check the
+original question and a paraphrase after publication.
 
 Check the language of both clarifying questions and answers. Start with a
 short prompt, then try a question in another language followed by a control
