@@ -1,0 +1,22 @@
+# Change a heading’s font and size with CSS
+
+[Open the original page](https://docs.phcode.dev/videos/change-heading-font-in-css)
+
+20 seconds · On-screen instructions
+
+[Find the h1 rule in styles.css, replace two lines, save and check the heading in Live Preview](https://docs.phcode.dev/tutorials/media/web-font-community.mp4)
+
+The Trail Notes website is open in Live Preview beside styles.css. The heading already reads “Plan your next walk.” The two replacement lines are copied from the guide.
+
+[Get the CSS for the heading](https://docs.phcode.dev/docs/tutorials/edit-text-fonts?edition=community#community-change-font)
+
+**Read the video’s on-screen instructions**
+
+1. In styles.css, open the Find menu.
+2. Choose Find.
+3. Type h1 to find the heading rule.
+4. Press Esc to close Find.
+5. Select the two font lines.
+6. Paste both lines for Arial at 40px.
+7. Click Save File on the left.
+8. Check the new heading in Live Preview.

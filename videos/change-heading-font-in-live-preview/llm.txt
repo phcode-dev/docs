@@ -1,0 +1,22 @@
+# Change a heading’s font and size in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/change-heading-font-in-live-preview)
+
+24 seconds · On-screen instructions
+
+[Select the heading in Live Preview, choose Arial, set the size to 40px and save index.html](https://docs.phcode.dev/tutorials/media/web-font-pro.mp4)
+
+The Trail Notes website is open in Design Mode with the orange pen on. The heading already reads “Plan your next walk.”
+
+[Try the Styles Bar in Phoenix Pro](https://docs.phcode.dev/docs/tutorials/edit-text-fonts?edition=pro#pro-change-font)
+
+**Read the video’s on-screen instructions**
+
+1. Click the heading once in Edit Mode.
+2. Click Georgia in the Styles Bar.
+3. Under System, search for Arial.
+4. Choose Arial, then close the picker.
+5. Click the size beside Arial.
+6. Enter 40, keep px and press Enter.
+7. Close the size box. Click Save File.
+8. Turn off the pen to check the heading.
