@@ -4,8 +4,8 @@
   "topic": "HTML, CSS and JavaScript",
   "edition": "both",
   "platform": "computer",
-  "title": "Use HTML and CSS autocomplete in Phoenix Code",
-  "context": "The practice file button.html is open beside Live Preview. The two blank lines are where you’ll add a button and give it a gold background. The steps work in Phoenix Pro and Community (free).",
+  "title": "HTML and CSS autocomplete with code hints",
+  "context": "Use code hints to add a Join button and turn it gold. The video starts with button.html open beside Live Preview. Follow along in Phoenix Pro or Community (free).",
   "source": "/tutorials/media/html-css-autocomplete.mp4",
   "poster": "/tutorials/media/html-css-autocomplete.png",
   "captions": "/tutorials/media/html-css-autocomplete.vtt",
@@ -13,7 +13,7 @@
   "height": 1466,
   "label": "Use HTML code hints to add a Join button, then use CSS code hints to turn it gold in Live Preview",
   "metadata": {
-    "name": "Use HTML and CSS autocomplete in Phoenix Code",
+    "name": "HTML and CSS autocomplete with code hints",
     "description": "Choose a button tag from HTML code hints. Use CSS property and color suggestions to set a gold background and check the Join button in Live Preview.",
     "duration": "PT27S",
     "dateCreated": "2027-01-02"
