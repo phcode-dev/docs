@@ -64,17 +64,17 @@ Keep the code and Live Preview side by side. If the preview fills the app, click
 1. In `index.html`, find `<img` on line 22. If the end of the line is off the screen, turn on **View → Word Wrap**.
 2. For the original hills, use the **Copy** button in the top right of this code block. Move your pointer over the code if the button is hidden.
 
-<div className="wrap-code">
+   <div className="wrap-code">
 
-```html
-    <a href="about.html">
-      <img src="images/trail.svg"
-           alt="About Trail Notes"
-           width="960" height="480">
-    </a>
-```
+   ```html
+       <a href="about.html">
+         <img src="images/trail.svg"
+              alt="About Trail Notes"
+              width="960" height="480">
+       </a>
+   ```
 
-</div>
+   </div>
 
 3. Back in Phoenix Code, drag from the start of line 22 through the final `>` after `height="480"`. Include the whole image tag, even if it takes up several lines on screen.
 
