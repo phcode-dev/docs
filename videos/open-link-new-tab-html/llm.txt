@@ -1,0 +1,23 @@
+# Open a link in a new tab with HTML
+
+[Open the original page](https://docs.phcode.dev/videos/open-link-new-tab-html)
+
+24 seconds · On-screen instructions
+
+[Replace the Contact me link with the HTML example, save index.html and check that Home stays open beside Contact](https://docs.phcode.dev/tutorials/media/new-tab-html.mp4)
+
+The Trail Notes home page is open beside Live Preview. The Contact me link is on line 24 of index.html. The HTML example from the guide is already copied.
+
+[Copy the HTML for the new tab](https://docs.phcode.dev/docs/tutorials/link-pages?edition=community#new-tab-html)
+
+**Read the video’s on-screen instructions**
+
+1. Find Contact me under the picture.
+2. Select the whole link on line 24.
+3. Paste the HTML from the guide.
+4. target="\_blank" opens a new tab.
+5. Check the new link text.
+6. Save index.html.
+7. Open the saved index.html in Chrome.
+8. Click Contact me (new tab).
+9. Home stays open beside Contact.
