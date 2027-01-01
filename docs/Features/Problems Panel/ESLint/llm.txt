@@ -38,7 +38,7 @@ module.exports = [
 ];
 ```
 
-Click **Save File** **floppy disk icon** to the left of the editor. The dot beside the tab name disappears.
+Click the **Save File button** to the left of the editor. The dot beside the tab name disappears.
 
 [![The lint-practice folder contains eslint.config.js and package.json. The open file sets the no-var rule to error.](https://docs.phcode.dev/assets/images/eslint-config-files-6c9d2c866d8af56b5ec8bc08845792cf.png)](https://docs.phcode.dev/tutorials/media/eslint-config-files.png)
 
