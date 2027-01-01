@@ -63,9 +63,15 @@ scattered or reversed. The phrase must fit within one heading.
 When sections of the same guide and tab match the same words in opposite orders,
 it prefers the order the reader typed. It compares headings with headings and
 snippets with snippets, requiring a match in the section title in either case.
-It ranks each batch separately so loading more never moves earlier results.
+Each batch is ranked separately so loading more never moves earlier results.
 Keep the highlight markers in the DocSearch configuration in sync with both
 views.
+
+When no heading or page title in a batch covers a full multiword query,
+both views check the surrounding text. The result's own title must contain
+at least one highlighted whole word from the query. Its immediate parent
+section must match every term, or its snippet must match the exact phrase.
+The fallback keeps Algolia's order among equally supported results.
 
 If a short release heading leads the results, both views check whether a
 current guide covers the same task. The announcement heading must cover

@@ -50,6 +50,17 @@ function headingScore(item, terms) {
   return Math.max(coverage(section, terms), coverage(pageTitle(item) + ' ' + section, terms));
 }
 
+// A nested step can stand in for its section in a distinct search result.
+// Require a whole, highlighted word in the step itself before borrowing
+// context from the nearest section or an exact phrase in the snippet.
+function matchesContext({breadcrumbs, title, summary}, terms) {
+  const own = fieldWords(title);
+  if (!highlighted(title).some(word => terms.includes(word) && own.includes(word))) return false;
+  const parent = breadcrumbs.length > 2 ? breadcrumbs[breadcrumbs.length - 1] : '';
+  if (coverage(parent, terms) && coverage(highlighted(parent).join(' '), terms)) return true;
+  return Boolean(summary && containsPhrase(summary, terms) && coverage(highlighted(summary).join(' '), terms));
+}
+
 // The two adapters expose the hierarchy differently. Keep the original hit
 // (and objectID) intact for keyboard navigation, highlights and Insights.
 export function modalItem(hit) {
@@ -291,6 +302,10 @@ function rankBatch(batch, queryWords, input, releasePaths) {
     }
   }
   const relevance = row => Math.max(row.score, row.pageScore ?? 0);
+  // Context can break ties only when no result covers the query directly.
+  if (fullQuery && !batch.some(relevance)) {
+    for (const row of batch) row.score = Number(matchesContext(row.item, terms));
+  }
   batch.sort((a, b) => Number(b.phraseMatch) - Number(a.phraseMatch) || relevance(b) - relevance(a));
   preferMatchingIntro(batch, terms);
   preferQueryOrder(batch, terms);

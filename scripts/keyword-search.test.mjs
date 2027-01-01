@@ -64,6 +64,55 @@ test('a matching section beats an inherited title, with the original hit preserv
   assert.equal(winner.title, task);
 });
 
+test('a nested result can use its immediate section when no heading covers the full query', () => {
+  const brush = mark('brush');
+  const presets = mark('presets');
+  const parent = `${brush} sizes and ${presets}`;
+  const other = hit('/other', 'Save a ' + brush);
+  const nested = hit('/paint#choose', 'Choose a ' + brush, 'Painting', parent);
+  const direct = hit('/direct', `Manage ${brush} tips and custom ${presets}`);
+  const order = (items, query = 'brush presets', size) => results(items, query, size).map(row => row.item);
+  assert.deepEqual(order([other, nested]), [nested, other]);
+  assert.deepEqual(order([other, nested, direct]), [direct, other, nested]);
+  assert.deepEqual(order([other, nested], 'brush presets online'), [other, nested]);
+  assert.deepEqual(order([other, nested], 'brush presets', 1), [other, nested]);
+
+  for (const item of [
+    hit('/a', 'Overview', 'Painting', parent),
+    hit('/b', brush + 'es', 'Painting', parent),
+    hit('/c', brush, 'Painting', parent, 'Tools'),
+    hit('/d', brush, 'Painting', `${brush} ${presets}2`),
+  ]) {
+    assert.deepEqual(order([other, item]), [other, item]);
+  }
+});
+
+test('context needs whole highlighted words and preserves original popup records', () => {
+  const pen = mark('pen');
+  const width = mark('width');
+  const query = 'pen width';
+  const other = hit('/other', 'Adjust the ' + width);
+  const step = hit('/draw#size', 'Choose a ' + pen, 'Drawing', 'Tools');
+  const phrase = {...step, summary: `Set the ${pen} ${width} in pixels.`};
+  assert.equal(results([other, phrase], query)[0].item, phrase);
+  for (const summary of [`${pen} tip ${width}`, `${pen} ${width}s`, `${pen} width`, `${width} ${pen}`]) {
+    assert.equal(results([other, {...step, summary}], query)[0].item, other);
+  }
+  const raw = (id, parent, summary) => ({
+    url: origin + '/draw#' + id, objectID: id, hierarchy: {lvl1: 'Drawing'},
+    _highlightResult: {hierarchy: {lvl0: {value: 'Guide'}, lvl1: {value: 'Drawing'},
+      lvl2: {value: parent}, lvl3: {value: step.title}}},
+    _snippetResult: {content: {value: summary}},
+  });
+  const first = raw('first', 'Settings', '');
+  for (const match of [raw('nested', `${pen} options and ${width}`, ''), raw('phrase', 'Tools', phrase.summary)]) {
+    const hits = [first, match];
+    const response = groupModalResponse({results: [{query, hits}]}, catalog);
+    assert.equal(response.results[0].hits[0], match);
+    assert.equal(hits[0], first);
+  }
+});
+
 test('opposite actions in one guide follow matched word order, including a linked recording', () => {
   const forward = hit('/convert#forward', 'Export the file', 'Conversion');
   const reverse = hit('/convert#reverse', mark('B') + ' to ' + mark('A'), 'Conversion');
