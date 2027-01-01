@@ -59,6 +59,7 @@ If two pages share a stylesheet, include a link in **each** page. The path can b
 
 - **The whole page looks plain.** Check the filename in the file list, including capitals and the final `s` in `styles.css`. Make sure the link uses `href` and the correct path from the table.
 - **Only one element looks wrong.** If the card appears, the file loaded. Check which element your rule selects. In this example, `h1` selects the heading. A rule for `p` changes the paragraphs.
+- **A property name is underlined.** With `styles.css` open, choose **View → Problems**. The [CSS linter](/docs/Features/Problems%20Panel/css-lint#unknown-property) can point out a spelling mistake like `colour` instead of `color`.
 - **You pasted HTML into a separate viewer.** A link to a file on your computer needs that file too. Open the project folder in Phoenix Code or follow [the HTML Viewer guide](/blog/html-preview-missing-css-images-javascript).
 
 ## Add a star with CSS `::before` {#css-before}

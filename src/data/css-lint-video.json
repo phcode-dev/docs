@@ -1,0 +1,23 @@
+{
+  "watchPath": "/videos/css-linter",
+  "guidePath": "/docs/Features/Problems%20Panel/css-lint#unknown-property",
+  "topic": "HTML, CSS and JavaScript",
+  "edition": "both",
+  "platform": "computer",
+  "title": "Fix an unknown CSS property in Phoenix Code",
+  "context": "Open check.css from the guide with the word “colour” on line 2. The same steps work in Phoenix Pro and Community (free).",
+  "source": "/tutorials/media/css-lint.mp4",
+  "poster": "/tutorials/media/css-lint.png",
+  "captions": "/tutorials/media/css-lint.vtt",
+  "width": 680,
+  "height": 728,
+  "label": "Check Lint Files on Save, click the CSS warning in Problems and change colour to color",
+  "metadata": {
+    "name": "Fix an unknown CSS property in Phoenix Code",
+    "description": "Use the CSS linter in Phoenix Code to find a misspelled property on line 2. Change colour to color and check that the warning disappears.",
+    "duration": "PT20.8S",
+    "dateCreated": "2027-01-01"
+  },
+  "guideLinkText": "Try the CSS linter example",
+  "durationLimitSeconds": 30
+}

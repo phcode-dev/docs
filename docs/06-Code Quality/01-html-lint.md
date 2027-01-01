@@ -97,4 +97,6 @@ supported.
 
 ### Q: How is HTML linting triggered in Phoenix Code?
 
-With **View → Lint Files on Save** checked, saving the active HTML file runs the validator. Open **View → Problems** to see the results. The validator also supports HTM and XHTML files and HTML inside PHP, JSP, and ASP files. For a JavaScript file, see [JavaScript linting in Phoenix Code](./02-ESLint.md).
+With **View → Lint Files on Save** checked, saving the active HTML file runs the validator. Open **View → Problems** to see the results. The validator also supports HTM and XHTML files and HTML inside PHP, JSP, and ASP files.
+
+For separate files, see [how to check CSS for errors](./03-css-lint.md) or [how to check JavaScript with ESLint](./02-ESLint.md).
