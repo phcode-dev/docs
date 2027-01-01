@@ -67,6 +67,24 @@ It ranks each batch separately so loading more never moves earlier results.
 Keep the highlight markers in the DocSearch configuration in sync with both
 views.
 
+If a short release heading leads the results, both views check whether a
+current guide covers the same task. The announcement heading must cover
+the entire query. The guide must match the words in order and end the
+match in its own heading. A section can use its page title for context.
+An introduction can use highlighted words in its snippet. Only the two
+results trade places. The announcement keeps its section link.
+
+For a release post, use the **Release** tag, a permalink ending in the
+version number and a title that includes that version. A title can name
+a patch within the series in the permalink. The build uses those fields
+and the product name from the navbar for exact version searches. It skips
+drafts, unlisted posts and mismatched versions. A unique match opens the
+post from the beginning. When the index only returns a subsection or
+misses the post, a separate **Release notes** link opens the post without
+claiming an Algolia click. Extra search words and filters keep their scope.
+The examples in `evaluation.json` are checks only. Neither search view
+reads that file.
+
 Use `<Tabs queryString="edition">` and literal `TabItem` values in guides
 and articles. The build reads these choices directly from the page. When a
 search names exactly one of the values as a whole word, links to shared

@@ -239,6 +239,82 @@ test('combine a shared guide title with just one declared edition when ranking s
 const entry = {label: 'First steps', path: page, title: 'Make a shape'};
 const navigation = createCatalog(variants, origin, {[page]: ['studio', 'basic']}, [entry]);
 
+const release = {path: '/blog/news-7.10', label: 'Release 7.10', title: 'Studio 7.10 adds brush presets',
+  names: ['Studio 7.10', 'Release 7.10']};
+const publications = createCatalog([], origin, {}, [], [release]);
+
+test('a guide can lead a short announcement for the same task without moving unrelated results', () => {
+  const action = mark('Brush') + ' ' + mark('presets');
+  const note = hit(release.path + '#brushes', action, release.title);
+  const guide = hit('/docs/paint#tools', 'Save ' + action + ' for later', 'Drawing');
+  const api = hit('/api/paint', action + ' API');
+  const input = [note, api, guide];
+  const order = (items, query = 'brush presets', size) =>
+    groupResults(items, query, publications, size).map(row => row.item);
+  assert.deepEqual(order(input), [guide, api, note]);
+  assert.deepEqual(order(input, 'brush presets', 2), input);
+  assert.equal(order(input, 'brush presets 7.10')[0], note);
+  assert.equal(order(input, 'release brush presets')[0], note);
+  const other = {...note, url: '/blog/how-to#brushes'};
+  assert.equal(order([other, guide])[0], other);
+  assert.equal(order([note, hit('/docs/tools#one', mark('presets'), mark('Brush'))])[0].url, '/docs/tools#one');
+  const intro = {...hit('/docs/tools', mark('Presets')), summary: 'Use the ' + mark('brush')};
+  assert.equal(order([note, intro])[0], intro);
+  for (const weak of [
+    hit('/docs/tools#setup', 'Setup', action),
+    hit('/docs/tools#reverse', mark('Presets') + ' for a ' + mark('brush')),
+    hit('/docs/tools#reverse', mark('Presets') + ' for a ' + mark('brush'), mark('Brush') + ' setup'),
+    hit('/docs/tools#prefix', action + 'LikeThis'),
+    {...hit('/docs/tools#different', mark('Presets'), 'Examples'), summary: action},
+    {...hit('/docs/tools', mark('Brush')), summary: 'Other ' + mark('presets')},
+    hit('https://external.example/docs/tools', action),
+  ]) assert.equal(order([note, weak])[0], note);
+});
+
+test('the popup keeps the original guide and announcement records and their attribution', () => {
+  const record = (url, id, text) => ({
+    objectID: id, url: origin + url, hierarchy: {lvl1: id, lvl2: text},
+    _highlightResult: {hierarchy: {lvl0: {value: 'Site'}, lvl1: {value: id}, lvl2: {value: text}}},
+  });
+  const action = mark('Brush presets');
+  const note = record(release.path + '#new', 'news', action);
+  const guide = record('/docs/paint#tips', 'guide', 'Use ' + action);
+  const response = {results: [{query: 'brush presets', hits: [note, guide], queryID: 'real'}]};
+  const [ranked] = groupModalResponse(response, publications).results;
+  assert.equal(ranked.hits[0], guide);
+  assert.equal(ranked.hits[1], note);
+  assert.equal(ranked.queryID, 'real');
+  assert.equal(response.results[0].hits[0], note);
+});
+
+test('complete release names prefer the actual post, preserving section hits when the intro is absent', () => {
+  const wrong = hit('/blog/earlier', 'Studio 7.1');
+  const section = hit(release.path + '#tips', 'Save a brush', release.title);
+  const first = hit(origin + release.path, release.title);
+  for (const query of ['release 7.10', ' STUDIO   7.10 ', release.title]) {
+    const result = searchResults([wrong, section, first], query, publications);
+    assert.equal(result.shortcut, undefined);
+    assert.deepEqual(result.groups.map(g => g.item), [first, wrong]);
+    const fallback = searchResults([wrong, section], query, publications);
+    assert.equal(fallback.shortcut.url, release.path);
+    assert.equal(fallback.shortcut.category, 'Release notes');
+    assert.ok(fallback.groups.some(g => g.item === section));
+  }
+  const query = 'release 7.10';
+  for (const other of ['release 7.1', '7.10', 'Studio 7.10.1', 'Studio 7.10 tips']) {
+    assert.equal(searchResults([], other, publications).shortcut, undefined);
+  }
+  const duplicate = createCatalog([], origin, {}, [], [release, {...release, path: '/blog/other'}]);
+  assert.equal(searchResults([], query, duplicate).shortcut, undefined);
+  assert.equal(searchResults([], query, publications, {filtered: true}).shortcut, undefined);
+  const response = {results: [{query, hits: [], nbHits: 0, queryID: 'real'}]};
+  const [local, original] = groupModalResponse(response, publications).results;
+  assert.equal(local.queryID, undefined);
+  assert.equal(local.hits[0].hierarchy.lvl0, 'Release notes');
+  assert.equal(local.hits[0].url, origin + release.path);
+  assert.deepEqual(original, response.results[0]);
+});
+
 test('exact author labels work without a hit and accept a declared edition on either side', () => {
   const target = query => searchResults([], query, navigation).shortcut?.url;
   assert.equal(target('  Ｆirst    STEPS '), page);
