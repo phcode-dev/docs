@@ -191,6 +191,16 @@ function verify(build, release = false) {
   assert.equal(scriptPage.replace('\n\n</head>', `\n  ${scriptTag}\n</head>`),
     fs.readFileSync(target(scriptDemo), 'utf8'), 'Pasting the script tag must reproduce the lighthouse demo');
 
+  const editingGuide = page(target('/docs/editing-text'));
+  assert.equal(editingGuide('article a[href="/tutorials/python-tabs.zip"]').length, 1,
+    'Keep the practice filename stable so readers can find python-tabs.zip in Downloads');
+  // The TabError exercise depends on preserving a single, otherwise invisible tab.
+  const pythonExample = projectFiles('python-tabs')['hello.py'].toString();
+  const pythonLines = pythonExample.split('\n');
+  assert.match(pythonLines[2], /^ {4}print\(/, 'Line 3 should start with four spaces');
+  assert.match(pythonLines[3], /^\tprint\(/, 'Line 4 should start with one tab');
+  assert.equal(pythonExample.split('\t').length - 1, 1, 'Find should match exactly one tab');
+
   const sassGuide = page(target('/docs/tutorials/compile-scss-to-css'));
   const marketFiles = projectFiles('night-market');
   assert.deepEqual(Object.keys(marketFiles).sort(), ['index.html', 'package.json', 'styles.css', 'styles.scss']);

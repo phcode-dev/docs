@@ -71,6 +71,8 @@ In [Find → Replace](#2-enter-the-old-and-new-text), leave **Regular Expression
 
 Check the highlighted match and click **Replace** once before changing the rest of the file.
 
+**Looking for a tab character?** Choose **Find → Find**, turn on **Regular Expression** (`.*`) and type `\t`. This highlights tabs even when they look like spaces. See [how to replace a hidden tab in Python](/docs/editing-text#python-tab-error). Turn off `.*` when you're done.
+
 ## Replace commas with new lines {#replace-commas-with-line-breaks}
 
 **Start with one line** like `red,green,blue` in a plain text file. To split a list into one item per line, replace the commas with line breaks (newlines).
