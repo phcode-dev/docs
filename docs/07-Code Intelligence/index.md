@@ -61,6 +61,8 @@ For languages with full code intelligence, the selected hint shows a documentati
 
 ![Documentation beside hints](../images/codeIntelligence/hint-docs.png "Documentation popup beside the hint list")
 
+To explain your own function, type `/**` on the line above it. In a C++ file, choose [Add Doxygen comment](/docs/Features/doc-comments#cpp-doxygen) to fill in the input names.
+
 ## Parameter Hints
 
 When you type inside a function call, right after `(` or `,`, a popup shows the function's parameters and highlights the one you are on. It follows your cursor as you move between arguments.
