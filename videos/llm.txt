@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-139 videos
+140 videos
 
 ## HTML, CSS and JavaScript
 
@@ -39,6 +39,7 @@
 - [Run a JavaScript file with Node.js in Phoenix Code, 27 seconds, Both editions · Computer](https://docs.phcode.dev/videos/run-javascript-node)
 - [Run HTML and test a button in Live Preview, 25 seconds, Both editions · Computer](https://docs.phcode.dev/videos/run-html-live-preview)
 - [Turn on HTML linting in Phoenix Code, 23 seconds, Both editions](https://docs.phcode.dev/videos/html-lint-on-save)
+- [Use HTML and CSS autocomplete in Phoenix Code, 27 seconds, Both editions · Computer](https://docs.phcode.dev/videos/html-css-autocomplete)
 - [Add video and audio in HTML with Phoenix Code, 21 seconds, Community (free)](https://docs.phcode.dev/videos/add-video-audio-html)
 - [Make a clickable email link in HTML, 21 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/email-link-html)
 - [Make an image clickable in HTML, 22 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/image-link-html)

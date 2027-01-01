@@ -1,0 +1,24 @@
+# Use HTML and CSS autocomplete in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/html-css-autocomplete)
+
+27 seconds · On-screen instructions
+
+[Use HTML code hints to add a Join button, then use CSS code hints to turn it gold in Live Preview](https://docs.phcode.dev/tutorials/media/html-css-autocomplete.mp4)
+
+The practice file button.html is open beside Live Preview. The two blank lines are where you’ll add a button and give it a gold background. The steps work in Phoenix Pro and Community (free).
+
+[Try the button example with the starter code](https://docs.phcode.dev/docs/Features/Code%20Intelligence#code-hints)
+
+**Read the video’s on-screen instructions**
+
+1. Click below the opening body tag. Type a less-than sign, then bu.
+2. Choose button from the list.
+3. Type a greater-than sign.
+4. Type Join between the tags.
+5. Click below padding. Type backg to see CSS properties.
+6. Choose background-color.
+7. Type go to find gold.
+8. Click gold beside the yellow square.
+9. Type a semicolon. Save the file.
+10. Check the gold button in Live Preview.
