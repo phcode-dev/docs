@@ -46,7 +46,7 @@ module.exports = [
 ];
 ```
 
-Click **Save File** <TutorialIcon name="save" label="floppy disk icon" /> to the left of the editor. The dot beside the tab name disappears.
+Click the <TutorialIcon name="save" label="Save File button" /> to the left of the editor. The dot beside the tab name disappears.
 
 [![The lint-practice folder contains eslint.config.js and package.json. The open file sets the no-var rule to error.](/tutorials/media/eslint-config-files.png)](pathname:///tutorials/media/eslint-config-files.png)
 

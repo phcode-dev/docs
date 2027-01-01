@@ -9,25 +9,37 @@ image: /tutorials/media/html-lint-duplicate-id.png
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import video from '@site/src/data/html-lint-video.json';
 import textFile from '@site/src/data/fix-html-linter-video.json';
+import TutorialIcon from '@site/src/components/TutorialIcon';
 
-The **HTML Validator** checks your file when you save. In **Phoenix Pro** and **Community (free)**, the **Problems** panel shows the line number and explains each error.
+Open your HTML file and choose **View → Problems**. The built-in **HTML Validator** checks the file when you save it and points to the line that needs attention. The steps are the same in **Phoenix Pro** and **Community (free)**.
 
-If you already see **No linter available for Text**, [check the filename](#no-linter-for-text).
+If you see only the preview, click the <TutorialIcon name="restore" label="inward arrows" /> beside **Reload** to [leave Design Mode](/docs/design-mode). You should see your code and the **View** menu.
 
-## Enable HTML linting in the View menu {#turn-on-html-linting}
+If you don't have an HTML file yet, [try the example](#try-it-with-a-duplicate-id). If you see **No linter available for Text**, [check the filename](#no-linter-for-text).
 
-If the panel says **Linting is disabled**, switch on the linter and save your file.
+## Lint HTML when you save {#turn-on-html-linting}
 
-1. Open the `.html` file you want to check.
+Linting means checking your code for mistakes. If the panel says **Linting is disabled**, turn it on and save your file.
+
+1. Open the `.html` file you want to check. Look for **HTML** in the bottom bar.
 2. Open **View** in the top menu and look for **Lint Files on Save**. A checkmark means it’s on. If the checkmark is missing, click **Lint Files on Save**.
 3. After editing your HTML, choose **File → Save File** (`Ctrl+S` on Windows or Linux, `Cmd+S` on macOS).
 4. If the **Problems** panel is hidden, choose **View → Problems**. The panel opens below the editor. Click an error to jump to its line.
 
 **No HTML problems found** means the check ran and found no errors.
 
-## Try it with a duplicate ID
+## Try HTML validation with a duplicate ID {#try-it-with-a-duplicate-id}
 
-An ID names one element on a page. To see what happens when two elements share an ID, [create a new HTML file](/blog/how-to-create-an-html-file) in your project and name it `lint-check.html`. Paste this HTML and save the file.
+An ID gives one element a unique name on the page. In this example, the heading and the paragraph both use `id="trail"`. They can look fine in Live Preview even though the ID is repeated.
+
+1. [Open a project folder](/docs/quick-start-project#open-folder) in Phoenix Code. Choose [**File → New File**](/docs/file-management#new-file-tab).
+2. Under **Files** on the left, type `lint-check.html` over the suggested name. If that name is taken, pick another ending in `.html`. Press **Enter** (**Return** on Mac).
+3. Copy the example below. Back in Phoenix Code, click inside the code editor on your new file's tab.
+4. If Phoenix Code filled in a starter page, select all its code with `Ctrl+A` on Windows or Linux, or `Cmd+A` on Mac. Do this only in the new practice file.
+
+   [![The starter code is selected from the first line through the closing html tag, ready to replace.](/tutorials/media/html-starter-selected.png)](pathname:///tutorials/media/html-starter-selected.png)
+
+5. Press `Ctrl+V` (`Cmd+V` on Mac) to paste. Check that [Lint Files on Save](#turn-on-html-linting) is on, then choose **File → Save File**.
 
 ```html
 <!doctype html>
@@ -43,7 +55,9 @@ An ID names one element on a page. To see what happens when two elements share a
 </html>
 ```
 
-In **Problems**, click **Duplicate ID "trail" (no-dup-id)**. Phoenix Code takes you to the paragraph on line 9.
+The file should end with `</html>` on line 11. If you see a second `<!DOCTYPE html>` below it, select all the code in the practice file and paste the example again.
+
+Choose **View → Problems** if the panel is hidden. Click **Duplicate ID "trail" (no-dup-id)**. Phoenix Code takes you to the paragraph on line 9.
 
 <a href="/tutorials/media/html-lint-duplicate-id.png"><img src="/tutorials/media/html-lint-duplicate-id.png" loading="lazy" style={{height: 'auto'}} width="1096" height="404" alt='The heading and paragraph both use id="trail". The Problems panel flags the paragraph on line 9 with Duplicate ID "trail".' /></a>
 
