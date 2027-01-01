@@ -96,7 +96,7 @@ Phoenix Code adds a colon and a space. Leave the cursor there for the next step.
 
 #### CSS value suggestions for a background color {#css-value-suggestions}
 
-1. After [`background-color:`](#css-property-suggestions), type `go`. The list now shows color names. Click **gold** beside the yellow square.
+1. After [`background-color:`](#css-property-suggestions), type `go`. Each square previews a color. Click **gold** beside the bright yellow square.
 
    [![The CSS suggestions show gold and goldenrod with different color samples after typing go.](/tutorials/media/css-color-hint.png)](pathname:///tutorials/media/css-color-hint.png)
 
