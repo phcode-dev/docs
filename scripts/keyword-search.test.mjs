@@ -25,6 +25,36 @@ test('uses only highlighted query terms, keeps repeated tokens and gives equal r
   assert.equal(results([long, short], '')[0].item, long);
 });
 
+test('a complete phrase in a heading beats shorter reversed or separated matches in both views', () => {
+  const open = mark('Open');
+  const file = mark('file');
+  const titles = [`${file} ${open}`, `${open} a ${file}`, `Use ${open} ${file} from the menu`];
+  const items = titles.map((title, i) => hit('/docs/' + i, title, 'Tools'));
+  const query = 'open file';
+  assert.equal(results(items, query)[0].item, items[2]);
+  assert.equal(results(items, 'file open')[0].item, items[0]);
+  assert.equal(results(items, query, 2)[0].item, items[0]);
+
+  const hits = items.map(({url, title}, i) => ({
+    url: origin + url, objectID: String(i), hierarchy: {lvl1: 'Tools'},
+    _highlightResult: {hierarchy: {lvl0: {value: 'Guide'}, lvl1: {value: 'Tools'}, lvl2: {value: title}}},
+  }));
+  const {results: [popup]} = groupModalResponse({results: [{query, hits}]}, catalog);
+  assert.equal(popup.hits[0], hits[2]);
+  assert.equal(hits[0].objectID, '0');
+});
+
+test('a phrase needs the entire query as consecutive whole words in one heading', () => {
+  const first = hit('/first', mark('file') + ' ' + mark('open'), 'Tools');
+  const prefix = hit('/prefix', mark('open') + ' ' + mark('file') + 's or file', 'Tools');
+  const split = hit('/split', mark('file') + ' examples', 'How to ' + mark('open'));
+  const exact = hit('/exact', 'How to ' + mark('Open file'), 'Tools');
+  assert.equal(results([first, prefix, split], 'open file')[0].item, first);
+  assert.equal(results([first, exact], 'open file now')[0].item, first);
+  assert.equal(results([first, exact], 'open file file')[0].item, first);
+  assert.equal(results([first, exact], ' OPEN-file ')[0].item, exact);
+});
+
 test('a matching section beats an inherited title, with the original hit preserved on both surfaces', () => {
   const raw = {objectID: 'record', url: origin + page + '#shape',
     _highlightResult: {hierarchy: {lvl0: {value: 'Guide'}, lvl1: {value: 'Basics'}, lvl2: {value: task}}}};

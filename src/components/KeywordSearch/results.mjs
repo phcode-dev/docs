@@ -6,7 +6,7 @@ function highlighted(text) {
   return Array.from((text || '').matchAll(/<mark>(.*?)<\/mark>/gs), match => words(match[1])).flat();
 }
 
-function matchedTerms(items, query) {
+function matchedTerms(items, queryWords) {
   const matched = new Set();
   for (const item of items) {
     for (const field of [...item.breadcrumbs, item.title, item.summary]) {
@@ -15,16 +15,25 @@ function matchedTerms(items, query) {
   }
   // Preserve multiplicity, including repeated digits in version numbers.
   const categories = items.flatMap(item => highlighted(item.breadcrumbs[0]));
-  return words(query).filter(word => matched.has(word) || categories.some(name => name.startsWith(word)));
+  return queryWords.filter(word => matched.has(word) || categories.some(name => name.startsWith(word)));
 }
 
 function pageTitle(item) {
   return (item.breadcrumbs[1] ?? item.title).split(' | ')[0];
 }
 
+function fieldWords(text) {
+  return words(text.replace(/<\/?mark>/g, '').replace(/&\w+;/g, ' '));
+}
+
+function containsPhrase(title, terms) {
+  const tokens = fieldWords(title);
+  return tokens.some((word, i) => word === terms[0] && terms.every((term, j) => tokens[i + j] === term));
+}
+
 function coverage(text, terms) {
   if (!terms.length) return 0;
-  const remaining = words(text.replace(/<\/?mark>/g, '').replace(/&\w+;/g, ' '));
+  const remaining = fieldWords(text);
   const length = remaining.length;
   for (const word of terms) {
     const index = remaining.indexOf(word);
@@ -209,8 +218,11 @@ function preferDefaultTab(batch, terms, input) {
   });
 }
 
-function rankBatch(batch, query, input) {
-  const terms = matchedTerms(batch.map(row => row.item), query);
+function rankBatch(batch, queryWords, input) {
+  const terms = matchedTerms(batch.map(row => row.item), queryWords);
+  // A shorter heading can contain the same words backwards. Give priority
+  // only to the complete query in one heading, never a reduced set of terms.
+  const fullQuery = terms.length > 1 && terms.length === queryWords.length;
   const pages = new Map();
   const written = new Map();
   for (const row of batch) {
@@ -222,6 +234,7 @@ function rankBatch(batch, query, input) {
     const {item, video, guide, choices, edition} = row;
     const title = pages.get(guide?.pathname);
     row.score = headingScore(item, terms);
+    row.phraseMatch = fullQuery && row.score > 0 && containsPhrase(item.title, terms);
     if (!title) continue;
     // A recording can use different wording than the guide. Combine the
     // guide title and requested format only across verified relationships.
@@ -247,7 +260,7 @@ function rankBatch(batch, query, input) {
     }
   }
   const relevance = row => Math.max(row.score, row.pageScore ?? 0);
-  batch.sort((a, b) => relevance(b) - relevance(a));
+  batch.sort((a, b) => Number(b.phraseMatch) - Number(a.phraseMatch) || relevance(b) - relevance(a));
   preferMatchingIntro(batch, terms);
   preferQueryOrder(batch, terms);
   preferSiblings(batch, row => row.choices?.length && {key: row.guide.pathname, preferred: row.preferred});
@@ -283,7 +296,8 @@ function selectEdition({guide, item, requested: edition, key}, links) {
 
 export function groupResults(items, query, catalog, pageSize = items.length) {
   if (!items.length) return [];
-  const terms = new Set(words(query));
+  const queryWords = words(query);
+  const terms = new Set(queryWords);
   const ordered = [];
   const hits = new Map();
   // A new page of results must never reorder the reader's previous page.
@@ -296,7 +310,7 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
         if (!hits.has(destination)) hits.set(destination, row.item);
       }
     }
-    ordered.push(...rankBatch(batch, query, terms));
+    ordered.push(...rankBatch(batch, queryWords, terms));
   }
   const results = new Map();
   const seen = new Set();
