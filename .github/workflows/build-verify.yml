@@ -8,6 +8,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      watch_paths:
+        description: 'Optional space-separated /videos/ paths. Defaults to recordings changed in the last commit.'
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -46,6 +51,7 @@ jobs:
         timeout-minutes: 15
         env:
           CHECK_PUBLISHED: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/prod' }}
+          WATCH_PATHS: ${{ inputs.watch_paths }}
         run: npm run verify:browser
       - name: Save screenshots for review
         if: always() && hashFiles('.docusaurus/browser-checks/*.png') != ''
