@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.120 line:42% position:50%,center size:94%
+Why is “colour” underlined?
+
+00:00:02.120 --> 00:00:05.190 line:19% position:50%,center size:94%
+In View, keep Lint Files on Save checked.
+
+00:00:05.190 --> 00:00:07.730 line:19% position:50%,center size:94%
+Choose Problems to read the warning.
+
+00:00:07.730 --> 00:00:10.900 line:42% position:50%,center size:94%
+Click “Unknown property” to find line 2.
+
+00:00:10.900 --> 00:00:14.560 line:42% position:50%,center size:94%
+Delete the “u” to spell it “color”.
+
+00:00:14.560 --> 00:00:17.480 line:42% position:50%,center size:94%
+Click Save File on the left.
+
+00:00:17.480 --> 00:00:20.800 line:42% position:50%,center size:94%
+Check for “No CSS problems found”.
