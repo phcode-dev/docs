@@ -1,0 +1,23 @@
+{
+  "watchPath": "/videos/sideways-scrolling",
+  "guidePath": "/blog/test-website-on-different-screen-sizes#sideways-scrolling",
+  "topic": "Design and layout",
+  "edition": "both",
+  "platform": "computer",
+  "title": "Fit long lines and a wide card in Phoenix Code",
+  "context": "Open the Woodland loop example in index.html. Narrow Live Preview until the distance on the right of the card disappears.",
+  "source": "/tutorials/media/sideways-scrolling.mp4",
+  "poster": "/tutorials/media/sideways-scrolling.png",
+  "captions": "/tutorials/media/sideways-scrolling.vtt",
+  "width": 922,
+  "height": 780,
+  "label": "Turn on Word Wrap in the editor, add max-width to the card and check that 2 miles appears in Live Preview",
+  "metadata": {
+    "name": "Fit long lines and a wide card in Phoenix Code",
+    "description": "See why Word Wrap stops horizontal scrolling in the editor while the page still looks cut off. Add max-width to fit the card inside Live Preview.",
+    "duration": "PT23.5S",
+    "dateCreated": "2027-01-01"
+  },
+  "guideLinkText": "Try the card in Live Preview",
+  "durationLimitSeconds": 30
+}

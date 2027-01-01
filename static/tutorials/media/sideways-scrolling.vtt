@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.430 line:57% position:50%,center size:94%
+Both the code and the page scroll sideways.
+
+00:00:02.430 --> 00:00:04.310 line:57% position:50%,center size:94%
+Click View above the code.
+
+00:00:04.310 --> 00:00:06.650 line:29% position:50%,center size:94%
+Choose Word Wrap below Line Numbers.
+
+00:00:06.650 --> 00:00:09.640 line:57% position:50%,center size:94%
+The code fits. The page still cuts off the text.
+
+00:00:09.640 --> 00:00:12.600 line:31% position:50%,center size:94%
+Click just after the semicolon in width: 720px;
+
+00:00:12.600 --> 00:00:14.700 line:31% position:50%,center size:94%
+Press Enter to start a new line.
+
+00:00:14.700 --> 00:00:17.800 line:31% position:50%,center size:94%
+Type max-width: 100%;
+
+00:00:17.800 --> 00:00:20.100 line:57% position:50%,center size:94%
+Click Save File on the left.
+
+00:00:20.100 --> 00:00:23.500 line:57% position:50%,center size:94%
+Now the card fits. Look for “2 miles” on the right.
