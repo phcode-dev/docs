@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.860 line:60% position:50%,center size:94%
+Click the first paragraph.
+
+00:00:01.860 --> 00:00:04.020 line:60% position:50%,center size:94%
+Click + on the blue toolbar.
+
+00:00:04.020 --> 00:00:07.410 line:60% position:50%,center size:94%
+Choose After, then Link.
+
+00:00:07.410 --> 00:00:09.470 line:18% position:50%,center size:94%
+Double-click Link text.
+
+00:00:09.470 --> 00:00:12.570 line:18% position:50%,center size:94%
+Select it. Type hello@example.com.
+
+00:00:12.570 --> 00:00:14.940 line:18% position:50%,center size:94%
+Press Enter. Click the address.
+
+00:00:14.940 --> 00:00:16.870 line:18% position:50%,center size:94%
+Click the chain icon.
+
+00:00:16.870 --> 00:00:20.750 line:18% position:50%,center size:94%
+Replace # with mailto:hello@example.com
+
+00:00:20.750 --> 00:00:22.970 line:18% position:50%,center size:94%
+Press Enter. Close the panel.
+
+00:00:22.970 --> 00:00:24.900 line:18% position:50%,center size:94%
+Save contact.html.
+
+00:00:24.900 --> 00:00:27.270 line:43% position:50%,center size:94%
+In Chrome, hover over the address.
+
+00:00:27.270 --> 00:00:29.700 line:43% position:50%,center size:94%
+Look for mailto:hello@example.com

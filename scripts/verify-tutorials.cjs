@@ -22,7 +22,7 @@ const GUIDES = ['intro', 'run-code', 'startup-crash', 'tutorials', 'tutorials/ad
   'tutorials/add-html-table', 'tutorials/link-to-section', 'tutorials/center-text-and-buttons',
   'tutorials/link-css-to-html', 'tutorials/link-javascript-to-html', 'tutorials/javascript-functions', 'tutorials/add-video-and-audio',
   'tutorials/install-node-js', 'tutorials/compile-scss-to-css', 'tutorials/javascript-arrow-keys',
-  'tutorials/html-special-characters', 'tutorials/wrap-in-div', 'tutorials/image-link'];
+  'tutorials/html-special-characters', 'tutorials/wrap-in-div', 'tutorials/image-link', 'tutorials/email-link'];
 const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-pdf-without-losing-quality',
   'html-preview-missing-css-images-javascript', 'how-to-add-a-favicon-in-html', 'compare-two-json-files',
   'convert-markdown-to-pdf-with-page-breaks', 'open-an-html-file-in-chrome',
@@ -186,6 +186,12 @@ function verify(build, release = false) {
   const demo = pageLinks(`article a[href="/tutorials/first-website/${contact}"]`);
   assert.equal(demo.attr('target'), '_blank', 'The working example should open a new tab');
   assert.equal(demo.text().trim(), newTab.text().trim());
+
+  const emailGuide = page(target('/docs/tutorials/email-link'));
+  const emailLink = load(emailGuide('article pre code').first().text())('a');
+  assert.equal(emailLink.length, 1, 'Expected one email link in the HTML example');
+  assert.equal(emailLink.text().trim(), 'hello@example.com');
+  assert.equal(emailLink.attr('href'), `mailto:${emailLink.text().trim()}`, 'Use the visible address as the recipient');
 
   const imageLinkGuide = page(target('/docs/tutorials/image-link'));
   const imageExample = load(imageLinkGuide('article pre code').first().text());
