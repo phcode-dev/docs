@@ -51,25 +51,25 @@ Look for **A little time outside.** above the hills. The file `about.html` shoul
 
 Keep the code and Live Preview side by side. If the preview fills the app, click its **restore icon**. Already changed the hills to your own photo? [Keep your picture and add the link around it](https://docs.phcode.dev/docs/tutorials/image-link#own-picture).
 
+For the original hills, click **Copy** (the two overlapping squares) at the top right of this example.
+
+```html
+    <a href="about.html">
+      <img src="images/trail.svg"
+           alt="About Trail Notes"
+           width="960" height="480">
+    </a>
+```
+
 1. In `index.html`, find `<img` on line 22. If the end of the line is off the screen, turn on **View → Word Wrap**.
 
-2. For the original hills, use the **Copy** button in the top right of this code block. Move your pointer over the code if the button is hidden.
-
-   ```html
-       <a href="about.html">
-         <img src="images/trail.svg"
-              alt="About Trail Notes"
-              width="960" height="480">
-       </a>
-   ```
-
-3. Back in Phoenix Code, drag from the start of line 22 through the final `>` after `height="480"`. Include the whole image tag, even if it takes up several lines on screen.
+2. Drag from the start of line 22 through the final `>` after `height="480"`. Include the whole image tag, even if it takes up several lines on screen.
 
    [![The full image tag selected on line 22. The paragraph on line 23 is outside the selection.](https://docs.phcode.dev/assets/images/image-link-selection-8162c0cd02e9474157472985919cce45.png)](https://docs.phcode.dev/tutorials/media/image-link-selection.png)
 
-4. Choose **Edit → Paste** or press **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. You should see one picture in the preview.
+3. Choose **Edit → Paste** or press **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. You should see one picture in the preview.
 
-5. Click the **Save File icon** to the left of the editor. If asked, choose **Save changes**.
+4. Click the **Save File icon** to the left of the editor. If asked, choose **Save changes**.
 
 [Select the image tag in index.html, paste the HTML link around the picture, save and test the link in Live Preview](https://docs.phcode.dev/tutorials/media/image-link-html.mp4)
 
