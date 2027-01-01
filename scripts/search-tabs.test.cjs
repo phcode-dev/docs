@@ -86,6 +86,28 @@ async function annotations(source) {
   return headings;
 }
 
+test('release navigation uses published tags, the site name and matching series and patch numbers', async t => {
+  const fs = require('node:fs/promises');
+  const path = require('node:path');
+  const siteDir = await fs.mkdtemp(path.join(require('node:os').tmpdir(), 'release-posts-'));
+  t.after(() => fs.rm(siteDir, {recursive: true, force: true}));
+  await fs.writeFile(path.join(siteDir, 'post.md'), 'New brush tools.');
+  const siteConfig = {url: 'https://example.org', themeConfig: {navbar: {title: 'Studio'}}};
+  const plugin = require('../plugins/search-tabs')({siteDir, siteConfig});
+  const page = {source: '@site/post.md', permalink: '/articles/version-7.10',
+    title: 'New tools in Studio 7.10.3', tags: [{label: 'Tools'}, {label: 'Release'}]};
+  const blogPosts = [page, {...page, draft: true}, {...page, unlisted: true}, {...page, tags: []},
+    {...page, permalink: '/articles/version-7.1'}, {...page, permalink: '/articles/news'},
+    {...page, title: 'News for 2027'}].map(metadata => ({metadata}));
+  const allContent = {'docusaurus-plugin-content-blog': {default: {blogPosts}}};
+  const files = {};
+  await plugin.allContentLoaded({allContent, actions: {createData(name, data) { files[name] = JSON.parse(data); }}});
+  assert.deepEqual(files['releases.json'], [{
+    path: page.permalink, title: page.title, label: 'Release 7.10.3',
+    names: ['Release 7.10', 'Studio 7.10', 'Release 7.10.3', 'Studio 7.10.3'],
+  }]);
+});
+
 test('publishes each edition on its own headings without changing ordinary headings', async () => {
   const result = await annotations(imports + `
 ## Before the tabs

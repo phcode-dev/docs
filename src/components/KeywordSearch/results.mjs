@@ -60,7 +60,7 @@ export function modalItem(hit) {
 
 // Work only with published catalog links. The order of the recordings in a
 // guide's metadata is the order of its edition tabs.
-export function createCatalog(videos, origin, editions = {}, sidebar = []) {
+export function createCatalog(videos, origin, editions = {}, sidebar = [], releases = []) {
   const watch = new Map();
   const guides = new Map();
   for (const video of videos) {
@@ -71,19 +71,21 @@ export function createCatalog(videos, origin, editions = {}, sidebar = []) {
     if (!guides.has(guide.pathname)) guides.set(guide.pathname, []);
     guides.get(guide.pathname).push(entry);
   }
-  return {watch, guides, origin, editions, sidebar};
+  const releasePaths = new Set(releases.map(entry => entry.path));
+  const navigation = sidebar.concat(releases.map(entry => ({...entry, category: 'Release notes'})));
+  return {watch, guides, origin, editions, navigation, releasePaths};
 }
 
 const phrase = text => text.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
 
-// Readers may use either the sidebar name or the full page title.
+// A published guide or release can have more than one complete name.
 // Do not guess between ambiguous destinations.
-function sidebarTarget(query, catalog) {
+function navigationTarget(query, catalog) {
   if (!query) return;
   const input = phrase(query);
   let match;
-  for (const entry of catalog.sidebar) {
-    const names = [phrase(entry.label), phrase(entry.title)];
+  for (const entry of catalog.navigation) {
+    const names = [entry.label, entry.title, ...(entry.names ?? [])].map(phrase);
     const values = catalog.editions[entry.path] ?? [];
     const choices = values.filter(value => names.some(name =>
       input === name + ' ' + phrase(value) || input === phrase(value) + ' ' + name));
@@ -218,7 +220,33 @@ function preferDefaultTab(batch, terms, input) {
   });
 }
 
-function rankBatch(batch, queryWords, input) {
+// An announcement's short section heading can outrank the actual instructions.
+// Swap only those two hits. Require the whole task in order, ending in the
+// guide's own heading. A matching page title alone cannot qualify a subsection.
+function preferCurrentGuide(batch, queryWords, releasePaths) {
+  const first = batch[0];
+  if (!first?.guide?.hash || first.video || !releasePaths.has(first.guide.pathname) ||
+      !coverage(first.item.title, queryWords)) return;
+
+  const last = queryWords.at(-1);
+  const index = batch.findIndex(({guide, video, item}) => {
+    if (video || !guide?.pathname.startsWith('/docs/')) return false;
+    const title = fieldWords(item.title);
+    if (!highlighted(item.title).includes(last) || !title.includes(last)) return false;
+    const context = guide.hash ? fieldWords(item.breadcrumbs[1] ?? '') : highlighted(item.summary);
+    // If the heading itself names both actions, don't borrow an earlier
+    // occurrence from the context to make a reversed phrase look right.
+    const scope = coverage(item.title, queryWords) ? title : [...context, ...title];
+    let matched = 0;
+    for (const word of scope) {
+      if (word === queryWords[matched]) matched++;
+    }
+    return matched === queryWords.length;
+  });
+  if (index > 0) [batch[0], batch[index]] = [batch[index], first];
+}
+
+function rankBatch(batch, queryWords, input, releasePaths) {
   const terms = matchedTerms(batch.map(row => row.item), queryWords);
   // A shorter heading can contain the same words backwards. Give priority
   // only to the complete query in one heading, never a reduced set of terms.
@@ -267,6 +295,7 @@ function rankBatch(batch, queryWords, input) {
   // A watch hit and its written steps can now be the very same row.
   const ranked = [...new Set(batch.map(row => row.written ?? row))];
   preferDefaultTab(ranked, terms, input);
+  preferCurrentGuide(ranked, queryWords, releasePaths);
   return ranked;
 }
 
@@ -310,7 +339,7 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
         if (!hits.has(destination)) hits.set(destination, row.item);
       }
     }
-    ordered.push(...rankBatch(batch, queryWords, terms));
+    ordered.push(...rankBatch(batch, queryWords, terms, catalog.releasePaths));
   }
   const results = new Map();
   const seen = new Set();
@@ -342,18 +371,22 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
   return [...results.values()];
 }
 
-// Prefer the real hit and its companion links. A sidebar-only destination
+// Prefer the real hit and its companion links. A navigation-only destination
 // stays separate from the ranked hits so it cannot inherit an Insights ID.
 export function searchResults(items, query, catalog, {pageSize, filtered} = {}) {
   const groups = groupResults(items, query, catalog, pageSize);
-  const target = !filtered && sidebarTarget(query, catalog);
+  const target = !filtered && navigationTarget(query, catalog);
   if (!target) return {groups};
   const absolute = new URL(target.url, catalog.origin).href;
-  // An exact guide name asks for the start of the page. Keep section
-  // links intact below it, even when a later batch supplies the intro.
-  const index = groups.findIndex(({item}) => item.url === target.url || item.url === absolute);
+  const isIntro = item => item.url === target.url || item.url === absolute;
+  // Blog results group the whole post. Recover its real introduction when
+  // the winning hit was a section. Keep guide section links separate.
+  const releaseIntro = catalog.releasePaths.has(target.path) && items.find(isIntro);
+  const index = groups.findIndex(({item}) => isIntro(item) || (releaseIntro &&
+    (item.url.startsWith(target.url + '#') || item.url.startsWith(absolute + '#'))));
   if (index === -1) return {groups, shortcut: target};
   if (index > 0) groups.unshift(...groups.splice(index, 1));
+  if (releaseIntro) groups[0].item = releaseIntro;
   return {groups};
 }
 
@@ -376,11 +409,11 @@ export function groupModalResponse(response, catalog, requests = []) {
     // DocSearch excludes local entries without a query ID from Insights.
     const url = new URL(shortcut.url, catalog.origin).href;
     const navigation = {
-      index: 'docs-sidebar',
+      index: shortcut.category ? 'blog-releases' : 'docs-sidebar',
       nbHits: 1,
       hits: [{
         objectID: shortcut.url, type: 'lvl2', url, url_without_anchor: url,
-        hierarchy: {lvl0: 'Docs sidebar', lvl1: shortcut.label, lvl2: shortcut.title},
+        hierarchy: {lvl0: shortcut.category ?? 'Docs sidebar', lvl1: shortcut.label, lvl2: shortcut.title},
       }],
     };
     return [navigation, ranked];
