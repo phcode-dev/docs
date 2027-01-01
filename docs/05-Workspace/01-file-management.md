@@ -15,6 +15,7 @@ import copyFile from '@site/src/data/copy-file-to-project-video.json';
 import sortFiles from '@site/src/data/sort-files-video.json';
 import compareFiles from '@site/src/data/compare-files-video.json';
 import asciidoc from '@site/src/data/preview-asciidoc-video.json';
+import fileTabs from '@site/src/data/file-tabs-videos.json';
 import windowsDrive from '@site/src/data/windows-drive-video.json';
 
 ## Show open files in the sidebar (Working Files) {#showing-or-hiding-working-files}
@@ -36,6 +37,31 @@ The **File Tree** in the sidebar shows the files and folders in your project, in
 Know the filename but can't remember its folder? [Use Quick Open to open a file by name](/docs/Features/quick-open).
 
 ![File Tree](../images/fileManagement/file-tree.png "File Tree")
+
+### Create a new file in its own tab {#new-file-tab}
+
+In **Phoenix Pro** and **Community (free)**, choose **File → New File** to start a blank file in your project. If the file already exists, [open it in a new tab](#preview-tabs).
+
+Try it in a folder you have open in Phoenix Code or [open the Trail Notes practice website](/docs/quick-start-project#practice-site). The video starts with `index.html` open.
+
+1. Under **Files** on the left, double-click `index.html`. In your own project, pick a file in the folder where you want the new one.
+2. Choose **File → New File**. Look in the sidebar below the filenames. A suggested name such as `Untitled-1` is already selected.
+3. Type `notes.txt`, including the dot. The `.txt` ending makes this a plain text file. If you already have a file with that name, choose another name.
+
+   [![The filename box below styles.css in the Files sidebar contains notes.txt.](/tutorials/media/new-file-name.png)](pathname:///tutorials/media/new-file-name.png)
+
+4. Press **Enter**. The new file tab appears beside `index.html`. Click the blank first line in the editor and type `Walk to the lake.`
+5. Look for the dot beside `notes.txt` on the tab. It means your edit is unsaved. Click the <TutorialIcon name="save" label="Save File icon" /> to the left of the editor. The dot disappears.
+
+   [![Before saving, a dot appears beside notes.txt. The Save File icon is at the lower left of this picture.](/tutorials/media/new-file-unsaved.png)](pathname:///tutorials/media/new-file-unsaved.png)
+
+6. Click **×** on the `notes.txt` tab to close it. Double-click `notes.txt` under **Files**. You should see **Walk to the lake.** again.
+
+<div style={{width: 'min(100%, 92vh)', maxWidth: fileTabs.create.width, marginInline: 'auto'}}>
+  <RecordedVideo video={fileTabs.create} preload="none" showWatchLink />
+</div>
+
+**Name box in the wrong folder?** Press **Esc** before you finish naming the file. Select a file in the folder you want, then choose **File → New File** again.
 
 ### Open a folder on a Windows network drive {#windows-network-drive}
 
@@ -202,14 +228,13 @@ To collapse all folders:
 
 ## Tab Bar
 
-The **Tab Bar** appears at the top of the editor and displays all open files.
-Each file in the Tab Bar is referred to as a **tab**, and you can open as many tabs as you like.
-*The Tab Bar helps you switch quickly between files while working.*
+The **Tab Bar** shows filenames above the editor. Click a name to switch files. If you can see the code but the tabs are missing, choose **View → File Tab Bar**.
+
+To start a blank file, [create a new file](#new-file-tab). To [keep two files open](#preview-tabs), double-click each filename in the sidebar.
 
 ![Tab Bar](../images/fileManagement/tab-bar.png "Tab Bar")
 
-The active tab is highlighted with a *blue* marker to distinguish it from inactive ones.
-To switch between tabs, simply click the tab you want to view.
+The blue line marks the active tab.
 
 To close a tab, click the `×` button beside its name.
 For inactive tabs, this button appears only when you hover over them.
@@ -230,23 +255,29 @@ When multiple tabs have the same filename, **Phoenix Code** displays their paren
 
 > The image above shows various UI elements of a tab.
 
-### Preview Tabs
+### Open a file in a new tab {#preview-tabs}
 
-Preview Tabs are temporary tabs created when you single-click a file in the File Tree. They are useful for quick navigation without cluttering your workspace.
+To keep two files open in **Phoenix Pro** or **Community (free)**, double-click each filename under your project folder in **Files**. You can switch between them without editing or saving either file.
 
-Preview Tabs are only visible in the Tab Bar and are not added to the Working Set. They appear in *italic* with a lighter *gray* text.
+1. [Open the Trail Notes folder](/docs/quick-start-project#practice-site) or use any project with two files. If the sidebar is hidden, choose **View → Show Sidebar**.
+2. Under **first-website**, double-click `index.html`. Then double-click `styles.css`.
+3. Look above the code. Both tabs should be there. Click `index.html` to see the HTML, then click `styles.css` to return to the stylesheet.
 
-![Preview Tab](../images/fileManagement/preview-tab.png "Preview Tab")
+[![The editor shows index.html and styles.css in separate tabs. A blue line marks styles.css as active.](/tutorials/media/two-file-tabs.png)](pathname:///tutorials/media/two-file-tabs.png)
 
-A preview tab becomes a permanent tab and is added to your Working Set when you:
-- Make any change to the file
-- Click the preview tab itself
-- Save the file
-- Double-click the file in the File Tree
+<div style={{width: 'min(100%, 92vh)', maxWidth: fileTabs.keep.width, marginInline: 'auto'}}>
+  <RecordedVideo video={fileTabs.keep} preload="none" showWatchLink />
+</div>
 
-Only one preview tab can exist per pane. Opening another file replaces the current preview tab, unless it has already been converted to a permanent tab.
+#### Why does my preview tab get replaced? {#tab-replaced}
 
-> Double-clicking a file skips the preview and opens it as a permanent tab immediately.
+One click on an unopened file in the project tree opens a **preview tab**. Its name appears in italics. Each editor pane has one preview tab, so clicking another unopened file once replaces the preview. The first file is still in your folder.
+
+[![After a single click on each file, only styles.css appears in the tab bar, in italics. Both files are still in the sidebar.](/tutorials/media/file-preview-tab.png)](pathname:///tutorials/media/file-preview-tab.png)
+
+To keep the preview open, click its name **on the tab above the code**. You can also double-click the filename in the sidebar, edit the file or save it. The name loses its italics and the file joins [Working Files](#showing-or-hiding-working-files).
+
+To see the contents of both files at once, [split the editor](#compare-two-files).
 
 ### Compare two files side by side {#compare-two-files}
 
