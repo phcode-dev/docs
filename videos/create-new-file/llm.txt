@@ -1,0 +1,23 @@
+# Create a new file in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/create-new-file)
+
+24 seconds · On-screen instructions
+
+[Choose New File, name it notes.txt, save a line and reopen the file beside index.html](https://docs.phcode.dev/tutorials/media/create-new-file.mp4)
+
+The first-website folder is open in Phoenix Code with index.html in a tab. Phoenix Pro and Community (free) use the same File menu.
+
+[Follow the steps to create a file](https://docs.phcode.dev/docs/file-management#new-file-tab)
+
+**Read the video’s on-screen instructions**
+
+1. Click File above the editor.
+2. Choose New File.
+3. Type notes.txt in the sidebar.
+4. Press Enter to open the new tab.
+5. Type a line in the blank editor.
+6. Click Save File. The dot goes away.
+7. Close the saved tab with ×.
+8. Double-click notes.txt in Files.
+9. Your line is still there.

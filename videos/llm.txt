@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-135 videos
+137 videos
 
 ## HTML, CSS and JavaScript
 
@@ -94,8 +94,10 @@
 - [Copy a photo into a Phoenix Code project on Linux, 15 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project)
 - [Copy a photo into a Phoenix Code project on macOS, 16 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project-macos)
 - [Copy a photo into a Phoenix Code project on Windows, 14 seconds, Both editions](https://docs.phcode.dev/videos/copy-file-to-project-windows)
+- [Create a new file in Phoenix Code, 24 seconds, Both editions · Computer](https://docs.phcode.dev/videos/create-new-file)
 - [Drag a photo into Phoenix Code and save a copy in your project, 21 seconds, Both editions](https://docs.phcode.dev/videos/drag-photo-into-phoenix-code)
 - [Find a file by name with Quick Open, 13 seconds, Both editions](https://docs.phcode.dev/videos/quick-open)
+- [Keep two files open in separate tabs, 19 seconds, Both editions · Computer](https://docs.phcode.dev/videos/keep-two-files-open)
 - [Open a different project folder on Linux, 25 seconds, Both editions](https://docs.phcode.dev/videos/choose-project-linux)
 - [Open a network folder in Phoenix Code on Windows, 29 seconds, Both editions](https://docs.phcode.dev/videos/map-windows-network-drive)
 - [Preview an AsciiDoc file as HTML in Phoenix Code, 24 seconds, Both editions](https://docs.phcode.dev/videos/preview-asciidoc)

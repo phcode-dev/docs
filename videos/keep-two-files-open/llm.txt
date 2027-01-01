@@ -1,0 +1,21 @@
+# Keep two files open in separate tabs
+
+[Open the original page](https://docs.phcode.dev/videos/keep-two-files-open)
+
+19 seconds · On-screen instructions
+
+[See a single click replace a preview tab, then double-click index.html and styles.css and switch between the tabs](https://docs.phcode.dev/tutorials/media/keep-two-files-open.mp4)
+
+The Files sidebar shows index.html and styles.css in the first-website folder. These steps work in Phoenix Pro and Community (free).
+
+[See how preview tabs work](https://docs.phcode.dev/docs/file-management#preview-tabs)
+
+**Read the video’s on-screen instructions**
+
+1. Click index.html once in Files.
+2. Click styles.css once.
+3. It replaces the preview.
+4. Double-click index.html in Files.
+5. Double-click styles.css too.
+6. Both tabs stay open.
+7. Click a tab to switch files.
