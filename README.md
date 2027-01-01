@@ -161,6 +161,7 @@ npm run verify:tutorials
 The checks cover tutorial links and anchors, image descriptions, video metadata
 and captions, the watch pages and their video sitemap entries, AI documentation
 indexes, and the contents of the practice ZIPs.
+
 `npm run build` refreshes the API documentation from its source repository. If
 the API files are already generated locally, `npm run docusaurus -- build` builds
 the current checkout without refreshing them.
@@ -170,6 +171,21 @@ To preview the built site, run:
 ```sh
 npm run serve -- --port 8208
 ```
+
+### Browser checks for recordings
+
+The **Test docs build** pull request workflow checks recordings in changed
+video registries and any changed MP4, poster or caption files. It uses Chrome
+on the GitHub runner at 320 and 1440 pixels. Open the run's
+`tutorial-screenshots` artifact to inspect caption placement and control
+visibility. Review the recording at normal speed as well.
+
+To check one recording in an isolated VM, use a built checkout with the locked
+dependencies and Chrome installed. Pass its watch path, for example
+`npm run verify:browser -- /videos/python-indentation`. Set `CHROME_BIN` if
+Chrome is in a custom location. The check starts and stops its own preview.
+For a live check after deployment, manually run **Test docs build** on
+`prod`. This checks media changes in the last commit against the public site.
 
 ### Deployment
 

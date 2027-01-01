@@ -32,6 +32,10 @@ the [tutorial release checks](README.md#tutorial-release-checks) and the visual
 checks in the contributor notes. For notes-only edits, review links and the diff;
 a website rebuild is unnecessary.
 
+Prefer an isolated VM or the GitHub Actions pipeline for automated builds and
+browser checks. Keep test browsers off the contributor's desktop. Review the
+[browser check artifacts](README.md#browser-checks-for-recordings) before release.
+
 For every release, open a pull request into `main` and merge it after the checks
 and required reviews pass. Rebase the release branch onto the updated `origin/main`,
 then fast-forward `prod` as described in the [deployment steps](README.md#deployment).
