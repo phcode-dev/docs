@@ -1,31 +1,96 @@
 ---
 title: Code Intelligence
 slug: "/Features/Code Intelligence"
-description: Turn off autocomplete in Phoenix Code, bring back code hints, and control parameter hints, documentation popups and error checking.
+description: Use HTML and CSS code hints in Phoenix Code to add and style a button. Find the autocomplete shortcut, turn off hints or restore missing suggestions.
+image: /tutorials/media/css-color-hint.png
 ---
 
 import VideoPlayer from '@site/src/components/Video/player';
 import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import TutorialIcon from '@site/src/components/TutorialIcon';
+import autocomplete from '@site/src/data/html-css-autocomplete-video.json';
 import codeHints from '@site/src/data/code-hints-video.json';
 
-**Phoenix Code** helps you write code faster with code hints, parameter hints, documentation popups, jump to definition, and live error checking. Most of it works out of the box with no setup.
+**Phoenix Pro** and **Community (free)** suggest code as you type. Try [HTML and CSS autocomplete](#code-hints), [turn off the suggestions](#turn-off-autocomplete) or [bring back missing code hints](#q-why-dont-i-see-any-code-hints).
+
+For help with a specific language, see [JavaScript & TypeScript](./js-ts-code-intelligence), [PHP](./php-code-intelligence), [JSON](./json-code-intelligence) or [Python](./python-code-intelligence).
+
+<details>
+<summary>Watch the Code Intelligence overview</summary>
 
 <VideoPlayer
   src="https://docs-images.phcode.dev/videos/code-intelligence/code-intelligence.mp4"
 />
 
-This page explains what each feature does and how to tune it. For what you get in a specific language, see [JavaScript & TypeScript](./js-ts-code-intelligence), [PHP](./php-code-intelligence), [JSON](./json-code-intelligence), and [Python](./python-code-intelligence).
+</details>
 
 ## Code Hints
 
-As you type, a popup suggests what could come next: HTML tags, CSS properties and values, JavaScript symbols, JSON keys, file paths, and more.
+**Code hints** complete HTML tags, CSS properties, file paths and more. [Set up a practice page](#button-practice), add a **Join** button with [HTML](#html-code-hints) and turn it gold with [CSS](#css-code-hints). These steps work in the desktop app and the browser.
 
-- Hints appear automatically as you type.
-- With hints enabled, choose **Edit → Show Code Hints** or press `Ctrl + Space` to open the list manually.
-- Use the arrow keys to pick one, then press `Enter` or `Tab` to insert it.
-- Press `Esc` to close the popup.
+<div style={{maxWidth: '28rem', marginInline: 'auto'}}>
+  <RecordedVideo video={autocomplete} showWatchLink />
+</div>
 
-![Code hints popup](../images/codeIntelligence/code-hints.png "Code hints appear as you type")
+### Show code hints {#show-code-hints}
+
+Type a few letters in the code editor. A list of suggestions appears beside your cursor. Click a suggestion to insert it, or use the arrow keys and press **Enter** (**Return** on Mac). By default, **Tab** also accepts the selected suggestion.
+
+Press **Esc** to close the list. To bring it back, leave the cursor after the letters you typed and press `Ctrl+Space` on Windows, Linux or Mac. On Mac, use the **Control** key for this shortcut.
+
+If your computer uses that shortcut for something else, try **Edit → Show Code Hints**. If the list stays closed in the [HTML example](#html-code-hints), delete all three characters of `<bu` and type them again, starting with `<`.
+
+### Set up the practice page {#button-practice}
+
+1. [Open a project folder](/docs/quick-start-project#open-folder) and choose [**File → New File**](/docs/file-management#new-file-tab). Under **Files**, replace the suggested name with `button.html` and press **Enter** (**Return** on Mac). If that name is taken, choose another ending in `.html`.
+2. Copy the example below. Click inside the code editor in your **new file**. If you see only the preview, click the <TutorialIcon name="restore" label="inward arrows" /> beside **Reload** to [leave Design Mode](/docs/design-mode).
+3. Replace any starter code with the example. On Windows or Linux, press `Ctrl+A`, then `Ctrl+V`. On Mac, press `Cmd+A`, then `Cmd+V`. Choose **File → Save File**.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Button practice</title>
+  <style>
+    button {
+      font-size: 24px;
+      padding: 8px 24px;
+
+    }
+  </style>
+</head>
+<body>
+
+</body>
+</html>
+```
+
+If Live Preview is closed, click the <TutorialIcon name="preview" label="lightning bolt" /> on the right. The page is blank because you haven’t added the button yet. If Phoenix Pro offers to add an element, keep working in the code editor.
+
+### HTML code hints to autocomplete a tag {#html-code-hints}
+
+1. In [`button.html`](#button-practice), click the blank line between `<body>` and `</body>`. Type `<bu` one character at a time. Look just below the letters for **button**.
+
+   [![Phoenix Code suggests button on the blank line under the opening body tag.](/tutorials/media/html-tag-hint.png)](pathname:///tutorials/media/html-tag-hint.png)
+
+2. Click **button** in the list. You should now see `<button`. Type `>` to finish the opening tag. Phoenix Code normally adds `</button>` and leaves the cursor between the tags.
+3. Type `Join` between the tags. Check that the line reads `<button>Join</button>`. If the closing tag is missing, type it at the end of the line.
+
+A **Join** button should appear in Live Preview. If you saw a red mark beside the unfinished tag, it should disappear once both tags are complete.
+
+### CSS code hints for properties and values {#css-code-hints}
+
+In the [practice file](#button-practice), look for `button {` near the top. The lines between the braces tell the browser how to draw the button.
+
+1. Click the blank line below `padding: 8px 24px;`, just above the closing brace. Type `backg` and click **background-color** in the list. Phoenix Code adds the colon and a space.
+2. Type `go`. Click **gold** beside the yellow square.
+
+   [![The CSS suggestions show gold and goldenrod with different color samples after typing go.](/tutorials/media/css-color-hint.png)](pathname:///tutorials/media/css-color-hint.png)
+
+3. Type a semicolon (`;`) to finish the line. It should read `background-color: gold;`. Save with `Ctrl+S` on Windows or Linux, or `Cmd+S` on Mac.
+
+The **Join** button should turn gold. If it stays gray, check that the new line is inside the braces and the line above ends with a semicolon.
 
 ### Turn off autocomplete (code hints) {#turn-off-autocomplete}
 
@@ -229,9 +294,13 @@ For example, to turn off JavaScript and TypeScript code intelligence in one proj
 
 ## Troubleshooting
 
-### Q. Why don't I see any code hints?
+### Q. Why are code hints not working? {#q-why-dont-i-see-any-code-hints}
 
-Check `showCodeHints` in **phcode.json** and in the project's **.phcode.json**. If it’s `false`, [turn code hints back on](#turn-off-autocomplete). The project setting takes precedence.
+1. **Check the file.** In the [button example](#button-practice), look for **HTML** in the bottom bar. If you see **Text**, check that the file ends in `.html` and [fix the file type](/docs/Features/Problems%20Panel/html-lint#no-linter-for-text).
+2. **Check where you’re typing.** Try typing `<bu` inside `<body>`. For CSS property suggestions, type `backg` inside the braces of a style rule. If you dismissed the list, leave the cursor at the end of the letters and press `Ctrl+Space`.
+3. **Check your [settings](#settings).** If `showCodeHints` is `false`, [turn autocomplete back on](#turn-off-autocomplete). If only HTML tags are missing, look for `codehint.TagHints`. For CSS properties and colors, look for `codehint.CssPropHints`. Change `false` to `true` and save. If a setting is missing, it’s already on by default.
+
+If hints work in other projects, check [the project's **.phcode.json**](#settings-for-one-project). Its settings override **phcode.json**.
 
 ### Q. Why do HTML and CSS hints work, but JavaScript feels basic or JSON validation is missing?
 
