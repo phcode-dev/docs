@@ -24,9 +24,11 @@ For help with a specific language, see [JavaScript & TypeScript](./js-ts-code-in
 
 </details>
 
-## Code Hints
+## Autocomplete (code hints) {#code-hints}
 
-**Code hints** complete HTML tags, CSS properties, file paths and more. [Set up a practice page](#button-practice), add a **Join** button with [HTML](#html-code-hints) and turn it gold with [CSS](#css-code-hints). These steps work in the desktop app and the browser.
+Start typing an HTML tag, a CSS property name or a file path. Phoenix Code shows a list of suggestions called **code hints**. Pick one to finish typing for you. This is called **code completion**.
+
+Try it in the desktop app or the browser. [Set up a practice page](#button-practice), add a **Join** button with [HTML](#html-code-hints) and turn it gold with [CSS](#css-code-hints).
 
 <div style={{maxWidth: '28rem', marginInline: 'auto'}}>
   <RecordedVideo video={autocomplete} showWatchLink />
@@ -81,16 +83,26 @@ A **Join** button should appear in Live Preview. A red mark can appear while you
 
 ### CSS code hints for properties and values {#css-code-hints}
 
-In the [practice file](#button-practice), look for `button {` near the top. The lines between the braces tell the browser how to draw the button.
+CSS code completion offers different choices on each side of the colon. In `background-color: gold;`, the **property** (`background-color`) tells the browser what to change. The **value** (`gold`) tells it which color to use.
 
-1. Click the blank line below `padding: 8px 24px;`, just above the closing brace. Type `backg` and click **background-color** in the list. Phoenix Code adds the colon and a space.
-2. Type `go`. Click **gold** beside the yellow square.
+#### CSS property suggestions
+
+1. In the [practice file](#button-practice), find `button {` near the top. Click the blank line below `padding: 8px 24px;`, just above the closing brace.
+2. Type `backg` to see matching CSS property names. Click **background-color** in the list.
+
+   [![Phoenix Code highlights background-color above background and background-attachment after you type backg.](/tutorials/media/css-property-hint.png)](pathname:///tutorials/media/css-property-hint.png)
+
+Phoenix Code adds a colon and a space. Leave the cursor there for the next step.
+
+#### CSS value suggestions for a background color {#css-value-suggestions}
+
+1. After [`background-color:`](#css-property-suggestions), type `go`. The list now shows color names. Click **gold** beside the yellow square.
 
    [![The CSS suggestions show gold and goldenrod with different color samples after typing go.](/tutorials/media/css-color-hint.png)](pathname:///tutorials/media/css-color-hint.png)
 
-3. Type a semicolon (`;`) to finish the line. It should read `background-color: gold;`. Save with `Ctrl+S` on Windows or Linux, or `Cmd+S` on Mac.
+2. Type a semicolon (`;`) to finish the line. It should read `background-color: gold;`. Save with `Ctrl+S` on Windows or Linux, or `Cmd+S` on Mac.
 
-The **Join** button should turn gold. If it stays gray, check that the new line is inside the braces and the line above ends with a semicolon.
+The [Join button](#html-code-hints) should turn gold in Live Preview. If it stays gray, check that the new line is inside the braces and the line above ends with a semicolon.
 
 ### Turn off autocomplete (code hints) {#turn-off-autocomplete}
 
@@ -116,9 +128,13 @@ To dismiss the suggestion list once, press `Esc`. To disable code hints in **Pho
 
 <RecordedVideo video={codeHints} showWatchLink />
 
-**To turn autocomplete back on**, change `false` to `true` and save **phcode.json**. If the list stays hidden in just one project, check its [project settings](#settings-for-one-project).
-
 If you still see a box showing a function’s arguments, that’s a [parameter hint](#parameter-hints). Its setting is `showParameterHints`.
+
+### Enable autocomplete in the editor {#enable-autocomplete}
+
+Code hints are on by default. If you turned them off, choose **File → Open Preferences File**. In **phcode.json** on the right, change `"showCodeHints": false` to `"showCodeHints": true` and save the file.
+
+Return to your HTML file and type `<bu` on a blank line inside `<body>`. Look for **button** in the list. Press **Esc** and delete the three test characters. If the list stayed closed, [check the file type and project settings](#q-why-dont-i-see-any-code-hints).
 
 ### Documentation Beside Hints
 
@@ -294,11 +310,11 @@ For example, to turn off JavaScript and TypeScript code intelligence in one proj
 
 ## Troubleshooting
 
-### Q. Why are code hints not working? {#q-why-dont-i-see-any-code-hints}
+### Q. Why is autocomplete (code hints) not working? {#q-why-dont-i-see-any-code-hints}
 
 1. **Check the file.** In the [button example](#button-practice), look for **HTML** in the bottom bar. If you see **Text**, check that the file ends in `.html` and [fix the file type](/docs/Features/Problems%20Panel/html-lint#no-linter-for-text).
-2. **Check where you’re typing.** Try typing `<bu` inside `<body>`. For CSS property suggestions, type `backg` inside the braces of a style rule. If you dismissed the list, leave the cursor at the end of the letters and press `Ctrl+Space`.
-3. **Check your [settings](#settings).** If `showCodeHints` is `false`, [turn autocomplete back on](#turn-off-autocomplete). If only HTML tags are missing, look for `codehint.TagHints`. For CSS properties and colors, look for `codehint.CssPropHints`. Change `false` to `true` and save. If a setting is missing, it’s already on by default.
+2. **Check where you’re typing.** Try typing `<bu` inside `<body>`. In CSS, type [`backg` inside the braces](#css-property-suggestions) or [`go` after `background-color:`](#css-value-suggestions). If you dismissed the list, leave the cursor at the end of the letters and press `Ctrl+Space`.
+3. **Check your [settings](#settings).** If `showCodeHints` is `false`, [turn autocomplete back on](#enable-autocomplete). If only HTML tags are missing, look for `codehint.TagHints`. For CSS properties and colors, look for `codehint.CssPropHints`. Change `false` to `true` and save. If a setting is missing, it’s already on by default.
 
 If hints work in other projects, check [the project's **.phcode.json**](#settings-for-one-project). Its settings override **phcode.json**.
 
