@@ -57,6 +57,9 @@ query in both indices after the records update.
 
 The search popup and full page share [the same matching code](../../src/components/KeywordSearch/results.mjs).
 It uses Algolia's highlighted terms to favor headings that cover the search.
+When Algolia matches every word in a multiword query, a heading containing
+the whole phrase takes priority over a shorter heading with the words
+scattered or reversed. The phrase must fit within one heading.
 When sections of the same guide and tab match the same words in opposite orders,
 it prefers the order the reader typed. It compares headings with headings and
 snippets with snippets, requiring a match in the section title in either case.
