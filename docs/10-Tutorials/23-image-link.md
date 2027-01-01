@@ -61,27 +61,27 @@ Look for **A little time outside.** above the hills. The file `about.html` shoul
 
 Keep the code and Live Preview side by side. If the preview fills the app, click its <TutorialIcon name="restore" label="restore icon" />. Already changed the hills to your own photo? [Keep your picture and add the link around it](#own-picture).
 
+For the original hills, click **Copy** (the two overlapping squares) at the top right of this example.
+
+<div className="wrap-code show-copy-button">
+
+```html
+    <a href="about.html">
+      <img src="images/trail.svg"
+           alt="About Trail Notes"
+           width="960" height="480">
+    </a>
+```
+
+</div>
+
 1. In `index.html`, find `<img` on line 22. If the end of the line is off the screen, turn on **View → Word Wrap**.
-2. For the original hills, use the **Copy** button in the top right of this code block. Move your pointer over the code if the button is hidden.
-
-   <div className="wrap-code">
-
-   ```html
-       <a href="about.html">
-         <img src="images/trail.svg"
-              alt="About Trail Notes"
-              width="960" height="480">
-       </a>
-   ```
-
-   </div>
-
-3. Back in Phoenix Code, drag from the start of line 22 through the final `>` after `height="480"`. Include the whole image tag, even if it takes up several lines on screen.
+2. Drag from the start of line 22 through the final `>` after `height="480"`. Include the whole image tag, even if it takes up several lines on screen.
 
    [![The full image tag selected on line 22. The paragraph on line 23 is outside the selection.](/tutorials/media/image-link-selection.png)](pathname:///tutorials/media/image-link-selection.png)
 
-4. Choose **Edit → Paste** or press **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. You should see one picture in the preview.
-5. Click the <TutorialIcon name="save" label="Save File icon" /> to the left of the editor. If asked, choose **Save changes**.
+3. Choose **Edit → Paste** or press **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. You should see one picture in the preview.
+4. Click the <TutorialIcon name="save" label="Save File icon" /> to the left of the editor. If asked, choose **Save changes**.
 
 <RecordedVideo video={videos.community} preload="none" showWatchLink />
 
