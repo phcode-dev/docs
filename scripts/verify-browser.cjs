@@ -91,8 +91,12 @@ async function checkRecording(page, origin, video, width) {
   await page.waitForFunction(el => el.ended && el.paused && !el.error, await watch.elementHandle());
   await watchPage.locator('details summary').click();
   assert.equal(await watchPage.locator('details li').count(), cues.length);
-  await watchPage.locator('a[href="' + video.guidePath + '"]').click();
-  await page.waitForURL(origin + video.guidePath);
+  // Client navigation can render spaces in the attribute where the URL uses %20.
+  const guideLink = watchPage.getByRole('link', {name: video.guideLinkText || 'Read the full guide', exact: true});
+  const destination = new URL(video.guidePath, origin).href;
+  assert.equal(await guideLink.evaluate(link => link.href), destination);
+  await guideLink.click();
+  await page.waitForURL(destination);
   await watchPage.waitFor({state: 'detached'});
   await player.waitFor({state: 'visible'});
 
