@@ -75,6 +75,8 @@ All files with changes are displayed in the Git panel along with their status, s
 
 ### Discard changes
 
+**Discard Changes** can erase work you haven’t committed. If you want a version from an older commit, [preview and restore just that file](https://docs.phcode.dev/docs/tutorials/restore-file) instead.
+
 For *Modified* and *Deleted* file statuses, a `Discard Changes...` button is shown. Clicking it will reset the changes for *Modified* files and restore *Deleted* files.
 
 For *Untracked* files, a `Delete File...` button is available. Clicking it will delete the file.
@@ -246,7 +248,7 @@ The history also shows how far the branch is from its remote. A line with a **cl
 
 ### Show File History
 
-![Show File History](https://docs.phcode.dev/assets/images/show-file-history-5376f680661735e52ad853c9b7801a6f.png "Show File History") Clicking the **Show File History** button displays the commit history of a specific file, showing all modifications since it was added to the repository.
+![Show File History](https://docs.phcode.dev/assets/images/show-file-history-5376f680661735e52ad853c9b7801a6f.png "Show File History") Open a file and click **Show File History** to see the commits that changed it. Saving a file alone doesn’t create a Git commit. To get an older copy back, follow [Restore an earlier version of a file](https://docs.phcode.dev/docs/tutorials/restore-file).
 
 ### History Viewer
 

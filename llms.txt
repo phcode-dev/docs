@@ -33,6 +33,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [Wrap an HTML element in a div](https://docs.phcode.dev/docs/tutorials/wrap-in-div/llm.txt): Put an existing heading inside a div in Phoenix Code. Use Wrap in Live Preview or edit the HTML, then check that the heading and its text are intact.
 - [How to make an image a link in HTML](https://docs.phcode.dev/docs/tutorials/image-link/llm.txt): Make a picture open another page in Phoenix Code. Link the hills to the About page in Live Preview or HTML, then test the link with a mouse and keyboard.
 - [How to add an email link in HTML](https://docs.phcode.dev/docs/tutorials/email-link/llm.txt): Make an email address clickable in Phoenix Pro or with a mailto link in HTML. Check the recipient in Chrome without sending a message.
+- [Restore an earlier version of a file with Git](https://docs.phcode.dev/docs/tutorials/restore-file/llm.txt): Find a previous version of a file in Phoenix Code, check the contents before you restore it and keep the latest changes to your other files.
 
 ## Getting Started
 

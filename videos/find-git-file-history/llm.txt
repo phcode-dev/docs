@@ -1,0 +1,24 @@
+# Find an earlier version in Git file history
+
+[Open the original page](https://docs.phcode.dev/videos/find-git-file-history)
+
+30 seconds · On-screen instructions
+
+[Find the ID for Meet at 9 and open the terminal for index.html](https://docs.phcode.dev/tutorials/media/find-git-file-history.mp4)
+
+The trail-notes project is open in Phoenix Code Desktop. Git has two commits for index.html and all current work is backed up and committed.
+
+[Find your file and check its history](https://docs.phcode.dev/docs/tutorials/restore-file#file-history)
+
+**Read the video’s on-screen instructions**
+
+1. Select index.html under Files.
+2. Click Git on the right.
+3. Check that the working directory is clean.
+4. Click Show file history.
+5. Find the commit with the old time.
+6. Note its ID. Yours will be different.
+7. Right-click the file under Files.
+8. Point to Open In.
+9. Choose Integrated Terminal.
+10. Look for the prompt below the code.

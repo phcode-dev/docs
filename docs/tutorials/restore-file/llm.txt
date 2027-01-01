@@ -1,0 +1,91 @@
+# Restore an earlier version of a file with Git
+
+[Open the original page](https://docs.phcode.dev/docs/tutorials/restore-file)
+
+To restore an earlier file version in Phoenix Code, open the file’s Git history and find the **commit** (a snapshot of your project) that has the text you want.
+
+In this example, the page says **Meet at 10**. We’ll bring back **Meet at 9** in `index.html` and keep the newer packing list in `notes.txt`.
+
+**Never used Git?** [Check Undo and backup copies first](https://docs.phcode.dev/docs/tutorials/restore-file#without-git). Starting Git now won’t recover earlier saves.
+
+These steps work in **Phoenix Pro** and **Community (free)** in the [desktop app](https://docs.phcode.dev/docs/intro) on Windows, Mac and Linux. You’ll need [Git installed](https://git-scm.com/downloads).
+
+## 1. Find the file in Git history
+
+1. Choose **File → Open Folder…** and open your project. Under **Files** on the left, click the file you want to restore.
+2. Back up the current file first. Use File Explorer on Windows, Finder on Mac or your file manager on Linux to copy it to a folder outside the project. If the editor has unsaved edits, save a separate copy of those too.
+3. Click the **Git** branch icon near the bottom right. Look for **Nothing to commit, working directory clean**. If the file has unsaved or uncommitted changes, stop. Save and [commit the edits you want to keep](https://docs.phcode.dev/docs/Features/git#commit) first. **Discard Changes** can erase those edits.
+4. Click **Show file history**, the sheet of paper beside the clock in the Git panel. Find the row for the version you want. Write down the short code at the right of that row. This **commit ID** is `fbb50b5` for **Meet at 9** in our example. Yours will be different.
+
+[![The Git panel lists two commits for index.html. The earlier row says Meet at 9 and ends in fbb50b5.](https://docs.phcode.dev/assets/images/git-file-history-3d8fc80e247a33439058d44c63c6918a.png)](https://docs.phcode.dev/tutorials/media/git-file-history.png)
+
+[Find the ID for Meet at 9 and open the terminal for index.html](https://docs.phcode.dev/tutorials/media/find-git-file-history.mp4)
+
+[Open video](https://docs.phcode.dev/videos/find-git-file-history)
+
+## 2. Preview the previous version
+
+Right-click `index.html` under **Files** (Control-click on Mac). Choose **Open In → Integrated Terminal**. The [terminal](https://docs.phcode.dev/docs/Features/terminal) opens below the code in the file’s folder. For more room, click the double arrow at the top of the sidebar.
+
+[![Open In on index.html with Integrated Terminal highlighted in the submenu.](https://docs.phcode.dev/assets/images/git-restore-terminal-26b93c571db6fbc9b0e0abcef204e63c.png)](https://docs.phcode.dev/tutorials/media/git-restore-terminal.png)
+
+The commands below are for text files with simple names like `index.html` or `my page.html`. Use your own filename inside the quotes. If it contains special characters such as `*`, `?` or `[`, don’t use these examples.
+
+Type one command at a time, or copy it and right-click in the terminal to choose **Paste**. Check the line before pressing **Enter**.
+
+First check the file for uncommitted edits.
+
+```sh
+git status --short -- "index.html"
+```
+
+**Continue only if the terminal is ready for another command with nothing printed in between.** In the video, you see `trail-notes $` again. If Git prints a filename or an error, stop. Check the project and save a copy of any changes before you continue.
+
+Now replace `fbb50b5` with the ID you wrote down. Keep the colon and `./` immediately before the filename.
+
+```sh
+git --no-pager show "fbb50b5:./index.html"
+```
+
+Look at the text in the terminal. In the example, it says **Meet at 9** while the editor above still says **Meet at 10**. If it’s the wrong version, try another ID here. This command only reads the file.
+
+[![The editor still shows Meet at 10. Below it, git show prints the older heading Meet at 9.](https://docs.phcode.dev/assets/images/git-preview-version-39f65e6cc37cdb58fb74cf8722a6249d.png)](https://docs.phcode.dev/tutorials/media/git-preview-version.png)
+
+## 3. Restore one file
+
+**This replaces the whole file on your computer.** If you only need one line, copy that line from the preview instead. To bring back the whole file, check that you have a backup and that the [status check](https://docs.phcode.dev/docs/tutorials/restore-file#preview) still shows no changes.
+
+Use the same ID and filename you just checked. Keep the space on each side of `--`.
+
+```sh
+git restore --overlay --source=fbb50b5 -- "index.html"
+```
+
+Check the editor. The heading should now say **Meet at 9**. If the editor still shows **Meet at 10**, close and reopen the saved file. If asked about a conflict, stop and compare your copies before saving over either one.
+
+[Preview Meet at 9 in the terminal and restore it in the editor](https://docs.phcode.dev/tutorials/media/restore-file.mp4)
+
+[Open video](https://docs.phcode.dev/videos/restore-file)
+
+In the **Git** panel, click the same sheet of paper again if the history list is still open. If you started with a clean project, only `index.html` should appear as modified. [Review its changes](https://docs.phcode.dev/docs/Features/git#file-status) and [commit just that file](https://docs.phcode.dev/docs/Features/git#commit) to keep the restored version in history. Your later commits and the newer list in `notes.txt` are still there.
+
+## What if I never used Git?
+
+- **The file is still open.** Try **Edit → Undo**. If the text comes back, save a separate copy before making more edits.
+- **An AI edit changed it.** [Review and undo the AI changes](https://docs.phcode.dev/docs/Pro%20Features/ai-review#undo-and-restore) in the original chat.
+- **Phoenix Code closed unexpectedly.** Reopen it and [check the file recovery prompt](https://docs.phcode.dev/docs/startup-crash#recover-files).
+- **You saved over the file and closed it.** Look for version history in the service that syncs the folder, or check your computer’s backups. If there’s no earlier copy, the file on disk alone can’t tell you what was there before.
+
+## Why can’t I find the version?
+
+**No Git icon or no history.** Open the whole project folder. Check that Git is installed and the file was committed. If the file was renamed, look for its earlier name in [the project history](https://docs.phcode.dev/docs/Features/git#show-history).
+
+**Git can’t find the file or commit.** Check the ID, spelling and capitalization. Open the terminal from the file itself so `./` points to the correct folder. Run the preview again. If it still fails, leave the file as it is.
+
+**Git doesn’t recognize `restore`.** [Update Git](https://git-scm.com/downloads), restart Phoenix Code and check the preview again. The [Git restore reference](https://git-scm.com/docs/git-restore) explains how `--overlay` keeps Git from deleting a file that’s missing from the chosen commit.
+
+- [1. Find the file in Git history](https://docs.phcode.dev/docs/tutorials/restore-file#file-history)
+- [2. Preview the previous version](https://docs.phcode.dev/docs/tutorials/restore-file#preview)
+- [3. Restore one file](https://docs.phcode.dev/docs/tutorials/restore-file#restore)
+- [What if I never used Git?](https://docs.phcode.dev/docs/tutorials/restore-file#without-git)
+- [Why can’t I find the version?](https://docs.phcode.dev/docs/tutorials/restore-file#troubleshooting)

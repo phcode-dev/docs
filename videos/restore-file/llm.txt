@@ -1,0 +1,24 @@
+# Restore one file from a Git commit
+
+[Open the original page](https://docs.phcode.dev/videos/restore-file)
+
+30 seconds · On-screen instructions
+
+[Preview Meet at 9 in the terminal and restore it in the editor](https://docs.phcode.dev/tutorials/media/restore-file.mp4)
+
+The file is backed up and all edits are committed. The integrated terminal is open in the file’s folder. Use your own commit ID and filename.
+
+[Preview the contents before you restore a file](https://docs.phcode.dev/docs/tutorials/restore-file#preview)
+
+**Read the video’s on-screen instructions**
+
+1. Hide the sidebar for more room.
+2. Right-click in the terminal.
+3. Paste the status check and press Enter.
+4. Stop if Git lists a change or an error.
+5. Preview the file with your commit ID.
+6. The old copy says Meet at 9.
+7. Keep going only if you have a backup.
+8. Use the same ID and filename.
+9. Press Enter to restore just this file.
+10. Check the heading in the editor.
