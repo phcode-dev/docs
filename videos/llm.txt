@@ -2,34 +2,12 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-133 videos
-
-## Design and layout
-
-- [Bold one word in Phoenix Pro Design Mode, 22 seconds](https://docs.phcode.dev/videos/bold-one-word-phoenix-pro)
-- [Build an illustrated HTML table in Phoenix Pro, 75 seconds](https://docs.phcode.dev/videos/add-html-table-phoenix-pro)
-- [Center a group on the page in Phoenix Pro Design Mode, 27 seconds](https://docs.phcode.dev/videos/center-container-on-page-pro)
-- [Center a heading and two buttons in Phoenix Pro, 27 seconds](https://docs.phcode.dev/videos/center-text-and-buttons-pro)
-- [Change a heading’s font and size in Phoenix Pro, 24 seconds, Computer](https://docs.phcode.dev/videos/change-heading-font-in-live-preview)
-- [Preview a website at phone and tablet widths in Phoenix Pro, 21 seconds, Computer](https://docs.phcode.dev/videos/phone-preview-pro)
-- [Put an image next to text in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/image-next-to-text-phoenix-pro)
-- [Replace an existing image in Phoenix Pro, 30 seconds](https://docs.phcode.dev/videos/add-image-phoenix-pro)
-- [Center an HTML table with CSS, 12 seconds, Both editions](https://docs.phcode.dev/videos/center-html-table)
-- [Fit long lines and a wide card in Phoenix Code, 24 seconds, Both editions · Computer](https://docs.phcode.dev/videos/sideways-scrolling)
-- [Bold one word with HTML in Phoenix Code Community, 24 seconds, Community (free)](https://docs.phcode.dev/videos/bold-one-word-html-community)
-- [Build an illustrated HTML table in Phoenix Code Community, 34 seconds, Community (free)](https://docs.phcode.dev/videos/add-html-table-phoenix-community)
-- [Center a container horizontally and vertically with CSS, 22 seconds, Community (free)](https://docs.phcode.dev/videos/center-container-on-page)
-- [Center text and buttons with CSS in Phoenix Code Community, 16 seconds, Community (free)](https://docs.phcode.dev/videos/center-text-and-buttons-community)
-- [Change a heading’s font and size with CSS, 20 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/change-heading-font-in-css)
-- [Narrow Live Preview in Phoenix Code Community, 15 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/phone-preview-community)
-- [Put an image next to text with CSS in Phoenix Code Community, 25 seconds, Community (free)](https://docs.phcode.dev/videos/image-next-to-text-community)
-- [Replace an existing image in Phoenix Code Community, 28 seconds, Community (free)](https://docs.phcode.dev/videos/add-image-phoenix-community)
-- [Fix a page that scrolls sideways on a phone, 20 seconds, Computer](https://docs.phcode.dev/videos/fix-mobile-overflow)
-- [Stack a CSS Grid sidebar on a phone, 19 seconds, Computer](https://docs.phcode.dev/videos/stack-grid-sidebar)
+135 videos
 
 ## HTML, CSS and JavaScript
 
 - [Add a copyright symbol in Phoenix Pro, 29 seconds, Computer](https://docs.phcode.dev/videos/add-copyright-symbol-in-live-preview)
+- [Add an email link in Phoenix Pro, 30 seconds, Computer](https://docs.phcode.dev/videos/email-link-pro)
 - [Add an MP3 audio player in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/add-audio-phoenix-pro)
 - [Add an MP4 video to a page in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/add-video-phoenix-pro)
 - [Link a picture to a page in Phoenix Pro, 30 seconds, Computer](https://docs.phcode.dev/videos/image-link-live-preview)
@@ -60,6 +38,7 @@
 - [Run HTML and test a button in Live Preview, 25 seconds, Both editions · Computer](https://docs.phcode.dev/videos/run-html-live-preview)
 - [Turn on HTML linting in Phoenix Code, 23 seconds, Both editions](https://docs.phcode.dev/videos/html-lint-on-save)
 - [Add video and audio in HTML with Phoenix Code, 21 seconds, Community (free)](https://docs.phcode.dev/videos/add-video-audio-html)
+- [Make a clickable email link in HTML, 21 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/email-link-html)
 - [Make an image clickable in HTML, 22 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/image-link-html)
 - [Open a link in a new tab with HTML, 24 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/open-link-new-tab-html)
 - [Open HTML in Chrome and edit it in Phoenix Code Community, 24 seconds, Community (free) · Linux](https://docs.phcode.dev/videos/chrome-html-community)
@@ -67,6 +46,29 @@
 - [Wrap an HTML heading in a div in Community, 20 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/wrap-in-div-html)
 - [Load hosted CSS and images in HTML Viewer, 11 seconds](https://docs.phcode.dev/videos/html-viewer-hosted-resources)
 - [Test inline JavaScript in HTML Viewer, 18 seconds](https://docs.phcode.dev/videos/html-viewer-inline-javascript)
+
+## Design and layout
+
+- [Bold one word in Phoenix Pro Design Mode, 22 seconds](https://docs.phcode.dev/videos/bold-one-word-phoenix-pro)
+- [Build an illustrated HTML table in Phoenix Pro, 75 seconds](https://docs.phcode.dev/videos/add-html-table-phoenix-pro)
+- [Center a group on the page in Phoenix Pro Design Mode, 27 seconds](https://docs.phcode.dev/videos/center-container-on-page-pro)
+- [Center a heading and two buttons in Phoenix Pro, 27 seconds](https://docs.phcode.dev/videos/center-text-and-buttons-pro)
+- [Change a heading’s font and size in Phoenix Pro, 24 seconds, Computer](https://docs.phcode.dev/videos/change-heading-font-in-live-preview)
+- [Preview a website at phone and tablet widths in Phoenix Pro, 21 seconds, Computer](https://docs.phcode.dev/videos/phone-preview-pro)
+- [Put an image next to text in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/image-next-to-text-phoenix-pro)
+- [Replace an existing image in Phoenix Pro, 30 seconds](https://docs.phcode.dev/videos/add-image-phoenix-pro)
+- [Center an HTML table with CSS, 12 seconds, Both editions](https://docs.phcode.dev/videos/center-html-table)
+- [Fit long lines and a wide card in Phoenix Code, 24 seconds, Both editions · Computer](https://docs.phcode.dev/videos/sideways-scrolling)
+- [Bold one word with HTML in Phoenix Code Community, 24 seconds, Community (free)](https://docs.phcode.dev/videos/bold-one-word-html-community)
+- [Build an illustrated HTML table in Phoenix Code Community, 34 seconds, Community (free)](https://docs.phcode.dev/videos/add-html-table-phoenix-community)
+- [Center a container horizontally and vertically with CSS, 22 seconds, Community (free)](https://docs.phcode.dev/videos/center-container-on-page)
+- [Center text and buttons with CSS in Phoenix Code Community, 16 seconds, Community (free)](https://docs.phcode.dev/videos/center-text-and-buttons-community)
+- [Change a heading’s font and size with CSS, 20 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/change-heading-font-in-css)
+- [Narrow Live Preview in Phoenix Code Community, 15 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/phone-preview-community)
+- [Put an image next to text with CSS in Phoenix Code Community, 25 seconds, Community (free)](https://docs.phcode.dev/videos/image-next-to-text-community)
+- [Replace an existing image in Phoenix Code Community, 28 seconds, Community (free)](https://docs.phcode.dev/videos/add-image-phoenix-community)
+- [Fix a page that scrolls sideways on a phone, 20 seconds, Computer](https://docs.phcode.dev/videos/fix-mobile-overflow)
+- [Stack a CSS Grid sidebar on a phone, 19 seconds, Computer](https://docs.phcode.dev/videos/stack-grid-sidebar)
 
 ## AI assistants
 

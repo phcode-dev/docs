@@ -1,0 +1,89 @@
+# How to add an email link in HTML
+
+[Open the original page](https://docs.phcode.dev/docs/tutorials/email-link)
+
+To make an email address clickable, put `mailto:` before it in the link destination. On the **Trail Notes** Contact page, visitors will see `hello@example.com`. Clicking it asks their email app to start a message. They still choose whether to send it.
+
+## 1. Open the Contact page
+
+If you already have Trail Notes open in Phoenix Code, skip to step 4.
+
+1. [Download Trail Notes (ZIP)](https://docs.phcode.dev/tutorials/first-website.zip). In **Downloads**, find `first-website.zip`. On Windows, right-click it and choose **Extract All… → Extract**. On Mac, double-click it. On Linux, right-click it and choose **Extract Here**.
+2. In Phoenix Code, click the **folder with a plus sign** at the top left, then **Open Folder…**. Open the extracted **first-website** folder. If there's another **first-website** inside, open that one too.
+3. When you see the **images** folder, stay where you are. Click **Select Folder** on Windows, **Open** on Mac, or **Select** or **Open** on Linux. In a browser, click **Allow** if asked to view the folder.
+4. Under **Files** on the left, double-click `contact.html`. If Live Preview is closed, click the **lightning bolt** on the right. If asked, choose **Trust & Execute Preview** for this practice site.
+
+Look for **Keep in touch.** You’ll put the address between the two paragraphs below it. If you see the hills, you’re on the home page. Open `contact.html` in **Files**. [Watch how to open the practice folder](https://docs.phcode.dev/docs/quick-start-project#practice-site).
+
+## 2. Make the email address clickable
+
+**Phoenix Pro**
+
+### Add an email link in Phoenix Pro
+
+1. Click the **maximize icon** at the top of Live Preview to enter **Design Mode**. If the **pen** is gray, click it to turn on **Edit Mode**. It turns orange.
+
+2. Click once in the paragraph that starts **This is a sample contact page.** Look for **p** on the blue toolbar above the paragraph.
+
+3. Click the **plus sign** on that toolbar. In **Insert Element**, choose **After** at the top, then **Link**.
+
+   [![Insert Element with After selected and Link in the left column below Form.](https://docs.phcode.dev/assets/images/email-link-insert-e2aa62e223f8dc7a2a9c2793872efef4.png)](https://docs.phcode.dev/tutorials/media/email-link-insert.png)
+
+4. Double-click **Link text** on the page. When the **B** and *I* buttons appear, press **Ctrl+A** on Windows or Linux, or **Cmd+A** on Mac. Type `hello@example.com` and press **Enter**.
+
+5. Click the new address once. Click the **chain icon** on the blue toolbar. In **Edit Hyperlink**, replace `#` with `mailto:hello@example.com`. Leave **Opens in new tab** off.
+
+   [![Edit Hyperlink shows mailto@example.com above the visible address hello@example.com.](https://docs.phcode.dev/assets/images/email-link-destination-90237d6be3d1ac50549c969095d9f8ee.png)](https://docs.phcode.dev/tutorials/media/email-link-destination.png)
+
+6. Press **Enter**, then close the panel with **×**. Click the **Save File icon** on the left. If asked, choose **Save changes**.
+
+[Insert a link after the first paragraph, set its mailto address in Edit Hyperlink, save and check the result in Chrome](https://docs.phcode.dev/tutorials/media/email-link-pro.mp4)
+
+[Open video](https://docs.phcode.dev/videos/email-link-pro)
+
+**Community (free)**
+
+### Add a mailto link in HTML
+
+Click **Copy** (the two overlapping squares) at the top right of this example.
+
+```html
+<a href="mailto:hello@example.com">hello@example.com</a>
+```
+
+The address inside the quotes sets the recipient. The address between `>` and `</a>` is the text visitors can click or copy.
+
+1. In Phoenix Code, keep the editor and Live Preview side by side. If the preview fills the app, click its **restore icon**.
+
+2. In the preview toolbar, click the **small down arrow beside the pen** and choose **Highlight Mode**. Click the paragraph that starts **For now, try the links above**. The editor highlights its HTML.
+
+3. In the editor, click just before the `<` in the opening `<p>` on that line. Press **Enter**. The paragraph moves down one line.
+
+4. Click the blank line you just made above **For now**. In the original file, it’s line 22.
+
+   [![In contact.html the cursor sits on the empty line 22, just above the paragraph that starts For now.](https://docs.phcode.dev/assets/images/email-link-blank-793e48ad5476b1171489d937dd3b287e.png)](https://docs.phcode.dev/tutorials/media/email-link-blank.png)
+
+5. Press **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. Look for the underlined address in Live Preview. The **Back to the home page** link should still be there.
+
+6. Click the **Save File icon** on the left. If asked, choose **Save changes**.
+
+[Use Highlight Mode to find the paragraph, paste the email link above it, save and check the mailto address in Chrome](https://docs.phcode.dev/tutorials/media/email-link-html.mp4)
+
+[Open video](https://docs.phcode.dev/videos/email-link-html)
+
+## 3. Check the recipient without sending an email
+
+1. Open a new tab in Chrome. Press **Ctrl+O** on Windows or Linux, or **Cmd+O** on Mac. Choose `contact.html` from the **first-website** folder you edited and click **Open**.
+2. Move the pointer over `hello@example.com` without clicking. Look at the bottom left of the window. You should see `mailto:hello@example.com`.
+
+[![The saved Contact page with hello@example.com between the paragraphs and mailto@example.com at the bottom left of Chrome.](https://docs.phcode.dev/assets/images/email-link-check-567179f8b59a27ecb3fd76c6dcf681a6.png)](https://docs.phcode.dev/tutorials/media/email-link-check.png)
+
+**See a file path or `#` instead?** Check the destination in **Edit Hyperlink** or inside the `href` quotes. It should start with `mailto:` followed immediately by the address. Save the file and reload the tab in Chrome.
+
+**No email app opens when you click?** If the destination is correct, the browser may ask you to choose an app, or the computer may have no email app set up. Visitors can still copy the visible address into their email.
+
+**On your own site**, replace `hello@example.com` in both places with an address you’re happy to make public. Check that the address on the page matches the one after `mailto:`.
+
+- [1. Open the Contact page](https://docs.phcode.dev/docs/tutorials/email-link#open-contact)
+- [2. Make the email address clickable](https://docs.phcode.dev/docs/tutorials/email-link#add-the-link)
+- [3. Check the recipient without sending an email](https://docs.phcode.dev/docs/tutorials/email-link#check-the-link)

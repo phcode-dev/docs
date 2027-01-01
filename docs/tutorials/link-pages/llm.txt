@@ -155,7 +155,9 @@ Go back to **Home | Trail Notes** in Chrome. Click **Reload** (the circular arro
 
 ### Try one more change
 
-Change the link to open the About page instead. Use `about.html` as the destination and `About me` as the text. If you kept the new tab setting, use `About me (new tab)`. Save and test it again.
+Now that visitors can reach your Contact page, [add a clickable email address](https://docs.phcode.dev/docs/tutorials/email-link) under **Keep in touch.**
+
+To practice changing a destination, open `index.html` and edit the link below the hills. Use `about.html` as the destination and `About me` as the text. If you kept the new tab setting, use `About me (new tab)`. Save and test it again.
 
 Want visitors to click a picture? [Link the hills to the About page](https://docs.phcode.dev/docs/tutorials/image-link) or [make a clickable PDF preview with a two-page café menu](https://docs.phcode.dev/blog/clickable-pdf-preview-html).
 

@@ -18,6 +18,7 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 
 ## Try something else
 
+- **[Add an email link in HTML](https://docs.phcode.dev/docs/tutorials/email-link).** Put a clickable email address on the Contact page and check it without sending a message.
 - **[Make an image clickable in HTML](https://docs.phcode.dev/docs/tutorials/image-link).** Turn the picture on the home page into a link to the About page.
 - **[Install Node.js and npm](https://docs.phcode.dev/docs/tutorials/install-node-js).** Check that both commands work in the Phoenix Code terminal.
 - **[Compile SCSS to CSS](https://docs.phcode.dev/docs/tutorials/compile-scss-to-css).** Turn a coral button gold in Live Preview and have Sass rebuild your CSS on save.

@@ -1,0 +1,23 @@
+# Make a clickable email link in HTML
+
+[Open the original page](https://docs.phcode.dev/videos/email-link-html)
+
+21 seconds · On-screen instructions
+
+[Use Highlight Mode to find the paragraph, paste the email link above it, save and check the mailto address in Chrome](https://docs.phcode.dev/tutorials/media/email-link-html.mp4)
+
+In Phoenix Code, contact.html is open beside Live Preview in Highlight Mode. The HTML for the email link has already been copied from the guide.
+
+[Copy the HTML for the email link](https://docs.phcode.dev/docs/tutorials/email-link?edition=community#html-email-link)
+
+**Read the video’s on-screen instructions**
+
+1. Click “For now” in Highlight Mode.
+2. Click before the paragraph tag.
+3. Press Enter to make a blank line.
+4. Click the blank line above “For now”.
+5. Paste the HTML from the guide.
+6. Find the address in Live Preview.
+7. Save contact.html.
+8. In Chrome, hover over the address.
+9. Look for mailto:hello@example.com

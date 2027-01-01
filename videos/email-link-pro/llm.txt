@@ -1,0 +1,26 @@
+# Add an email link in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/email-link-pro)
+
+30 seconds · On-screen instructions
+
+[Insert a link after the first paragraph, set its mailto address in Edit Hyperlink, save and check the result in Chrome](https://docs.phcode.dev/tutorials/media/email-link-pro.mp4)
+
+The Contact page of Trail Notes is open in Phoenix Pro. The orange pen in Design Mode means Edit Mode is on. The first paragraph under the heading starts with “This is a sample contact page.”
+
+[Find the Insert Element and Edit Hyperlink controls](https://docs.phcode.dev/docs/tutorials/email-link?edition=pro#pro-email-link)
+
+**Read the video’s on-screen instructions**
+
+1. Click the first paragraph.
+2. Click + on the blue toolbar.
+3. Choose After, then Link.
+4. Double-click Link text.
+5. Select it. Type hello@example.com.
+6. Press Enter. Click the address.
+7. Click the chain icon.
+8. Replace # with mailto:hello@example.com
+9. Press Enter. Close the panel.
+10. Save contact.html.
+11. In Chrome, hover over the address.
+12. Look for mailto:hello@example.com
