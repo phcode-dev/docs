@@ -76,6 +76,8 @@ In your file manager, move the ZIP to **Documents**, right-click it and choose *
 
 Click `index.html` under **Files**. Look for **Trail Notes** and the heading **A little time outside.** in [Live Preview](#open-the-site).
 
+If opening `styles.css` replaces `index.html`, [keep both files open in separate tabs](/docs/file-management#preview-tabs).
+
 ## Change a heading and save it {#save-your-edit}
 
 In **Phoenix Pro**, edit the heading directly on the page. In **Community (free)**, edit the HTML. On your own site, choose a heading you want to change and use your own text.

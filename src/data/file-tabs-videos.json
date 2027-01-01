@@ -1,0 +1,48 @@
+{
+  "create": {
+    "watchPath": "/videos/create-new-file",
+    "guidePath": "/docs/file-management#new-file-tab",
+    "topic": "Projects and files",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Create a new file in Phoenix Code",
+    "context": "The first-website folder is open in Phoenix Code with index.html in a tab. Phoenix Pro and Community (free) use the same File menu.",
+    "source": "/tutorials/media/create-new-file.mp4",
+    "poster": "/tutorials/media/create-new-file.png",
+    "captions": "/tutorials/media/create-new-file.vtt",
+    "width": 716,
+    "height": 572,
+    "label": "Choose New File, name it notes.txt, save a line and reopen the file beside index.html",
+    "metadata": {
+      "name": "Create a new file in Phoenix Code",
+      "description": "Create notes.txt in your project, type a line and save it. Close the tab and double-click the file in the sidebar to check your work.",
+      "duration": "PT23.9S",
+      "dateCreated": "2027-01-01"
+    },
+    "guideLinkText": "Follow the steps to create a file",
+    "durationLimitSeconds": 30
+  },
+  "keep": {
+    "watchPath": "/videos/keep-two-files-open",
+    "guidePath": "/docs/file-management#preview-tabs",
+    "topic": "Projects and files",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Keep two files open in separate tabs",
+    "context": "The Files sidebar shows index.html and styles.css in the first-website folder. These steps work in Phoenix Pro and Community (free).",
+    "source": "/tutorials/media/keep-two-files-open.mp4",
+    "poster": "/tutorials/media/keep-two-files-open.png",
+    "captions": "/tutorials/media/keep-two-files-open.vtt",
+    "width": 716,
+    "height": 572,
+    "label": "See a single click replace a preview tab, then double-click index.html and styles.css and switch between the tabs",
+    "metadata": {
+      "name": "Keep two files open in separate tabs",
+      "description": "Open a file in a new tab in Phoenix Code. See why one click replaces a preview and how to keep both HTML and CSS files open.",
+      "duration": "PT18.9S",
+      "dateCreated": "2027-01-01"
+    },
+    "guideLinkText": "See how preview tabs work",
+    "durationLimitSeconds": 30
+  }
+}
