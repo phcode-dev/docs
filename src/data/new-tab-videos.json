@@ -1,0 +1,48 @@
+{
+  "pro": {
+    "watchPath": "/videos/open-link-new-tab-pro",
+    "guidePath": "/docs/tutorials/link-pages?edition=pro#new-tab-pro",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "pro",
+    "platform": "computer",
+    "title": "Open a link in a new tab in Phoenix Pro",
+    "context": "The Trail Notes home page is open in Design Mode. The orange pen shows that Edit Mode is on. The Contact me link below the hills already opens contact.html.",
+    "source": "/tutorials/media/new-tab-pro.mp4",
+    "poster": "/tutorials/media/new-tab-pro.png",
+    "captions": "/tutorials/media/new-tab-pro.vtt",
+    "width": 744,
+    "height": 730,
+    "label": "Rename Contact me, turn on Opens in new tab in Edit Hyperlink, save and check both tabs in Chrome",
+    "metadata": {
+      "name": "Open a link in a new tab in Phoenix Pro",
+      "description": "Change the words visitors click, turn on the Opens in new tab switch in Phoenix Pro and test the saved link in Chrome.",
+      "duration": "PT26.9S",
+      "dateCreated": "2027-01-01"
+    },
+    "guideLinkText": "Find the Opens in new tab switch",
+    "durationLimitSeconds": 30
+  },
+  "community": {
+    "watchPath": "/videos/open-link-new-tab-html",
+    "guidePath": "/docs/tutorials/link-pages?edition=community#new-tab-html",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "community",
+    "platform": "computer",
+    "title": "Open a link in a new tab with HTML",
+    "context": "The Trail Notes home page is open beside Live Preview. The Contact me link is on line 24 of index.html. The HTML example from the guide is already copied.",
+    "source": "/tutorials/media/new-tab-html.mp4",
+    "poster": "/tutorials/media/new-tab-html.png",
+    "captions": "/tutorials/media/new-tab-html.vtt",
+    "width": 744,
+    "height": 730,
+    "label": "Replace the Contact me link with the HTML example, save index.html and check that Home stays open beside Contact",
+    "metadata": {
+      "name": "Open a link in a new tab with HTML",
+      "description": "Add target=\"_blank\" to a link in index.html with Phoenix Code. Open the saved page in Chrome and check that Contact opens in a second tab.",
+      "duration": "PT23.8S",
+      "dateCreated": "2027-01-01"
+    },
+    "guideLinkText": "Copy the HTML for the new tab",
+    "durationLimitSeconds": 30
+  }
+}

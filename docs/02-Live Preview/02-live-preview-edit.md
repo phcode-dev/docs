@@ -276,7 +276,7 @@ The **Edit Hyperlink** feature lets you modify the URL and behavior of anchor (`
 To edit a hyperlink, select an `<a>` element and click the **Edit Hyperlink** button *(chain icon)* in the [Control Box](#control-box). A panel appears near the element with the following options:
 
 - **URL input**: Edit the link's destination (`href` attribute). Press `Enter` to save your changes or `Esc` to cancel.
-- **Opens in new tab**: Toggle this option to make the link open in a new tab. This adds `target="_blank"` in your source code.
+- **Opens in new tab** adds `target="_blank"` to the link. [Try the switch and test both tabs](/docs/tutorials/link-pages?edition=pro#new-tab-pro).
 - **Open this link**: Opens the URL in your default browser. This option is available only in desktop apps.
 
 ## Cut, Copy, and Paste

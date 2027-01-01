@@ -170,9 +170,25 @@ function verify(build, release = false) {
     assert(faq.children().not('summary').text().trim(), `Missing answer for #${faq.attr('id')}`);
   });
 
+  const trailFiles = projectFiles('first-website');
+  const pageLinks = page(target('/docs/tutorials/link-pages'));
+  const linkBlocks = pageLinks('article pre code');
+  const sameTab = load(linkBlocks.eq(0).text())('a');
+  const newTab = load(linkBlocks.eq(1).text())('a');
+  const contact = sameTab.attr('href');
+  assert.equal(contact, 'contact.html');
+  assert.equal(sameTab.attr('target'), undefined);
+  assert.equal(newTab.attr('href'), contact);
+  assert.equal(newTab.attr('target'), '_blank');
+  assert.equal(newTab.text().trim(), 'Contact me (new tab)');
+  assert(Object.hasOwn(trailFiles, contact), 'The practice site needs the Contact page');
+  assert.equal(load(trailFiles[contact].toString())('h1').text(), 'Keep in touch.');
+  const demo = pageLinks(`article a[href="/tutorials/first-website/${contact}"]`);
+  assert.equal(demo.attr('target'), '_blank', 'The working example should open a new tab');
+  assert.equal(demo.text().trim(), newTab.text().trim());
+
   const imageLinkGuide = page(target('/docs/tutorials/image-link'));
   const imageExample = load(imageLinkGuide('article pre code').first().text());
-  const trailFiles = projectFiles('first-website');
   const originalImage = load(trailFiles['index.html'].toString())('main img');
   const pictureLink = imageExample('a[href]');
   assert.equal(pictureLink.length, 1, 'Expected one link in the image example');
