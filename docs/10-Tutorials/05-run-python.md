@@ -229,7 +229,7 @@ The video starts with `hello.py` saved and the [integrated terminal open](#3-ope
 <details>
 <summary>Python reports TabError or inconsistent use of tabs and spaces</summary>
 
-Follow [Use four spaces for Python](/docs/editing-text#toggle-between-auto-mode--fixed-mode). Re-indent the affected lines, save the file, and run it again. The editor setting only affects new indentation.
+Even if the lines look aligned, one may start with a tab. Choose **Find → Find**, turn on `.*` and type `\t` to [find the hidden tab and fix the indentation](/docs/editing-text#python-tab-error). Save the file and run it again. To use spaces on new lines, [set Tab to insert four spaces](/docs/editing-text#toggle-between-auto-mode--fixed-mode).
 
 </details>
 

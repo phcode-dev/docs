@@ -1,0 +1,48 @@
+{
+  "spaces": {
+    "watchPath": "/videos/python-indentation",
+    "guidePath": "/docs/editing-text#toggle-between-auto-mode--fixed-mode",
+    "topic": "Python",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Set Tab to insert four spaces in Python",
+    "context": "Start with a Python file open in Phoenix Pro or Community (free). In hello.py, the second print starts at the left edge. The close-up shows the controls at the bottom right.",
+    "source": "/tutorials/media/python-indentation.mp4",
+    "poster": "/tutorials/media/python-indentation.png",
+    "captions": "/tutorials/media/python-indentation.vtt",
+    "width": 662,
+    "height": 624,
+    "label": "Switch from Auto to Fixed, choose Spaces, set the width to 4 and press Tab before the second print in hello.py",
+    "metadata": {
+      "name": "Set Tab to insert four spaces in Python",
+      "description": "Make the Tab key insert four spaces in Phoenix Code. Change the setting in the status bar, then move a line inside a Python if block and save the file.",
+      "duration": "PT17.8S",
+      "dateCreated": "2027-01-01"
+    },
+    "guideLinkText": "Try the four-space example in Python",
+    "durationLimitSeconds": 30
+  },
+  "fix": {
+    "watchPath": "/videos/python-tab-error",
+    "guidePath": "/docs/editing-text#python-tab-error",
+    "topic": "Python",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Find a hidden tab and fix a Python TabError",
+    "context": "Open hello.py from the python-tabs practice folder in Phoenix Pro or Community (free). Both print statements look aligned here. Line 3 starts with four spaces and line 4 starts with one tab.",
+    "source": "/tutorials/media/python-tab-error.mp4",
+    "poster": "/tutorials/media/python-tab-error.png",
+    "captions": "/tutorials/media/python-tab-error.vtt",
+    "width": 662,
+    "height": 624,
+    "label": "Find the tab before print on line 4, replace it with four spaces, save hello.py and search again to check the result",
+    "metadata": {
+      "name": "Find a hidden tab and fix a Python TabError",
+      "description": "Fix mixed tabs and spaces in Python. Use Find in Phoenix Code to spot the hidden tab, replace it with spaces and check that it’s gone.",
+      "duration": "PT24.8S",
+      "dateCreated": "2027-01-01"
+    },
+    "guideLinkText": "Download the Python exercise and run the fixed file",
+    "durationLimitSeconds": 30
+  }
+}

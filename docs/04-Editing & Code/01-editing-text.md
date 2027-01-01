@@ -12,6 +12,7 @@ import TutorialIcon from '@site/src/components/TutorialIcon';
 import goToLine from '@site/src/data/go-to-line-video.json';
 import wordWrap from '@site/src/data/word-wrap-video.json';
 import preferences from '@site/src/data/edit-preferences-video.json';
+import pythonIndent from '@site/src/data/python-indentation-videos.json';
 
 Use [Go to Line](#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](#multi-cursor). To change what the **Tab** key inserts, see [Tabs and spaces](#auto-space-detection).
 
@@ -161,16 +162,36 @@ Press the `Ins` or the Insert key to toggle between Insert Mode and Overwrite Mo
 
 In **Phoenix Pro** and **Community (free)**, open a file and look at the bottom right of the code editor. The status bar tells you what pressing **Tab** will insert at the start of a line.
 
+If you already see `TabError` when you run Python, [find the hidden tab in your file](#python-tab-error). Changing the setting leaves existing lines untouched.
+
 ### Use four spaces for Python {#toggle-between-auto-mode--fixed-mode}
 
 1. Open your `.py` file. If the status bar says **Auto**, click it once to switch to **Fixed**. If it already says **Fixed**, leave it there.
 2. Look at the label beside the number. If it says **Tab Size**, click the words **Tab Size** once. The label changes to **Spaces**.
 3. Click the **number** beside **Spaces**, type `4`, and press **Enter**.
-4. Check for **Spaces: 4 Fixed**. Put the cursor at the start of an empty line and press **Tab** once to insert four spaces.
+4. Check for **Spaces: 4 Fixed**. Pressing **Tab** at the left edge of a line now inserts four spaces. **Fixed** applies across files. Click **Fixed** to go back to **Auto** when you're done.
 
 [![The editor status bar reads Python and Spaces: 4 Fixed](/tutorials/media/python-indent-spaces.png)](pathname:///tutorials/media/python-indent-spaces.png)
 
-[Python's style guide](https://peps.python.org/pep-0008/#indentation) recommends four spaces per level. Changing this setting leaves existing lines untouched. If Python reports `TabError`, [fix the indentation on the affected lines](#python-tab-error).
+[Python's style guide](https://peps.python.org/pep-0008/#indentation) recommends four spaces per level. In this example, both messages should appear only when the score is at least 10. Click just before `print` on line **4** and press **Tab** once. The two `print` lines should line up.
+
+<details>
+<summary>Try the example in a new Python file</summary>
+
+[Create a Python file](/docs/tutorials/run-python#2-create-your-python-file) and paste these four lines. The last line starts at the left edge so you can move it yourself.
+
+```python
+score = 10
+if score >= 10:
+    print("You win!")
+print("Next level")
+```
+
+</details>
+
+<div style={{width: 'min(100%, 68vh)', maxWidth: pythonIndent.spaces.width, marginInline: 'auto'}}>
+  <RecordedVideo video={pythonIndent.spaces} preload="none" showWatchLink />
+</div>
 
 ### Insert a tab character instead {#tab-characters}
 
@@ -180,13 +201,34 @@ If your project uses tabs, switch to **Fixed**, then click **Spaces** so it read
 
 With **Tab Size: 4**, pressing **Tab** at the start of a line inserts one tab character. The number controls how wide it looks.
 
-### Fix a Python TabError {#python-tab-error}
+### Fix a Python TabError from mixed tabs and spaces {#python-tab-error}
 
-If Python reports **inconsistent use of tabs and spaces in indentation**, two lines can look aligned but start with different characters.
+Two lines can look aligned even if one starts with four spaces and the other starts with a single tab. When Python reports `TabError: inconsistent use of tabs and spaces in indentation`, check the start of the line it names and the lines around it.
 
-1. Check how the rest of the block is indented. In the bottom-right status bar, [set **Spaces: 4 Fixed**](/docs/editing-text#toggle-between-auto-mode--fixed-mode) or, if the project uses tabs, [switch to **Tab Size**](/docs/editing-text#tab-characters).
-2. Go to the line in the error message. Delete just the spaces and tabs before the first character. Press **Tab** once for each level of indentation. Repeat for any other lines in the block that mix the two styles.
-3. Save the file and [run it again](/docs/tutorials/run-python#4-run-your-program). Check that the error is gone and that the statements run in the intended block.
+<details>
+<summary>Practice on a file with a hidden tab</summary>
+
+1. [Download python-tabs.zip](pathname:///tutorials/python-tabs.zip). Look in **Downloads** for the ZIP file.
+2. On Windows, right-click it and choose **Extract All**. On macOS, double-click it. On Linux, right-click it and choose **Extract Here**.
+3. In Phoenix Code, choose [Open Folder](/docs/quick-start-project#open-folder) and open the extracted `python-tabs` folder. Under **Files**, double-click `hello.py`. Line **3** starts with four spaces. Line **4** starts with one tab.
+
+</details>
+
+**Find tab characters.** Choose **Find → Find**. Turn on **Regular Expression** (`.*`) in the search bar and type `\t` (a backslash followed by a lowercase `t`). In the practice file, **1 of 1** means there's just one tab. The yellow highlight shows it before `print` on line **4**.
+
+[![Find shows one match for backslash t and highlights the tab at the start of line 4 in hello.py](/tutorials/media/python-tab-match.png)](pathname:///tutorials/media/python-tab-match.png)
+
+1. Check the highlighted text. If there are several matches, use **◀** or **▶** to reach the tab you want. Leave tabs inside quoted text alone.
+2. Press **Esc** to close Find. The tab stays selected. Without clicking anywhere, press the **space bar** four times to match line **3** in the example.
+3. Click <TutorialIcon name="save" label="Save File" /> on the left. Open **Find → Find** and check `\t` again. In the practice file the search box turns red because there are no tabs left. Turn off `.*` and press **Esc**.
+
+<div style={{width: 'min(100%, 68vh)', maxWidth: pythonIndent.fix.width, marginInline: 'auto'}}>
+  <RecordedVideo video={pythonIndent.fix} preload="none" showWatchLink />
+</div>
+
+**Check the result.** In the desktop app, [open the terminal](/docs/tutorials/run-python#3-open-the-terminal) for `hello.py`. Run `py hello.py` on Windows or `python3 hello.py` on macOS and Linux. You should see `You win!` followed by `Next level` on the next line.
+
+**Still getting an error?** In your own file, match the lines that belong at the same level. For example, a line inside a second `if` may need eight spaces. If your project uses [tab characters](#tab-characters), remove only the spaces and tabs before the code on the affected line and press **Tab** once per level. Save and [run your program again](/docs/tutorials/run-python#4-run-your-program).
 
 Fix the indentation before using **Beautify Code**. The [Python formatter](/docs/Features/python-code-intelligence#formatting-with-ruff) can stop at a syntax error, and its default settings can turn tabs back into spaces.
 
