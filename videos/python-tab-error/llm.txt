@@ -1,0 +1,24 @@
+# Find a hidden tab and fix a Python TabError
+
+[Open the original page](https://docs.phcode.dev/videos/python-tab-error)
+
+25 seconds · On-screen instructions
+
+[Find the tab before print on line 4, replace it with four spaces, save hello.py and search again to check the result](https://docs.phcode.dev/tutorials/media/python-tab-error.mp4)
+
+Open hello.py from the python-tabs practice folder in Phoenix Pro or Community (free). Both print statements look aligned here. Line 3 starts with four spaces and line 4 starts with one tab.
+
+[Download the Python exercise and run the fixed file](https://docs.phcode.dev/docs/editing-text#python-tab-error)
+
+**Read the video’s on-screen instructions**
+
+1. One of these lines starts with a tab.
+2. Choose Find, then Find.
+3. Turn on Regular Expression (.\*).
+4. In Find, type \t to look for tabs.
+5. The yellow highlight marks one tab.
+6. Press Esc. The tab stays selected.
+7. Press the space bar four times.
+8. Click Save File on the left.
+9. Open Find again to check.
+10. No match. The tab is gone.

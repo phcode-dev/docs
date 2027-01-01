@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.960 line:61% position:50%,center size:94%
+One of these lines starts with a tab.
+
+00:00:01.960 --> 00:00:04.430 line:61% position:50%,center size:94%
+Choose Find, then Find.
+
+00:00:04.430 --> 00:00:06.430 line:61% position:50%,center size:94%
+Turn on Regular Expression (.*).
+
+00:00:06.430 --> 00:00:09.470 line:61% position:50%,center size:94%
+In Find, type \t to look for tabs.
+
+00:00:09.470 --> 00:00:11.450 line:61% position:50%,center size:94%
+The yellow highlight marks one tab.
+
+00:00:11.450 --> 00:00:14.100 line:61% position:50%,center size:94%
+Press Esc. The tab stays selected.
+
+00:00:14.100 --> 00:00:17.050 line:61% position:50%,center size:94%
+Press the space bar four times.
+
+00:00:17.050 --> 00:00:19.040 line:61% position:50%,center size:94%
+Click Save File on the left.
+
+00:00:19.040 --> 00:00:22.000 line:61% position:50%,center size:94%
+Open Find again to check.
+
+00:00:22.000 --> 00:00:24.800 line:61% position:50%,center size:94%
+No match. The tab is gone.

@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-127 videos
+129 videos
 
 ## Design and layout
 
@@ -156,8 +156,10 @@
 
 ## Python
 
+- [Find a hidden tab and fix a Python TabError, 25 seconds, Both editions · Computer](https://docs.phcode.dev/videos/python-tab-error)
 - [Read a Python traceback and fix a NameError in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/python-traceback)
 - [Run a Python file in the Phoenix Code terminal, 15 seconds, Both editions](https://docs.phcode.dev/videos/run-python)
+- [Set Tab to insert four spaces in Python, 18 seconds, Both editions · Computer](https://docs.phcode.dev/videos/python-indentation)
 
 ## C and C++
 

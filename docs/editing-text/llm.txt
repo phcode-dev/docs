@@ -156,16 +156,33 @@ Press the `Ins` or the Insert key to toggle between Insert Mode and Overwrite Mo
 
 In **Phoenix Pro** and **Community (free)**, open a file and look at the bottom right of the code editor. The status bar tells you what pressing **Tab** will insert at the start of a line.
 
+If you already see `TabError` when you run Python, [find the hidden tab in your file](https://docs.phcode.dev/docs/editing-text#python-tab-error). Changing the setting leaves existing lines untouched.
+
 ### Use four spaces for Python
 
 1. Open your `.py` file. If the status bar says **Auto**, click it once to switch to **Fixed**. If it already says **Fixed**, leave it there.
 2. Look at the label beside the number. If it says **Tab Size**, click the words **Tab Size** once. The label changes to **Spaces**.
 3. Click the **number** beside **Spaces**, type `4`, and press **Enter**.
-4. Check for **Spaces: 4 Fixed**. Put the cursor at the start of an empty line and press **Tab** once to insert four spaces.
+4. Check for **Spaces: 4 Fixed**. Pressing **Tab** at the left edge of a line now inserts four spaces. **Fixed** applies across files. Click **Fixed** to go back to **Auto** when you're done.
 
 [The editor status bar reads Python and Spaces: 4 Fixed](https://docs.phcode.dev/tutorials/media/python-indent-spaces.png)
 
-[Python's style guide](https://peps.python.org/pep-0008/#indentation) recommends four spaces per level. Changing this setting leaves existing lines untouched. If Python reports `TabError`, [fix the indentation on the affected lines](https://docs.phcode.dev/docs/editing-text#python-tab-error).
+[Python's style guide](https://peps.python.org/pep-0008/#indentation) recommends four spaces per level. In this example, both messages should appear only when the score is at least 10. Click just before `print` on line **4** and press **Tab** once. The two `print` lines should line up.
+
+**Try the example in a new Python file**
+
+[Create a Python file](https://docs.phcode.dev/docs/tutorials/run-python#2-create-your-python-file) and paste these four lines. The last line starts at the left edge so you can move it yourself.
+
+```python
+score = 10
+if score >= 10:
+    print("You win!")
+print("Next level")
+```
+
+[Switch from Auto to Fixed, choose Spaces, set the width to 4 and press Tab before the second print in hello.py](https://docs.phcode.dev/tutorials/media/python-indentation.mp4)
+
+[Open video](https://docs.phcode.dev/videos/python-indentation)
 
 ### Insert a tab character instead
 
@@ -175,13 +192,31 @@ If your project uses tabs, switch to **Fixed**, then click **Spaces** so it read
 
 With **Tab Size: 4**, pressing **Tab** at the start of a line inserts one tab character. The number controls how wide it looks.
 
-### Fix a Python TabError
+### Fix a Python TabError from mixed tabs and spaces
 
-If Python reports **inconsistent use of tabs and spaces in indentation**, two lines can look aligned but start with different characters.
+Two lines can look aligned even if one starts with four spaces and the other starts with a single tab. When Python reports `TabError: inconsistent use of tabs and spaces in indentation`, check the start of the line it names and the lines around it.
 
-1. Check how the rest of the block is indented. In the bottom-right status bar, [set **Spaces: 4 Fixed**](https://docs.phcode.dev/docs/editing-text#toggle-between-auto-mode--fixed-mode) or, if the project uses tabs, [switch to **Tab Size**](https://docs.phcode.dev/docs/editing-text#tab-characters).
-2. Go to the line in the error message. Delete just the spaces and tabs before the first character. Press **Tab** once for each level of indentation. Repeat for any other lines in the block that mix the two styles.
-3. Save the file and [run it again](https://docs.phcode.dev/docs/tutorials/run-python#4-run-your-program). Check that the error is gone and that the statements run in the intended block.
+**Practice on a file with a hidden tab**
+
+1. [Download python-tabs.zip](https://docs.phcode.dev/tutorials/python-tabs.zip). Look in **Downloads** for the ZIP file.
+2. On Windows, right-click it and choose **Extract All**. On macOS, double-click it. On Linux, right-click it and choose **Extract Here**.
+3. In Phoenix Code, choose [Open Folder](https://docs.phcode.dev/docs/quick-start-project#open-folder) and open the extracted `python-tabs` folder. Under **Files**, double-click `hello.py`. Line **3** starts with four spaces. Line **4** starts with one tab.
+
+**Find tab characters.** Choose **Find → Find**. Turn on **Regular Expression** (`.*`) in the search bar and type `\t` (a backslash followed by a lowercase `t`). In the practice file, **1 of 1** means there's just one tab. The yellow highlight shows it before `print` on line **4**.
+
+[![Find shows one match for backslash t and highlights the tab at the start of line 4 in hello.py](https://docs.phcode.dev/assets/images/python-tab-match-795db842505bcc4602bb3e2fe13af24a.png)](https://docs.phcode.dev/tutorials/media/python-tab-match.png)
+
+1. Check the highlighted text. If there are several matches, use **◀** or **▶** to reach the tab you want. Leave tabs inside quoted text alone.
+2. Press **Esc** to close Find. The tab stays selected. Without clicking anywhere, press the **space bar** four times to match line **3** in the example.
+3. Click **Save File** on the left. Open **Find → Find** and check `\t` again. In the practice file the search box turns red because there are no tabs left. Turn off `.*` and press **Esc**.
+
+[Find the tab before print on line 4, replace it with four spaces, save hello.py and search again to check the result](https://docs.phcode.dev/tutorials/media/python-tab-error.mp4)
+
+[Open video](https://docs.phcode.dev/videos/python-tab-error)
+
+**Check the result.** In the desktop app, [open the terminal](https://docs.phcode.dev/docs/tutorials/run-python#3-open-the-terminal) for `hello.py`. Run `py hello.py` on Windows or `python3 hello.py` on macOS and Linux. You should see `You win!` followed by `Next level` on the next line.
+
+**Still getting an error?** In your own file, match the lines that belong at the same level. For example, a line inside a second `if` may need eight spaces. If your project uses [tab characters](https://docs.phcode.dev/docs/editing-text#tab-characters), remove only the spaces and tabs before the code on the affected line and press **Tab** once per level. Save and [run your program again](https://docs.phcode.dev/docs/tutorials/run-python#4-run-your-program).
 
 Fix the indentation before using **Beautify Code**. The [Python formatter](https://docs.phcode.dev/docs/Features/python-code-intelligence#formatting-with-ruff) can stop at a syntax error, and its default settings can turn tabs back into spaces.
 
@@ -256,7 +291,7 @@ For another example, see [how to turn off autocomplete and check the result](htt
 
   - [Use four spaces for Python](https://docs.phcode.dev/docs/editing-text#toggle-between-auto-mode--fixed-mode)
   - [Insert a tab character instead](https://docs.phcode.dev/docs/editing-text#tab-characters)
-  - [Fix a Python TabError](https://docs.phcode.dev/docs/editing-text#python-tab-error)
+  - [Fix a Python TabError from mixed tabs and spaces](https://docs.phcode.dev/docs/editing-text#python-tab-error)
   - [Follow each file's indentation](https://docs.phcode.dev/docs/editing-text#automatic-and-fixed-modes)
   - [Reformat existing lines](https://docs.phcode.dev/docs/editing-text#quick-tips)
 

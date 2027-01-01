@@ -219,7 +219,7 @@ The video starts with `hello.py` saved and the [integrated terminal open](https:
 
 **Python reports TabError or inconsistent use of tabs and spaces**
 
-Follow [Use four spaces for Python](https://docs.phcode.dev/docs/editing-text#toggle-between-auto-mode--fixed-mode). Re-indent the affected lines, save the file, and run it again. The editor setting only affects new indentation.
+Even if the lines look aligned, one may start with a tab. Choose **Find → Find**, turn on `.*` and type `\t` to [find the hidden tab and fix the indentation](https://docs.phcode.dev/docs/editing-text#python-tab-error). Save the file and run it again. To use spaces on new lines, [set Tab to insert four spaces](https://docs.phcode.dev/docs/editing-text#toggle-between-auto-mode--fixed-mode).
 
 **My computer says py or python3 was not found**
 
