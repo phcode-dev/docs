@@ -81,7 +81,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [Syntax Highlighting](https://docs.phcode.dev/docs/Features/syntax-highlighting/llm.txt): Choose a language when a file opens as plain text in Phoenix Code. Highlight HTML in a Jinja2 template and check which setting controls the colors.
 - [Emmet](https://docs.phcode.dev/docs/Features/emmet/llm.txt): Expand Emmet abbreviations into HTML and CSS in Phoenix Code. Recognize the Emmet icon in code hints and learn how to turn suggestions on or off.
 - [Custom Snippets](https://docs.phcode.dev/docs/Features/custom-snippets/llm.txt): Create a custom snippet in Phoenix Code, expand a short abbreviation from the code hints menu and choose where the cursor lands.
-- [Doc Comments](https://docs.phcode.dev/docs/Features/doc-comments/llm.txt): Type /\*\* above a function in Phoenix Code to generate a documentation comment. Fill in the description, parameters and return value.
+- [Generate doc comments for functions](https://docs.phcode.dev/docs/Features/doc-comments/llm.txt): Type /\*\* above a function in Phoenix Code to generate JSDoc or a C++ Doxygen comment. Describe the input and result, or add a Python docstring.
 - [Beautify Code](https://docs.phcode.dev/docs/Features/beautify-code/llm.txt): Use Beautify Code in Phoenix Code to adjust indentation and spacing. Format a file with a keyboard shortcut or automatically when you save.
 
 ## Workspace

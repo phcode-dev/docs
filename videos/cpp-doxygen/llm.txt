@@ -1,0 +1,22 @@
+# Add a Doxygen comment to a C++ function
+
+[Open the original page](https://docs.phcode.dev/videos/cpp-doxygen)
+
+27 seconds · On-screen instructions
+
+[Choose Add Doxygen comment in score.cpp, fill in Description, @param points and @return, then save the file](https://docs.phcode.dev/tutorials/media/cpp-doxygen.mp4)
+
+Start with the doubleScore function open in score.cpp. The same steps work in Phoenix Pro and Community (free).
+
+[Try the C++ example in score.cpp](https://docs.phcode.dev/docs/Features/doc-comments#cpp-doxygen)
+
+**Read the video’s on-screen instructions**
+
+1. Click before int and press Enter.
+2. Click the new line. Type /\*\*
+3. Choose Add Doxygen comment.
+4. Replace Description with a summary.
+5. After points, describe the input.
+6. After @return, describe the result.
+7. Click Save File on the left.
+8. The dot beside score.cpp disappears.

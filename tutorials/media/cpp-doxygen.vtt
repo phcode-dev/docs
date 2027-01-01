@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.630 line:61% position:50%,center size:94%
+Click before int and press Enter.
+
+00:00:02.630 --> 00:00:05.420 line:61% position:50%,center size:94%
+Click the new line. Type /**
+
+00:00:05.420 --> 00:00:07.780 line:61% position:50%,center size:94%
+Choose Add Doxygen comment.
+
+00:00:07.780 --> 00:00:11.100 line:67% position:50%,center size:94%
+Replace Description with a summary.
+
+00:00:11.100 --> 00:00:15.800 line:67% position:50%,center size:94%
+After points, describe the input.
+
+00:00:15.800 --> 00:00:20.870 line:67% position:50%,center size:94%
+After @return, describe the result.
+
+00:00:20.870 --> 00:00:23.260 line:67% position:50%,center size:94%
+Click Save File on the left.
+
+00:00:23.260 --> 00:00:26.500 line:67% position:50%,center size:94%
+The dot beside score.cpp disappears.

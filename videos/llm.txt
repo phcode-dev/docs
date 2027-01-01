@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-126 videos
+127 videos
 
 ## Design and layout
 
@@ -158,6 +158,10 @@
 
 - [Read a Python traceback and fix a NameError in Phoenix Code, 25 seconds, Both editions](https://docs.phcode.dev/videos/python-traceback)
 - [Run a Python file in the Phoenix Code terminal, 15 seconds, Both editions](https://docs.phcode.dev/videos/run-python)
+
+## C and C++
+
+- [Add a Doxygen comment to a C++ function, 27 seconds, Both editions · Computer](https://docs.phcode.dev/videos/cpp-doxygen)
 
 ## Performance
 
