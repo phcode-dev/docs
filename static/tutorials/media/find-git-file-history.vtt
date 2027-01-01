@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.780 line:36% position:50%,center size:94%
+Select index.html under Files.
+
+00:00:02.780 --> 00:00:05.650 line:36% position:50%,center size:94%
+Click Git on the right.
+
+00:00:05.650 --> 00:00:08.820 line:36% position:50%,center size:94%
+Check that the working directory is clean.
+
+00:00:08.820 --> 00:00:12.320 line:36% position:50%,center size:94%
+Click Show file history.
+
+00:00:12.320 --> 00:00:15.800 line:36% position:50%,center size:94%
+Find the commit with the old time.
+
+00:00:15.800 --> 00:00:19.040 line:36% position:50%,center size:94%
+Note its ID. Yours will be different.
+
+00:00:19.040 --> 00:00:22.080 line:46% position:50%,center size:94%
+Right-click the file under Files.
+
+00:00:22.080 --> 00:00:24.680 line:50% position:50%,center size:94%
+Point to Open In.
+
+00:00:24.680 --> 00:00:27.500 line:52% position:50%,center size:94%
+Choose Integrated Terminal.
+
+00:00:27.500 --> 00:00:29.800 line:34% position:50%,center size:94%
+Look for the prompt below the code.

@@ -80,6 +80,8 @@ Clicking on the Git diff icon opens up the Git diff dialog page.
 
 ### Discard changes
 
+**Discard Changes** can erase work you haven’t committed. If you want a version from an older commit, [preview and restore just that file](/docs/tutorials/restore-file) instead.
+
 For *Modified* and *Deleted* file statuses, a `Discard Changes...` button is shown. Clicking it will reset the changes for *Modified* files and restore *Deleted* files.
 
 For *Untracked* files, a `Delete File...` button is available. Clicking it will delete the file.
@@ -257,7 +259,7 @@ The history also shows how far the branch is from its remote. A line with a **cl
 ### Show File History
 
 ![Show File History](../images/git-images/show-file-history.png "Show File History")
-Clicking the **Show File History** button displays the commit history of a specific file, showing all modifications since it was added to the repository.
+Open a file and click **Show File History** to see the commits that changed it. Saving a file alone doesn’t create a Git commit. To get an older copy back, follow [Restore an earlier version of a file](/docs/tutorials/restore-file).
 
 ### History Viewer
 

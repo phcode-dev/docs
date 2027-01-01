@@ -1,0 +1,48 @@
+{
+  "history": {
+    "watchPath": "/videos/find-git-file-history",
+    "guidePath": "/docs/tutorials/restore-file#file-history",
+    "topic": "Projects and files",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Find an earlier version in Git file history",
+    "context": "The trail-notes project is open in Phoenix Code Desktop. Git has two commits for index.html and all current work is backed up and committed.",
+    "source": "/tutorials/media/find-git-file-history.mp4",
+    "poster": "/tutorials/media/find-git-file-history.png",
+    "captions": "/tutorials/media/find-git-file-history.vtt",
+    "width": 1000,
+    "height": 864,
+    "label": "Find the ID for Meet at 9 and open the terminal for index.html",
+    "metadata": {
+      "name": "Find an earlier version in Git file history",
+      "description": "Open the Git panel, check for uncommitted changes and use Show file history to find the commit ID for an earlier copy of index.html.",
+      "duration": "PT29.8S",
+      "dateCreated": "2027-01-02"
+    },
+    "guideLinkText": "Find your file and check its history",
+    "durationLimitSeconds": 30
+  },
+  "restore": {
+    "watchPath": "/videos/restore-file",
+    "guidePath": "/docs/tutorials/restore-file#preview",
+    "topic": "Projects and files",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Restore one file from a Git commit",
+    "context": "The file is backed up and all edits are committed. The integrated terminal is open in the file’s folder. Use your own commit ID and filename.",
+    "source": "/tutorials/media/restore-file.mp4",
+    "poster": "/tutorials/media/restore-file.png",
+    "captions": "/tutorials/media/restore-file.vtt",
+    "width": 1000,
+    "height": 864,
+    "label": "Preview Meet at 9 in the terminal and restore it in the editor",
+    "metadata": {
+      "name": "Restore one file from a Git commit",
+      "description": "Use git status to check for changes and git show to preview an older copy of index.html. Run git restore for that file and check the heading in Phoenix Code.",
+      "duration": "PT29.8S",
+      "dateCreated": "2027-01-02"
+    },
+    "guideLinkText": "Preview the contents before you restore a file",
+    "durationLimitSeconds": 30
+  }
+}
