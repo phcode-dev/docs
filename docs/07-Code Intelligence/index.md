@@ -77,7 +77,7 @@ If Live Preview is closed, click the <TutorialIcon name="preview" label="lightni
 2. Click **button** in the list. You should now see `<button`. Type `>` to finish the opening tag. Phoenix Code normally adds `</button>` and leaves the cursor between the tags.
 3. Type `Join` between the tags. Check that the line reads `<button>Join</button>`. If the closing tag is missing, type it at the end of the line.
 
-A **Join** button should appear in Live Preview. If you saw a red mark beside the unfinished tag, it should disappear once both tags are complete.
+A **Join** button should appear in Live Preview. A red mark can appear while you’re still typing. If it stays after you save, check that the closing tag includes the slash in `</button>`.
 
 ### CSS code hints for properties and values {#css-code-hints}
 
