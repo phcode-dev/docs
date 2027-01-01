@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.950 line:62% position:50%,center size:94%
+Click File above the editor.
+
+00:00:01.950 --> 00:00:04.250 line:62% position:50%,center size:94%
+Choose New File.
+
+00:00:04.250 --> 00:00:08.120 line:62% position:50%,center size:94%
+Type eslint.config.js in Files.
+
+00:00:08.120 --> 00:00:10.500 line:62% position:50%,center size:94%
+Press Enter to open it.
+
+00:00:10.500 --> 00:00:14.000 line:62% position:50%,center size:94%
+Paste the rule from the guide.
+
+00:00:14.000 --> 00:00:16.600 line:62% position:50%,center size:94%
+Click Save File on the left.
+
+00:00:16.600 --> 00:00:19.500 line:37% position:50%,center size:94%
+Find both files in lint-practice.

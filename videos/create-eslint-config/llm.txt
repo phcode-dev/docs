@@ -1,0 +1,21 @@
+# Create eslint.config.js in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/create-eslint-config)
+
+20 seconds · On-screen instructions
+
+[Name a new file eslint.config.js, paste the no-var rule and save it beside package.json](https://docs.phcode.dev/tutorials/media/eslint-config.mp4)
+
+Start with ESLint installed in the lint-practice folder. Copy the rule from the guide. Phoenix Pro and Community (free) use the same steps.
+
+[Copy the ESLint rule for your file](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint#configuration-file)
+
+**Read the video’s on-screen instructions**
+
+1. Click File above the editor.
+2. Choose New File.
+3. Type eslint.config.js in Files.
+4. Press Enter to open it.
+5. Paste the rule from the guide.
+6. Click Save File on the left.
+7. Find both files in lint-practice.

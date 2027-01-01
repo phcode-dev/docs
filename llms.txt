@@ -100,7 +100,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 ## Code Quality
 
 - [Check HTML for errors with the HTML linter](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint/llm.txt): Enable HTML linting on save in Phoenix Code, fix a duplicate ID in the Problems panel and find out why a file is treated as plain text.
-- [ESLint for Javascript Problems](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint/llm.txt): Check JavaScript and JSX files with ESLint in the Phoenix Code desktop app. Find errors in the Problems panel and configure linting.
+- [Check JavaScript for errors with ESLint](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint/llm.txt): Set up ESLint in Phoenix Code, create eslint.config.js and fix a JavaScript error in the Problems panel. Save the change and check it again.
 - [Check CSS for errors with the CSS linter](https://docs.phcode.dev/docs/Features/Problems%20Panel/css-lint/llm.txt): Use the built-in CSS linter in Phoenix Code to find a misspelled property, jump to its line in the Problems panel and check your fix.
 
 ## Code Intelligence

@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.050 line:41% position:50%,center size:94%
+Paste both lines into score.js.
+
+00:00:03.050 --> 00:00:05.700 line:41% position:50%,center size:94%
+Click Save File on the left.
+
+00:00:05.700 --> 00:00:08.870 line:41% position:50%,center size:94%
+Click the wrench at the bottom.
+
+00:00:08.870 --> 00:00:11.900 line:41% position:50%,center size:94%
+Click the error to find line 1.
+
+00:00:11.900 --> 00:00:14.600 line:41% position:50%,center size:94%
+Click Fix at the right.
+
+00:00:14.600 --> 00:00:16.900 line:41% position:50%,center size:94%
+Check that var changed to let.
+
+00:00:16.900 --> 00:00:19.200 line:41% position:50%,center size:94%
+Save the change.
+
+00:00:19.200 --> 00:00:21.700 line:41% position:50%,center size:94%
+Look for No problems found.

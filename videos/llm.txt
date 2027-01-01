@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-137 videos
+139 videos
 
 ## HTML, CSS and JavaScript
 
@@ -19,12 +19,14 @@
 - [Check Node.js and npm in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/check-node-js-npm)
 - [Compile SCSS and start Sass watch mode, 25 seconds, Both editions](https://docs.phcode.dev/videos/compile-scss-watch)
 - [Create an HTML file in Phoenix Code and open it in Chrome, 24 seconds, Both editions](https://docs.phcode.dev/videos/create-first-html-file)
+- [Create eslint.config.js in Phoenix Code, 20 seconds, Both editions · Computer](https://docs.phcode.dev/videos/create-eslint-config)
 - [Embed a YouTube video in HTML with Phoenix Code, 19 seconds, Both editions](https://docs.phcode.dev/videos/embed-video)
 - [Find console.log messages from Live Preview in Chrome, 22 seconds, Both editions](https://docs.phcode.dev/videos/live-preview-console)
 - [Find the Node.js installer for Mac, 14 seconds, Both editions · macOS](https://docs.phcode.dev/videos/download-node-js-macos)
 - [Find the Node.js installer for Windows, 14 seconds, Both editions](https://docs.phcode.dev/videos/download-node-js-windows)
 - [Find the Node.js LTS commands for Linux, 15 seconds, Both editions](https://docs.phcode.dev/videos/node-js-linux-nvm)
 - [Fix “No linter available for Text” in an HTML file, 17 seconds, Both editions](https://docs.phcode.dev/videos/fix-html-linter)
+- [Fix an ESLint error in the Problems panel, 22 seconds, Both editions · Computer](https://docs.phcode.dev/videos/fix-eslint-error)
 - [Fix an unknown CSS property in Phoenix Code, 21 seconds, Both editions · Computer](https://docs.phcode.dev/videos/css-linter)
 - [Generate a favicon and add it to HTML in Phoenix Code, 29 seconds, Both editions · Linux](https://docs.phcode.dev/videos/favicon-html)
 - [Link CSS to HTML in Phoenix Code, 10 seconds, Both editions](https://docs.phcode.dev/videos/link-css-to-html)
