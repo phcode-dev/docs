@@ -1,53 +1,93 @@
 ---
-title: Doc Comments
+title: Generate doc comments for functions
+sidebar_label: Doc Comments
 slug: "/Features/doc-comments"
-description: Type /** above a function in Phoenix Code to generate a documentation comment. Fill in the description, parameters and return value.
+description: Type /** above a function in Phoenix Code to generate JSDoc or a C++ Doxygen comment. Describe the input and result, or add a Python docstring.
 ---
 
 import VideoPlayer from '@site/src/components/Video/player';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import TutorialIcon from '@site/src/components/TutorialIcon';
+import doxygen from '@site/src/data/cpp-doxygen-video.json';
 
-**Phoenix Code** can write documentation comments for your functions and classes. Type `/**` on the line above a function and accept the hint that appears. Phoenix Code reads the function's signature and generates a comment with all its parameters filled in.
+A documentation comment explains what a function does, what you give it and what you get back. In **Phoenix Pro** and **Community (free)**, type `/**` above a JavaScript or C++ function to generate a comment with the input names filled in.
+
+Jump to the [C++ example](#cpp-doxygen) or [Python docstrings](#python-docstrings). To temporarily stop a line of code from running, see [Toggle Line Comment](/docs/editing-text#comment-out-code).
+
+## Generate a JavaScript doc comment {#generating-a-doc-comment}
+
+1. In a `.js` file, click just before the word `function`. Press **Enter** (**Return** on Mac), then click the new blank line above the function.
+2. Type `/**` (a slash and two asterisks). Choose **Add JSDoc comment**.
+3. Type a short summary over the selected **Description**. Press **Tab** to move to the first type, if there is one. Replace `*` with the kind of value you expect, such as `number`.
+
+![Add JSDoc comment hint](../images/docComments/jsdoc-hint.png "The Add JSDoc comment hint")
 
 <VideoPlayer
   src="https://docs-images.phcode.dev/videos/doc-comments/jsdoc-generation.mp4"
 />
 
-## Generating a Doc Comment
+## Document a C++ function with Doxygen {#cpp-doxygen}
 
-1. Place your cursor on an empty line right above a function or class.
-2. Type `/**`. A code hint appears, for example **Add JSDoc comment**.
-3. Press `Enter` or `Tab` to accept it.
+In a `.cpp` file, choose **Add Doxygen comment** after typing `/**`. Phoenix Code adds `@param` for each input and `@return` for the result of a function like the one below. You can try this without running the code or installing Doxygen.
 
-![Add JSDoc comment hint](../images/docComments/jsdoc-hint.png "The Add JSDoc comment hint")
+1. [Open a project folder](/docs/quick-start-project#open-folder). Under **Files** on the left, right-click the empty space below the filenames and choose **New File**. On a Mac, you can hold **Control** while you click.
+2. Type `score.cpp` and press **Enter** (**Return** on Mac). Paste this function into the empty file and choose **File → Save File**.
 
-The comment expands with a description placeholder, one `@param` tag for each parameter, and an `@returns` tag if the function returns something.
+   ```cpp
+   int doubleScore(int points) {
+       return points * 2;
+   }
+   ```
 
-The description is selected first, so you can start typing right away. Press `Tab` to jump to the next field, like a parameter type.
+3. Click just before `int` on the first line. Press **Enter**, then click the blank line you just made.
+4. Type `/**` and click **Add Doxygen comment**. You can also press **Enter** while the hint is highlighted.
 
-## Supported Languages
+   [![Phoenix Code selects Description above the C++ function and adds @param points and @return.](/tutorials/media/cpp-doxygen-comment.png)](pathname:///tutorials/media/cpp-doxygen-comment.png)
 
-Each language gets a comment in its own convention:
+5. Type `Double the score.` over **Description**. Click after `points` on the `@param` line, press **Space** and type `Starting score.`
+6. Click after `@return`, press **Space** and type `Twice the score.` Leave the closing `*/` on its own line.
+7. Click the <TutorialIcon name="save" label="Save File button" /> on the left. The dot beside **score.cpp** disappears.
 
-| Language | Comment style |
-| ---------- | --------------- |
-| JavaScript, JSX | JSDoc, with `@param {type} name` tags |
-| TypeScript, TSX | JSDoc without `{type}` braces, since the types already live in the code |
-| PHP | PHPDoc, with `@param type $name` tags |
-| Java | Javadoc |
-| C, C++ | Doxygen |
-| Python | Docstring with `Args:` and `Returns:` sections |
+<div style={{width: 'min(100%, 65vh)', maxWidth: doxygen.width, marginInline: 'auto'}}>
+  <RecordedVideo video={doxygen} preload="none" showWatchLink />
+</div>
 
-> In Python, type `"""` on the first line inside a `def` or `class` instead, since docstrings sit below the definition.
+Your saved file should look like this.
+
+```cpp
+/**
+ * Double the score.
+ * @param points Starting score.
+ * @return Twice the score.
+ */
+int doubleScore(int points) {
+    return points * 2;
+}
+```
+
+**Did Tab add spaces?** In C++, only **Description** is selected for you. Choose **Edit → Undo** once to remove the spaces you just added, then click at the end of the line you want to fill in.
+
+**No Doxygen hint?** Check that the bottom bar says **C++** and the filename ends in `.cpp`. On a fresh line directly above the function, type `/**` with both asterisks. If you turned off autocomplete, [turn code hints back on](/docs/Features/Code%20Intelligence#turn-off-autocomplete).
+
+## Supported languages {#supported-languages}
+
+| Language | Comment style | Example tags |
+| --- | --- | --- |
+| JavaScript, JSX | JSDoc | `@param {*} points`, `@returns {*}` |
+| TypeScript, TSX | JSDoc | `@param points`, `@returns` |
+| PHP | PHPDoc | `@param mixed $points`, `@return mixed` |
+| Java | Javadoc | `@param points`, `@return` |
+| C, C++ | Doxygen | `@param points`, `@return` |
+| Python | Docstring | `Args:`, `Returns:` |
+
+## What gets filled in {#what-gets-filled-in}
+
+Phoenix Code reads the function to find its inputs and result. In JavaScript it puts optional names in brackets, such as `[points]`, and uses `*` for an unknown type. Constructors and functions with no return value can have a description without a return tag.
+
+### Python docstrings {#python-docstrings}
+
+In a `.py` file, type `"""` (three double quotes) on the first indented line **inside** a `def` or `class`. Click **Add docstring** and type your description. Phoenix Code skips `self` and `cls` and adds a `Returns:` section only when the function declares a return type, such as `-> int`.
 
 <VideoPlayer
   src="https://docs-images.phcode.dev/videos/doc-comments/python-docstring.mp4"
 />
-
-## What Gets Filled In
-
-The generated comment is built from the actual signature, not a generic template:
-
-- Every parameter gets its own tag. Optional parameters are shown as `[name]`.
-- In JavaScript, parameter and return types are taken from the signature when declared, and default to `*` otherwise.
-- `@returns` is skipped for constructors and functions that return nothing.
-- In Python, `self` and `cls` are skipped, and the `Returns:` section is added only when the function has a return type annotation.
