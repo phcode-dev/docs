@@ -128,7 +128,9 @@ To make your own link do this, return to `index.html` in Phoenix Code. Use the *
 
 5. Close **Edit Hyperlink** with **×**. Click the <TutorialIcon name="save" label="Save File icon" /> on the left.
 
-<RecordedVideo video={videos.pro} preload="none" showWatchLink />
+<div style={{width: 'min(100%, 80vh)', maxWidth: videos.pro.width, marginInline: 'auto'}}>
+  <RecordedVideo video={videos.pro} preload="none" showWatchLink />
+</div>
 
 </TabItem>
 <TabItem value="community" label="Community (free)">
@@ -158,7 +160,9 @@ For Trail Notes, click **Copy** (the two squares) at the top right of this examp
 3. Paste with **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. Check that the preview shows **Contact me (new tab)** once.
 4. Click the <TutorialIcon name="save" label="Save File icon" /> on the left.
 
-<RecordedVideo video={videos.community} preload="none" showWatchLink />
+<div style={{width: 'min(100%, 80vh)', maxWidth: videos.community.width, marginInline: 'auto'}}>
+  <RecordedVideo video={videos.community} preload="none" showWatchLink />
+</div>
 
 </TabItem>
 </Tabs>
