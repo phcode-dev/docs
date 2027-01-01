@@ -34,7 +34,11 @@ export function SearchResults({groups, onSelect, shortcut}) {
           <Link to={shortcut.url} className={styles.resultLink} onClick={() => onSelect()}>
             <ResultIcon type="lvl1" />
             <span className={styles.resultContent}>
-              <span className={styles.breadcrumbs}>{shortcut.category ?? 'Docs sidebar'} › {shortcut.label}</span>
+              <span className={styles.breadcrumbs}>
+                <span>{shortcut.category}</span>
+                <span aria-hidden="true">›</span>
+                <span>{shortcut.label}</span>
+              </span>
               <strong>{shortcut.title}</strong>
             </span>
           </Link>

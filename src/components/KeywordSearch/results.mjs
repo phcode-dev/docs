@@ -72,7 +72,10 @@ export function createCatalog(videos, origin, editions = {}, sidebar = [], relea
     guides.get(guide.pathname).push(entry);
   }
   const releasePaths = new Set(releases.map(entry => entry.path));
-  const navigation = sidebar.concat(releases.map(entry => ({...entry, category: 'Release notes'})));
+  const navigation = [
+    ...sidebar.map(entry => ({...entry, index: 'docs-sidebar', category: 'Docs sidebar'})),
+    ...releases.map(entry => ({...entry, index: 'blog-releases', category: 'Release notes'})),
+  ];
   return {watch, guides, origin, editions, navigation, releasePaths};
 }
 
@@ -409,11 +412,11 @@ export function groupModalResponse(response, catalog, requests = []) {
     // DocSearch excludes local entries without a query ID from Insights.
     const url = new URL(shortcut.url, catalog.origin).href;
     const navigation = {
-      index: shortcut.category ? 'blog-releases' : 'docs-sidebar',
+      index: shortcut.index,
       nbHits: 1,
       hits: [{
         objectID: shortcut.url, type: 'lvl2', url, url_without_anchor: url,
-        hierarchy: {lvl0: shortcut.category ?? 'Docs sidebar', lvl1: shortcut.label, lvl2: shortcut.title},
+        hierarchy: {lvl0: shortcut.category, lvl1: shortcut.label, lvl2: shortcut.title},
       }],
     };
     return [navigation, ranked];
