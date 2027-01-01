@@ -7,6 +7,10 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
@@ -14,6 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The first parent of a PR merge commit is the base branch.
+          fetch-depth: 2
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 26
@@ -33,3 +41,18 @@ jobs:
         run: npm run build
       - name: Verify tutorial release files
         run: npm run verify:tutorials
+      - name: Check changed tutorial videos in Chrome
+        if: github.event_name != 'push'
+        timeout-minutes: 15
+        env:
+          CHECK_PUBLISHED: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/prod' }}
+        run: npm run verify:browser
+      - name: Save screenshots for review
+        if: always() && hashFiles('.docusaurus/browser-checks/*.png') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: tutorial-screenshots
+          path: .docusaurus/browser-checks/*.png
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: warn
