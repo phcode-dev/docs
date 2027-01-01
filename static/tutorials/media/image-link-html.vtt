@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.230 line:64% position:50%,center size:94%
+Find img on line 22 in index.html.
+
+00:00:02.230 --> 00:00:05.920 line:64% position:50%,center size:94%
+Drag to select the whole image tag.
+
+00:00:05.920 --> 00:00:07.570 line:64% position:50%,center size:94%
+Click Edit.
+
+00:00:07.570 --> 00:00:09.950 line:64% position:50%,center size:94%
+Paste the example from the guide.
+
+00:00:09.950 --> 00:00:12.400 line:64% position:50%,center size:94%
+href points to the About page.
+
+00:00:12.400 --> 00:00:14.800 line:64% position:50%,center size:94%
+src still points to the picture.
+
+00:00:14.800 --> 00:00:17.160 line:64% position:50%,center size:94%
+Save index.html.
+
+00:00:17.160 --> 00:00:19.600 line:64% position:50%,center size:94%
+Click the hills in Live Preview.
+
+00:00:19.600 --> 00:00:22.100 line:64% position:50%,center size:94%
+The About page opens.

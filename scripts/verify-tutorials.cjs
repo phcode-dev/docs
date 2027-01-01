@@ -22,7 +22,7 @@ const GUIDES = ['intro', 'run-code', 'startup-crash', 'tutorials', 'tutorials/ad
   'tutorials/add-html-table', 'tutorials/link-to-section', 'tutorials/center-text-and-buttons',
   'tutorials/link-css-to-html', 'tutorials/link-javascript-to-html', 'tutorials/javascript-functions', 'tutorials/add-video-and-audio',
   'tutorials/install-node-js', 'tutorials/compile-scss-to-css', 'tutorials/javascript-arrow-keys',
-  'tutorials/html-special-characters', 'tutorials/wrap-in-div'];
+  'tutorials/html-special-characters', 'tutorials/wrap-in-div', 'tutorials/image-link'];
 const BLOGS = ['how-to-convert-png-to-pdf-free-online', 'how-to-convert-png-to-pdf-without-losing-quality',
   'html-preview-missing-css-images-javascript', 'how-to-add-a-favicon-in-html', 'compare-two-json-files',
   'convert-markdown-to-pdf-with-page-breaks', 'open-an-html-file-in-chrome',
@@ -169,6 +169,22 @@ function verify(build, release = false) {
     assert(faq.attr('id') && faq.children('summary').text().trim(), 'Missing image FAQ link or question');
     assert(faq.children().not('summary').text().trim(), `Missing answer for #${faq.attr('id')}`);
   });
+
+  const imageLinkGuide = page(target('/docs/tutorials/image-link'));
+  const imageExample = load(imageLinkGuide('article pre code').first().text());
+  const trailFiles = projectFiles('first-website');
+  const originalImage = load(trailFiles['index.html'].toString())('main img');
+  const pictureLink = imageExample('a[href]');
+  assert.equal(pictureLink.length, 1, 'Expected one link in the image example');
+  assert.equal(pictureLink.attr('href'), 'about.html');
+  assert.equal(load(trailFiles[pictureLink.attr('href')].toString())('h1').text(), 'Small walks. Good stories.');
+  assert.equal(imageExample('img').length, 1);
+  const picture = pictureLink.children('img');
+  assert.equal(picture.attr('alt'), 'About Trail Notes');
+  for (const attribute of ['src', 'width', 'height']) {
+    assert.equal(picture.attr(attribute), originalImage.attr(attribute), `Preserve the practice image's ${attribute}`);
+  }
+  assert(Object.hasOwn(trailFiles, picture.attr('src')), 'Missing linked image in the practice site');
 
   const linkGuide = page(target('/docs/tutorials/link-css-to-html'));
   const linkExample = load(linkGuide('article pre code').first().text());
