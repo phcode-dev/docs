@@ -1,0 +1,21 @@
+# Fix an unknown CSS property in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/css-linter)
+
+21 seconds · On-screen instructions
+
+[Check Lint Files on Save, click the CSS warning in Problems and change colour to color](https://docs.phcode.dev/tutorials/media/css-lint.mp4)
+
+Open check.css from the guide with the word “colour” on line 2. The same steps work in Phoenix Pro and Community (free).
+
+[Try the CSS linter example](https://docs.phcode.dev/docs/Features/Problems%20Panel/css-lint#unknown-property)
+
+**Read the video’s on-screen instructions**
+
+1. Why is “colour” underlined?
+2. In View, keep Lint Files on Save checked.
+3. Choose Problems to read the warning.
+4. Click “Unknown property” to find line 2.
+5. Delete the “u” to spell it “color”.
+6. Click Save File on the left.
+7. Check for “No CSS problems found”.

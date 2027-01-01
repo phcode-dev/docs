@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-125 videos
+126 videos
 
 ## Design and layout
 
@@ -45,6 +45,7 @@
 - [Find the Node.js installer for Windows, 14 seconds, Both editions](https://docs.phcode.dev/videos/download-node-js-windows)
 - [Find the Node.js LTS commands for Linux, 15 seconds, Both editions](https://docs.phcode.dev/videos/node-js-linux-nvm)
 - [Fix “No linter available for Text” in an HTML file, 17 seconds, Both editions](https://docs.phcode.dev/videos/fix-html-linter)
+- [Fix an unknown CSS property in Phoenix Code, 21 seconds, Both editions · Computer](https://docs.phcode.dev/videos/css-linter)
 - [Generate a favicon and add it to HTML in Phoenix Code, 29 seconds, Both editions · Linux](https://docs.phcode.dev/videos/favicon-html)
 - [Link CSS to HTML in Phoenix Code, 10 seconds, Both editions](https://docs.phcode.dev/videos/link-css-to-html)
 - [Link JavaScript to HTML in Phoenix Code, 25 seconds, Both editions · Computer](https://docs.phcode.dev/videos/link-javascript-to-html)

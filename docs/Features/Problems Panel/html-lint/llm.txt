@@ -88,7 +88,9 @@ Phoenix Code only supports plain JSON configuration file [.htmlvalidate.json](ht
 
 ### Q: How is HTML linting triggered in Phoenix Code?
 
-With **View → Lint Files on Save** checked, saving the active HTML file runs the validator. Open **View → Problems** to see the results. The validator also supports HTM and XHTML files and HTML inside PHP, JSP, and ASP files. For a JavaScript file, see [JavaScript linting in Phoenix Code](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint).
+With **View → Lint Files on Save** checked, saving the active HTML file runs the validator. Open **View → Problems** to see the results. The validator also supports HTM and XHTML files and HTML inside PHP, JSP, and ASP files.
+
+For separate files, see [how to check CSS for errors](https://docs.phcode.dev/docs/Features/Problems%20Panel/css-lint) or [how to check JavaScript with ESLint](https://docs.phcode.dev/docs/Features/Problems%20Panel/ESLint).
 
 - [Enable HTML linting in the View menu](https://docs.phcode.dev/docs/Features/Problems%20Panel/html-lint#turn-on-html-linting)
 
