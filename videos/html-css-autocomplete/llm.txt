@@ -1,4 +1,4 @@
-# HTML and CSS autocomplete with code hints
+# Code hints for HTML and CSS autocomplete
 
 [Open the original page](https://docs.phcode.dev/videos/html-css-autocomplete)
 
