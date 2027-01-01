@@ -309,6 +309,7 @@ test('complete release names prefer the actual post, preserving section hits whe
   assert.equal(searchResults([], query, publications, {filtered: true}).shortcut, undefined);
   const response = {results: [{query, hits: [], nbHits: 0, queryID: 'real'}]};
   const [local, original] = groupModalResponse(response, publications).results;
+  assert.equal(local.index, 'blog-releases');
   assert.equal(local.queryID, undefined);
   assert.equal(local.hits[0].hierarchy.lvl0, 'Release notes');
   assert.equal(local.hits[0].url, origin + release.path);
@@ -390,6 +391,8 @@ test('local navigation stays separate from Algolia attribution and respects requ
   const result = {query: 'first steps basic', hits: [], nbHits: 0, queryID: 'remote'};
   const response = {results: [result]};
   const [local, ranked] = groupModalResponse(response, navigation).results;
+  assert.equal(local.index, 'docs-sidebar');
+  assert.equal(local.hits[0].hierarchy.lvl0, 'Docs sidebar');
   assert.equal(local.hits[0].url, origin + page + '?edition=basic');
   assert.equal(local.queryID, undefined);
   assert.deepEqual(ranked, result);
