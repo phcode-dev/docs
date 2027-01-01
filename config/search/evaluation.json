@@ -31,7 +31,7 @@
   {"query":"open folder","expectedPath":"/docs/quick-start-project#open-folder","maxRank":3},
   {"query":"quick open","expectedPath":"/docs/Features/quick-open","maxRank":1},
   {"query":"device preview community","expectedPath":"/docs/Pro%20Features/device-preview?edition=community","maxRank":1},
-  {"query":"Doxygen","expectedPath":"/docs/Features/doc-comments#supported-languages","maxRank":1},
+  {"query":"Doxygen","expectedPath":"/docs/Features/doc-comments#cpp-doxygen","maxRank":1},
   {"query":"JPG2PDF","expectedPath":"/blog/are-online-pdf-converters-safe#how-long-do-services-keep-uploaded-files","maxRank":1},
   {"query":"png to pdf quality","expectedPath":"/blog/how-to-convert-png-to-pdf-without-losing-quality","maxRank":3},
   {"query":"png to pdf free online","expectedPath":"/blog/how-to-convert-png-to-pdf-free-online","maxRank":3},
