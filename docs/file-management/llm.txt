@@ -264,9 +264,11 @@ To keep two files open in **Phoenix Pro** or **Community (free)**, double-click 
 
 [Open video](https://docs.phcode.dev/videos/keep-two-files-open)
 
-#### Why does my preview tab get replaced?
+### Preview tabs
 
-One click on an unopened file in the project tree opens a **preview tab**. Its name appears in italics. Each editor pane has one preview tab, so clicking another unopened file once replaces the preview. The first file is still in your folder.
+Click an unopened file once under **Files**. Look above the code. If the filename is in italics, you're looking at a temporary **preview tab**.
+
+**Why does my tab get replaced?** Each editor pane has one preview tab. Click another unopened file once and it takes the first file's place. The first file is still in your folder.
 
 [![After a single click on each file, only styles.css appears in the tab bar, in italics. Both files are still in the sidebar.](https://docs.phcode.dev/assets/images/file-preview-tab-5b1d250203d8064a74ce1abb2da39c3d.png)](https://docs.phcode.dev/tutorials/media/file-preview-tab.png)
 
@@ -573,6 +575,7 @@ If the command is missing, open a new terminal after installation and type `asci
 * [Tab Bar](https://docs.phcode.dev/docs/file-management#tab-bar)
 
   - [Open a file in a new tab](https://docs.phcode.dev/docs/file-management#preview-tabs)
+  - [Preview tabs](https://docs.phcode.dev/docs/file-management#tab-replaced)
   - [Compare two files side by side](https://docs.phcode.dev/docs/file-management#compare-two-files)
   - [Tab Bar in Split Panes](https://docs.phcode.dev/docs/file-management#tab-bar-in-split-panes)
   - [Hidden Tabs](https://docs.phcode.dev/docs/file-management#hidden-tabs)
