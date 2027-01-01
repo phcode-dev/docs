@@ -15,7 +15,7 @@ To follow the screenshots exactly, [download the sample photo](https://docs.phco
 
 ## 1. Open the practice website
 
-1. [Download the practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip).
+1. [Download the practice website](https://docs.phcode.dev/assets/files/first-website-cb7a442fc8222b5f254e47563851404e.zip).
 2. Extract the ZIP. On Windows, right-click it and choose **Extract All**. On macOS, double-click it.
 3. In Phoenix Code, click **Open Folder** in the Start Project dialog.
 4. Select the extracted `first-website` folder—the one containing `index.html`.
@@ -149,7 +149,7 @@ Check that your photo appears. Make the window narrower: the photo should shrink
 
 The finished page above is shown in Design Mode. To check it inside Phoenix Code, click the **orange pen** to turn visual editing off. It turns gray, and you can use the page as a visitor would.
 
-**You've added your own picture to a website.** Next, [make a link open another page](https://docs.phcode.dev/docs/tutorials/link-pages) or [add video and audio players](https://docs.phcode.dev/docs/tutorials/add-video-and-audio).
+**You've added your own picture to a website.** Next, [make the picture clickable](https://docs.phcode.dev/docs/tutorials/image-link), [link some text to another page](https://docs.phcode.dev/docs/tutorials/link-pages) or [add video and audio players](https://docs.phcode.dev/docs/tutorials/add-video-and-audio).
 
 ## Need help?
 

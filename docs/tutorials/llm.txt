@@ -6,7 +6,7 @@ Pick something you want to do and follow the steps. Each guide gives you a small
 
 ## Start with a small website
 
-[Download the practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip). It contains a home page, an About page, a Contact page, and a sample picture. New to Phoenix Code? [Open the folder and save your first edit](https://docs.phcode.dev/docs/quick-start-project#open-folder).
+[Download the practice website](https://docs.phcode.dev/assets/files/first-website-cb7a442fc8222b5f254e47563851404e.zip). It contains a home page, an About page, a Contact page, and a sample picture. New to Phoenix Code? [Open the folder and save your first edit](https://docs.phcode.dev/docs/quick-start-project#open-folder).
 
 1. **[Add your own photo](https://docs.phcode.dev/docs/tutorials/add-images).** Open the website and replace the sample picture with one from your computer.
 2. **[Link to another page](https://docs.phcode.dev/docs/tutorials/link-pages).** Make a “Contact me” link that opens the Contact page.
@@ -18,6 +18,7 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 
 ## Try something else
 
+- **[Make an image clickable in HTML](https://docs.phcode.dev/docs/tutorials/image-link).** Turn the picture on the home page into a link to the About page.
 - **[Install Node.js and npm](https://docs.phcode.dev/docs/tutorials/install-node-js).** Check that both commands work in the Phoenix Code terminal.
 - **[Compile SCSS to CSS](https://docs.phcode.dev/docs/tutorials/compile-scss-to-css).** Turn a coral button gold in Live Preview and have Sass rebuild your CSS on save.
 - **[Add video and audio to an HTML page](https://docs.phcode.dev/docs/tutorials/add-video-and-audio).** Put a sunset video and a chime track on a page and test both players in Live Preview.

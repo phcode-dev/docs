@@ -10,7 +10,7 @@ These steps work in **Phoenix Pro** and **Community (free)**. If you know the fi
 
 A **project** is the folder containing the files you are working on, such as your website's pages, pictures, and stylesheet.
 
-**Need files to try this with?** [Download the optional practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip) and extract the ZIP. Use its `first-website` folder in the next step.
+**Need files to try this with?** [Download the optional practice website](https://docs.phcode.dev/assets/files/first-website-cb7a442fc8222b5f254e47563851404e.zip) and extract the ZIP. Use its `first-website` folder in the next step.
 
 If your project is already open, keep using it. Otherwise:
 

@@ -43,7 +43,8 @@ a[aria-current="page"] {
   font-weight: 700;
 }
 
-a:focus-visible {
+a:focus-visible,
+a:focus-visible > img:only-child {
   outline: 3px solid #9b591e;
   outline-offset: 4px;
 }

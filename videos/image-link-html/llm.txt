@@ -1,0 +1,23 @@
+# Make an image clickable in HTML
+
+[Open the original page](https://docs.phcode.dev/videos/image-link-html)
+
+22 seconds · On-screen instructions
+
+[Select the image tag in index.html, paste the HTML link around the picture, save and test the link in Live Preview](https://docs.phcode.dev/tutorials/media/image-link-html.mp4)
+
+The code editor shows line 22 of the Trail Notes home page beside Live Preview. The HTML example in the guide has already been copied.
+
+[Copy the HTML and try the link](https://docs.phcode.dev/docs/tutorials/image-link?edition=community#html-image-link)
+
+**Read the video’s on-screen instructions**
+
+1. Find img on line 22 in index.html.
+2. Drag to select the whole image tag.
+3. Click Edit.
+4. Paste the example from the guide.
+5. href points to the About page.
+6. src still points to the picture.
+7. Save index.html.
+8. Click the hills in Live Preview.
+9. The About page opens.

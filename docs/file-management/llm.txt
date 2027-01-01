@@ -148,7 +148,7 @@ The sidebar has two lists. **Working Files** shows the files you have open. The 
 
 **Looking for the newest file on disk?** [Check the creation date in your file manager](https://docs.phcode.dev/docs/file-management#sort-by-creation-date). **Sort by Added** puts the file you most recently added to Working Files first.
 
-To follow the video, [download the practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip), unzip it and open `first-website` with **File → Open Folder**. Double-click `contact.html`, then `about.html`, then `styles.css` so all three stay open.
+To follow the video, [download the practice website](https://docs.phcode.dev/assets/files/first-website-cb7a442fc8222b5f254e47563851404e.zip), unzip it and open `first-website` with **File → Open Folder**. Double-click `contact.html`, then `about.html`, then `styles.css` so all three stay open.
 
 [Watch the open files change order and the images folder move below contact.html in the file tree](https://docs.phcode.dev/tutorials/media/sort-files.mp4)
 

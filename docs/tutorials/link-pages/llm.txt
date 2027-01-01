@@ -12,7 +12,7 @@ This guide works in Community (free) and Phoenix Pro.
 
 If you followed [Add an image to your website](https://docs.phcode.dev/docs/tutorials/add-images), keep that project open.
 
-Otherwise, [download the practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip), extract it, and use **Open Folder** in Phoenix Code to open the extracted `first-website` folder.
+Otherwise, [download the practice website](https://docs.phcode.dev/assets/files/first-website-cb7a442fc8222b5f254e47563851404e.zip), extract it, and use **Open Folder** in Phoenix Code to open the extracted `first-website` folder.
 
 Look in the file list on the left. You should see these three pages:
 
@@ -82,7 +82,7 @@ You should return to the home page. Your link works in both directions because t
 
 Use the separate browser window to check how a visitor will use the page.
 
-An image can link to a document, too. [Make a clickable PDF preview with a two-page café menu](https://docs.phcode.dev/blog/clickable-pdf-preview-html).
+Want visitors to click a picture? [Link the hills to the About page](https://docs.phcode.dev/docs/tutorials/image-link) or [make a clickable PDF preview with a two-page café menu](https://docs.phcode.dev/blog/clickable-pdf-preview-html).
 
 ## 5. Try one more change
 

@@ -12,7 +12,7 @@ If Live Preview fills the app, click its **restore icon** to show the editor and
 
 If the file you want to edit is already open, go to step 2. If its project is open, start at item 3 below.
 
-**Need a sample file?** [Download the optional practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip) and extract the ZIP. Use its `first-website` folder and `index.html` file in the steps below.
+**Need a sample file?** [Download the optional practice website](https://docs.phcode.dev/assets/files/first-website-cb7a442fc8222b5f254e47563851404e.zip) and extract the ZIP. Use its `first-website` folder and `index.html` file in the steps below.
 
 1. Click the **folder with a plus sign** in the **top-left corner** of Phoenix Code. The **Start Project** window opens.
 2. Click **Open Folder**, select the folder containing your files, and confirm. This folder is your **project**.

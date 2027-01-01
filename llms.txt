@@ -31,6 +31,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [How to link JavaScript to HTML in Phoenix Code](https://docs.phcode.dev/docs/tutorials/link-javascript-to-html/llm.txt): Connect script.js to index.html with a script tag. Light up a lighthouse in Live Preview, then check the file path if your button does nothing.
 - [Add special characters in HTML](https://docs.phcode.dev/docs/tutorials/html-special-characters/llm.txt): Add a copyright symbol to your website in Phoenix Code. Paste © in Live Preview or use HTML entities to show symbols, ampersands and angle brackets.
 - [Wrap an HTML element in a div](https://docs.phcode.dev/docs/tutorials/wrap-in-div/llm.txt): Put an existing heading inside a div in Phoenix Code. Use Wrap in Live Preview or edit the HTML, then check that the heading and its text are intact.
+- [How to make an image a link in HTML](https://docs.phcode.dev/docs/tutorials/image-link/llm.txt): Make a picture open another page in Phoenix Code. Link the hills to the About page in Live Preview or HTML, then test the link with a mouse and keyboard.
 
 ## Getting Started
 

@@ -12,7 +12,7 @@ A **project** is the folder containing the files you are working on. If the corr
 
 If Live Preview fills the app, click its **restore icon** to show the editor and sidebar, the file list on the left.
 
-**Need a sample project?** [Download the optional practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip) and extract the ZIP. Use its `first-website` folder in the steps below.
+**Need a sample project?** [Download the optional practice website](https://docs.phcode.dev/assets/files/first-website-cb7a442fc8222b5f254e47563851404e.zip) and extract the ZIP. Use its `first-website` folder in the steps below.
 
 To open a project:
 

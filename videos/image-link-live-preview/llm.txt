@@ -1,0 +1,28 @@
+# Link a picture to a page in Phoenix Pro
+
+[Open the original page](https://docs.phcode.dev/videos/image-link-live-preview)
+
+30 seconds · On-screen instructions
+
+[Wrap the hills in a link, set the address to about.html, change the alt text and click the picture to open the About page](https://docs.phcode.dev/tutorials/media/image-link-pro.mp4)
+
+The Trail Notes home page is open in Design Mode in Phoenix Pro. The orange pen shows that Edit Mode is on.
+
+[Link a picture in Phoenix Pro](https://docs.phcode.dev/docs/tutorials/image-link?edition=pro#pro-image-link)
+
+**Read the video’s on-screen instructions**
+
+1. Click the picture in Edit Mode.
+2. Click + above the picture.
+3. Choose Wrap.
+4. Type a in Search elements.
+5. Choose Create with the a tag.
+6. Click the chain beside +.
+7. Replace # with about.html.
+8. Press Enter. Select the picture.
+9. Click img for Element Properties.
+10. Set alt to About Trail Notes.
+11. Press Enter and save.
+12. Turn off the orange pen.
+13. Click the picture.
+14. The About page opens.

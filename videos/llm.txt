@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-129 videos
+131 videos
 
 ## Design and layout
 
@@ -32,6 +32,7 @@
 - [Add a copyright symbol in Phoenix Pro, 29 seconds, Computer](https://docs.phcode.dev/videos/add-copyright-symbol-in-live-preview)
 - [Add an MP3 audio player in Phoenix Pro, 25 seconds](https://docs.phcode.dev/videos/add-audio-phoenix-pro)
 - [Add an MP4 video to a page in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/add-video-phoenix-pro)
+- [Link a picture to a page in Phoenix Pro, 30 seconds, Computer](https://docs.phcode.dev/videos/image-link-live-preview)
 - [Open HTML in Chrome and edit the page in Phoenix Pro, 25 seconds, Linux](https://docs.phcode.dev/videos/chrome-html-pro)
 - [Wrap a heading in a div in Phoenix Pro, 25 seconds, Computer](https://docs.phcode.dev/videos/wrap-in-div-live-preview)
 - [Add a star before a heading with CSS ::before, 18 seconds, Both editions](https://docs.phcode.dev/videos/css-before)
@@ -58,6 +59,7 @@
 - [Run HTML and test a button in Live Preview, 25 seconds, Both editions · Computer](https://docs.phcode.dev/videos/run-html-live-preview)
 - [Turn on HTML linting in Phoenix Code, 23 seconds, Both editions](https://docs.phcode.dev/videos/html-lint-on-save)
 - [Add video and audio in HTML with Phoenix Code, 21 seconds, Community (free)](https://docs.phcode.dev/videos/add-video-audio-html)
+- [Make an image clickable in HTML, 22 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/image-link-html)
 - [Open HTML in Chrome and edit it in Phoenix Code Community, 24 seconds, Community (free) · Linux](https://docs.phcode.dev/videos/chrome-html-community)
 - [Type a copyright symbol in HTML with Phoenix Code, 16 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/type-copyright-symbol-in-html)
 - [Wrap an HTML heading in a div in Community, 20 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/wrap-in-div-html)

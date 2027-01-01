@@ -1,0 +1,99 @@
+# How to make an image a link in HTML
+
+[Open the original page](https://docs.phcode.dev/docs/tutorials/image-link)
+
+To make an image clickable, put the whole `<img>` tag between `<a href="about.html">` and `</a>`. The picture stays in place. Clicking it opens the About page.
+
+Try it on the green hills in **Trail Notes**. In **Phoenix Pro**, you can add the link directly in Live Preview. In **Community (free)**, you can paste the HTML below.
+
+## 1. Open the page with the hills
+
+Already have a page with a picture? [Use your own image](https://docs.phcode.dev/docs/tutorials/image-link#link-the-picture) and choose the page it should open.
+
+1. [Download Trail Notes (ZIP)](https://docs.phcode.dev/tutorials/first-website.zip). In **Downloads**, find `first-website.zip`. On Windows, right-click it and choose **Extract All… → Extract**. On Mac, double-click it. On Linux, right-click it and choose **Extract Here**.
+2. In Phoenix Code, click the **folder with a plus sign** at the top left, then **Open Folder…**. Open the extracted **first-website** folder. If there's another **first-website** inside, open that one too.
+3. When you see the **images** folder, stay where you are. Click **Select Folder** on Windows, **Open** on Mac, or **Select** or **Open** on Linux. In a browser, click **Allow** if asked to view the folder.
+4. Under **Files** on the left, double-click `index.html`. If Live Preview is closed, click the **lightning bolt** on the right. If asked, choose **Trust & Execute Preview** for this practice site.
+
+Look for **A little time outside.** above the hills. The file `about.html` should be beside `index.html` in **Files**. [Watch how to open the practice folder](https://docs.phcode.dev/docs/quick-start-project#practice-site).
+
+## 2. Link the picture
+
+**Phoenix Pro**
+
+### Wrap the picture in a link in Phoenix Pro
+
+1. Click the **maximize icon** at the top of Live Preview to enter **Design Mode**. If the **pen** is gray, click it to turn on **Edit Mode**. It turns orange.
+
+2. Click the hills once. The blue toolbar above the picture should say **img**. If the Image Gallery opens at the bottom, keep working in the blue toolbar.
+
+3. In that toolbar, click the **plus sign**. Under **Insert Element**, choose **Wrap** at the top right. Type the single letter `a` in **Search elements**, then click **Create `<a>`**.
+
+   [![Insert Element with Wrap selected, the letter a in the search field and the Create option below.](https://docs.phcode.dev/assets/images/image-link-wrap-829d5414b83df36d48597bc8385d1dc4.png)](https://docs.phcode.dev/tutorials/media/image-link-wrap.png)
+
+4. The toolbar now says **a**. Click the **chain icon** next to **+**. Under **Edit Hyperlink**, replace `#` with `about.html` and press **Enter**.
+
+   [![Edit Hyperlink with about.html in the address field above the hills.](https://docs.phcode.dev/assets/images/image-link-destination-0f41880e9ffe953bda11522c2e1d040c.png)](https://docs.phcode.dev/tutorials/media/image-link-destination.png)
+
+5. Click the picture again, then click **img** on its blue toolbar to open **Element Properties**. Beside `alt`, replace the description with `About Trail Notes` and press **Enter**. Leave `src` alone.
+
+6. Click the **Save File icon** on the left. If asked, choose **Save changes**. Click the **orange pen** to turn off editing before you test the link.
+
+[Wrap the hills in a link, set the address to about.html, change the alt text and click the picture to open the About page](https://docs.phcode.dev/tutorials/media/image-link-pro.mp4)
+
+[Open video](https://docs.phcode.dev/videos/image-link-live-preview)
+
+**No chain icon?** The chain belongs to the link, so it appears when **a** is selected. If a new item appeared below the hills, you may have left **After** selected. Undo that edit with **Ctrl+Z** on Windows or Linux, or **Cmd+Z** on Mac, then choose **Wrap**.
+
+**Community (free)**
+
+### Put the image inside an HTML link
+
+Keep the code and Live Preview side by side. If the preview fills the app, click its **restore icon**. Already changed the hills to your own photo? [Keep your picture and add the link around it](https://docs.phcode.dev/docs/tutorials/image-link#own-picture).
+
+1. In `index.html`, find `<img` on line 22. If the end of the line is off the screen, turn on **View → Word Wrap**.
+
+2. For the original hills, use the **Copy** button in the top right of this code block. Move your pointer over the code if the button is hidden.
+
+   ```html
+       <a href="about.html">
+         <img src="images/trail.svg"
+              alt="About Trail Notes"
+              width="960" height="480">
+       </a>
+   ```
+
+3. Back in Phoenix Code, drag from the start of line 22 through the final `>` after `height="480"`. Include the whole image tag, even if it takes up several lines on screen.
+
+   [![The full image tag selected on line 22. The paragraph on line 23 is outside the selection.](https://docs.phcode.dev/assets/images/image-link-selection-8162c0cd02e9474157472985919cce45.png)](https://docs.phcode.dev/tutorials/media/image-link-selection.png)
+
+4. Choose **Edit → Paste** or press **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac. You should see one picture in the preview.
+
+5. Click the **Save File icon** to the left of the editor. If asked, choose **Save changes**.
+
+[Select the image tag in index.html, paste the HTML link around the picture, save and test the link in Live Preview](https://docs.phcode.dev/tutorials/media/image-link-html.mp4)
+
+[Open video](https://docs.phcode.dev/videos/image-link-html)
+
+#### Link your own photo
+
+Use [Highlight Mode](https://docs.phcode.dev/docs/tutorials/add-images?edition=community#find-the-pictures-html) to find the picture. Keep your existing `<img>` tag, including its file path, size and classes. Put `<a href="about.html">` just before it and `</a>` just after it. If it already sits inside a link, change the existing `href` instead. Update `alt` to name the destination and save.
+
+## 3. Test the link
+
+1. In Live Preview, click the hills. The About page should open with **Small walks. Good stories.** Click **Home** at the top to return.
+2. Keep the preview active. Press **Tab** until the brown outline moves from **Contact** to the picture. Press **Enter**. The same About page should open.
+
+[A brown outline surrounds the linked picture when it has keyboard focus.](https://docs.phcode.dev/tutorials/media/image-link-focus.png)
+
+**No outline?** Click **Home** in Live Preview so the keyboard works in the preview. Try **Tab** again. Older copies of Trail Notes may have no outline around pictures. You can try the current download in a separate folder.
+
+**Picture missing?** Check `src`. It tells the browser which picture to show. The practice file is `images/trail.svg`.
+
+**Still on the home page?** If clicking the picture selects it, turn off Edit Mode. Replace the `#` in `href` with `about.html`. The `href` value tells the browser where to go. For another page in the same folder, use its filename, such as `contact.html`. For another website, use its full address, such as `https://phcode.dev/`.
+
+**What does `alt` do?** When the picture is the only thing inside a link, a screen reader can read its `alt` text as the link's name. **About Trail Notes** tells someone where the link goes. If you change the destination to the Contact page, change the name to **Contact Trail Notes** too.
+
+- [1. Open the page with the hills](https://docs.phcode.dev/docs/tutorials/image-link#open-the-page)
+- [2. Link the picture](https://docs.phcode.dev/docs/tutorials/image-link#link-the-picture)
+- [3. Test the link](https://docs.phcode.dev/docs/tutorials/image-link#test-the-link)

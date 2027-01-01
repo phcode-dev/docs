@@ -15,7 +15,7 @@ If an error points to `index.html:20:9`, open **index.html** and jump to **line 
 3. Type `20` after the colon. When the field reads `:20`, the editor highlights line 20.
 4. If you also have a column number, add `:9` so the field reads `:20:9`. Press **Enter** to put the cursor there. With just `:20`, the cursor goes to the start of the line.
 
-**Try it with the video.** [Download the practice website](https://docs.phcode.dev/assets/files/first-website-4586c496b2f7e3b3a10c1df6ddff679b.zip), extract the ZIP and use [Open Folder](https://docs.phcode.dev/docs/quick-start-project#open-folder) to open `first-website`. In `index.html`, `:20:9` puts the cursor just before the **A** in **A little time outside.**
+**Try it with the video.** [Download the practice website](https://docs.phcode.dev/assets/files/first-website-cb7a442fc8222b5f254e47563851404e.zip), extract the ZIP and use [Open Folder](https://docs.phcode.dev/docs/quick-start-project#open-folder) to open `first-website`. In `index.html`, `:20:9` puts the cursor just before the **A** in **A little time outside.**
 
 [Watch Go to Line move the cursor to line 20, column 9 in index.html](https://docs.phcode.dev/tutorials/media/go-to-line.mp4)
 
