@@ -269,9 +269,11 @@ To keep two files open in **Phoenix Pro** or **Community (free)**, double-click 
   <RecordedVideo video={fileTabs.keep} preload="none" showWatchLink />
 </div>
 
-#### Why does my preview tab get replaced? {#tab-replaced}
+### Preview tabs {#tab-replaced}
 
-One click on an unopened file in the project tree opens a **preview tab**. Its name appears in italics. Each editor pane has one preview tab, so clicking another unopened file once replaces the preview. The first file is still in your folder.
+Click an unopened file once under **Files**. Look above the code. If the filename is in italics, you're looking at a temporary **preview tab**.
+
+**Why does my tab get replaced?** Each editor pane has one preview tab. Click another unopened file once and it takes the first file's place. The first file is still in your folder.
 
 [![After a single click on each file, only styles.css appears in the tab bar, in italics. Both files are still in the sidebar.](/tutorials/media/file-preview-tab.png)](pathname:///tutorials/media/file-preview-tab.png)
 
