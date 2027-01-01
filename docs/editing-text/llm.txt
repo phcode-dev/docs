@@ -25,7 +25,7 @@ If an error points to `index.html:20:9`, open **index.html** and jump to **line 
 
 To cancel a jump, press **Esc** while the field is open. If you can't see the numbers beside your code, turn on **View → Line Numbers**.
 
-## Stop scrolling sideways in the editor with Word Wrap
+## Stop scrolling sideways with Word Wrap
 
 If your code scrolls sideways, choose **View → Word Wrap** in **Phoenix Pro** or **Community (free)**. Long lines fit in the editor without adding line breaks to your file.
 
@@ -229,7 +229,7 @@ For another example, see [how to turn off autocomplete and check the result](htt
 
 - [Go to a line number or column](https://docs.phcode.dev/docs/editing-text#go-to-line)
 
-- [Stop scrolling sideways in the editor with Word Wrap](https://docs.phcode.dev/docs/editing-text#word-wrap)
+- [Stop scrolling sideways with Word Wrap](https://docs.phcode.dev/docs/editing-text#word-wrap)
 
 - [Comment out a line of HTML](https://docs.phcode.dev/docs/editing-text#comment-out-code)
 
