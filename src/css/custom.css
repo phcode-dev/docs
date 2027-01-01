@@ -38,6 +38,15 @@
   overflow-wrap: anywhere;
 }
 
+/* Leave room above multi-line examples for the Copy button on narrow screens. */
+@media screen and (max-width: 30rem) {
+  .wrap-code.show-copy-button pre code:has(.token-line ~ .token-line) {
+    padding: 2.5rem 0.5rem 1rem;
+    font-size: clamp(0.8rem, 4vw, 0.9375rem);
+    letter-spacing: -0.02em;
+  }
+}
+
 /* Keep the control visible when a step asks the reader to copy a short example. */
 @media screen {
   .show-copy-button .theme-code-block button:enabled {
