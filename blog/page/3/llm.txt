@@ -30,7 +30,7 @@ You’ll make three blocks called **Trail notes**, **Walks**, and **Route detail
 
 ## [How to Test Your Website on Different Screen Sizes](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes)
 
-November 20, 2026 · 4 min read
+November 20, 2026 · 6 min read
 
 [![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
 

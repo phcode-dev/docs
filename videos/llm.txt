@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-124 videos
+125 videos
 
 ## Design and layout
 
@@ -15,6 +15,7 @@
 - [Put an image next to text in Phoenix Pro, 26 seconds](https://docs.phcode.dev/videos/image-next-to-text-phoenix-pro)
 - [Replace an existing image in Phoenix Pro, 30 seconds](https://docs.phcode.dev/videos/add-image-phoenix-pro)
 - [Center an HTML table with CSS, 12 seconds, Both editions](https://docs.phcode.dev/videos/center-html-table)
+- [Fit long lines and a wide card in Phoenix Code, 24 seconds, Both editions · Computer](https://docs.phcode.dev/videos/sideways-scrolling)
 - [Bold one word with HTML in Phoenix Code Community, 24 seconds, Community (free)](https://docs.phcode.dev/videos/bold-one-word-html-community)
 - [Build an illustrated HTML table in Phoenix Code Community, 34 seconds, Community (free)](https://docs.phcode.dev/videos/add-html-table-phoenix-community)
 - [Center a container horizontally and vertically with CSS, 22 seconds, Community (free)](https://docs.phcode.dev/videos/center-container-on-page)

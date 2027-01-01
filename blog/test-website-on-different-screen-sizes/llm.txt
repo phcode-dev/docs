@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes)
 
-November 20, 2026 · 4 min read
+November 20, 2026 · 6 min read
 
 [![Charly Abraham](https://github.com/charlypa.png)](https://github.com/charlypa)
 
@@ -12,7 +12,7 @@ Co-Founder, Phoenix Code
 
 If your website scrolls sideways on a phone, a single wide box can be the cause. The **Woodland loop** card below fits on a laptop and a tablet, but the distance disappears off the right edge on a phone. Try the three screen widths in the free Phoenix HTML Viewer, then add one line of CSS to bring **2 miles** back into view.
 
-**Already working in Phoenix Code?** [Check your own page in Live Preview](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes#test-a-project-with-separate-files).
+**Already in Phoenix Code?** [Try the card in Live Preview](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes#sideways-scrolling) or [test your own project](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes#test-a-project-with-separate-files).
 
 ## Open the same page at three widths
 
@@ -58,6 +58,8 @@ If your website scrolls sideways on a phone, a single wide box can be the cause.
 
 ## Fix horizontal scrolling on mobile with CSS
 
+If only the code runs off the screen in Phoenix Code, [turn on Word Wrap](https://docs.phcode.dev/docs/editing-text#word-wrap). Use the CSS below when the **page** is too wide.
+
 With the [Woodland loop example](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes#open-the-same-page-at-three-widths) open, find `.walk` near the top of **HTML source**. Click just after the semicolon in `width: 720px;` and press **Enter**. Add this line below it.
 
 ```css
@@ -77,6 +79,23 @@ Switch back to **Preview** if needed. At **Mobile**, you should see **2 miles** 
 **Why did that work?** The card asked for 720 pixels when only 390 were available. `max-width: 100%` lets the card shrink to fit. The existing `box-sizing: border-box` keeps the space around the text inside that width. [How CSS max-width works](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/max-width)
 
 For a page with a sidebar, you can also move the two columns into reading order on a phone. [Build a responsive CSS Grid sidebar](https://docs.phcode.dev/blog/responsive-css-grid-sidebar).
+
+## When the code and Live Preview both scroll sideways
+
+Look for a horizontal scroll bar under the code and another under the page. In **Phoenix Pro** and **Community (free)**, you can fix each side separately.
+
+1. [Create a new `index.html` in an empty folder](https://docs.phcode.dev/blog/how-to-create-an-html-file#create-a-file-named-indexhtml). Paste the [Woodland loop example](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes#open-the-same-page-at-three-widths) into the empty file and choose **File → Save File**.
+2. If you see only code, click the **lightning bolt** on the right. If the preview fills the window, click the **restore icon** in its toolbar. Drag the divider to the right until **2 miles** disappears.
+3. **In the editor**, choose **View → Word Wrap** if it’s unchecked. The long lines now fit. The distance is still missing in Live Preview.
+4. **For the page**, find `.walk`. Click at the end of `width: 720px;`, press **Enter** and type `max-width: 100%;`. Click **Save File** on the left.
+
+[Turn on Word Wrap in the editor, add max-width to the card and check that 2 miles appears in Live Preview](https://docs.phcode.dev/tutorials/media/sideways-scrolling.mp4)
+
+[Open video](https://docs.phcode.dev/videos/sideways-scrolling)
+
+**Check the result.** You should see **2 miles** at the top right of the card. Drag the divider back to the left. The card grows until it reaches 720 pixels.
+
+[![Line 11 sets max-width to 100% below width in the .walk rule. The narrow Live Preview shows 2 miles and the full sentence below Woodland loop.](https://docs.phcode.dev/tutorials/media/sideways-scrolling-fit.png)](https://docs.phcode.dev/tutorials/media/sideways-scrolling-fit.png)
 
 ## Test a project with separate files
 

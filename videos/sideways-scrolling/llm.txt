@@ -1,0 +1,23 @@
+# Fit long lines and a wide card in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/sideways-scrolling)
+
+24 seconds · On-screen instructions
+
+[Turn on Word Wrap in the editor, add max-width to the card and check that 2 miles appears in Live Preview](https://docs.phcode.dev/tutorials/media/sideways-scrolling.mp4)
+
+Open the Woodland loop example in index.html. Narrow Live Preview until the distance on the right of the card disappears.
+
+[Try the card in Live Preview](https://docs.phcode.dev/blog/test-website-on-different-screen-sizes#sideways-scrolling)
+
+**Read the video’s on-screen instructions**
+
+1. Both the code and the page scroll sideways.
+2. Click View above the code.
+3. Choose Word Wrap below Line Numbers.
+4. The code fits. The page still cuts off the text.
+5. Click just after the semicolon in width: 720px;
+6. Press Enter to start a new line.
+7. Type max-width: 100%;
+8. Click Save File on the left.
+9. Now the card fits. Look for “2 miles” on the right.
