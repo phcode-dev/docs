@@ -34,7 +34,7 @@ If an error points to `index.html:20:9`, open **index.html** and jump to **line 
 
 To cancel a jump, press **Esc** while the field is open. If you can't see the numbers beside your code, turn on **View → Line Numbers**.
 
-## Stop scrolling sideways in the editor with Word Wrap {#word-wrap}
+## Stop scrolling sideways with Word Wrap {#word-wrap}
 
 If your code scrolls sideways, choose **View → Word Wrap** in **Phoenix Pro** or **Community (free)**. Long lines fit in the editor without adding line breaks to your file.
 
