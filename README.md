@@ -184,8 +184,9 @@ To check one recording in an isolated VM, use a built checkout with the locked
 dependencies and Chrome installed. Pass its watch path, for example
 `npm run verify:browser -- /videos/python-indentation`. Set `CHROME_BIN` if
 Chrome is in a custom location. The check starts and stops its own preview.
-For a live check after deployment, manually run **Test docs build** on
-`prod`. This checks media changes in the last commit against the public site.
+For a live check after deployment, run **Test docs build** manually on
+`prod`. Enter the watch paths separated by spaces, or leave the field empty
+to check recordings changed in the last commit.
 
 ### Deployment
 

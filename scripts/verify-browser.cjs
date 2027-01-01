@@ -78,18 +78,22 @@ async function checkRecording(page, origin, video, width) {
   const link = page.locator('article a[href="' + video.watchPath + '"]:visible').first();
   await link.press('Enter');
   await page.waitForURL(origin + video.watchPath);
+  // Client navigation changes the URL before React replaces the guide.
+  const watchPage = page.locator('article[aria-labelledby="video-title"]');
+  await watchPage.waitFor({state: 'visible'});
   await ready();
-  const watch = page.locator('article video');
+  const watch = watchPage.locator('video');
   assert.equal(await watch.locator('source').getAttribute('src'), video.source);
   await watch.scrollIntoViewIfNeeded();
   await watch.evaluate(el => el.play());
   await page.waitForFunction(el => el.currentTime > 0.4, await watch.elementHandle());
   await watch.evaluate(el => { el.currentTime = el.duration - 0.5; });
   await page.waitForFunction(el => el.ended && el.paused && !el.error, await watch.elementHandle());
-  await page.locator('article details summary').click();
-  assert.equal(await page.locator('article details li').count(), cues.length);
-  await page.locator('article a[href="' + video.guidePath + '"]').first().click();
+  await watchPage.locator('details summary').click();
+  assert.equal(await watchPage.locator('details li').count(), cues.length);
+  await watchPage.locator('a[href="' + video.guidePath + '"]').click();
   await page.waitForURL(origin + video.guidePath);
+  await watchPage.waitFor({state: 'detached'});
   await player.waitFor({state: 'visible'});
 
   await page.goto(origin + '/videos');
@@ -100,7 +104,8 @@ async function checkRecording(page, origin, video, width) {
 }
 
 async function run() {
-  const videos = selectVideos(process.argv.slice(2));
+  const requested = process.env.WATCH_PATHS?.trim();
+  const videos = selectVideos(requested ? requested.split(/\s+/) : process.argv.slice(2));
   if (!videos.length) return console.log('No changed recordings or video registries.');
   fs.mkdirSync(output, {recursive: true});
   const server = live ? null : createServer({root: 'build', before: [resolvePage]});

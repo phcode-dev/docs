@@ -16,6 +16,10 @@ function filesIn(folder, relative = '') {
 }
 
 function projectFiles(project) {
+  // Only the download should contain an intentionally invalid Python program.
+  if (project === 'python-tabs') {
+    return {'hello.py': fs.readFileSync(path.join(TUTORIALS, project, 'hello.py.txt'))};
+  }
   // Start the copy exercise with the original photo outside the website.
   if (project === 'Practice') {
     return {
