@@ -1,0 +1,48 @@
+{
+  "pro": {
+    "watchPath": "/videos/image-link-live-preview",
+    "guidePath": "/docs/tutorials/image-link?edition=pro#pro-image-link",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "pro",
+    "platform": "computer",
+    "title": "Link a picture to a page in Phoenix Pro",
+    "context": "The Trail Notes home page is open in Design Mode in Phoenix Pro. The orange pen shows that Edit Mode is on.",
+    "source": "/tutorials/media/image-link-pro.mp4",
+    "poster": "/tutorials/media/image-link-pro.png",
+    "captions": "/tutorials/media/image-link-pro.vtt",
+    "width": 640,
+    "height": 742,
+    "label": "Wrap the hills in a link, set the address to about.html, change the alt text and click the picture to open the About page",
+    "metadata": {
+      "name": "Link a picture to a page in Phoenix Pro",
+      "description": "Make a picture open another page with Wrap and Edit Hyperlink in Phoenix Pro. Set the link name in Element Properties and test it in Live Preview.",
+      "duration": "PT29.5S",
+      "dateCreated": "2027-01-01"
+    },
+    "guideLinkText": "Link a picture in Phoenix Pro",
+    "durationLimitSeconds": 30
+  },
+  "community": {
+    "watchPath": "/videos/image-link-html",
+    "guidePath": "/docs/tutorials/image-link?edition=community#html-image-link",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "community",
+    "platform": "computer",
+    "title": "Make an image clickable in HTML",
+    "context": "The code editor shows line 22 of the Trail Notes home page beside Live Preview. The HTML example in the guide has already been copied.",
+    "source": "/tutorials/media/image-link-html.mp4",
+    "poster": "/tutorials/media/image-link-html.png",
+    "captions": "/tutorials/media/image-link-html.vtt",
+    "width": 920,
+    "height": 698,
+    "label": "Select the image tag in index.html, paste the HTML link around the picture, save and test the link in Live Preview",
+    "metadata": {
+      "name": "Make an image clickable in HTML",
+      "description": "Make a picture link to the About page in Phoenix Code. See where the image file and page address go in HTML, then click the picture to test the link.",
+      "duration": "PT22.1S",
+      "dateCreated": "2027-01-01"
+    },
+    "guideLinkText": "Copy the HTML and try the link",
+    "durationLimitSeconds": 30
+  }
+}

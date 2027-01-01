@@ -21,6 +21,7 @@ The guides open with **Phoenix Pro**, using Design Mode for visual editing. Choo
 
 ## Try something else
 
+- **[Make an image clickable in HTML](/docs/tutorials/image-link).** Turn the picture on the home page into a link to the About page.
 - **[Install Node.js and npm](/docs/tutorials/install-node-js).** Check that both commands work in the Phoenix Code terminal.
 - **[Compile SCSS to CSS](/docs/tutorials/compile-scss-to-css).** Turn a coral button gold in Live Preview and have Sass rebuild your CSS on save.
 - **[Add video and audio to an HTML page](/docs/tutorials/add-video-and-audio).** Put a sunset video and a chime track on a page and test both players in Live Preview.
