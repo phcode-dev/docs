@@ -34,9 +34,11 @@ If an error points to `index.html:20:9`, open **index.html** and jump to **line 
 
 To cancel a jump, press **Esc** while the field is open. If you can't see the numbers beside your code, turn on **View → Line Numbers**.
 
-## Turn Word Wrap on or off {#word-wrap}
+## Stop scrolling sideways in the editor with Word Wrap {#word-wrap}
 
-In **Phoenix Pro** and **Community (free)**, use **View → Word Wrap** to read long lines without scrolling sideways. Word Wrap adds no line breaks to your file. Live Preview stays the same.
+If your code scrolls sideways, choose **View → Word Wrap** in **Phoenix Pro** or **Community (free)**. Long lines fit in the editor without adding line breaks to your file.
+
+**Is the page cut off in Live Preview?** Word Wrap only changes how you see the code. [Check whether a box is wider than the page](/blog/test-website-on-different-screen-sizes#sideways-scrolling).
 
 1. Open a file and find a line that runs past the right edge of the editor.
 2. Click **View** above the code. If you see **three horizontal lines** instead, click them and point to **View**.
