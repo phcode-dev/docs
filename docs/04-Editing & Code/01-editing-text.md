@@ -163,7 +163,9 @@ Press the `Ins` or the Insert key to toggle between Insert Mode and Overwrite Mo
 
 ## Auto indent when you press Enter {#auto-indent}
 
-An *indent* is space at the start of a line. In **Phoenix Pro** and **Community (free)**, press **Enter** (**Return** on Mac) just after an opening HTML tag to indent the next line. The closing tag needs to be on a separate line.
+An *indent* is space at the start of a line. **Auto indentation** adds that space for you when you press **Enter** (**Return** on Mac).
+
+In **Phoenix Pro** and **Community (free)**, the closing HTML tag needs to be on its own line. If `<main>` and `</main>` are already on separate lines, start at step **3**.
 
 1. [Open a project folder](/docs/quick-start-project#open-folder) and [create a file](/docs/file-management#new-file-tab) named `index.html`. If you already have an `index.html`, use `practice.html` so you can try this without changing your page.
 2. Copy `<main></main>` and paste it on line **1**. Click between the two tags, right where `>` meets `<`. Press **Enter** to split the line. The closing tag `</main>` moves to line **2**.
@@ -183,9 +185,9 @@ The video starts with both tags on line **1**.
 
 **Still at the left edge?** Check that `</main>` is on a line of its own below the cursor. To indent the current line once, choose **Edit → Indent**. If this keeps happening on new lines, [check smart indent](#smart-indent).
 
-## Indent or unindent multiple lines {#indent-lines}
+## Indent or unindent multiple lines with Tab and Shift+Tab {#indent-lines}
 
-To move several lines to the right in **Phoenix Pro** or **Community (free)**, select the lines and choose **Edit → Indent**. Use **Edit → Unindent** to move them back to the left.
+To indent lines together in **Phoenix Pro** or **Community (free)**, select them and press **Tab** to move them right. Press **Shift+Tab** to move them left. You can also use **Indent** and **Unindent** in the **Edit** menu.
 
 If you’re starting here, [create a new file](/docs/file-management#new-file-tab) called `practice.html`. Otherwise, reuse the practice file from the [Enter example](#auto-indent). Replace the contents of your practice file with these four lines. The video uses `index.html`.
 
@@ -303,7 +305,7 @@ To apply your indentation settings to existing HTML, CSS or JavaScript, click on
 
 ## Turn smart indent off or back on {#smart-indent}
 
-To stop **Enter** from adding an extra indent after an opening tag, turn off `smartIndent`. You can keep your [Tab width and Auto or Fixed setting](#auto-space-detection).
+To disable auto indent after an opening tag, set `smartIndent` to `false` in `phcode.json`. The **Auto** button at the bottom of the editor [detects the tabs or spaces in your file](#automatic-and-fixed-modes). Leave it as it is if you only want to change what **Enter** does.
 
 In a [practice HTML file](#auto-indent), put `<main>` on line **1** and `</main>` on line **2**. Keep the file open.
 
