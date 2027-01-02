@@ -447,6 +447,11 @@ The `watchPath` page provides the transcript for readers who want the written
 steps. Include the guide's applicable tab parameters and section in
 `guidePath` so readers land on the right steps.
 
+If one task spans several recordings, label each part in the recording and
+the guide. Link to the next part below the player in the guide. Set
+`nextWatchPath` to the next recording’s `watchPath` to add the same shortcut
+on the watch page. Leave it out for the last part and for independent videos.
+
 The next build generates the watch page, structured data, and video entry in
 `/sitemap.xml`. The [release checks](README.md#tutorial-release-checks) discover
 the guide and check the player, captions, links, duration, and sitemap against

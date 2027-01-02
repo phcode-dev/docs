@@ -24,8 +24,11 @@ export default function VideoWatchPage({video}) {
           <h1 id="video-title">{video.title}</h1>
           <p className={styles.duration}>{seconds} seconds · On-screen instructions</p>
         </header>
-        <RecordedVideo video={video} className={styles.player} />
+        <RecordedVideo key={video.source} video={video} className={styles.player} />
         <div className={`${styles.description} ${styles.links}`}>
+          {video.nextWatchPath && (
+            <p><Link rel="next" to={video.nextWatchPath}>Next video · {video.nextTitle}</Link></p>
+          )}
           <p>{video.context}</p>
           <p><Link to={video.guidePath}>{video.guideLinkText || 'Read the full guide'}</Link></p>
           <details className={styles.transcript}>

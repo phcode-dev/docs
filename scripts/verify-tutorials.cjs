@@ -416,6 +416,8 @@ function verify(build, release = false) {
     assert(document('main a[href]').toArray().some(el => new URL(document(el).attr('href'), ORIGIN + route).href === guideUrl.href),
       `Watch page does not link to its edition's tutorial: ${route}`);
     target(video.guidePath);
+    assert.equal(document('main article a[rel="next"]').attr('href'), video.nextWatchPath,
+      `Incorrect next recording on ${route}`);
     assert.deepEqual(document('main details li').map((_, el) => document(el).text()).get(),
       captionTextBySource.get(video.source), `Watch-page instructions differ from the video captions: ${route}`);
   }

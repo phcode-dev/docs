@@ -61,7 +61,12 @@ module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
       });
       await Promise.all(content.videos.map(async video => {
         const related = relatedVideos(entries.get(video.watchPath), library);
-        const data = await actions.createData(`${path.basename(video.watchPath)}.json`, JSON.stringify({...video, related}));
+        const next = entries.get(video.nextWatchPath);
+        if (video.nextWatchPath && (!next || next.watchPath === video.watchPath)) {
+          throw new Error(`Invalid next video for ${video.watchPath}: ${video.nextWatchPath}`);
+        }
+        const data = await actions.createData(`${path.basename(video.watchPath)}.json`,
+          JSON.stringify({...video, related, nextTitle: next?.title}));
         actions.addRoute({
           path: normalizeUrl([baseUrl, video.watchPath]),
           exact: true,

@@ -95,6 +95,20 @@ async function checkRecording(page, origin, video, width) {
   const guideLink = watchPage.getByRole('link', {name: video.guideLinkText || 'Read the full guide', exact: true});
   const destination = new URL(video.guidePath, origin).href;
   assert.equal(await guideLink.evaluate(link => link.href), destination);
+  if (video.nextWatchPath) {
+    const next = readWatchVideos(process.cwd()).find(item => item.watchPath === video.nextWatchPath);
+    assert(next && next.source !== video.source, 'Expected a different recording for ' + video.nextWatchPath);
+    const nextLink = watchPage.locator('a[rel="next"]');
+    assert((await nextLink.innerText()).includes(next.title));
+    await nextLink.press('Enter');
+    await page.waitForURL(origin + next.watchPath);
+    await page.waitForFunction(url => {
+      const media = document.querySelector('article video');
+      return media?.currentSrc === url && media.readyState >= 1;
+    }, origin + next.source);
+    await page.goBack();
+    await page.waitForURL(origin + video.watchPath);
+  }
   await guideLink.click();
   await page.waitForURL(destination);
   await watchPage.waitFor({state: 'detached'});
