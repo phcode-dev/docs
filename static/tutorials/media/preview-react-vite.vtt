@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.370 line:25% position:50%,center size:94%
+Minimize Terminal. Keep Vite running.
+
+00:00:02.370 --> 00:00:06.010 line:43% position:50%,center size:94%
+Choose File → Live Preview Settings.
+
+00:00:06.010 --> 00:00:08.380 line:17% position:50%,center size:94%
+Check Use Custom Development Server.
+
+00:00:08.380 --> 00:00:10.960 line:18% position:50%,center size:94%
+Paste the Local address from Vite.
+
+00:00:10.960 --> 00:00:13.250 line:18% position:50%,center size:94%
+Leave / and Custom as they are.
+
+00:00:13.250 --> 00:00:15.330 line:17% position:50%,center size:94%
+Check Server supports hot reload.
+
+00:00:15.330 --> 00:00:17.400 line:18% position:50%,center size:94%
+Click Done.
+
+00:00:17.400 --> 00:00:19.800 line:42% position:50%,center size:94%
+Click the lightning bolt for Live Preview.
+
+00:00:19.800 --> 00:00:21.960 line:51% position:50%,center size:94%
+Find Meet at 9 on both sides.
+
+00:00:21.960 --> 00:00:24.620 line:52% position:50%,center size:94%
+Double-click 9 and type 10.
+
+00:00:24.620 --> 00:00:26.980 line:49% position:50%,center size:94%
+Click Save File.
+
+00:00:26.980 --> 00:00:29.800 line:55% position:50%,center size:94%
+The card now says Meet at 10.

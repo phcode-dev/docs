@@ -13,7 +13,7 @@ import previewConsole from '@site/src/data/live-preview-console-video.json';
 
 The preview can change before the file on your computer does. Choose **File → Save File** to keep your edit.
 
-Using Angular, Astro or another development server? [Connect Live Preview to the address in your terminal](/docs/Features/Live%20Preview/live-preview-settings).
+Building a [React app with Vite](/docs/Features/Live%20Preview/live-preview-settings#react)? Run it in the terminal and connect Live Preview. For Angular, Astro or another development server, [start with your project](/docs/Features/Live%20Preview/live-preview-settings#start-your-project).
 
 If a script isn't working, [open the JavaScript console](#javascript-console) to check for errors.
 

@@ -26,6 +26,21 @@ test('the copy exercise starts with the sample photo beside an unchanged practic
   }
 });
 
+test('Trail Club includes the Vite entry point and locked dependencies for the React exercise', () => {
+  const files = projectFiles('trail-club');
+  assert.deepEqual(Object.keys(files).sort(), [
+    'index.html', 'package-lock.json', 'package.json', 'src/App.jsx', 'src/main.jsx', 'src/styles.css', 'vite.config.js',
+  ]);
+  const manifest = JSON.parse(files['package.json']);
+  const lock = JSON.parse(files['package-lock.json']);
+  assert.equal(manifest.scripts.dev, 'vite');
+  for (const [name, version] of Object.entries({...manifest.dependencies, ...manifest.devDependencies})) {
+    assert.equal(lock.packages['node_modules/' + name].version, version);
+  }
+  assert.match(files['index.html'].toString(), /src="\.\/src\/main\.jsx"/);
+  assert.match(files['src/App.jsx'].toString(), /<h1>Meet at 9<\/h1>/);
+});
+
 function git(cwd, ...args) {
   return execFileSync('git', args, {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
 }

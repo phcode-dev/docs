@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.480 line:51% position:50%,center size:94%
+Find package.json in your project.
+
+00:00:02.480 --> 00:00:05.250 line:49% position:50%,center size:94%
+Open src and select App.jsx.
+
+00:00:05.250 --> 00:00:08.790 line:40% position:50%,center size:94%
+Choose View → Terminal.
+
+00:00:08.790 --> 00:00:12.820 line:36% position:50%,center size:94%
+Type npm install and press Enter.
+
+00:00:12.820 --> 00:00:14.720 line:35% position:50%,center size:94%
+Wait for the prompt to return.
+
+00:00:14.720 --> 00:00:19.080 line:35% position:50%,center size:94%
+Type npm run dev and press Enter.
+
+00:00:19.080 --> 00:00:21.760 line:17% position:50%,center size:94%
+Look for Local. Your number can differ.
+
+00:00:21.760 --> 00:00:24.400 line:17% position:50%,center size:94%
+Select the whole address.
+
+00:00:24.400 --> 00:00:27.300 line:28% position:50%,center size:94%
+Right-click it and choose Copy.
+
+00:00:27.300 --> 00:00:29.520 line:33% position:50%,center size:94%
+Keep Vite running for part 2.
