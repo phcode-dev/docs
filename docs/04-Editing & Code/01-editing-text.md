@@ -13,8 +13,11 @@ import goToLine from '@site/src/data/go-to-line-video.json';
 import wordWrap from '@site/src/data/word-wrap-video.json';
 import preferences from '@site/src/data/edit-preferences-video.json';
 import pythonIndent from '@site/src/data/python-indentation-videos.json';
+import indentation from '@site/src/data/indentation-videos.json';
 
-Use [Go to Line](#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](#multi-cursor). To change what the **Tab** key inserts, see [Tabs and spaces](#auto-space-detection).
+Use [Go to Line](#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](#multi-cursor).
+
+You can [indent a new line as you type](#auto-indent) or [move several lines together](#indent-lines). To change what the **Tab** key inserts, see [Tabs and spaces](#auto-space-detection).
 
 If a line runs off the screen, [turn on Word Wrap](#word-wrap). To change a setting in `phcode.json`, [open the editor preferences](#open-the-preferences-file).
 
@@ -158,6 +161,62 @@ Click on the `INS(OVR)` button on the status bar to toggle between Insert Mode a
 #### **Using Keyboard**
 Press the `Ins` or the Insert key to toggle between Insert Mode and Overwrite Mode.
 
+## Auto indent when you press Enter {#auto-indent}
+
+An *indent* is space at the start of a line. In **Phoenix Pro** and **Community (free)**, press **Enter** (**Return** on Mac) just after an opening HTML tag to indent the next line. The closing tag needs to be on a separate line.
+
+1. [Open a project folder](/docs/quick-start-project#open-folder) and [create a file](/docs/file-management#new-file-tab) named `index.html`. If you already have an `index.html`, use `practice.html` so you can try this without changing your page.
+2. Copy `<main></main>` and paste it on line **1**. Click between the two tags, right where `>` meets `<`. Press **Enter** to split the line. The closing tag `</main>` moves to line **2**.
+3. Click just after `<main>` on **line 1**. Press **Enter**. The cursor should now be one step in from the left edge on the new line **2**.
+
+   [![The opening main tag is on line 1 and the closing tag is on line 3. The cursor is indented on line 2.](/tutorials/media/auto-indent-new-line.png)](pathname:///tutorials/media/auto-indent-new-line.png)
+
+4. Type `Trail Club` and click **Save File** <TutorialIcon name="save" label="Save File icon" /> to the left of the editor. Both tags should line up on the left, with `Trail Club` indented between them.
+
+[![The saved file shows Trail Club indented between two main tags that line up at the left edge.](/tutorials/media/auto-indent-result.png)](pathname:///tutorials/media/auto-indent-result.png)
+
+The video starts with both tags on line **1**.
+
+<div style={{width: 'min(100%, 74vh)', maxWidth: indentation.enter.width, marginInline: 'auto'}}>
+  <RecordedVideo video={indentation.enter} preload="none" showWatchLink />
+</div>
+
+**Still at the left edge?** Check that `</main>` is on a line of its own below the cursor. To indent the current line once, choose **Edit → Indent**. If this keeps happening on new lines, [check smart indent](#smart-indent).
+
+## Indent or unindent multiple lines {#indent-lines}
+
+To move several lines to the right in **Phoenix Pro** or **Community (free)**, select the lines and choose **Edit → Indent**. Use **Edit → Unindent** to move them back to the left.
+
+If you’re starting here, [create a new file](/docs/file-management#new-file-tab) called `practice.html`. Otherwise, reuse the practice file from the [Enter example](#auto-indent). Replace the contents of your practice file with these four lines. The video uses `index.html`.
+
+```html
+<main>
+<h1>Trail Club</h1>
+<p>Meet at 9</p>
+</main>
+```
+
+1. Drag from just before `<h1>` on line **2** to just after `</p>` on line **3**. Leave `<main>` and `</main>` outside the selection.
+
+   [![The selection covers the heading on line 2 and the paragraph on line 3. The outer tags are outside the selection.](/tutorials/media/indent-lines-selection.png)](pathname:///tutorials/media/indent-lines-selection.png)
+
+2. Choose **Edit → Indent**. The heading and paragraph move right together. The two outer lines stay at the left edge.
+
+   [![Only the heading and paragraph are selected. The Edit menu shows Indent directly above Unindent.](/tutorials/media/indent-lines-menu.png)](pathname:///tutorials/media/indent-lines-menu.png)
+
+3. With both lines still selected, press **Shift+Tab** to unindent them. Press **Tab** once to move them right again.
+4. Click at the end of line **3** to clear the selection. Click **Save File** <TutorialIcon name="save" label="Save File icon" /> on the left. The heading and paragraph should line up one step inside `<main>`.
+
+[![The saved HTML has the heading and paragraph indented under the opening main tag. Both main tags line up on the left.](/tutorials/media/indent-lines-saved.png)](pathname:///tutorials/media/indent-lines-saved.png)
+
+<div style={{width: 'min(100%, 74vh)', maxWidth: indentation.lines.width, marginInline: 'auto'}}>
+  <RecordedVideo video={indentation.lines} preload="none" showWatchLink />
+</div>
+
+**Just one line?** Click anywhere in that line and choose **Edit → Indent** or **Edit → Unindent**. For the shortcut, hold **Ctrl** on Windows or Linux, or **Cmd** on Mac. Press `]` to indent or `[` to unindent. Choose **Edit → Undo** if you moved the wrong lines.
+
+To adjust how far each step moves, see [Tabs and spaces](#auto-space-detection). To tidy spacing and line breaks throughout a file, try [Beautify Code](/docs/Features/beautify-code#how-to-use).
+
 ## Tabs and spaces {#auto-space-detection}
 
 In **Phoenix Pro** and **Community (free)**, open a file and look at the bottom right of the code editor. The status bar tells you what pressing **Tab** will insert at the start of a line.
@@ -241,6 +300,27 @@ In the German interface, the indentation (*Einzug*) controls are **Leerzeichen**
 ### Reformat existing lines {#quick-tips}
 
 To apply your indentation settings to existing HTML, CSS or JavaScript, click once inside the code and choose **Edit → Beautify Code**. Check the line breaks and spacing before you save. [Try it on one CSS rule](/docs/Features/beautify-code#how-to-use) or [watch the formatting steps](/videos/format-css).
+
+## Turn smart indent off or back on {#smart-indent}
+
+To stop **Enter** from adding an extra indent after an opening tag, turn off `smartIndent`. You can keep your [Tab width and Auto or Fixed setting](#auto-space-detection).
+
+In a [practice HTML file](#auto-indent), put `<main>` on line **1** and `</main>` on line **2**. Keep the file open.
+
+1. Choose **File → Open Preferences File**. [Edit `phcode.json` on the right](#modifying-preferences). The file on the left shows the defaults.
+2. Find `"smartIndent": true` on the right. Double-click `true` and type `false` without quotes. If the setting is missing, add `"smartIndent": false` inside the outer braces. Keep the other settings and put a comma **between** settings. Leave the last setting without a comma.
+3. Choose **File → Save File** to save `phcode.json`. Click your HTML file’s tab on the left.
+4. Click just after `<main>` and press **Enter**. Type `Trail Club` and save the file. The text should start at the left edge, in line with both tags.
+
+[![In phcode.json on the right, smartIndent is false. In index.html on the left, Trail Club starts at the same position as both tags.](/tutorials/media/smart-indent-off.png)](pathname:///tutorials/media/smart-indent-off.png)
+
+In the video, the close-up shows the setting on the right.
+
+<div style={{width: 'min(100%, 92vh)', maxWidth: indentation.preference.width, marginInline: 'auto'}}>
+  <RecordedVideo video={indentation.preference} preload="none" showWatchLink />
+</div>
+
+This setting leaves existing lines alone. A new line can still copy the spacing of the previous line. To restore smart indent, change `false` to `true` and save `phcode.json` again.
 
 ## Editor preferences and settings {#editing-preferences}
 

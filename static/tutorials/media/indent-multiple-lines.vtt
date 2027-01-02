@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.350 line:55% position:50%,center size:94%
+Select lines 2 and 3.
+
+00:00:03.350 --> 00:00:05.650 line:55% position:50%,center size:94%
+Leave the two main tags out.
+
+00:00:05.650 --> 00:00:07.980 line:57% position:50%,center size:94%
+Open Edit.
+
+00:00:07.980 --> 00:00:10.600 line:32% position:50%,center size:94%
+Choose Indent.
+
+00:00:10.600 --> 00:00:13.200 line:55% position:50%,center size:94%
+Both lines move right.
+
+00:00:13.200 --> 00:00:15.700 line:55% position:50%,center size:94%
+Shift+Tab moves them left.
+
+00:00:15.700 --> 00:00:18.400 line:55% position:50%,center size:94%
+Press Tab to indent again.
+
+00:00:18.400 --> 00:00:20.800 line:55% position:50%,center size:94%
+Click to clear the selection.
+
+00:00:20.800 --> 00:00:23.300 line:55% position:50%,center size:94%
+Save index.html.
+
+00:00:23.300 --> 00:00:25.800 line:55% position:50%,center size:94%
+Both main tags still line up.

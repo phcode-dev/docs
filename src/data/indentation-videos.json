@@ -1,0 +1,71 @@
+{
+  "lines": {
+    "watchPath": "/videos/indent-multiple-lines",
+    "guidePath": "/docs/editing-text#indent-lines",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Indent and unindent multiple lines",
+    "context": "In index.html, the four lines from the example start at the left edge. The heading and paragraph belong inside the main element.",
+    "source": "/tutorials/media/indent-multiple-lines.mp4",
+    "poster": "/tutorials/media/indent-multiple-lines.png",
+    "captions": "/tutorials/media/indent-multiple-lines.vtt",
+    "width": 624,
+    "height": 624,
+    "label": "Drag across two lines, choose Edit then Indent, move them back with Shift+Tab and save the indented HTML",
+    "metadata": {
+      "name": "Indent and unindent multiple lines",
+      "description": "Indent two lines together in Phoenix Code. Use Shift+Tab to move them left and Tab to move them right again while the outer tags stay in place.",
+      "duration": "PT25.8S",
+      "dateCreated": "2027-01-02"
+    },
+    "guideLinkText": "Try the four-line HTML example",
+    "durationLimitSeconds": 30
+  },
+  "enter": {
+    "watchPath": "/videos/auto-indent-html",
+    "guidePath": "/docs/editing-text#auto-indent",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Auto indent a new line in HTML",
+    "context": "The opening and closing main tags start on the same line in index.html. Smart indent is on.",
+    "source": "/tutorials/media/auto-indent-html.mp4",
+    "poster": "/tutorials/media/auto-indent-html.png",
+    "captions": "/tutorials/media/auto-indent-html.vtt",
+    "width": 590,
+    "height": 586,
+    "label": "Split the main tags, press Enter after the opening tag and type Trail Club on the indented line",
+    "metadata": {
+      "name": "Auto indent a new line in HTML",
+      "description": "See where to press Enter to indent a new line in Phoenix Code. Put the closing tag on its own line and add text between the two HTML tags.",
+      "duration": "PT21.12S",
+      "dateCreated": "2027-01-02"
+    },
+    "guideLinkText": "Try auto indent in an HTML file",
+    "durationLimitSeconds": 30
+  },
+  "preference": {
+    "watchPath": "/videos/smart-indent-setting",
+    "guidePath": "/docs/editing-text#smart-indent",
+    "topic": "Editor settings",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Turn off smart indent in Phoenix Code",
+    "context": "The practice file is on the left. The close-up shows the smartIndent setting in phcode.json on the right. It starts set to true.",
+    "source": "/tutorials/media/smart-indent-setting.mp4",
+    "poster": "/tutorials/media/smart-indent-setting.png",
+    "captions": "/tutorials/media/smart-indent-setting.vtt",
+    "width": 1008,
+    "height": 758,
+    "label": "Change smartIndent to false, save phcode.json and test Enter in the HTML file",
+    "metadata": {
+      "name": "Turn off smart indent in Phoenix Code",
+      "description": "Turn off automatic indentation for new blocks. Save the smartIndent setting in phcode.json, then press Enter in HTML to check where the next line starts.",
+      "duration": "PT23.52S",
+      "dateCreated": "2027-01-02"
+    },
+    "guideLinkText": "Change the smart indent setting",
+    "durationLimitSeconds": 30
+  }
+}
