@@ -1,0 +1,26 @@
+# Run React with Vite in Phoenix Code (1 of 2)
+
+[Open the original page](https://docs.phcode.dev/videos/start-react-vite)
+
+30 seconds · On-screen instructions
+
+[Open src/App.jsx, run npm install and npm run dev in Terminal, then select and copy Vite’s Local address](https://docs.phcode.dev/tutorials/media/start-react-vite.mp4)
+
+[Next video · Connect React to Live Preview with Vite (2 of 2)](https://docs.phcode.dev/videos/preview-react-vite)
+
+The Trail Club project is open in Phoenix Code Desktop with Node.js and npm installed. Your Local address may use a different port.
+
+[Download Trail Club and start Vite](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#react)
+
+**Read the video’s on-screen instructions**
+
+1. Find package.json in your project.
+2. Open src and select App.jsx.
+3. Choose View → Terminal.
+4. Type npm install and press Enter.
+5. Wait for the prompt to return.
+6. Type npm run dev and press Enter.
+7. Look for Local. Your number can differ.
+8. Select the whole address.
+9. Right-click it and choose Copy.
+10. Keep Vite running for part 2.

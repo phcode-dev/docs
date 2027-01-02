@@ -56,7 +56,7 @@ Each link opens a Markdown copy with a link to the original page. Append /llm.tx
 - [Image Gallery](https://docs.phcode.dev/docs/Pro%20Features/image-gallery/llm.txt): Use the Image Gallery in Phoenix Pro to choose a photo from your device, pick a project folder and set the image size in Live Preview.
 - [Markdown Editor](https://docs.phcode.dev/docs/Pro%20Features/markdown-editor/llm.txt): Preview and print Markdown in Phoenix Code Community or Pro. Phoenix Pro also lets you edit the formatted document directly in Live Preview.
 - [PHP Live Preview Setup](https://docs.phcode.dev/docs/Features/Live%20Preview/php-live-preview/llm.txt): This page covers running PHP pages in the Live Preview. For PHP editing features like completions and error checking, see PHP Code Intelligence.
-- [Preview Angular, Astro or another local server](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings/llm.txt): Run an Angular or Astro project in Phoenix Code, connect Live Preview to its local server and see your changes when you save a file.
+- [Live Preview with React, Vite, Angular or Astro](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings/llm.txt): Run a React app with Vite in Phoenix Code, connect Live Preview to the local server and see your edits on save. Includes Angular and Astro examples.
 
 ## AI
 

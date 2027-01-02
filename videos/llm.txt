@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-142 videos
+144 videos
 
 ## HTML, CSS and JavaScript
 
@@ -19,6 +19,7 @@
 - [Check Node.js and npm in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/check-node-js-npm)
 - [Code hints for HTML and CSS autocomplete, 27 seconds, Both editions · Computer](https://docs.phcode.dev/videos/html-css-autocomplete)
 - [Compile SCSS and start Sass watch mode, 25 seconds, Both editions](https://docs.phcode.dev/videos/compile-scss-watch)
+- [Connect React to Live Preview with Vite (2 of 2), 30 seconds, Both editions · Computer](https://docs.phcode.dev/videos/preview-react-vite)
 - [Create an HTML file in Phoenix Code and open it in Chrome, 24 seconds, Both editions](https://docs.phcode.dev/videos/create-first-html-file)
 - [Create eslint.config.js in Phoenix Code, 20 seconds, Both editions · Computer](https://docs.phcode.dev/videos/create-eslint-config)
 - [Embed a YouTube video in HTML with Phoenix Code, 19 seconds, Both editions](https://docs.phcode.dev/videos/embed-video)
@@ -39,6 +40,7 @@
 - [Preview an Astro project in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/connect-dev-server)
 - [Run a JavaScript file with Node.js in Phoenix Code, 27 seconds, Both editions · Computer](https://docs.phcode.dev/videos/run-javascript-node)
 - [Run HTML and test a button in Live Preview, 25 seconds, Both editions · Computer](https://docs.phcode.dev/videos/run-html-live-preview)
+- [Run React with Vite in Phoenix Code (1 of 2), 30 seconds, Both editions · Computer](https://docs.phcode.dev/videos/start-react-vite)
 - [Turn on HTML linting in Phoenix Code, 23 seconds, Both editions](https://docs.phcode.dev/videos/html-lint-on-save)
 - [Add video and audio in HTML with Phoenix Code, 21 seconds, Community (free)](https://docs.phcode.dev/videos/add-video-audio-html)
 - [Make a clickable email link in HTML, 21 seconds, Community (free) · Computer](https://docs.phcode.dev/videos/email-link-html)

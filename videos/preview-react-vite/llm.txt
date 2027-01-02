@@ -1,0 +1,26 @@
+# Connect React to Live Preview with Vite (2 of 2)
+
+[Open the original page](https://docs.phcode.dev/videos/preview-react-vite)
+
+30 seconds · On-screen instructions
+
+[Set the custom server address, turn on hot reload and change Meet at 9 to Meet at 10 in React Live Preview](https://docs.phcode.dev/tutorials/media/preview-react-vite.mp4)
+
+Vite is running in the Phoenix Code terminal. The Local address is copied and src/App.jsx is open. Leave the server running as you edit.
+
+[Connect Live Preview and check a React edit](https://docs.phcode.dev/docs/Features/Live%20Preview/live-preview-settings#configuring-your-server)
+
+**Read the video’s on-screen instructions**
+
+1. Minimize Terminal. Keep Vite running.
+2. Choose File → Live Preview Settings.
+3. Check Use Custom Development Server.
+4. Paste the Local address from Vite.
+5. Leave / and Custom as they are.
+6. Check Server supports hot reload.
+7. Click Done.
+8. Click the lightning bolt for Live Preview.
+9. Find Meet at 9 on both sides.
+10. Double-click 9 and type 10.
+11. Click Save File.
+12. The card now says Meet at 10.
