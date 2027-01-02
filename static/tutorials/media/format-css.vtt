@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.810 line:42% position:50%,center size:94%
+Click line 1 of style.css.
+
+00:00:01.810 --> 00:00:04.100 line:43% position:50%,center size:94%
+Paste the one-line CSS rule.
+
+00:00:04.100 --> 00:00:06.150 line:45% position:50%,center size:94%
+Click once to clear any selection.
+
+00:00:06.150 --> 00:00:08.190 line:45% position:50%,center size:94%
+Right-click inside the code.
+
+00:00:08.190 --> 00:00:10.800 line:31% position:50%,center size:94%
+Choose Beautify Code.
+
+00:00:10.800 --> 00:00:13.400 line:49% position:50%,center size:94%
+Each property has its own line.
+
+00:00:13.400 --> 00:00:15.920 line:49% position:50%,center size:94%
+Click Save File.
+
+00:00:15.920 --> 00:00:18.600 line:49% position:50%,center size:94%
+The dot beside style.css is gone.

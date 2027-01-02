@@ -1,163 +1,150 @@
 ---
-title: Beautify Code
+title: Beautify Code for HTML, CSS and JavaScript
+sidebar_label: Beautify Code
 slug: "/Features/beautify-code"
-description: Use Beautify Code in Phoenix Code to adjust indentation and spacing. Format a file with a keyboard shortcut or automatically when you save.
+description: Format a file or selection in Phoenix Code. Try one CSS rule, see when to save again and learn how to turn off automatic formatting.
+image: /tutorials/media/beautify-css-result.png
 ---
 
-import React from 'react';
-import VideoPlayer from '@site/src/components/Video/player';
+import RecordedVideo from '@site/src/components/Video/RecordedVideo';
+import clips from '@site/src/data/format-code-videos.json';
+import TutorialIcon from '@site/src/components/TutorialIcon';
 
-The **Beautify Code** feature ensures your code is consistently formatted, improving readability and maintainability. It automatically aligns your code with your preferred style, taking into account indentation, spacing, and other formatting rules.
+To format code in **Phoenix Pro** or **Community (free)**, click once inside the code and choose **Edit → Beautify Code**. Try it with a CSS rule on one line. You’ll see the color and padding on separate lines, ready to edit.
 
-## How to Use
+Formatting can change the file’s spaces, line breaks and punctuation. To make a long line fit your screen without editing the file, [turn on Word Wrap](/docs/editing-text#word-wrap).
 
-You can format your code using Beautify Code through the following methods:
+## Format CSS in a file {#how-to-use}
 
-### Context Menu
+Try this in a new file so you can see exactly what changes. If you already have an HTML, CSS or JavaScript file open, skip to step 3.
 
-    * Right-click in the editor.
-    * Select **Beautify Code** from the context menu.
+1. [Open a project folder](/docs/quick-start-project#open-folder). Choose **File → New File**. In the **Files** sidebar, type `style.css` and press **Enter**. If that name is taken, use `practice.css`. [See where to type the filename](/docs/file-management#new-file-tab).
+2. Copy the rule below. Click line 1 of the blank file and paste with **Ctrl+V** on Windows or Linux, or **Cmd+V** on Mac.
 
-    ![Beautify Code Context Menu Image](../images/beautifyCode/Context-Menu.png "Click on Beautify Code option")
+   ```css
+   .card{color:navy;padding:16px}
+   ```
 
-### Keyboard Shortcut
+3. Click once inside the code so nothing is selected. Right-click inside the code and choose **Beautify Code**. On Mac you can Control-click. You can also use **Edit → Beautify Code**.
 
-    * Press `Ctrl+B` to format your code. (`Cmd+B` in MacOS)
+   [![The right-click menu in style.css with Beautify Code highlighted under Select All.](/tutorials/media/beautify-css-menu.png)](pathname:///tutorials/media/beautify-css-menu.png)
 
-**Note**: *You can also format just a selected part of your code using the Beautify Code feature. However, this option will only work if the selected code is syntactically valid.*
+4. Check that `color` and `padding` are on separate lines, both indented by the same amount. Click **Save File** <TutorialIcon name="save" label="Save File icon" /> to the left of the editor. The dot beside the filename should disappear.
 
-## Automatic Formatting on Save
+   [![The saved style.css file has color and padding on separate indented lines. There’s no dot beside the filename.](/tutorials/media/beautify-css-result.png)](pathname:///tutorials/media/beautify-css-result.png)
 
-To automatically format your code every time you save :
+### Watch the CSS change {#visual-demonstration}
 
-1. Go to `Edit` > `Beautify Code After Save`.
-2. Toggle this option on.
-![Beautify Code after Save Image](../images/beautifyCode/Beautify-Code-after-save.png "Click on Beautify Code After Save")
+The video starts with `style.css` open and the one-line rule copied.
 
-## Customizing Beautify Code
+<RecordedVideo video={clips.manual} showWatchLink />
 
-You can adjust the settings for Beautify Code to match your coding preferences:
+### Format a selection {#context-menu}
 
-1. Go to `File` > `Open Preferences File`.
-When you open the preferences, two files will appear:
-    * **defaultPreferences.json** on the left pane: This file contains the default settings and is not editable.
-    * **phcode.json** on the right pane: This is the file you should edit to customize your settings.
+If you use [formatting on save](#automatic-formatting-on-save), turn it off first to keep the rest of the file as it is. Drag from the dot in `.card` through the closing `}`. With the whole rule selected, choose **Edit → Beautify Code**. Check the lines around it before saving.
 
-2. Look for the section named `beautify.options`.
+### Keyboard shortcut {#keyboard-shortcut}
 
-    ```json
-    {
-        "beautify.options": {
-            "bracketSameLine": true,
-            "printWidth": 120,
-            "proseWrap": "preserve",
-            "quoteProps": "as-needed",
-            "semi": true,
-            "singleAttributePerLine": false,
-            "singleQuote": false,
-            "trailingComma": "none"
-        }
+Press **Ctrl+B** on Windows or Linux, or **Cmd+B** on Mac. With no selection, the shortcut formats the whole file. To reverse the change right away, choose **Edit → Undo**.
+
+## Format code on save {#automatic-formatting-on-save}
+
+To automatically format HTML, CSS or JavaScript when you save, turn on **Edit → Beautify Code After Save**. If you still see a dot beside the filename, the formatted code needs another save.
+
+1. In your practice file, replace the rule with this line. Leave it unsaved for now.
+
+   ```css
+   .card{color:navy;padding:20px}
+   ```
+
+2. Open **Edit**. If **Beautify Code After Save** has no checkmark, click it to turn it on. If it’s already checked, press **Esc** to close the menu.
+
+   [![A checkmark beside Beautify Code After Save in the Edit menu means formatting on save is on.](/tutorials/media/beautify-after-save-menu.png)](pathname:///tutorials/media/beautify-after-save-menu.png)
+
+3. Click **Save File**. Wait until the rule is on four lines and check that the padding is `20px`.
+4. **Look for the dot beside the filename.** Formatting can change the code after the first save. If the dot is still there, save again. When the dot disappears, the formatted version is saved.
+
+   [![A dot to the left of style.css shows that the formatted rule with 20px padding still needs to be saved.](/tutorials/media/beautify-unsaved.png)](pathname:///tutorials/media/beautify-unsaved.png)
+
+5. To **turn off formatting on save**, open **Edit** and click the checked **Beautify Code After Save**. This leaves the saved file as it is.
+
+<div style={{width: 'min(100%, 56vh)', marginInline: 'auto'}}>
+  <RecordedVideo video={clips.afterSave} preload="none" showWatchLink />
+</div>
+
+To double-check, close the saved tab and double-click the file under **Files**. You should see four lines with `padding: 20px;`. If you see a message about unsaved changes, choose **Cancel** and check the tab again.
+
+Want to save when you switch apps? See [Autosave Files on Window Blur](/docs/popular-extensions#autosave-files-on-window-blur).
+
+## How to indent HTML and CSS {#modifying-indentation-with-beautify-code}
+
+To change how far a line moves in, [choose tabs or spaces and set the width](/docs/editing-text#auto-space-detection) in the bottom bar. Choose **Edit → Beautify Code** to apply that spacing to existing lines.
+
+For example, put this line in a new `.html` file and format it.
+
+```html
+<main><h1>Trail Club</h1><p>Meet at 9</p></main>
+```
+
+The heading and paragraph should each start one step to the right of `<main>`. The closing `</main>` should line up with the opening `<main>`.
+
+### Format JavaScript
+
+Try `function nextWalk(day){return day+1}` in a new `.js` file. Choose **Edit → Beautify Code**. The `return` statement moves to its own indented line, with a space on each side of `+`.
+
+## Change the formatting settings {#customizing-beautify-code}
+
+For HTML, CSS and JavaScript, Phoenix Code includes [Prettier](https://prettier.io/docs/options). You can change its options in the [preferences file](/docs/editing-text#editing-preferences).
+
+Choose **File → Open Preferences File** and edit **phcode.json** on the right. Check the defaults in **defaultPreferences.json** on the left. For example, to prefer single quotes in JavaScript, set `singleQuote` to `true` inside `beautify.options`.
+
+```json
+{
+    "beautify.options": {
+        "singleQuote": true
     }
-    ```
+}
+```
 
-3. Modify the options as needed to control aspects like :
+The example shows a complete file with one setting. Keep your existing settings. If `beautify.options` is already there, edit it in place. Otherwise add it inside the outer braces, with a comma between settings. Save `phcode.json`, return to your JavaScript file and choose **Edit → Beautify Code**. Try it on `const trail = "Pine";`. You should see `const trail = 'Pine';`.
 
-* **bracketSameLine** :- This option controls the placement of the closing > bracket in multi-line HTML, JSX, Vue, or Angular elements. When set to `false`, the closing bracket is placed on its own line. Setting this option to `true` positions the closing bracket at the end of the last line, aligning it with the content for a more compact and readable format, but this does not apply to self-closing elements.
+<details>
+<summary>What the formatting options change</summary>
 
-    Default value of bracketSameLine is *True*.
+- **`printWidth`** sets a target line length, such as `80`. A long address or string may still extend past it.
+- **`singleQuote`** prefers single quotes when `true` and double quotes when `false`. The formatter can choose the other kind to avoid extra backslashes.
+- **`semi`** adds semicolons at the ends of JavaScript statements when `true`. With `false`, you can still see a leading semicolon where JavaScript needs it.
+- **`quoteProps`** controls quotes around property names. `"as-needed"` quotes only names that need them. With `"consistent"`, if one property name needs quotes, all names in that object get quotes. `"preserve"` keeps the existing choice.
+- **`trailingComma`** uses `"none"` to omit trailing commas, `"es5"` to add them in multiline arrays and objects, or `"all"` to include supported function calls and parameters too.
+- **`bracketSameLine`** keeps the closing `>` of a multiline HTML opening tag on the last attribute’s line when `true`. Use `false` for a separate line. This setting skips self-closing tags.
+- **`singleAttributePerLine`** puts each HTML attribute on its own line when `true`.
+- **`proseWrap`** controls Markdown paragraphs. Use `"always"` to wrap at the target width, `"never"` for one line per paragraph or `"preserve"` to keep existing line breaks.
 
-  When set to *True* :
-    ![Bracket Same Line Image](../images/beautifyCode/bracketSameLine-true.png "bracketSameLine = true")
+</details>
 
-  When set to *False* :
-    ![Bracket Same Line Image](../images/beautifyCode/bracketSameLine-false.png "bracketSameLine = false")
+<details>
+<summary>Compare single and double quotes and the layout of HTML attributes</summary>
 
-    ---
+With `singleQuote` set to `true`, the text uses single quotes.
 
-* **printWidth**: Sets the maximum line length for code formatting. The beautifier will wrap lines that exceed the number of characters specified by the `printWidth` value.
+![JavaScript string Phoenix Code Editor inside single quotes.](../images/beautifyCode/singleQuotes-true.png)
 
-    Default value of printWidth is *120*.  
+With `singleQuote` set to `false`, the same text uses double quotes.
 
-    ---
+![JavaScript string Phoenix Code Editor inside double quotes.](../images/beautifyCode/singleQuotes-false.png)
 
-* **proseWrap**: Determines how text in Markdown files is wrapped. The different values of `proseWrap` are :
-  **"always"**: Automatically wraps prose to fit within the printWidth, regardless of original formatting.
-  **"never"**: Prevents any automatic wrapping, keeping prose as-is even if it exceeds the printWidth.
-  **"preserve"**: Maintains the original formatting of prose, wrapping text only where line breaks are already present.
+With `singleAttributePerLine` set to `true`, each attribute starts a new line.
 
-    Default value of proseWrap is *preserve*.
+![The id, alt and src attributes of the image start on separate lines.](../images/beautifyCode/singleAttributePerLine-true.png)
 
-    ---
+With `singleAttributePerLine` set to `false`, the attributes can share a line if they fit.
 
-* **quoteProps**: Determines when properties in objects should be quoted:
-  **"as-needed"**: Quotes properties only when necessary, such as when a property name contains special characters or conflicts with reserved keywords.
-  **"consistent"**: Quotes all properties consistently based on the first property's quoting style. If the first property is quoted, all properties will be quoted, and vice versa.
-  **"preserve"**: Maintains the existing quoting style of properties, leaving them quoted or unquoted as they are in the original code.
+![The same image tag with id, alt and src on one line.](../images/beautifyCode/singleAttributePerLine-false.png)
 
-    Default value of quoteProps is *as-needed*.
+</details>
 
-    ---
+## Need help?
 
-* **semi**:  Determines whether to add a semicolon at the end of every statement. When set to `true`, a semicolon is automatically inserted at the end of each statement. If set to `false`, semicolons are omitted.
-
-    Default value of semi is *true*.
-
-    ---
-
-* **singleAttributePerLine**: Controls whether to enforce placing each attribute on a new line in HTML, Vue, and JSX elements. When set to `false`, multiple attributes can be on the same line. If set to `true`, each attribute will be placed on its own line.
-
-    Default value of singleAttributePerLine is *false*.
-
-    When set to *True* :
-    ![Single Attribute Per Line Image](../images/beautifyCode/singleAttributePerLine-true.png "singleAttributePerLine = true")
-
-     When set to *False* :
-    ![Single Attribute Per Line Image](../images/beautifyCode/singleAttributePerLine-false.png "singleAttributePerLine = false")
-
-    ---
-
-* **singleQuote**: Determines whether to use single quotes instead of double quotes in your code. When set to `false`, double quotes are used for strings. If set to `true`, single quotes are used instead.
-
-    Default value of singleQuote is *false*.
-
-    When set to *True* :
-    ![Single Quote Image](../images/beautifyCode/singleQuotes-true.png "singleQuote = true")
-
-     When set to *False* :
-    ![Single Quote Image](../images/beautifyCode/singleQuotes-false.png "singleQuote = false")
-
-    ---
-
-* **trailingComma**: Controls the use of trailing commas in multi-line comma-separated structures.
-  **"none"**:  No trailing commas are added.
-  **"es5"**:  Adds trailing commas where valid in ES5 (e.g., in objects, arrays, etc., but not in function parameters).
-  **"all"**:  Adds trailing commas in all possible places, including function parameters and imports.
-
-    **Note**: `All JavaScript environments does not support trailing commas in function parameters, and including them could cause compatibility issues.`
-
-    Default value of trailingComma is *none*.
-
-    When set to *none*:
-    ![Trailing Comma Image](../images/beautifyCode/trailingComma-none.png "trailingComma = none")
-
-    When set to *es5*:
-    ![Trailing Comma Image](../images/beautifyCode/trailingComma-es5.png "trailingComma = es5")
-
-    When set to *all*:
-    ![Trailing Comma Image](../images/beautifyCode/trailingComma-all.png "trailingComma = all")
-
-    ---
-
-## Modifying Indentation with Beautify Code
-
-**For HTML and CSS**, [set the indentation style and size](/docs/editing-text#auto-space-detection). Click in the editor with no text selected, right-click and choose **Beautify Code**. Review the changes before saving.
-
-**For Python**, the desktop app uses [Ruff](/docs/Features/python-code-intelligence#formatting-with-ruff) once Python support finishes installing. Ruff uses its own settings. If Python reports `TabError`, [repair the mixed indentation](/docs/editing-text#python-tab-error) first.
-
-## Visual Demonstration
-
-<VideoPlayer
-  src="https://docs-images.phcode.dev/videos/editing-text/beautify_format.mp4"
-  winLinuxTitle="Beautify Code: Ctrl + B"
-  macTitle="Beautify Code: Cmd + B"
-/>
+- **Beautify Code is gray.** Check the filename on the tab. A plain text file such as `notes.txt` has no formatter. Try the example in a file ending in `.css`.
+- **Nothing changes.** The code may already be formatted. If you selected text, include the whole rule, with both braces. Check for a missing quote or closing brace.
+- **You’re editing Python.** The desktop app uses [Ruff for formatting](/docs/Features/python-code-intelligence#formatting-with-ruff) once Python support finishes installing. Ruff has its own settings. If you see `TabError`, [fix the mixed tabs and spaces](/docs/editing-text#python-tab-error) first.

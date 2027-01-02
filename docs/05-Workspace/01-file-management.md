@@ -241,6 +241,8 @@ For inactive tabs, this button appears only when you hover over them.
 
 The dot **•** on a tab means the file has unsaved changes. Choose **File → Save File** to save now. To [save automatically when you switch apps](/docs/popular-extensions#autosave-files-on-window-blur), install **Autosave Files on Window Blur**. Switching between tabs in Phoenix Code won’t trigger a save.
 
+If the dot comes back right after you save, [check whether Beautify Code After Save changed the file](/docs/Features/beautify-code#automatic-formatting-on-save).
+
 If you try to close a tab with unsaved changes, **Phoenix Code** displays a confirmation dialog with three options:
 * **Don't Save**: Closes the tab without saving changes. All unsaved changes will be lost.
 * **Save**: Saves the file and then closes the tab.

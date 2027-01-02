@@ -1,0 +1,48 @@
+{
+  "manual": {
+    "watchPath": "/videos/format-css",
+    "guidePath": "/docs/Features/beautify-code#how-to-use",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Format CSS with Beautify Code",
+    "context": "A blank style.css file is open and the one-line .card rule from the guide is copied.",
+    "source": "/tutorials/media/format-css.mp4",
+    "poster": "/tutorials/media/format-css.png",
+    "captions": "/tutorials/media/format-css.vtt",
+    "width": 644,
+    "height": 614,
+    "label": "Paste a one-line CSS rule, right-click to format it and save style.css",
+    "metadata": {
+      "name": "Format CSS with Beautify Code",
+      "description": "Format CSS in Phoenix Code. Turn one line into an indented rule with color and padding on separate lines, then save the file.",
+      "duration": "PT18.6S",
+      "dateCreated": "2027-01-02"
+    },
+    "guideLinkText": "Copy the CSS rule and format your file",
+    "durationLimitSeconds": 30
+  },
+  "afterSave": {
+    "watchPath": "/videos/format-on-save",
+    "guidePath": "/docs/Features/beautify-code#automatic-formatting-on-save",
+    "topic": "Editor settings",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Format code on save and check the saved file",
+    "context": "The practice file has an unsaved CSS rule with 20px padding. The close-up shows the same file tab before and after saving again.",
+    "source": "/tutorials/media/format-on-save.mp4",
+    "poster": "/tutorials/media/format-on-save.png",
+    "captions": "/tutorials/media/format-on-save.vtt",
+    "width": 644,
+    "height": 938,
+    "label": "Turn on Beautify Code After Save, check the dot on the file tab and save the formatted CSS",
+    "metadata": {
+      "name": "Format code on save and check the saved file",
+      "description": "See when a formatted file still needs a second save in Phoenix Code. Enable Beautify Code After Save, watch the dot disappear and turn the setting off.",
+      "duration": "PT29.4S",
+      "dateCreated": "2027-01-02"
+    },
+    "guideLinkText": "Check whether the formatted file is saved",
+    "durationLimitSeconds": 30
+  }
+}
