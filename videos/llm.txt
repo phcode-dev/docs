@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-144 videos
+146 videos
 
 ## HTML, CSS and JavaScript
 
@@ -30,6 +30,7 @@
 - [Fix “No linter available for Text” in an HTML file, 17 seconds, Both editions](https://docs.phcode.dev/videos/fix-html-linter)
 - [Fix an ESLint error in the Problems panel, 22 seconds, Both editions · Computer](https://docs.phcode.dev/videos/fix-eslint-error)
 - [Fix an unknown CSS property in Phoenix Code, 21 seconds, Both editions · Computer](https://docs.phcode.dev/videos/css-linter)
+- [Format CSS with Beautify Code, 19 seconds, Both editions · Computer](https://docs.phcode.dev/videos/format-css)
 - [Generate a favicon and add it to HTML in Phoenix Code, 29 seconds, Both editions · Linux](https://docs.phcode.dev/videos/favicon-html)
 - [Link CSS to HTML in Phoenix Code, 10 seconds, Both editions](https://docs.phcode.dev/videos/link-css-to-html)
 - [Link JavaScript to HTML in Phoenix Code, 25 seconds, Both editions · Computer](https://docs.phcode.dev/videos/link-javascript-to-html)
@@ -129,6 +130,7 @@
 - [Change the language of Phoenix Code menus, 20 seconds, Both editions](https://docs.phcode.dev/videos/switch-language)
 - [Comment out a line of HTML in Phoenix Code, 19 seconds, Both editions](https://docs.phcode.dev/videos/comment-html)
 - [Enable autosave when you switch apps in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/enable-autosave)
+- [Format code on save and check the saved file, 29 seconds, Both editions · Computer](https://docs.phcode.dev/videos/format-on-save)
 - [Highlight HTML in a Jinja2 template, 15 seconds, Both editions](https://docs.phcode.dev/videos/template-language)
 - [Increase or restore the editor font size in Phoenix Code, 17 seconds, Both editions · Computer](https://docs.phcode.dev/videos/restore-editor-font-size)
 - [Install and apply an editor theme in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/install-editor-theme)

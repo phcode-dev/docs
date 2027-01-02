@@ -1,0 +1,22 @@
+# Format CSS with Beautify Code
+
+[Open the original page](https://docs.phcode.dev/videos/format-css)
+
+19 seconds · On-screen instructions
+
+[Paste a one-line CSS rule, right-click to format it and save style.css](https://docs.phcode.dev/tutorials/media/format-css.mp4)
+
+A blank style.css file is open and the one-line .card rule from the guide is copied.
+
+[Copy the CSS rule and format your file](https://docs.phcode.dev/docs/Features/beautify-code#how-to-use)
+
+**Read the video’s on-screen instructions**
+
+1. Click line 1 of style.css.
+2. Paste the one-line CSS rule.
+3. Click once to clear any selection.
+4. Right-click inside the code.
+5. Choose Beautify Code.
+6. Each property has its own line.
+7. Click Save File.
+8. The dot beside style.css is gone.

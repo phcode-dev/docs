@@ -1,0 +1,25 @@
+# Format code on save and check the saved file
+
+[Open the original page](https://docs.phcode.dev/videos/format-on-save)
+
+29 seconds · On-screen instructions
+
+[Turn on Beautify Code After Save, check the dot on the file tab and save the formatted CSS](https://docs.phcode.dev/tutorials/media/format-on-save.mp4)
+
+The practice file has an unsaved CSS rule with 20px padding. The close-up shows the same file tab before and after saving again.
+
+[Check whether the formatted file is saved](https://docs.phcode.dev/docs/Features/beautify-code#automatic-formatting-on-save)
+
+**Read the video’s on-screen instructions**
+
+1. Start with the unsaved CSS.
+2. Open Edit.
+3. Choose Beautify Code After Save.
+4. Click Save File.
+5. The CSS now spans four lines.
+6. Is the dot still beside style.css?
+7. If so, click Save File again.
+8. The dot is gone. Your file is saved.
+9. To turn it off, open Edit.
+10. Click the checked option.
+11. The saved CSS stays formatted.
