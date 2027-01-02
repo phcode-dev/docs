@@ -1,0 +1,49 @@
+{
+  "start": {
+    "watchPath": "/videos/start-react-vite",
+    "nextWatchPath": "/videos/preview-react-vite",
+    "guidePath": "/docs/Features/Live%20Preview/live-preview-settings#react",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Run React with Vite in Phoenix Code (1 of 2)",
+    "context": "The Trail Club project is open in Phoenix Code Desktop with Node.js and npm installed. Your Local address may use a different port.",
+    "source": "/tutorials/media/start-react-vite.mp4",
+    "poster": "/tutorials/media/start-react-vite.png",
+    "captions": "/tutorials/media/start-react-vite.vtt",
+    "width": 1116,
+    "height": 840,
+    "label": "Open src/App.jsx, run npm install and npm run dev in Terminal, then select and copy Vite’s Local address",
+    "metadata": {
+      "name": "Run React with Vite in Phoenix Code (1 of 2)",
+      "description": "Install the Trail Club packages, start the Vite development server with npm run dev and copy the Local address from the Phoenix Code terminal.",
+      "duration": "PT29.52S",
+      "dateCreated": "2027-01-02"
+    },
+    "guideLinkText": "Download Trail Club and start Vite",
+    "durationLimitSeconds": 30
+  },
+  "preview": {
+    "watchPath": "/videos/preview-react-vite",
+    "guidePath": "/docs/Features/Live%20Preview/live-preview-settings#configuring-your-server",
+    "topic": "HTML, CSS and JavaScript",
+    "edition": "both",
+    "platform": "computer",
+    "title": "Connect React to Live Preview with Vite (2 of 2)",
+    "context": "Vite is running in the Phoenix Code terminal. The Local address is copied and src/App.jsx is open. Leave the server running as you edit.",
+    "source": "/tutorials/media/preview-react-vite.mp4",
+    "poster": "/tutorials/media/preview-react-vite.png",
+    "captions": "/tutorials/media/preview-react-vite.vtt",
+    "width": 1160,
+    "height": 862,
+    "label": "Set the custom server address, turn on hot reload and change Meet at 9 to Meet at 10 in React Live Preview",
+    "metadata": {
+      "name": "Connect React to Live Preview with Vite (2 of 2)",
+      "description": "Paste Vite’s local address into Live Preview Settings in Phoenix Code. Change the heading in App.jsx, save and see the new time on the Trail Club card.",
+      "duration": "PT29.8S",
+      "dateCreated": "2027-01-02"
+    },
+    "guideLinkText": "Connect Live Preview and check a React edit",
+    "durationLimitSeconds": 30
+  }
+}

@@ -6,6 +6,8 @@ resources
 .idea
 # Dependencies
 /node_modules
+/scripts/tutorial-projects/*/node_modules/
+/scripts/tutorial-projects/*/dist/
 
 # Production
 /build

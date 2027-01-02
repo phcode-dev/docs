@@ -3,11 +3,12 @@ const path = require('node:path');
 const {zipSync} = require('fflate');
 
 const TUTORIALS = path.join(__dirname, '../static/tutorials');
-const PROJECTS = ['first-website', 'bootstrap-starter', 'image-text-layout', 'pdf-menu-preview', 'compare-css', 'cafe-hours', 'center-buttons', 'link-css', 'link-js', 'scoreboard', 'arrow-button', 'lake-session', 'night-market', 'trail-notes', 'python-tabs', 'Practice'];
+const PROJECTS = ['first-website', 'bootstrap-starter', 'image-text-layout', 'pdf-menu-preview', 'compare-css', 'cafe-hours', 'center-buttons', 'link-css', 'link-js', 'scoreboard', 'arrow-button', 'lake-session', 'night-market', 'trail-club', 'trail-notes', 'python-tabs', 'Practice'];
 
 function filesIn(folder, relative = '') {
   const files = {};
   for (const entry of fs.readdirSync(path.join(folder, relative), {withFileTypes: true})) {
+    if (entry.isDirectory() && ['node_modules', 'dist'].includes(entry.name)) continue;
     const name = relative ? `${relative}/${entry.name}` : entry.name;
     if (entry.isDirectory()) Object.assign(files, filesIn(folder, name));
     else if (entry.isFile()) files[name] = fs.readFileSync(path.join(folder, name));
@@ -27,7 +28,9 @@ function projectFiles(project) {
       ...filesIn(TUTORIALS, 'first-website'),
     };
   }
-  return filesIn(path.join(TUTORIALS, project));
+  // Projects that require a dev server should only be published as downloads.
+  const source = path.join(__dirname, 'tutorial-projects', project);
+  return filesIn(fs.existsSync(source) ? source : path.join(TUTORIALS, project));
 }
 
 function packageTutorials() {

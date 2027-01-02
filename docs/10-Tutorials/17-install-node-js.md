@@ -75,7 +75,7 @@ node --version
 npm --version
 ```
 
-The first command prints a version starting with `v`. The second prints npm’s own version. **The two numbers can be different.** If both appear, you’re ready to [compile SCSS to CSS in Night market](/docs/tutorials/compile-scss-to-css#install-sass).
+The first command prints a version starting with `v`. The second prints npm’s own version. **The two numbers can be different.** If both appear, you can [run a React app with Vite](/docs/Features/Live%20Preview/live-preview-settings#react) or [compile SCSS to CSS in Night market](/docs/tutorials/compile-scss-to-css#install-sass).
 
 [![The Phoenix Code terminal shows a version under each command and a fresh night-market prompt.](/tutorials/media/node-terminal.png)](pathname:///tutorials/media/node-terminal.png)
 

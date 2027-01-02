@@ -1,0 +1,44 @@
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: #edf3ec;
+  color: #123c32;
+  text-align: center;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  overflow: hidden;
+  max-width: 25rem;
+  margin: auto;
+  border-radius: 1.5rem;
+  background: #fffaf0;
+  box-shadow: 0 1rem 2rem #24493814;
+}
+
+p:first-child {
+  margin: 2rem 0 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+}
+
+h1 {
+  margin: .25rem 0;
+  font: bold clamp(2rem, 13vw, 4rem)/1.25 Georgia, serif;
+}
+
+p:last-child {
+  margin: 0 0 1rem;
+}
+
+main::after {
+  content: "";
+  display: block;
+  height: 10rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 76% 110%, #124c42 99%, transparent 100%),
+    radial-gradient(ellipse 83% 81% at 10% 114%, #36866b 99%, transparent 100%),
+    radial-gradient(ellipse 82% 91% at 100% 102%, #a4c997 99%, transparent 100%),
+    radial-gradient(circle at 43% 29%, #ffb33e 2.7rem, transparent 2.8rem);
+}
