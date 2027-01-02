@@ -35,6 +35,11 @@
   margin-bottom: 1.5rem;
 }
 
+/* SearchInput already provides a labeled Clear button. */
+.searchForm input[type='search']::-webkit-search-cancel-button {
+  display: none;
+}
+
 .mainColumn {
   min-width: 0;
 }
