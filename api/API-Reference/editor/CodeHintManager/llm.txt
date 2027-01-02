@@ -107,6 +107,10 @@ return Indicates whether the manager should follow hint insertion with an explic
 
 type insertHintOnTab Indicates whether the CodeHintManager should request that the provider of the current session insert the currently selected hint on tab key events, or if instead a tab character should be inserted into the editor. If omitted, the fallback behavior is determined by the CodeHintManager. The default behavior is to insert a tab character, but this can be changed with the insertHintOnTab Preference.
 
+**CodeHintProvider.updateHintsOnTypeOver**
+
+type updateHintsOnTypeOver Indicates whether the hints of the provider stay valid when the user types over an auto closed bracket or quote, like the `}` of `li{Item}`. If true, the CodeHintManager updates the hint list on such a key, so that enter and tab can still insert the selected hint. If omitted, the hint list is left as it is and enter and tab go to the editor.
+
 - [CodeHintManager](https://docs.phcode.dev/api/API-Reference/editor/CodeHintManager#module_CodeHintManager)
 
   - [.registerHintProvider(provider, languageIds, priority)](https://docs.phcode.dev/api/API-Reference/editor/CodeHintManager#module_CodeHintManager..registerHintProvider)

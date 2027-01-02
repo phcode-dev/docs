@@ -1,0 +1,22 @@
+# Auto indent a new line in HTML
+
+[Open the original page](https://docs.phcode.dev/videos/auto-indent-html)
+
+21 seconds · On-screen instructions
+
+[Split the main tags, press Enter after the opening tag and type Trail Club on the indented line](https://docs.phcode.dev/tutorials/media/auto-indent-html.mp4)
+
+The opening and closing main tags start on the same line in index.html. Smart indent is on.
+
+[Try auto indent in an HTML file](https://docs.phcode.dev/docs/editing-text#auto-indent)
+
+**Read the video’s on-screen instructions**
+
+1. Click between the tags.
+2. Press Enter to split the line.
+3. Click after the opening tag.
+4. Press Enter again.
+5. The cursor moves in one step.
+6. Type Trail Club.
+7. Save index.html.
+8. Trail Club sits inside main.

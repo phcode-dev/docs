@@ -2,7 +2,9 @@
 
 [Open the original page](https://docs.phcode.dev/docs/editing-text)
 
-Use [Go to Line](https://docs.phcode.dev/docs/editing-text#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](https://docs.phcode.dev/docs/editing-text#multi-cursor). To change what the **Tab** key inserts, see [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection).
+Use [Go to Line](https://docs.phcode.dev/docs/editing-text#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](https://docs.phcode.dev/docs/editing-text#multi-cursor).
+
+You can [indent a new line as you type](https://docs.phcode.dev/docs/editing-text#auto-indent) or [move several lines together](https://docs.phcode.dev/docs/editing-text#indent-lines). To change what the **Tab** key inserts, see [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection).
 
 If a line runs off the screen, [turn on Word Wrap](https://docs.phcode.dev/docs/editing-text#word-wrap). To change a setting in `phcode.json`, [open the editor preferences](https://docs.phcode.dev/docs/editing-text#open-the-preferences-file).
 
@@ -152,6 +154,65 @@ Insert/Overwrite Mode Image
 
 Press the `Ins` or the Insert key to toggle between Insert Mode and Overwrite Mode.
 
+## Auto indent when you press Enter
+
+An *indent* is space at the start of a line. In **Phoenix Pro** and **Community (free)**, press **Enter** (**Return** on Mac) just after an opening HTML tag to indent the next line. The closing tag needs to be on a separate line.
+
+1. [Open a project folder](https://docs.phcode.dev/docs/quick-start-project#open-folder) and [create a file](https://docs.phcode.dev/docs/file-management#new-file-tab) named `index.html`. If you already have an `index.html`, use `practice.html` so you can try this without changing your page.
+
+2. Copy `<main></main>` and paste it on line **1**. Click between the two tags, right where `>` meets `<`. Press **Enter** to split the line. The closing tag `</main>` moves to line **2**.
+
+3. Click just after `<main>` on **line 1**. Press **Enter**. The cursor should now be one step in from the left edge on the new line **2**.
+
+   [The opening main tag is on line 1 and the closing tag is on line 3. The cursor is indented on line 2.](https://docs.phcode.dev/tutorials/media/auto-indent-new-line.png)
+
+4. Type `Trail Club` and click **Save File** **Save File icon** to the left of the editor. Both tags should line up on the left, with `Trail Club` indented between them.
+
+[![The saved file shows Trail Club indented between two main tags that line up at the left edge.](https://docs.phcode.dev/assets/images/auto-indent-result-d6d31e7656ee479426771fbf6f497fa0.png)](https://docs.phcode.dev/tutorials/media/auto-indent-result.png)
+
+The video starts with both tags on line **1**.
+
+[Split the main tags, press Enter after the opening tag and type Trail Club on the indented line](https://docs.phcode.dev/tutorials/media/auto-indent-html.mp4)
+
+[Open video](https://docs.phcode.dev/videos/auto-indent-html)
+
+**Still at the left edge?** Check that `</main>` is on a line of its own below the cursor. To indent the current line once, choose **Edit → Indent**. If this keeps happening on new lines, [check smart indent](https://docs.phcode.dev/docs/editing-text#smart-indent).
+
+## Indent or unindent multiple lines
+
+To move several lines to the right in **Phoenix Pro** or **Community (free)**, select the lines and choose **Edit → Indent**. Use **Edit → Unindent** to move them back to the left.
+
+If you’re starting here, [create a new file](https://docs.phcode.dev/docs/file-management#new-file-tab) called `practice.html`. Otherwise, reuse the practice file from the [Enter example](https://docs.phcode.dev/docs/editing-text#auto-indent). Replace the contents of your practice file with these four lines. The video uses `index.html`.
+
+```html
+<main>
+<h1>Trail Club</h1>
+<p>Meet at 9</p>
+</main>
+```
+
+1. Drag from just before `<h1>` on line **2** to just after `</p>` on line **3**. Leave `<main>` and `</main>` outside the selection.
+
+   [![The selection covers the heading on line 2 and the paragraph on line 3. The outer tags are outside the selection.](https://docs.phcode.dev/assets/images/indent-lines-selection-0eb908f07f07e80e87343d3b48ab8229.png)](https://docs.phcode.dev/tutorials/media/indent-lines-selection.png)
+
+2. Choose **Edit → Indent**. The heading and paragraph move right together. The two outer lines stay at the left edge.
+
+   [![Only the heading and paragraph are selected. The Edit menu shows Indent directly above Unindent.](https://docs.phcode.dev/assets/images/indent-lines-menu-1b19a9e21de235c071de5e18cf2ef283.png)](https://docs.phcode.dev/tutorials/media/indent-lines-menu.png)
+
+3. With both lines still selected, press **Shift+Tab** to unindent them. Press **Tab** once to move them right again.
+
+4. Click at the end of line **3** to clear the selection. Click **Save File** **Save File icon** on the left. The heading and paragraph should line up one step inside `<main>`.
+
+[![The saved HTML has the heading and paragraph indented under the opening main tag. Both main tags line up on the left.](https://docs.phcode.dev/assets/images/indent-lines-saved-ae7b0afd3768ab7157c1a19e0d55d62f.png)](https://docs.phcode.dev/tutorials/media/indent-lines-saved.png)
+
+[Drag across two lines, choose Edit then Indent, move them back with Shift+Tab and save the indented HTML](https://docs.phcode.dev/tutorials/media/indent-multiple-lines.mp4)
+
+[Open video](https://docs.phcode.dev/videos/indent-multiple-lines)
+
+**Just one line?** Click anywhere in that line and choose **Edit → Indent** or **Edit → Unindent**. For the shortcut, hold **Ctrl** on Windows or Linux, or **Cmd** on Mac. Press `]` to indent or `[` to unindent. Choose **Edit → Undo** if you moved the wrong lines.
+
+To adjust how far each step moves, see [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection). To tidy spacing and line breaks throughout a file, try [Beautify Code](https://docs.phcode.dev/docs/Features/beautify-code#how-to-use).
+
 ## Tabs and spaces
 
 In **Phoenix Pro** and **Community (free)**, open a file and look at the bottom right of the code editor. The status bar tells you what pressing **Tab** will insert at the start of a line.
@@ -230,6 +291,27 @@ In the German interface, the indentation (*Einzug*) controls are **Leerzeichen**
 
 To apply your indentation settings to existing HTML, CSS or JavaScript, click once inside the code and choose **Edit → Beautify Code**. Check the line breaks and spacing before you save. [Try it on one CSS rule](https://docs.phcode.dev/docs/Features/beautify-code#how-to-use) or [watch the formatting steps](https://docs.phcode.dev/videos/format-css).
 
+## Turn smart indent off or back on
+
+To stop **Enter** from adding an extra indent after an opening tag, turn off `smartIndent`. You can keep your [Tab width and Auto or Fixed setting](https://docs.phcode.dev/docs/editing-text#auto-space-detection).
+
+In a [practice HTML file](https://docs.phcode.dev/docs/editing-text#auto-indent), put `<main>` on line **1** and `</main>` on line **2**. Keep the file open.
+
+1. Choose **File → Open Preferences File**. [Edit `phcode.json` on the right](https://docs.phcode.dev/docs/editing-text#modifying-preferences). The file on the left shows the defaults.
+2. Find `"smartIndent": true` on the right. Double-click `true` and type `false` without quotes. If the setting is missing, add `"smartIndent": false` inside the outer braces. Keep the other settings and put a comma **between** settings. Leave the last setting without a comma.
+3. Choose **File → Save File** to save `phcode.json`. Click your HTML file’s tab on the left.
+4. Click just after `<main>` and press **Enter**. Type `Trail Club` and save the file. The text should start at the left edge, in line with both tags.
+
+[![In phcode.json on the right, smartIndent is false. In index.html on the left, Trail Club starts at the same position as both tags.](https://docs.phcode.dev/assets/images/smart-indent-off-7feb872deddd7f4b872194015ebd80ef.png)](https://docs.phcode.dev/tutorials/media/smart-indent-off.png)
+
+In the video, the close-up shows the setting on the right.
+
+[Change smartIndent to false, save phcode.json and test Enter in the HTML file](https://docs.phcode.dev/tutorials/media/smart-indent-setting.mp4)
+
+[Open video](https://docs.phcode.dev/videos/smart-indent-setting)
+
+This setting leaves existing lines alone. A new line can still copy the spacing of the previous line. To restore smart indent, change `false` to `true` and save `phcode.json` again.
+
 ## Editor preferences and settings
 
 To [change the editor font or background](https://docs.phcode.dev/docs/customizing-editor), choose **View → Themes…**. To [change what the Tab key inserts](https://docs.phcode.dev/docs/editing-text#auto-space-detection), use the bottom bar. Both settings are available without editing a file.
@@ -285,6 +367,10 @@ For another example, see [how to turn off autocomplete and check the result](htt
   - [Understanding Overwrite Mode](https://docs.phcode.dev/docs/editing-text#understanding-overwrite-mode)
   - [Toggle between Insert Mode & Overwrite Mode](https://docs.phcode.dev/docs/editing-text#toggle-between-insert-mode--overwrite-mode)
 
+- [Auto indent when you press Enter](https://docs.phcode.dev/docs/editing-text#auto-indent)
+
+- [Indent or unindent multiple lines](https://docs.phcode.dev/docs/editing-text#indent-lines)
+
 - [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection)
 
   - [Use four spaces for Python](https://docs.phcode.dev/docs/editing-text#toggle-between-auto-mode--fixed-mode)
@@ -292,6 +378,8 @@ For another example, see [how to turn off autocomplete and check the result](htt
   - [Fix a Python TabError from mixed tabs and spaces](https://docs.phcode.dev/docs/editing-text#python-tab-error)
   - [Follow each file's indentation](https://docs.phcode.dev/docs/editing-text#automatic-and-fixed-modes)
   - [Reformat existing lines](https://docs.phcode.dev/docs/editing-text#quick-tips)
+
+- [Turn smart indent off or back on](https://docs.phcode.dev/docs/editing-text#smart-indent)
 
 - [Editor preferences and settings](https://docs.phcode.dev/docs/editing-text#editing-preferences)
 

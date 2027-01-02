@@ -163,9 +163,9 @@ Set the `mouseWheelScrollSensitivity` property in the preferences file. Accepts 
 
 ## Indent Guide Lines
 
-To change what the **Tab** key inserts, see [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection). The guide lines below are a visual aid.
+The vertical lines help you see which lines of code belong together. To move the code itself, [indent or unindent selected lines](https://docs.phcode.dev/docs/editing-text#indent-lines). To change what the **Tab** key inserts, see [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection).
 
-![Indent Guide Lines Image](https://docs.phcode.dev/assets/images/indent-display-6b6313994236e9d96a00e1c77684d83a.png "The vertical lines are Indent Guide Lines") **Indent Guide Lines** are vertical lines that help visually align code blocks and indicate indentation levels. They assist in understanding code hierarchy and nested structures, improving overall readability.
+![Indent Guide Lines Image](https://docs.phcode.dev/assets/images/indent-display-6b6313994236e9d96a00e1c77684d83a.png "The vertical lines are Indent Guide Lines")
 
 ### Enabling/Disabling Indent Guide Lines
 

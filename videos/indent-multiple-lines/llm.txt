@@ -1,0 +1,24 @@
+# Indent and unindent multiple lines
+
+[Open the original page](https://docs.phcode.dev/videos/indent-multiple-lines)
+
+26 seconds · On-screen instructions
+
+[Drag across two lines, choose Edit then Indent, move them back with Shift+Tab and save the indented HTML](https://docs.phcode.dev/tutorials/media/indent-multiple-lines.mp4)
+
+In index.html, the four lines from the example start at the left edge. The heading and paragraph belong inside the main element.
+
+[Try the four-line HTML example](https://docs.phcode.dev/docs/editing-text#indent-lines)
+
+**Read the video’s on-screen instructions**
+
+1. Select lines 2 and 3.
+2. Leave the two main tags out.
+3. Open Edit.
+4. Choose Indent.
+5. Both lines move right.
+6. Shift+Tab moves them left.
+7. Press Tab to indent again.
+8. Click to clear the selection.
+9. Save index.html.
+10. Both main tags still line up.

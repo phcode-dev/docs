@@ -74,6 +74,8 @@ Want to save when you switch apps? See [Autosave Files on Window Blur](https://d
 
 ## How to indent HTML and CSS
 
+To move just a few lines, [select them and choose **Edit → Indent**](https://docs.phcode.dev/docs/editing-text#indent-lines). For new HTML, [indent as you type with **Enter**](https://docs.phcode.dev/docs/editing-text#auto-indent).
+
 To change how far a line moves in, [choose tabs or spaces and set the width](https://docs.phcode.dev/docs/editing-text#auto-space-detection) in the bottom bar. Choose **Edit → Beautify Code** to apply that spacing to existing lines.
 
 For example, put this line in a new `.html` file and format it.

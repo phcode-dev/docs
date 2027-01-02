@@ -21,8 +21,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Phoenix Code","url":"https://phcode.dev","logo":"https://docs.phcode.dev/img/logo.svg","sameAs":["https://x.com/phcodedev","https://github.com/phcode-dev/","https://discord.gg/rBpTBPttca","https://www.youtube.com/channel/UCNK2a8DKqPQQe3GlfTk-RHg"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Phoenix Code Documentation","url":"https://docs.phcode.dev"}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css" integrity="sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.15ea1afd.css">
-<script src="/assets/js/runtime~main.75793082.js" defer="defer"></script>
-<script src="/assets/js/main.4b021ecc.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.dbf27d2b.js" defer="defer"></script>
+<script src="/assets/js/main.b348d8d3.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -198,6 +198,13 @@ or if instead a tab character should be inserted into the editor. If omitted,
 the fallback behavior is determined by the CodeHintManager. The default
 behavior is to insert a tab character, but this can be changed with the
 insertHintOnTab Preference.</p>
+<p><strong>CodeHintProvider.updateHintsOnTypeOver</strong></p>
+<p>type <!-- --> updateHintsOnTypeOver
+Indicates whether the hints of the provider stay valid when the user types
+over an auto closed bracket or quote, like the <code>}</code> of <code>li{Item}</code>. If true,
+the CodeHintManager updates the hint list on such a key, so that enter and
+tab can still insert the selected hint. If omitted, the hint list is left
+as it is and enter and tab go to the editor.</p>
 <ul>
 <li class=""><a href="#module_CodeHintManager" class="">CodeHintManager</a>
 <ul>

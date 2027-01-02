@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-146 videos
+149 videos
 
 ## HTML, CSS and JavaScript
 
@@ -15,6 +15,7 @@
 - [Open HTML in Chrome and edit the page in Phoenix Pro, 25 seconds, Linux](https://docs.phcode.dev/videos/chrome-html-pro)
 - [Wrap a heading in a div in Phoenix Pro, 25 seconds, Computer](https://docs.phcode.dev/videos/wrap-in-div-live-preview)
 - [Add a star before a heading with CSS ::before, 18 seconds, Both editions](https://docs.phcode.dev/videos/css-before)
+- [Auto indent a new line in HTML, 21 seconds, Both editions · Computer](https://docs.phcode.dev/videos/auto-indent-html)
 - [Change an SCSS color in Live Preview, 19 seconds, Both editions](https://docs.phcode.dev/videos/scss-live-preview)
 - [Check Node.js and npm in Phoenix Code, 18 seconds, Both editions](https://docs.phcode.dev/videos/check-node-js-npm)
 - [Code hints for HTML and CSS autocomplete, 27 seconds, Both editions · Computer](https://docs.phcode.dev/videos/html-css-autocomplete)
@@ -32,6 +33,7 @@
 - [Fix an unknown CSS property in Phoenix Code, 21 seconds, Both editions · Computer](https://docs.phcode.dev/videos/css-linter)
 - [Format CSS with Beautify Code, 19 seconds, Both editions · Computer](https://docs.phcode.dev/videos/format-css)
 - [Generate a favicon and add it to HTML in Phoenix Code, 29 seconds, Both editions · Linux](https://docs.phcode.dev/videos/favicon-html)
+- [Indent and unindent multiple lines, 26 seconds, Both editions · Computer](https://docs.phcode.dev/videos/indent-multiple-lines)
 - [Link CSS to HTML in Phoenix Code, 10 seconds, Both editions](https://docs.phcode.dev/videos/link-css-to-html)
 - [Link JavaScript to HTML in Phoenix Code, 25 seconds, Both editions · Computer](https://docs.phcode.dev/videos/link-javascript-to-html)
 - [Make a button respond to the arrow keys in Phoenix Code, 20 seconds, Both editions](https://docs.phcode.dev/videos/javascript-arrow-keys)
@@ -135,6 +137,7 @@
 - [Increase or restore the editor font size in Phoenix Code, 17 seconds, Both editions · Computer](https://docs.phcode.dev/videos/restore-editor-font-size)
 - [Install and apply an editor theme in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/install-editor-theme)
 - [Turn off autocomplete in Phoenix Code, 27 seconds, Both editions](https://docs.phcode.dev/videos/turn-off-code-hints)
+- [Turn off smart indent in Phoenix Code, 24 seconds, Both editions · Computer](https://docs.phcode.dev/videos/smart-indent-setting)
 - [Wrap long lines in the Phoenix Code editor, 13 seconds, Both editions · Computer](https://docs.phcode.dev/videos/word-wrap)
 - [Zoom in and out in Phoenix Code, 17 seconds, Both editions · Computer](https://docs.phcode.dev/videos/zoom-in-and-out)
 

@@ -1,0 +1,23 @@
+# Turn off smart indent in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/smart-indent-setting)
+
+24 seconds · On-screen instructions
+
+[Change smartIndent to false, save phcode.json and test Enter in the HTML file](https://docs.phcode.dev/tutorials/media/smart-indent-setting.mp4)
+
+The practice file is on the left. The close-up shows the smartIndent setting in phcode.json on the right. It starts set to true.
+
+[Change the smart indent setting](https://docs.phcode.dev/docs/editing-text#smart-indent)
+
+**Read the video’s on-screen instructions**
+
+1. Find smartIndent on the right.
+2. Double-click true.
+3. Type false without quotes.
+4. Save phcode.json.
+5. Click after the opening tag.
+6. Press Enter.
+7. Type Trail Club.
+8. Text starts at the left edge.
+9. Save index.html.
