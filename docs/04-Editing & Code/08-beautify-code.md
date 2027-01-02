@@ -80,6 +80,8 @@ Want to save when you switch apps? See [Autosave Files on Window Blur](/docs/pop
 
 ## How to indent HTML and CSS {#modifying-indentation-with-beautify-code}
 
+To move just a few lines, [select them and choose **Edit → Indent**](/docs/editing-text#indent-lines). For new HTML, [indent as you type with **Enter**](/docs/editing-text#auto-indent).
+
 To change how far a line moves in, [choose tabs or spaces and set the width](/docs/editing-text#auto-space-detection) in the bottom bar. Choose **Edit → Beautify Code** to apply that spacing to existing lines.
 
 For example, put this line in a new `.html` file and format it.

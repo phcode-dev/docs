@@ -162,10 +162,9 @@ Set the `mouseWheelScrollSensitivity` property in the preferences file. Accepts 
 
 ## Indent Guide Lines
 
-To change what the **Tab** key inserts, see [Tabs and spaces](/docs/editing-text#auto-space-detection). The guide lines below are a visual aid.
+The vertical lines help you see which lines of code belong together. To move the code itself, [indent or unindent selected lines](/docs/editing-text#indent-lines). To change what the **Tab** key inserts, see [Tabs and spaces](/docs/editing-text#auto-space-detection).
 
 ![Indent Guide Lines Image](../images/editingText/indent-display.png "The vertical lines are Indent Guide Lines")
-**Indent Guide Lines** are vertical lines that help visually align code blocks and indicate indentation levels. They assist in understanding code hierarchy and nested structures, improving overall readability.
 
 ### Enabling/Disabling Indent Guide Lines
 ![Indent Guide Lines Enable Image](../images/editingText/indent-lines.png "Click on View menu and toggle Indent Guide Lines option")
