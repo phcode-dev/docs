@@ -57,66 +57,7 @@ Under **Files**, you should see `package.json`, `index.html` and the `src` folde
    npm install
    ```
 
-3. Wait until you can type at the prompt again. In the video it says `trail-club ---
-title: Live Preview with React, Vite, Angular or Astro
-sidebar_label: Custom Live Preview Server
-slug: "/Features/Live Preview/live-preview-settings"
-description: Run a React app with Vite in Phoenix Code, connect Live Preview to the local server and see your edits on save. Includes Angular and Astro examples.
-image: /tutorials/media/react-vite-result.png
----
-
-import RecordedVideo from '@site/src/components/Video/RecordedVideo';
-import react from '@site/src/data/react-vite-videos.json';
-import angular from '@site/src/data/preview-angular-video.json';
-import astro from '@site/src/data/connect-dev-server-video.json';
-import TutorialIcon from '@site/src/components/TutorialIcon';
-import OperatingSystemTabs from '@site/src/components/OperatingSystemTabs';
-import TabItem from '@theme/TabItem';
-
-To preview a React app that uses Vite, run `npm run dev` in the Phoenix Code terminal. Vite starts the app on your computer. Copy its **Local** address into **File → Live Preview Settings** to see the app beside your code.
-
-Already running a server? [Open Live Preview Settings](#accessing-live-preview-settings). For a plain [HTML page](/docs/Features/Live%20Preview), leave the built-in preview on. For PHP, see [PHP Live Preview setup](/docs/Features/Live%20Preview/php-live-preview).
-
-## Start your project {#start-your-project}
-
-Use the **Phoenix Pro** or **Community (free)** desktop app on Windows, macOS or Linux. [Install Node.js LTS and check npm](/docs/tutorials/install-node-js) first. The examples use npm, the tool that downloads the packages your project needs.
-
-Already have a React, Angular or Astro project? [Skip the practice download](#run-server).
-
-### Try the React and Vite practice project {#react}
-
-[Download Trail Club (ZIP)](pathname:///tutorials/trail-club.zip). Find `trail-club.zip` in **Downloads**. You’ll change the meeting time on a card for a Saturday walk.
-
-<OperatingSystemTabs groupId="tutorial-os" queryString="os">
-<TabItem value="windows" label="Windows">
-
-In File Explorer, right-click the ZIP and choose **Extract All… → Extract**. In Phoenix Code, choose **File → Open Folder…**, select `trail-club` and click **Select Folder**.
-
-</TabItem>
-<TabItem value="macos" label="macOS">
-
-In Finder, double-click the ZIP. In Phoenix Code, choose **File → Open Folder…**, select the extracted `trail-club` folder and click **Open**.
-
-</TabItem>
-<TabItem value="linux" label="Linux">
-
-In your file manager, right-click the ZIP and choose **Extract Here** or **Extract**. In Phoenix Code, choose **File → Open Folder…**, select `trail-club` and click **Select** or **Open**.
-
-</TabItem>
-</OperatingSystemTabs>
-
-Under **Files**, you should see `package.json`, `index.html` and the `src` folder together. If you see only another `trail-club` folder, open that one instead. Expand **src** and click **App.jsx**. Look for `<h1>Meet at 9</h1>`.
-
-### Run the development server {#run-server}
-
-1. Open the [project folder](/docs/quick-start-project#open-folder) that contains `package.json` if it isn’t already open. Only run commands in projects you trust.
-2. Choose **View → Terminal**. For a new copy of Trail Club, type the command below and press **Enter** (**Return** on Mac). It needs an internet connection. For another project, follow its setup instructions.
-
-   ```sh
-   npm install
-   ```
-
-. To start Vite in Trail Club, type this command and press **Enter**.
+3. Wait until you can type at the prompt again. In the video it says `trail-club $`. To start Vite in Trail Club, type this command and press **Enter**.
 
    ```sh
    npm run dev
