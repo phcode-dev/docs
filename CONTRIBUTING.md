@@ -484,9 +484,13 @@ editor task on Windows could have these fields in its recording definition.
 ```
 
 Check the thumbnail, duration, filters and link at `/videos`. On the watch
-page, check that the suggested videos fit the task. The build selects up to
-three other recordings from the same guide or topic and skips conflicting
-devices. Keep the article's **Open video** link in place.
+page, check that the suggested videos help with the task. Keep companion
+recordings for a section together in one `*-videos.json` file. The build
+prioritizes recordings grouped within the same guide, then looks for similar
+titles and descriptions in the same topic. It skips conflicting editions
+and devices and leaves out the video already linked as **Next video**.
+Readers may see fewer than three suggestions. Keep the article's
+**Open video** link in place.
 
 ## Preserve publication dates
 

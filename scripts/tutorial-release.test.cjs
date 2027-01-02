@@ -8,7 +8,7 @@ const {restorePublications} = require('./prepare-tutorial-publications.cjs');
 const {TUTORIALS, projectFiles} = require('./package-tutorials.cjs');
 const {PUBLICATIONS_PATH, addPublicationDates, validatePublications} = require('../plugins/tutorial-media/publications');
 const tutorialMedia = require('../plugins/tutorial-media');
-const {buildLibrary, relatedVideos} = require('../plugins/tutorial-media/library');
+const {buildLibrary, buildRelatedVideos} = require('../plugins/tutorial-media/library');
 const llmsTxt = require('../plugins/llms-txt');
 
 const pro = '/tutorials/media/pro-add-image-complete.mp4';
@@ -108,10 +108,11 @@ test('first deployment assigns publication dates and saves the same dates used b
   assert(library.every(item => item.description === 'Start with a folder.'));
   assert(library.every(item => item.label === 'Choose a workspace'));
   assert.deepEqual(library.map(item => item.instructions), [['Open the project.'], ['Open the project.']]);
-  const isCompact = item => !('instructions' in item) && !('description' in item) && !('label' in item);
+  const isCompact = item => !['instructions', 'description', 'label', 'registry'].some(key => key in item);
   assert(data.get('search-videos.json').every(isCompact));
   for (const route of watchRoutes) {
     const video = data.get(route.modules.video);
+    assert(!('registry' in video));
     assert(video.related.every(isCompact));
     assert.equal(route.path, '/help' + video.watchPath);
     assert.deepEqual(video.related.map(item => item.watchPath), library.filter(item =>
@@ -191,16 +192,63 @@ test('library search can combine words from the card and separate steps without 
   assert.deepEqual(searchVideos(library, '.*'), []);
 });
 
-test('related videos respect device, prefer the same workflow and avoid repeats or unrelated fillers', () => {
-  const item = {watchPath: '/videos/task', topic: 'Editing', guide: '/guide', edition: 'community', device: 'Linux'};
-  const sibling = {...item, watchPath: '/videos/other-step'};
-  const other = {...item, watchPath: '/videos/new-task', guide: '/other', device: undefined};
-  const unrelated = {...item, watchPath: '/videos/unrelated', guide: '/different', topic: 'Photos'};
-  const choices = [item, unrelated, other, {...sibling, watchPath: '/videos/mac', device: 'macOS'},
-    {...sibling, watchPath: '/videos/pro', edition: 'pro'}, sibling];
-  assert.deepEqual(relatedVideos(item, choices), [sibling, other]);
-  assert.deepEqual(relatedVideos(unrelated, choices), []);
-  assert.deepEqual(relatedVideos({...item, topic: ''}, [{...other, topic: ''}]), []);
+function suggest(clips, watchPath = '/videos/task') {
+  const videos = clips.map(({watchPath, title, guidePath = '/guide', topic = 'Editing', ...extra}) => ({
+    watchPath, title, guidePath, topic, metadata: {duration: 'PT15S', description: ''}, ...extra,
+  }));
+  return buildRelatedVideos(buildLibrary(videos), videos).get(watchPath).map(item => item.watchPath);
+}
+
+test('related videos prioritize companion steps and skip incompatible editions, devices and the explicit next link', () => {
+  const task = {watchPath: '/videos/task', title: 'Join paths', registry: 'steps', edition: 'community',
+    platform: 'linux', nextWatchPath: '/videos/next'};
+  const other = {watchPath: '/videos/new-task', title: 'Join paths', guidePath: '/other', edition: 'both'};
+  const choices = [task, other,
+    {...task, watchPath: '/videos/mac', platform: 'macos'},
+    {...task, watchPath: '/videos/pro', edition: 'pro'},
+    {...task, watchPath: '/videos/next'},
+    {watchPath: '/videos/second', registry: 'steps', title: 'Draw circles', topic: 'Shapes'},
+    {watchPath: '/videos/third', registry: 'steps', title: 'Fill shapes'},
+    {watchPath: '/videos/different', title: 'Adjust brightness', guidePath: '/different'},
+    {watchPath: '/videos/other-topic', title: 'Join paths', topic: 'Photos', guidePath: '/photos'},
+  ];
+  const hits = suggest(choices);
+  assert.deepEqual(hits.slice(0, 2).sort(), ['/videos/second', '/videos/third']);
+  assert.deepEqual(hits.slice(2), ['/videos/new-task']);
+  assert.deepEqual(suggest(choices, '/videos/different'), []);
+  assert.deepEqual(suggest(choices.map(c => ({...c, topic: ''})), '/videos/new-task'), []);
+});
+
+test('a shared topic or edition label alone is insufficient and descriptive summaries can connect different guides', () => {
+  const task = {watchPath: '/videos/task', guidePath: '/workspace', title: 'Motion in Phoenix Pro',
+    metadata: {description: 'Animate rotating shapes', duration: 'PT14S'}};
+  const related = {...task, watchPath: '/videos/animation', title: 'Draw a wheel', guidePath: '/draw'};
+  const choices = [task, related, {watchPath: '/videos/other', guidePath: '/other', title: 'Phoenix Pro gallery',
+    metadata: {description: 'Import a picture', duration: 'PT9S'}}];
+  assert.deepEqual(suggest(choices), ['/videos/animation']);
+});
+
+test('different steps can share a guide but platform variants and other guides do not take over the list', () => {
+  const task = {watchPath: '/videos/task', title: 'Join paths', registry: 'steps'};
+  const choices = [task, {...task, watchPath: '/videos/mac', platform: 'macos'},
+    {...task, watchPath: '/videos/windows', platform: 'windows'},
+    {...task, watchPath: '/videos/shared', title: 'Fill shapes'},
+    {...task, watchPath: '/videos/extra', guidePath: '/other'},
+    {...task, watchPath: '/videos/alternate', guidePath: '/other'},
+    {...task, watchPath: '/videos/more', guidePath: '/another'},
+  ];
+  const hits = suggest(choices);
+  assert.equal(hits.length, 3);
+  assert.equal(hits.filter(h => ['/videos/mac', '/videos/windows'].includes(h)).length, 1);
+  assert(hits.includes('/videos/shared'));
+  assert.equal(hits.filter(h => ['/videos/extra', '/videos/alternate'].includes(h)).length, 1);
+});
+
+test('a two-part guide keeps the previous part available even with no shared vocabulary', () => {
+  const clips = [{watchPath: '/videos/task', title: 'Cut', nextWatchPath: '/videos/end'},
+    {watchPath: '/videos/end', title: 'Paste'}];
+  assert.deepEqual(suggest(clips), []);
+  assert.deepEqual(suggest(clips, '/videos/end'), ['/videos/task']);
 });
 
 test('a new topic is picked up on reload and conflicting watch URLs fail before rendering', async t => {
