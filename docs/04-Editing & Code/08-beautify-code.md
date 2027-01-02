@@ -37,7 +37,9 @@ Try this in a new file so you can see exactly what changes. If you already have 
 
 The video starts with `style.css` open and the one-line rule copied.
 
-<RecordedVideo video={clips.manual} showWatchLink />
+<div style={{width: 'min(100%, 76vh)', maxWidth: clips.manual.width, marginInline: 'auto'}}>
+  <RecordedVideo video={clips.manual} showWatchLink />
+</div>
 
 ### Format a selection {#context-menu}
 
@@ -68,7 +70,7 @@ To automatically format HTML, CSS or JavaScript when you save, turn on **Edit â†
 
 5. To **turn off formatting on save**, open **Edit** and click the checked **Beautify Code After Save**. This leaves the saved file as it is.
 
-<div style={{width: 'min(100%, 56vh)', marginInline: 'auto'}}>
+<div style={{width: 'min(100%, 51vh)', maxWidth: clips.afterSave.width, marginInline: 'auto'}}>
   <RecordedVideo video={clips.afterSave} preload="none" showWatchLink />
 </div>
 
