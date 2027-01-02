@@ -39,6 +39,8 @@
   {"query":"HTML validation","expectedPath":"/docs/Features/Problems%20Panel/html-lint#try-it-with-a-duplicate-id","maxRank":1},
   {"query":"ask AI in Live Preview","expectedPath":"/docs/Pro%20Features/ai-ask#questions-in-the-live-preview","maxRank":1},
   {"query":"AI usage","expectedPath":"/docs/Pro%20Features/ai-usage","maxRank":1},
+  {"query":"indent lines","expectedPath":"/docs/editing-text#indent-lines","maxRank":1},
+  {"query":"indent multiple lines","expectedPath":"/docs/editing-text#indent-lines","maxRank":1},
   {"query":"indent guide lines","expectedPath":"/docs/customizing-editor#indent-guide-lines","maxRank":1},
   {"query":"collapse folders","expectedPath":"/docs/file-management#collapse-all-folders","maxRank":1},
   {"query":"built-in terminal","expectedPath":"/docs/Features/terminal","maxRank":1},

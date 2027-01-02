@@ -9,6 +9,7 @@ import RecordedVideo from '@site/src/components/Video/RecordedVideo';
 import editorFont from '@site/src/data/editor-font-video.json';
 import editorTheme from '@site/src/data/editor-theme-video.json';
 import sizing from '@site/src/data/editor-sizing-videos.json';
+import indentGuides from '@site/src/data/indent-guides-video.json';
 
 In **Phoenix Pro** and **Community (free)**, you can resize the text in the editor or [switch to a light or dark theme](#switching-the-theme) without changing your website.
 
@@ -160,24 +161,42 @@ The new value applies immediately.
 
 Set the `mouseWheelScrollSensitivity` property in the preferences file. Accepts any number from `0.1` to `10`. [Click Here](./editing-text#editing-preferences) to read on how to edit the preferences.
 
-## Indent Guide Lines
+## Show or hide indent guide lines {#indent-guide-lines}
 
-The vertical lines help you see which lines of code belong together. To move the code itself, [indent or unindent selected lines](/docs/editing-text#indent-lines). To change what the **Tab** key inserts, see [Tabs and spaces](/docs/editing-text#auto-space-detection).
+The faint vertical lines to the left of your code are **indent guides**. They help you see which lines belong together. In **Phoenix Pro** and **Community (free)**, hiding the guides leaves the code in your file exactly where it is.
 
-![Indent Guide Lines Image](../images/editingText/indent-display.png "The vertical lines are Indent Guide Lines")
+To move the code itself, [use Tab or Shift+Tab](/docs/editing-text#indent-lines). To change how far it moves, see [Tabs and spaces](/docs/editing-text#auto-space-detection).
 
-### Enabling/Disabling Indent Guide Lines
-![Indent Guide Lines Enable Image](../images/editingText/indent-lines.png "Click on View menu and toggle Indent Guide Lines option")
+### Find the setting in the View menu {#enablingdisabling-indent-guide-lines}
 
-To enable or disable Indent Guide Lines, go to `View > Indent Guide Lines`.
+1. Open a file with some lines indented. Look for a line that starts farther to the right than the one above it.
+2. Click **View** above the editor. Find **Indent Guide Lines** just below **Rulers**.
+3. If the option is checked, click it to hide the guides. If it’s unchecked, click it to show them.
 
-### Editor Preferences for Indent Guides
-You can customize indent guide behavior in the editor preferences with the following options:
+[![In the View menu, Indent Guide Lines has a check mark. It sits just below Rulers and above Problems.](/tutorials/media/indent-guides-menu.png)](pathname:///tutorials/media/indent-guides-menu.png)
 
-[Click here](./editing-text#editing-preferences) to read on how to edit the preferences.
+In the video, watch the space beside lines **3** and **4**. The two guides disappear and come back. The heading and paragraph stay in place.
 
-**editor.indentGuides**: Set to `true` to display indent guide lines; set to `false` to hide them.
-**editor.indentHideFirst**: Set to `true` to hide the first indent guide line; set to `false` to display it.
+<div style={{width: 'min(100%, 62vh)', maxWidth: indentGuides.width, marginInline: 'auto'}}>
+  <RecordedVideo video={indentGuides} preload="none" showWatchLink />
+</div>
+
+**Still can’t see the guides?** If every line starts at the left edge, there’s no indentation to mark. [Create a new HTML file](/docs/file-management#new-file-tab) and paste this example, keeping the spaces at the start of each line. With the guides on, look just to the left of `<h1>` and `<p>`.
+
+```html
+<main>
+    <section>
+        <h1>Trail Club</h1>
+        <p>Meet at 9</p>
+    </section>
+</main>
+```
+
+### Indent guide preferences {#editor-preferences-for-indent-guides}
+
+If you use [the preferences file](/docs/editing-text#modifying-preferences), the **View** menu setting is called `editor.indentGuides`. Set it to `true` to show the guides or `false` to hide them.
+
+To hide only the leftmost guide, leave the guides on and set `editor.indentHideFirst` to `true`. Save `phcode.json` and return to your HTML file. Set it back to `false` and save again to see the first guide.
 
 ## Editor Rulers
 

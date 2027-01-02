@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.320 line:46% position:50%,center size:94%
+Look beside lines 3 and 4.
+
+00:00:02.320 --> 00:00:05.120 line:46% position:50%,center size:94%
+These are indent guides.
+
+00:00:05.120 --> 00:00:07.380 line:47% position:50%,center size:94%
+Click View.
+
+00:00:07.380 --> 00:00:10.440 line:40% position:50%,center size:94%
+Uncheck Indent Guide Lines.
+
+00:00:10.440 --> 00:00:14.040 line:46% position:50%,center size:94%
+The code stays in place.
+
+00:00:14.040 --> 00:00:16.280 line:47% position:50%,center size:94%
+Open View again.
+
+00:00:16.280 --> 00:00:19.120 line:40% position:50%,center size:94%
+Click Indent Guide Lines.
+
+00:00:19.120 --> 00:00:22.240 line:46% position:50%,center size:94%
+Both guides are back.

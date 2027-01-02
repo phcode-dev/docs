@@ -17,7 +17,7 @@ import indentation from '@site/src/data/indentation-videos.json';
 
 Use [Go to Line](#go-to-line) to find the code an error message points to. To type in several places at once, use [multiple cursors](#multi-cursor).
 
-You can [indent a new line as you type](#auto-indent) or [move several lines together](#indent-lines). To change what the **Tab** key inserts, see [Tabs and spaces](#auto-space-detection).
+You can [indent a new line as you type](#auto-indent) or [move a block of code left or right](#indent-lines). To change what the **Tab** key inserts, see [Tabs and spaces](#auto-space-detection).
 
 If a line runs off the screen, [turn on Word Wrap](#word-wrap). To change a setting in `phcode.json`, [open the editor preferences](#open-the-preferences-file).
 
@@ -185,9 +185,11 @@ The video starts with both tags on line **1**.
 
 **Still at the left edge?** Check that `</main>` is on a line of its own below the cursor. To indent the current line once, choose **Edit → Indent**. If this keeps happening on new lines, [check smart indent](#smart-indent).
 
-## Indent or unindent multiple lines with Tab and Shift+Tab {#indent-lines}
+## Indent lines with Tab or unindent with Shift+Tab {#indent-lines}
 
-To indent lines together in **Phoenix Pro** or **Community (free)**, select them and press **Tab** to move them right. Press **Shift+Tab** to move them left. You can also use **Indent** and **Unindent** in the **Edit** menu.
+To indent a block of code in **Phoenix Pro** or **Community (free)**, select the lines and choose **Edit → Indent**. They move one step to the right. Choose **Edit → Unindent** to move them left.
+
+You can also use the keyboard. Press **Tab** to indent selected lines or **Shift+Tab** to unindent multiple lines at once.
 
 If you’re starting here, [create a new file](/docs/file-management#new-file-tab) called `practice.html`. Otherwise, reuse the practice file from the [Enter example](#auto-indent). Replace the contents of your practice file with these four lines. The video uses `index.html`.
 
@@ -218,6 +220,8 @@ If you’re starting here, [create a new file](/docs/file-management#new-file-ta
 **Just one line?** Click anywhere in that line and choose **Edit → Indent** or **Edit → Unindent**. For the shortcut, hold **Ctrl** on Windows or Linux, or **Cmd** on Mac. Press `]` to indent or `[` to unindent. Choose **Edit → Undo** if you moved the wrong lines.
 
 To adjust how far each step moves, see [Tabs and spaces](#auto-space-detection). To tidy spacing and line breaks throughout a file, try [Beautify Code](/docs/Features/beautify-code#how-to-use).
+
+**Looking for the faint vertical lines beside your code?** [Show or hide the guides in the View menu](/docs/customizing-editor#indent-guide-lines) without changing the spacing in your file.
 
 ## Tabs and spaces {#auto-space-detection}
 
