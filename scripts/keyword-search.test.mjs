@@ -320,20 +320,51 @@ test('a guide can lead a short announcement for the same task without moving unr
   ]) assert.equal(order([note, weak])[0], note);
 });
 
+test('a question can lead to the matching guide when only the task was highlighted', () => {
+  const hide = mark('Hide');
+  const panel = mark('panels');
+  const heading = `${hide} detail ${panel}`;
+  const note = hit(release.path + '#panel', heading, release.title);
+  const other = hit('/api/tools', `${hide} floating ${panel} API`);
+  const related = hit('/docs/windows#detail', `Show or ${heading}`, 'Tools');
+  const steps = hit('/docs/windows#hide', `${hide} ${panel} with a keyboard shortcut`, 'Tools');
+  const order = (items, query, size) => groupResults(items, query, publications, size).map(r => r.item);
+  const question = 'How can I hide panels?';
+  const items = [note, other, related, steps];
+  assert.deepEqual(order(items, question), [steps, other, related, note]);
+  assert.deepEqual(order([note, other, related], question), [related, other, note]);
+  assert.deepEqual(order([note, other, steps], question, 2), [note, other, steps]);
+  for (const query of ['release hide panels', '7.10 hide panels', 'hide panels 7.10',
+    'hide panels twice', 'hide extra panels', 'hide panels panels', 'how to hide']) {
+    assert.equal(order([note, steps], query)[0], note, query);
+  }
+  const markedQualifier = hit('/docs/elsewhere', mark('Basic'));
+  assert.equal(order([note, markedQualifier, steps], 'basic hide panels')[0], note);
+  for (const weak of [
+    hit('/docs/tools#setup', panel, `${hide} floating windows`),
+    hit('/docs/tools#reverse', `${panel} to ${hide}`, 'Tools'),
+    hit('/docs/tools#prefix', `${hide} ${panel}List`, 'Tools'),
+    hit('/docs/tools#partial', `Hide ${panel} on startup`, 'Tools'),
+    hit('https://external.example/docs/tools', `${hide} ${panel} on startup`),
+  ]) assert.equal(order([note, weak], question)[0], note);
+});
+
 test('the popup keeps the original guide and announcement records and their attribution', () => {
   const record = (url, id, text) => ({
     objectID: id, url: origin + url, hierarchy: {lvl1: id, lvl2: text},
     _highlightResult: {hierarchy: {lvl0: {value: 'Site'}, lvl1: {value: id}, lvl2: {value: text}}},
   });
-  const action = mark('Brush presets');
+  const action = mark('Group layers');
   const note = record(release.path + '#new', 'news', action);
   const guide = record('/docs/paint#tips', 'guide', 'Use ' + action);
-  const response = {results: [{query: 'brush presets', hits: [note, guide], queryID: 'real'}]};
-  const [ranked] = groupModalResponse(response, publications).results;
-  assert.equal(ranked.hits[0], guide);
-  assert.equal(ranked.hits[1], note);
-  assert.equal(ranked.queryID, 'real');
-  assert.equal(response.results[0].hits[0], note);
+  for (const query of ['group layers', 'how do I group layers']) {
+    const response = {results: [{query, hits: [note, guide], queryID: 'real'}]};
+    const [ranked] = groupModalResponse(response, publications).results;
+    assert.equal(ranked.hits[0], guide);
+    assert.equal(ranked.hits[1], note);
+    assert.equal(ranked.queryID, 'real');
+    assert.equal(response.results[0].hits[0], note);
+  }
 });
 
 test('complete release names prefer the actual post, preserving section hits when the intro is absent', () => {

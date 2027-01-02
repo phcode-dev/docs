@@ -82,12 +82,12 @@ export function createCatalog(videos, origin, editions = {}, sidebar = [], relea
     if (!guides.has(guide.pathname)) guides.set(guide.pathname, []);
     guides.get(guide.pathname).push(entry);
   }
-  const releasePaths = new Set(releases.map(entry => entry.path));
+  const releaseLabels = new Map(releases.map(entry => [entry.path, entry.label]));
   const navigation = [
     ...sidebar.map(entry => ({...entry, index: 'docs-sidebar', category: 'Docs sidebar'})),
     ...releases.map(entry => ({...entry, index: 'blog-releases', category: 'Release notes'})),
   ];
-  return {watch, guides, origin, editions, navigation, releasePaths};
+  return {watch, guides, origin, editions, navigation, releaseLabels};
 }
 
 const phrase = text => text.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -234,16 +234,30 @@ function preferDefaultTab(batch, terms, input) {
   });
 }
 
-// An announcement's short section heading can outrank the actual instructions.
-// Swap only those two hits. Require the whole task in order, ending in the
-// guide's own heading. A matching page title alone cannot qualify a subsection.
-function preferCurrentGuide(batch, queryWords, releasePaths) {
-  const first = batch[0];
-  if (!first?.guide?.hash || first.video || !releasePaths.has(first.guide.pathname) ||
-      !coverage(first.item.title, queryWords)) return;
+// Algolia can leave a question's opening words unmarked. Only compare the
+// remaining task if it ends the query and both headings highlight it in full.
+function findQuestionGuide(batch, queryWords, terms, label) {
+  const start = queryWords.length - terms.length;
+  if (!start || terms.length < 2 || terms.some((term, i) => queryWords[start + i] !== term)) return -1;
+  const release = words(label);
+  if (queryWords.slice(0, start).some(word => /\p{N}/u.test(word) || release.includes(word))) return -1;
 
+  const matches = title => coverage(title, terms) && containsPhrase(highlighted(title).join(' '), terms);
+  if (!matches(batch[0].item.title)) return -1;
+  let firstMatch = -1;
+  for (const [index, {guide, video, item}] of batch.entries()) {
+    if (video || !guide?.pathname.startsWith('/docs/') || !matches(item.title)) continue;
+    if (containsPhrase(item.title, terms)) return index;
+    if (firstMatch < 0) firstMatch = index;
+  }
+  return firstMatch;
+}
+
+// Require the whole task in order, ending in the guide's own heading.
+// A matching page title alone cannot qualify a subsection.
+function findGuideForQuery(batch, queryWords) {
   const last = queryWords.at(-1);
-  const index = batch.findIndex(({guide, video, item}) => {
+  return batch.findIndex(({guide, video, item}) => {
     if (video || !guide?.pathname.startsWith('/docs/')) return false;
     const title = fieldWords(item.title);
     if (!highlighted(item.title).includes(last) || !title.includes(last)) return false;
@@ -257,10 +271,22 @@ function preferCurrentGuide(batch, queryWords, releasePaths) {
     }
     return matched === queryWords.length;
   });
+}
+
+// A short announcement heading can outrank the instructions. Only swap
+// those two hits, leaving every other result in its original position.
+function preferCurrentGuide(batch, queryWords, terms, releaseLabels) {
+  const first = batch[0];
+  if (!first?.guide?.hash || first.video) return;
+  const label = releaseLabels.get(first.guide.pathname);
+  if (!label) return;
+  const index = coverage(first.item.title, queryWords)
+    ? findGuideForQuery(batch, queryWords)
+    : findQuestionGuide(batch, queryWords, terms, label);
   if (index > 0) [batch[0], batch[index]] = [batch[index], first];
 }
 
-function rankBatch(batch, queryWords, input, releasePaths) {
+function rankBatch(batch, queryWords, input, releaseLabels) {
   const terms = matchedTerms(batch.map(row => row.item), queryWords);
   // A shorter heading can contain the same words backwards. Give priority
   // only to the complete query in one heading, never a reduced set of terms.
@@ -313,7 +339,7 @@ function rankBatch(batch, queryWords, input, releasePaths) {
   // A watch hit and its written steps can now be the very same row.
   const ranked = [...new Set(batch.map(row => row.written ?? row))];
   preferDefaultTab(ranked, terms, input);
-  preferCurrentGuide(ranked, queryWords, releasePaths);
+  preferCurrentGuide(ranked, queryWords, terms, releaseLabels);
   return ranked;
 }
 
@@ -357,7 +383,7 @@ export function groupResults(items, query, catalog, pageSize = items.length) {
         if (!hits.has(destination)) hits.set(destination, row.item);
       }
     }
-    ordered.push(...rankBatch(batch, queryWords, terms, catalog.releasePaths));
+    ordered.push(...rankBatch(batch, queryWords, terms, catalog.releaseLabels));
   }
   const results = new Map();
   const seen = new Set();
@@ -399,7 +425,7 @@ export function searchResults(items, query, catalog, {pageSize, filtered} = {}) 
   const isIntro = item => item.url === target.url || item.url === absolute;
   // Blog results group the whole post. Recover its real introduction when
   // the winning hit was a section. Keep guide section links separate.
-  const releaseIntro = catalog.releasePaths.has(target.path) && items.find(isIntro);
+  const releaseIntro = catalog.releaseLabels.has(target.path) && items.find(isIntro);
   const index = groups.findIndex(({item}) => isIntro(item) || (releaseIntro &&
     (item.url.startsWith(target.url + '#') || item.url.startsWith(absolute + '#'))));
   if (index === -1) return {groups, shortcut: target};
