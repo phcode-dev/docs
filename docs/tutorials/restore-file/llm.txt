@@ -19,9 +19,13 @@ These steps work in **Phoenix Pro** and **Community (free)** in the [desktop app
 
 [![The Git panel lists two commits for index.html. The earlier row says Meet at 9 and ends in fbb50b5.](https://docs.phcode.dev/assets/images/git-file-history-3d8fc80e247a33439058d44c63c6918a.png)](https://docs.phcode.dev/tutorials/media/git-file-history.png)
 
+### Part 1 of 2 · Find the commit ID
+
 [Find the ID for Meet at 9 and open the terminal for index.html](https://docs.phcode.dev/tutorials/media/find-git-file-history.mp4)
 
 [Open video](https://docs.phcode.dev/videos/find-git-file-history)
+
+Opening the terminal leaves **Meet at 10** in the editor. [Watch part 2 to see the restore](https://docs.phcode.dev/docs/tutorials/restore-file#restore-video) or follow the steps below.
 
 ## 2. Preview the previous version
 
@@ -63,11 +67,15 @@ git restore --overlay --source=fbb50b5 -- "index.html"
 
 Check the editor. The heading should now say **Meet at 9**. If the editor still shows **Meet at 10**, close and reopen the saved file. If asked about a conflict, stop and compare your copies before saving over either one.
 
+In the **Git** panel, click the same sheet of paper again if the history list is still open. If you started with a clean project, only `index.html` should appear as modified. [Review its changes](https://docs.phcode.dev/docs/Features/git#file-status) and [commit just that file](https://docs.phcode.dev/docs/Features/git#commit) to keep the restored version in history. Your later commits and the newer list in `notes.txt` are still there.
+
+### Part 2 of 2 · Restore the file
+
+Watch line 3 in the editor. About 25 seconds in, **Meet at 10** changes to **Meet at 9**.
+
 [Preview Meet at 9 in the terminal and restore it in the editor](https://docs.phcode.dev/tutorials/media/restore-file.mp4)
 
 [Open video](https://docs.phcode.dev/videos/restore-file)
-
-In the **Git** panel, click the same sheet of paper again if the history list is still open. If you started with a clean project, only `index.html` should appear as modified. [Review its changes](https://docs.phcode.dev/docs/Features/git#file-status) and [commit just that file](https://docs.phcode.dev/docs/Features/git#commit) to keep the restored version in history. Your later commits and the newer list in `notes.txt` are still there.
 
 ## What if I never used Git?
 

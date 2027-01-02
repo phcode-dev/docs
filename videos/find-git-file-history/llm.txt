@@ -1,4 +1,4 @@
-# Find an earlier version in Git file history
+# Find the commit ID in Git file history (1 of 2)
 
 [Open the original page](https://docs.phcode.dev/videos/find-git-file-history)
 
@@ -6,7 +6,9 @@
 
 [Find the ID for Meet at 9 and open the terminal for index.html](https://docs.phcode.dev/tutorials/media/find-git-file-history.mp4)
 
-The trail-notes project is open in Phoenix Code Desktop. Git has two commits for index.html and all current work is backed up and committed.
+[Next video · Restore one file from a Git commit (2 of 2)](https://docs.phcode.dev/videos/restore-file)
+
+The current file is backed up and committed. In part 1, you find the earlier version of index.html and open the terminal. The file still says Meet at 10.
 
 [Find your file and check its history](https://docs.phcode.dev/docs/tutorials/restore-file#file-history)
 
@@ -21,4 +23,4 @@ The trail-notes project is open in Phoenix Code Desktop. Git has two commits for
 7. Right-click the file under Files.
 8. Point to Open In.
 9. Choose Integrated Terminal.
-10. Look for the prompt below the code.
+10. The terminal is ready. Restore the file in part 2.

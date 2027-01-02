@@ -1,4 +1,4 @@
-# Restore one file from a Git commit
+# Restore one file from a Git commit (2 of 2)
 
 [Open the original page](https://docs.phcode.dev/videos/restore-file)
 
@@ -20,5 +20,5 @@ The file is backed up and all edits are committed. The integrated terminal is op
 6. The old copy says Meet at 9.
 7. Keep going only if you have a backup.
 8. Use the same ID and filename.
-9. Press Enter to restore just this file.
-10. Check the heading in the editor.
+9. Press Enter to restore index.html.
+10. Line 3 now says Meet at 9.

@@ -21,11 +21,11 @@ The old copy says Meet at 9.
 00:00:17.480 --> 00:00:20.200 line:35% position:50%,center size:94%
 Keep going only if you have a backup.
 
-00:00:20.200 --> 00:00:23.400 line:35% position:50%,center size:94%
+00:00:20.200 --> 00:00:23.100 line:46% position:50%,center size:94%
 Use the same ID and filename.
 
-00:00:23.400 --> 00:00:26.100 line:35% position:50%,center size:94%
-Press Enter to restore just this file.
+00:00:23.100 --> 00:00:24.800 line:46% position:50%,center size:94%
+Press Enter to restore index.html.
 
-00:00:26.100 --> 00:00:29.800 line:35% position:50%,center size:94%
-Check the heading in the editor.
+00:00:24.800 --> 00:00:29.800 line:46% position:50%,center size:94%
+Line 3 now says Meet at 9.
