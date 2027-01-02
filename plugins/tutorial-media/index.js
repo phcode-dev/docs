@@ -4,7 +4,7 @@ const sharp = require('sharp');
 const {normalizeUrl} = require('@docusaurus/utils');
 const {PUBLICATIONS_PATH, validatePublications, addPublicationDates} = require('./publications');
 const {readWatchVideos} = require('./watch-videos');
-const {buildLibrary, relatedVideos} = require('./library');
+const {buildLibrary, buildRelatedVideos} = require('./library');
 const {readCaptionCues} = require('./captions');
 
 module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
@@ -49,6 +49,7 @@ module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
       ));
       const {library} = content;
       const entries = new Map(library.map(item => [item.watchPath, item]));
+      const relatedByPath = buildRelatedVideos(library, content.videos);
       // Include searchable steps once on /videos, never on each related card.
       const details = new Map(content.videos.map(({watchPath, metadata, instructions, label}) =>
         [watchPath, {description: metadata.description, instructions, label}]));
@@ -59,8 +60,8 @@ module.exports = function tutorialMediaPlugin({siteDir, baseUrl}, options) {
         component: '@site/src/components/Video/VideoLibrary.js',
         modules: {library: await actions.createData('library/index.json', JSON.stringify(searchable))},
       });
-      await Promise.all(content.videos.map(async video => {
-        const related = relatedVideos(entries.get(video.watchPath), library);
+      await Promise.all(content.videos.map(async ({registry, ...video}) => {
+        const related = relatedByPath.get(video.watchPath);
         const next = entries.get(video.nextWatchPath);
         if (video.nextWatchPath && (!next || next.watchPath === video.watchPath)) {
           throw new Error(`Invalid next video for ${video.watchPath}: ${video.nextWatchPath}`);

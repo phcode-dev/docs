@@ -19,7 +19,8 @@ function readWatchVideos(siteDir) {
       routes.add(video.watchPath);
       sources.add(video.source);
     }
-    return videos;
+    // Keep the author's grouping for the build, independent of the file name.
+    return videos.map(video => ({...video, registry: file}));
   });
 }
 

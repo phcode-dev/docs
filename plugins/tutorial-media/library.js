@@ -43,22 +43,82 @@ function buildLibrary(videos) {
   ));
 }
 
-function relatedVideos(current, items) {
-  const sameGuide = item => item.guide === current.guide;
-  const weight = item => Number(sameGuide(item)) * 4 +
-    Number(item.edition === current.edition) * 2 + Number(item.device === current.device);
-  const matches = items.filter(item =>
-    item.watchPath !== current.watchPath &&
-    (sameGuide(item) || (current.topic && item.topic === current.topic)) &&
-    (!item.device || !current.device || item.device === current.device)
-  ).sort((a, b) => weight(b) - weight(a));
-  // Don't spend all the space on operating-system variants of one guide.
-  const selected = new Map();
-  for (const item of matches) {
-    if (!selected.has(item.guide)) selected.set(item.guide, item);
-    if (selected.size === 3) break;
-  }
-  return [...selected.values()];
+function compatible(a, b) {
+  return (!a.device || !b.device || a.device === b.device) &&
+    (!a.edition || !b.edition || a.edition === 'both' || b.edition === 'both' || a.edition === b.edition);
 }
 
-module.exports = {buildLibrary, relatedVideos};
+function words(text) {
+  return text.normalize('NFKC').toLowerCase().match(/\p{L}[\p{L}\p{N}]*[+#]*/gu) ?? [];
+}
+
+// Build once for all watch pages. Edition and device labels describe the
+// audience. Words in both the title and summary carry more weight.
+function taskVectors(videos) {
+  const labels = new Set(words([...Object.values(editions), ...Object.values(devices)].join(' ')));
+  const counts = new Map();
+  const vectors = new Map();
+  for (const {watchPath, title, metadata} of videos) {
+    const terms = new Map();
+    for (const word of words(metadata.description)) terms.set(word, 1);
+    for (const word of new Set(words(title))) terms.set(word, (terms.get(word) ?? 0) + 1);
+    for (const word of labels) terms.delete(word);
+    for (const word of terms.keys()) counts.set(word, (counts.get(word) ?? 0) + 1);
+    vectors.set(watchPath, terms);
+  }
+
+  // Normalized TF-IDF keeps common words and longer summaries from dominating.
+  for (const terms of vectors.values()) {
+    for (const [word, weight] of terms) terms.set(word, weight * Math.log(videos.length / counts.get(word)));
+    const length = Math.hypot(...terms.values()) || 1;
+    for (const [word, weight] of terms) terms.set(word, weight / length);
+  }
+  return vectors;
+}
+
+function similarity(left, right) {
+  let score = 0;
+  for (const [word, weight] of left) score += weight * (right.get(word) ?? 0);
+  return score;
+}
+
+// Cosine similarity runs from 0 to 1. Broad topics need more than a few
+// common words in the two summaries to justify a recommendation.
+const MIN_TASK_SIMILARITY = 0.15;
+
+function buildRelatedVideos(library, videos) {
+  const vectors = taskVectors(videos);
+  const byPath = new Map(videos.map(video => [video.watchPath, video]));
+  const guideSizes = new Map();
+  for (const {guide} of library) guideSizes.set(guide, (guideSizes.get(guide) ?? 0) + 1);
+  const related = new Map();
+  for (const current of library) {
+    const {nextWatchPath, registry} = byPath.get(current.watchPath);
+    const matches = [];
+    for (const item of library) {
+      if (item.watchPath === current.watchPath || item.watchPath === nextWatchPath) continue;
+      if (!compatible(current, item)) continue;
+      const sameGuide = current.guide === item.guide;
+      // Two clips in one article are companions. On longer pages use the
+      // contributor's existing recording groups to distinguish separate tasks.
+      const companion = sameGuide && (guideSizes.get(current.guide) === 2 ||
+        (registry !== undefined && registry === byPath.get(item.watchPath).registry));
+      if (!companion && (!current.topic || current.topic !== item.topic)) continue;
+      const score = similarity(vectors.get(current.watchPath), vectors.get(item.watchPath));
+      if (companion || score >= MIN_TASK_SIMILARITY) matches.push({item, sameGuide, companion, score});
+    }
+    matches.sort((a, b) => b.companion - a.companion || b.sameGuide - a.sameGuide || b.score - a.score);
+    const selected = [];
+    for (const {item, sameGuide} of matches) {
+      // Distinct steps from this guide can appear together. Don't fill the
+      // cards with competing variants or several links to another guide.
+      if (selected.some(other => other.guide === item.guide && (!sameGuide || !compatible(other, item)))) continue;
+      selected.push(item);
+      if (selected.length === 3) break;
+    }
+    related.set(current.watchPath, selected);
+  }
+  return related;
+}
+
+module.exports = {buildLibrary, buildRelatedVideos};
