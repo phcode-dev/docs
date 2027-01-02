@@ -40,9 +40,12 @@
   {"query":"ask AI in Live Preview","expectedPath":"/docs/Pro%20Features/ai-ask#questions-in-the-live-preview","maxRank":1},
   {"query":"AI usage","expectedPath":"/docs/Pro%20Features/ai-usage","maxRank":1},
   {"query":"indent lines","expectedPath":"/docs/editing-text#indent-lines","maxRank":1},
+  {"query":"how do I indent lines","expectedPath":"/docs/editing-text#indent-lines","maxRank":1},
   {"query":"indent multiple lines","expectedPath":"/docs/editing-text#indent-lines","maxRank":1},
   {"query":"indent guide lines","expectedPath":"/docs/customizing-editor#indent-guide-lines","maxRank":1},
+  {"query":"how to indent guide lines","expectedPath":"/docs/customizing-editor#indent-guide-lines","maxRank":1},
   {"query":"collapse folders","expectedPath":"/docs/file-management#collapse-all-folders","maxRank":1},
+  {"query":"how to collapse folders","expectedPath":"/docs/file-management#collapse-all-folders","maxRank":1},
   {"query":"built-in terminal","expectedPath":"/docs/Features/terminal","maxRank":1},
   {"query":"JPG2PDF","expectedPath":"/blog/are-online-pdf-converters-safe#how-long-do-services-keep-uploaded-files","maxRank":1},
   {"query":"png to pdf quality","expectedPath":"/blog/how-to-convert-png-to-pdf-without-losing-quality","maxRank":3},
@@ -51,6 +54,7 @@
   {"query":"Phoenix Code 3.8","expectedPath":"/blog/release-3.8","maxRank":1},
   {"query":"release 5.2","expectedPath":"/blog/release-5.2","maxRank":1},
   {"query":"HTML validation 3.8","expectedPath":"/blog/release-3.8#html-validation","maxRank":1},
+  {"query":"indent guide lines 3.10","expectedPath":"/blog/release-3.10#indent-guide-lines","maxRank":1},
   {"query":"getCandidateFiles","expectedPath":"/api/API-Reference/search/FindInFiles#getcandidatefilesscope--promise","maxRank":3},
   {"query":"CommandManager","expectedPath":"/api/API-Reference/command/CommandManager","maxRank":3}
 ]

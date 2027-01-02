@@ -73,12 +73,18 @@ at least one highlighted whole word from the query. Its immediate parent
 section must match every term, or its snippet must match the exact phrase.
 The fallback keeps Algolia's order among equally supported results.
 
-If a short release heading leads the results, both views check whether a
-current guide covers the same task. The announcement heading must cover
-the entire query. The guide must match the words in order and end the
-match in its own heading. A section can use its page title for context.
-An introduction can use highlighted words in its snippet. Only the two
-results trade places. The announcement keeps its section link.
+If a release section ranks first, both views check whether a current guide
+covers the same task. When the release heading covers the full query, the
+guide must match the words in order and end the match in its own heading.
+A section can use its page title for context. An introduction can use
+highlighted words in its snippet.
+
+Algolia sometimes leaves the opening words of a question unhighlighted.
+In that case, both headings must highlight the remaining two or more words
+in order and the guide with the exact phrase takes priority. A number or
+a word from the release label in the opening keeps this comparison off.
+It also stays off when a word is missing in the middle or at the end.
+Only the guide and announcement trade places. Both keep their original links.
 
 For a release post, use the **Release** tag, a permalink ending in the
 version number and a title that includes that version. A title can name
