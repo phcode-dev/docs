@@ -161,25 +161,42 @@ The new value applies immediately.
 
 Set the `mouseWheelScrollSensitivity` property in the preferences file. Accepts any number from `0.1` to `10`. [Click Here](https://docs.phcode.dev/docs/editing-text#editing-preferences) to read on how to edit the preferences.
 
-## Indent Guide Lines
+## Show or hide indent guide lines
 
-The vertical lines help you see which lines of code belong together. To move the code itself, [indent or unindent selected lines](https://docs.phcode.dev/docs/editing-text#indent-lines). To change what the **Tab** key inserts, see [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection).
+The faint vertical lines to the left of your code are **indent guides**. They help you see which lines belong together. In **Phoenix Pro** and **Community (free)**, hiding the guides leaves the code in your file exactly where it is.
 
-![Indent Guide Lines Image](https://docs.phcode.dev/assets/images/indent-display-6b6313994236e9d96a00e1c77684d83a.png "The vertical lines are Indent Guide Lines")
+To move the code itself, [use Tab or Shift+Tab](https://docs.phcode.dev/docs/editing-text#indent-lines). To change how far it moves, see [Tabs and spaces](https://docs.phcode.dev/docs/editing-text#auto-space-detection).
 
-### Enabling/Disabling Indent Guide Lines
+### Find the setting in the View menu
 
-![Indent Guide Lines Enable Image](https://docs.phcode.dev/assets/images/indent-lines-70d9e82eca5f62913c73453579959fb3.png "Click on View menu and toggle Indent Guide Lines option")
+1. Open a file with some lines indented. Look for a line that starts farther to the right than the one above it.
+2. Click **View** above the editor. Find **Indent Guide Lines** just below **Rulers**.
+3. If the option is checked, click it to hide the guides. If it’s unchecked, click it to show them.
 
-To enable or disable Indent Guide Lines, go to `View > Indent Guide Lines`.
+[![In the View menu, Indent Guide Lines has a check mark. It sits just below Rulers and above Problems.](https://docs.phcode.dev/assets/images/indent-guides-menu-84ae369621fceaa314f9c8a294fbcf36.png)](https://docs.phcode.dev/tutorials/media/indent-guides-menu.png)
 
-### Editor Preferences for Indent Guides
+In the video, watch the space beside lines **3** and **4**. The two guides disappear and come back. The heading and paragraph stay in place.
 
-You can customize indent guide behavior in the editor preferences with the following options:
+[Use View to hide the two vertical guides beside lines 3 and 4 and bring them back without moving the HTML](https://docs.phcode.dev/tutorials/media/indent-guides.mp4)
 
-[Click here](https://docs.phcode.dev/docs/editing-text#editing-preferences) to read on how to edit the preferences.
+[Open video](https://docs.phcode.dev/videos/indent-guides)
 
-**editor.indentGuides**: Set to `true` to display indent guide lines; set to `false` to hide them. **editor.indentHideFirst**: Set to `true` to hide the first indent guide line; set to `false` to display it.
+**Still can’t see the guides?** If every line starts at the left edge, there’s no indentation to mark. [Create a new HTML file](https://docs.phcode.dev/docs/file-management#new-file-tab) and paste this example, keeping the spaces at the start of each line. With the guides on, look just to the left of `<h1>` and `<p>`.
+
+```html
+<main>
+    <section>
+        <h1>Trail Club</h1>
+        <p>Meet at 9</p>
+    </section>
+</main>
+```
+
+### Indent guide preferences
+
+If you use [the preferences file](https://docs.phcode.dev/docs/editing-text#modifying-preferences), the **View** menu setting is called `editor.indentGuides`. Set it to `true` to show the guides or `false` to hide them.
+
+To hide only the leftmost guide, leave the guides on and set `editor.indentHideFirst` to `true`. Save `phcode.json` and return to your HTML file. Set it back to `false` and save again to see the first guide.
 
 ## Editor Rulers
 
@@ -263,10 +280,10 @@ Press `Shift + F11` to toggle between `No-Distractions` Mode and `Normal` Mode.
   - [Adjusting Scroll Sensitivity](https://docs.phcode.dev/docs/customizing-editor#adjusting-scroll-sensitivity)
   - [Modifying Scroll Sensitivity via Preferences](https://docs.phcode.dev/docs/customizing-editor#modifying-scroll-sensitivity-via-preferences)
 
-- [Indent Guide Lines](https://docs.phcode.dev/docs/customizing-editor#indent-guide-lines)
+- [Show or hide indent guide lines](https://docs.phcode.dev/docs/customizing-editor#indent-guide-lines)
 
-  - [Enabling/Disabling Indent Guide Lines](https://docs.phcode.dev/docs/customizing-editor#enablingdisabling-indent-guide-lines)
-  - [Editor Preferences for Indent Guides](https://docs.phcode.dev/docs/customizing-editor#editor-preferences-for-indent-guides)
+  - [Find the setting in the View menu](https://docs.phcode.dev/docs/customizing-editor#enablingdisabling-indent-guide-lines)
+  - [Indent guide preferences](https://docs.phcode.dev/docs/customizing-editor#editor-preferences-for-indent-guides)
 
 - [Editor Rulers](https://docs.phcode.dev/docs/customizing-editor#editor-rulers)
 

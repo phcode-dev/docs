@@ -1,0 +1,22 @@
+# Hide and show indent guides in Phoenix Code
+
+[Open the original page](https://docs.phcode.dev/videos/indent-guides)
+
+22 seconds · On-screen instructions
+
+[Use View to hide the two vertical guides beside lines 3 and 4 and bring them back without moving the HTML](https://docs.phcode.dev/tutorials/media/indent-guides.mp4)
+
+The heading and paragraph in index.html already have spaces in front of them. Look for the two faint vertical lines to their left.
+
+[Try the HTML example with two indent guides](https://docs.phcode.dev/docs/customizing-editor#indent-guide-lines)
+
+**Read the video’s on-screen instructions**
+
+1. Look beside lines 3 and 4.
+2. These are indent guides.
+3. Click View.
+4. Uncheck Indent Guide Lines.
+5. The code stays in place.
+6. Open View again.
+7. Click Indent Guide Lines.
+8. Both guides are back.

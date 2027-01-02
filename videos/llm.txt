@@ -2,7 +2,7 @@
 
 [Open the original page](https://docs.phcode.dev/videos)
 
-149 videos
+150 videos
 
 ## HTML, CSS and JavaScript
 
@@ -133,6 +133,7 @@
 - [Comment out a line of HTML in Phoenix Code, 19 seconds, Both editions](https://docs.phcode.dev/videos/comment-html)
 - [Enable autosave when you switch apps in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/enable-autosave)
 - [Format code on save and check the saved file, 29 seconds, Both editions · Computer](https://docs.phcode.dev/videos/format-on-save)
+- [Hide and show indent guides in Phoenix Code, 22 seconds, Both editions · Computer](https://docs.phcode.dev/videos/indent-guides)
 - [Highlight HTML in a Jinja2 template, 15 seconds, Both editions](https://docs.phcode.dev/videos/template-language)
 - [Increase or restore the editor font size in Phoenix Code, 17 seconds, Both editions · Computer](https://docs.phcode.dev/videos/restore-editor-font-size)
 - [Install and apply an editor theme in Phoenix Code, 28 seconds, Both editions](https://docs.phcode.dev/videos/install-editor-theme)
