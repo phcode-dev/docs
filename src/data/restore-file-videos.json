@@ -1,12 +1,13 @@
 {
   "history": {
     "watchPath": "/videos/find-git-file-history",
+    "nextWatchPath": "/videos/restore-file",
     "guidePath": "/docs/tutorials/restore-file#file-history",
     "topic": "Projects and files",
     "edition": "both",
     "platform": "computer",
-    "title": "Find an earlier version in Git file history",
-    "context": "The trail-notes project is open in Phoenix Code Desktop. Git has two commits for index.html and all current work is backed up and committed.",
+    "title": "Find the commit ID in Git file history (1 of 2)",
+    "context": "The current file is backed up and committed. In part 1, you find the earlier version of index.html and open the terminal. The file still says Meet at 10.",
     "source": "/tutorials/media/find-git-file-history.mp4",
     "poster": "/tutorials/media/find-git-file-history.png",
     "captions": "/tutorials/media/find-git-file-history.vtt",
@@ -14,7 +15,7 @@
     "height": 864,
     "label": "Find the ID for Meet at 9 and open the terminal for index.html",
     "metadata": {
-      "name": "Find an earlier version in Git file history",
+      "name": "Find the commit ID in Git file history (1 of 2)",
       "description": "Open the Git panel, check for uncommitted changes and use Show file history to find the commit ID for an earlier copy of index.html.",
       "duration": "PT29.8S",
       "dateCreated": "2027-01-02"
@@ -28,7 +29,7 @@
     "topic": "Projects and files",
     "edition": "both",
     "platform": "computer",
-    "title": "Restore one file from a Git commit",
+    "title": "Restore one file from a Git commit (2 of 2)",
     "context": "The file is backed up and all edits are committed. The integrated terminal is open in the file’s folder. Use your own commit ID and filename.",
     "source": "/tutorials/media/restore-file.mp4",
     "poster": "/tutorials/media/restore-file.png",
@@ -37,8 +38,8 @@
     "height": 864,
     "label": "Preview Meet at 9 in the terminal and restore it in the editor",
     "metadata": {
-      "name": "Restore one file from a Git commit",
-      "description": "Use git status to check for changes and git show to preview an older copy of index.html. Run git restore for that file and check the heading in Phoenix Code.",
+      "name": "Restore one file from a Git commit (2 of 2)",
+      "description": "Check for uncommitted edits with git status, preview index.html with git show and run git restore. Watch line 3 change from Meet at 10 to Meet at 9.",
       "duration": "PT29.8S",
       "dateCreated": "2027-01-02"
     },

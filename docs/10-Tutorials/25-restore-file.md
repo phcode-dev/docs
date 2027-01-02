@@ -27,7 +27,11 @@ These steps work in **Phoenix Pro** and **Community (free)** in the [desktop app
 
 [![The Git panel lists two commits for index.html. The earlier row says Meet at 9 and ends in fbb50b5.](/tutorials/media/git-file-history.png)](pathname:///tutorials/media/git-file-history.png)
 
+### Part 1 of 2 · Find the commit ID {#history-video}
+
 <RecordedVideo video={videos.history} showWatchLink />
+
+Opening the terminal leaves **Meet at 10** in the editor. [Watch part 2 to see the restore](#restore-video) or follow the steps below.
 
 ## 2. Preview the previous version {#preview}
 
@@ -69,9 +73,13 @@ git restore --overlay --source=fbb50b5 -- "index.html"
 
 Check the editor. The heading should now say **Meet at 9**. If the editor still shows **Meet at 10**, close and reopen the saved file. If asked about a conflict, stop and compare your copies before saving over either one.
 
-<RecordedVideo video={videos.restore} preload="none" showWatchLink />
-
 In the **Git** panel, click the same sheet of paper again if the history list is still open. If you started with a clean project, only `index.html` should appear as modified. [Review its changes](/docs/Features/git#file-status) and [commit just that file](/docs/Features/git#commit) to keep the restored version in history. Your later commits and the newer list in `notes.txt` are still there.
+
+### Part 2 of 2 · Restore the file {#restore-video}
+
+Watch line 3 in the editor. About 25 seconds in, **Meet at 10** changes to **Meet at 9**.
+
+<RecordedVideo video={videos.restore} preload="none" showWatchLink />
 
 ## What if I never used Git? {#without-git}
 
