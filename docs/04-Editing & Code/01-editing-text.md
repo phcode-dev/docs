@@ -240,13 +240,7 @@ In the German interface, the indentation (*Einzug*) controls are **Leerzeichen**
 
 ### Reformat existing lines {#quick-tips}
 
-For a supported file such as HTML or CSS, right-click in the editor and choose [Beautify Code](/docs/Features/beautify-code#modifying-indentation-with-beautify-code). Review the changes before saving, since formatting can also change line breaks and spacing elsewhere in the file.
-
-<VideoPlayer 
-  src="https://docs-images.phcode.dev/videos/editing-text/beautify_format.mp4"
-  winLinuxTitle="Beautify Code: Ctrl + B"
-  macTitle="Beautify Code: Cmd + B"
-/>
+To apply your indentation settings to existing HTML, CSS or JavaScript, click once inside the code and choose **Edit → Beautify Code**. Check the line breaks and spacing before you save. [Try it on one CSS rule](/docs/Features/beautify-code#how-to-use) or [watch the formatting steps](/videos/format-css).
 
 ## Editor preferences and settings {#editing-preferences}
 
